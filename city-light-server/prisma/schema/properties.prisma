@@ -1,0 +1,38 @@
+model Property {
+  id          String @id @default(uuid())
+  title       String
+  slug        String @unique
+  description String @db.Text
+
+  type   PropertyType
+  status PropertyStatus @default(UPCOMING)
+
+  price Decimal? @db.Decimal(15, 2)
+  area  Decimal? @db.Decimal(10, 2)
+
+  bedrooms  Int?
+  bathrooms Int?
+  address   String?
+
+  thumbnail String?
+  images    String[] @default([])
+
+  isFeatured  Boolean @default(false)
+  isPublished Boolean @default(false)
+
+  categoryId String
+  locationId String
+
+  category Category @relation(fields: [categoryId], references: [id])
+  location Location @relation(fields: [locationId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([type])
+  @@index([status])
+  @@index([categoryId])
+  @@index([locationId])
+  @@index([isPublished])
+  @@map("properties")
+}

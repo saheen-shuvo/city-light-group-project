@@ -23,6 +23,21 @@ export * from './enums';
  */
 export type Admin = Prisma.AdminModel
 /**
+ * Model Category
+ * 
+ */
+export type Category = Prisma.CategoryModel
+/**
+ * Model Location
+ * 
+ */
+export type Location = Prisma.LocationModel
+/**
+ * Model Property
+ * 
+ */
+export type Property = Prisma.PropertyModel
+/**
  * Model User
  * 
  */

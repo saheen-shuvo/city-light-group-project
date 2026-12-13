@@ -25,3 +25,21 @@ export const AdminStatus = {
 } as const
 
 export type AdminStatus = (typeof AdminStatus)[keyof typeof AdminStatus]
+
+
+export const PropertyType = {
+  RESIDENTIAL: 'RESIDENTIAL',
+  COMMERCIAL: 'COMMERCIAL',
+  LAND: 'LAND'
+} as const
+
+export type PropertyType = (typeof PropertyType)[keyof typeof PropertyType]
+
+
+export const PropertyStatus = {
+  UPCOMING: 'UPCOMING',
+  ONGOING: 'ONGOING',
+  COMPLETED: 'COMPLETED'
+} as const
+
+export type PropertyStatus = (typeof PropertyStatus)[keyof typeof PropertyStatus]

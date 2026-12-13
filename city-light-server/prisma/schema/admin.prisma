@@ -1,17 +1,17 @@
 model Admin {
-  id           String      @id @default(uuid())
-  name         String      @db.VarChar(255)
-  email        String      @unique
+  id           String  @id @default(uuid())
+  name         String  @db.VarChar(255)
+  email        String  @unique
   password     String
   phone        String?
   profileImage String?
 
-  role         Role        @default(ADMIN)
-  status       AdminStatus @default(ACTIVE)
-  isVerified   Boolean     @default(false)
+  role       Role        @default(ADMIN)
+  status     AdminStatus @default(ACTIVE)
+  isVerified Boolean     @default(false)
 
-  createdAt    DateTime    @default(now())
-  updatedAt    DateTime    @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@map("admins")
 }

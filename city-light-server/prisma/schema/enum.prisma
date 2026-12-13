@@ -1,11 +1,23 @@
-enum Role{
-    USER
-    ADMIN
-    SUPER_ADMIN
+enum Role {
+  USER
+  ADMIN
+  SUPER_ADMIN
 }
 
 enum AdminStatus {
   ACTIVE
   INACTIVE
   SUSPENDED
+}
+
+enum PropertyType {
+  RESIDENTIAL
+  COMMERCIAL
+  LAND
+}
+
+enum PropertyStatus {
+  UPCOMING
+  ONGOING
+  COMPLETED
 }
