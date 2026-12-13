@@ -1,5 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
+import { ChevronRight, X } from "lucide-react";
+
 type NavigationItem = {
   label: string;
   href: string;
@@ -11,45 +14,112 @@ interface MobileMenuProps {
   navigation: NavigationItem[];
 }
 
+// Starts fast, then slows into place
+const EASE = "ease-[cubic-bezier(0.16,1,0.3,1)]";
+
 export default function MobileMenu({
   isOpen,
   onClose,
   navigation,
 }: MobileMenuProps) {
+  // Close on Escape + lock page scroll while open
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isOpen, onClose]);
+
+  // Staggered rise for the heading and links
+  const reveal = `transition-[transform,opacity] motion-reduce:transition-none ${EASE} ${
+    isOpen
+      ? "translate-x-0 opacity-100 duration-[900ms]"
+      : "translate-x-16 opacity-0 duration-300"
+  }`;
+  const delay = (step: number) => ({
+    transitionDelay: isOpen ? `${250 + step * 70}ms` : "0ms",
+  });
+
   return (
-    <div
-      id="mobile-navigation"
-      aria-hidden={!isOpen}
-      className={`absolute inset-x-0 top-full overflow-hidden border-t border-[#203630]/10 bg-[#f8f7f2] text-[#203630] shadow-xl transition-all duration-300 lg:hidden ${
-        isOpen
-          ? "visible max-h-[440px] opacity-100"
-          : "invisible max-h-0 opacity-0"
-      }`}
-    >
-      <nav
-        aria-label="Mobile navigation"
-        className="mx-auto flex max-w-[1320px] flex-col px-5 py-3 sm:px-8"
+    <>
+      {/* Dark overlay */}
+      <div
+        aria-hidden="true"
+        onClick={onClose}
+        className={`fixed inset-0 z-[60] bg-black/65 backdrop-blur-sm transition-opacity duration-500 ease-out ${
+          isOpen ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
+
+      {/* Side drawer */}
+      <aside
+        id="mobile-navigation"
+        aria-label="Site menu"
+        aria-hidden={!isOpen}
+        inert={!isOpen}
+        style={{
+          backgroundColor: "#1c1c1c",
+          backgroundImage:
+            "repeating-linear-gradient(60deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 18px), repeating-linear-gradient(-60deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 18px)",
+        }}
+        className={`fixed right-0 top-0 z-[70] flex h-full w-[min(420px,100vw)] flex-col overflow-y-auto overflow-x-hidden text-white shadow-2xl transition-transform motion-reduce:transition-none ${EASE} ${
+          isOpen
+            ? "translate-x-0 duration-[900ms]"
+            : "translate-x-full duration-500"
+        }`}
       >
-        {navigation.map((item) => (
-          <a
-            key={item.label}
-            href={item.href}
-            tabIndex={isOpen ? 0 : -1}
-            onClick={onClose}
-            className="border-b border-[#203630]/10 py-4 text-sm transition-colors hover:text-[#a9844f]"
-          >
-            {item.label}
-          </a>
-        ))}
-        <a
-          href="#contact"
-          tabIndex={isOpen ? 0 : -1}
+        {/* Close button */}
+        <button
+          type="button"
+          aria-label="Close menu"
           onClick={onClose}
-          className="mt-4 inline-flex w-fit rounded-full bg-[#29443a] px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.15em] text-white"
+          className={`absolute right-6 top-6 flex size-12 items-center justify-center rounded-full border-2 border-white text-white transition-all hover:bg-white hover:text-[#1c1c1c] motion-reduce:transition-none ${EASE} ${
+            isOpen
+              ? "rotate-0 scale-100 delay-300 duration-700"
+              : "-rotate-180 scale-50 duration-300"
+          }`}
         >
-          Let&apos;s talk
-        </a>
-      </nav>
-    </div>
+          <X size={22} strokeWidth={2.4} />
+        </button>
+
+        {/* Menu content */}
+        <nav
+          aria-label="Mobile navigation"
+          className="my-auto px-8 pb-16 pt-28 sm:px-10"
+        >
+          <h2 style={delay(0)} className={`mb-8 text-[28px] font-semibold ${reveal}`}>
+            Menu
+          </h2>
+          <ul>
+            {navigation.map((item, index) => (
+              <li key={item.label} style={delay(index + 1)} className={reveal}>
+                <a
+                  href={item.href}
+                  onClick={onClose}
+                  className="group flex items-center gap-3 py-3.5 text-[17px] text-white/85 transition-colors hover:text-[#d5bb8c]"
+                >
+                  <ChevronRight
+                    size={16}
+                    strokeWidth={2.4}
+                    className="transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
+    </>
   );
 }
