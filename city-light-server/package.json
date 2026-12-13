@@ -11,7 +11,8 @@
     "format:fix": "npx biome format --write ./src",
     "lint:check": "npx biome lint ./src",
     "lint:fix": "npx biome lint --write ./src",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "seed": "tsx prisma/seed.ts"
   },
   "keywords": [],
   "author": "",

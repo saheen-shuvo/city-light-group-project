@@ -1,10 +1,32 @@
 import express from "express";
 import { Role } from "../../../prisma/generated/prisma/client";
 import { auth } from "../../middleware/checkAuth";
+import { validateRequest } from "../../middleware/validateRequest";
 import { adminController } from "./admin.controller";
+import { AdminPropertyValidation } from "./admin.validation";
 
 const router = express.Router();
 
 router.get("/properties", auth(Role.ADMIN), adminController.getAllProperties);
+
+router.post(
+	"/properties",
+	auth(Role.ADMIN),
+	validateRequest(AdminPropertyValidation.CreatePropertyZodSchema),
+	adminController.createProperty,
+);
+
+router.patch(
+	"/properties/:id",
+	auth(Role.ADMIN),
+	validateRequest(AdminPropertyValidation.UpdatePropertyZodSchema),
+	adminController.updateProperty,
+);
+
+router.delete(
+	"/properties/:id",
+	auth(Role.ADMIN),
+	adminController.deleteProperty,
+);
 
 export const adminRoutes = router;

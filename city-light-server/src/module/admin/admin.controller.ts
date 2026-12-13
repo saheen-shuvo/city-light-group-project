@@ -19,6 +19,45 @@ const getAllProperties = catchAsync(async (req: Request, res: Response) => {
 	});
 });
 
+const createProperty = catchAsync(async (req: Request, res: Response) => {
+	const result = await adminService.createPropertyIntoDB(req.body);
+
+	sendResponse(res, {
+		success: true,
+		statusCode: httpStatus.CREATED,
+		message: "Property created successfully",
+		data: result,
+	});
+});
+
+const updateProperty = catchAsync(async (req: Request, res: Response) => {
+	const result = await adminService.updatePropertyFromDB(
+		req.params.id as string,
+		req.body,
+	);
+
+	sendResponse(res, {
+		success: true,
+		statusCode: httpStatus.OK,
+		message: "Property updated successfully",
+		data: result,
+	});
+});
+
+const deleteProperty = catchAsync(async (req: Request, res: Response) => {
+	const result = await adminService.deletePropertyFromDB(req.params.id as string);
+
+	sendResponse(res, {
+		success: true,
+		statusCode: httpStatus.OK,
+		message: "Property deleted successfully",
+		data: result,
+	});
+});
+
 export const adminController = {
 	getAllProperties,
+	createProperty,
+	updateProperty,
+	deleteProperty,
 };
