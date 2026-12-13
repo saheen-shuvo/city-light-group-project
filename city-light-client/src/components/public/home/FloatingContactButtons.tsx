@@ -8,21 +8,21 @@ const contactActions = [
     icon: Phone,
     href: siteConfig.contact.phone
       ? `tel:${siteConfig.contact.phone.replace(/[^\d+]/g, "")}`
-      : "#contact",
+      : "/#contact",
   },
   {
     label: "WhatsApp",
     icon: MessageCircle,
     href: siteConfig.contact.whatsapp
       ? `https://wa.me/${siteConfig.contact.whatsapp.replace(/\D/g, "")}`
-      : "#contact",
+      : "/#contact",
   },
   {
     label: "Reach us",
     icon: Mail,
     href: siteConfig.contact.email
       ? `mailto:${siteConfig.contact.email}`
-      : "#contact",
+      : "/#contact",
   },
 ];
 

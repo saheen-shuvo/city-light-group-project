@@ -44,7 +44,7 @@ export default function HeroSearch() {
           </select>
         </label>
 
-        <label className="flex min-h-[64px] flex-col justify-center px-4 sm:px-7">
+        <label className="flex min-h-16 flex-col justify-center px-4 sm:px-7">
           <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8b8c81]">
             Preferred location
           </span>

@@ -3,10 +3,10 @@ import { ArrowUpRight, Building2, Globe, UsersRound } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
 
 const footerNavigation = [
-  { label: "Properties", href: "#properties" },
-  { label: "About us", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Contact", href: "#contact" },
+  { label: "Properties", href: "/#properties" },
+  { label: "About us", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export default function Footer() {
@@ -14,12 +14,12 @@ export default function Footer() {
     {
       label: "Instagram",
       icon: Globe,
-      href: siteConfig.social.instagram || "#contact",
+      href: siteConfig.social.instagram || "/#contact",
     },
     {
       label: "LinkedIn",
       icon: UsersRound,
-      href: siteConfig.social.linkedin || "#contact",
+      href: siteConfig.social.linkedin || "/#contact",
     },
   ];
 
@@ -107,7 +107,7 @@ export default function Footer() {
                   : "Phone details available on request"}
               </p>
               <Link
-                href="#contact"
+                href="/#contact"
                 className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#d5bb8c] transition-colors hover:text-white"
               >
                 Reach out to our team
