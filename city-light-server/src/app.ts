@@ -10,6 +10,7 @@ import config from "./config";
 import { notFound } from "./middleware/notFound";
 import { globalErrorHandler } from "./middleware/globalErrorHandler";
 import { adminRoutes } from "./module/admin/admin.route";
+import { AuthRoutes } from "./module/auth/auth.route";
 
 
 const app: Application = express();
@@ -24,7 +25,7 @@ app.use(
 	}),
 );
 
-
+app.use("/api/auth", AuthRoutes);
 app.use("/api/admin", adminRoutes);
 
 
