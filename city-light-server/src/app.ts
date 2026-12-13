@@ -9,6 +9,7 @@ import express, {
 import config from "./config";
 import { notFound } from "./middleware/notFound";
 import { globalErrorHandler } from "./middleware/globalErrorHandler";
+import { adminRoutes } from "./module/admin/admin.route";
 
 
 const app: Application = express();
@@ -23,6 +24,8 @@ app.use(
 	}),
 );
 
+
+app.use("/api/admin", adminRoutes);
 
 
 app.get("/", async (req: Request, res: Response) => {
