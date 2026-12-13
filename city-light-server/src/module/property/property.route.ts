@@ -3,7 +3,8 @@ import { propertyController } from "./property.controller";
 
 const router = Router();
 
-// Public endpoint: no auth middleware on purpose.
+
 router.get("/", propertyController.getAllProperties);
+router.get("/:id", propertyController.getPropertyById);
 
 export const PropertyRoutes = router;

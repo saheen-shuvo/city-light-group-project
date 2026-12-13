@@ -8,6 +8,7 @@ import { AdminPropertyValidation } from "./admin.validation";
 const router = express.Router();
 
 router.get("/properties", auth(Role.ADMIN), adminController.getAllProperties);
+router.get("/properties/:id", auth(Role.ADMIN), adminController.getPropertyById);
 
 router.post(
 	"/properties",

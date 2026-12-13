@@ -19,6 +19,17 @@ const getAllProperties = catchAsync(async (req: Request, res: Response) => {
 	});
 });
 
+const getPropertyById = catchAsync(async (req: Request, res: Response) => {
+	const result = await adminService.getPropertyByIdFromDB(req.params.id as string);
+
+	sendResponse(res, {
+		success: true,
+		statusCode: httpStatus.OK,
+		message: "Property retrieved successfully",
+		data: result,
+	});
+});
+
 const createProperty = catchAsync(async (req: Request, res: Response) => {
 	const result = await adminService.createPropertyIntoDB(req.body);
 
@@ -57,6 +68,7 @@ const deleteProperty = catchAsync(async (req: Request, res: Response) => {
 
 export const adminController = {
 	getAllProperties,
+	getPropertyById,
 	createProperty,
 	updateProperty,
 	deleteProperty,

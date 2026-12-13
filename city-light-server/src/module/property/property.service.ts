@@ -48,8 +48,7 @@ const toNumber = (value?: string | number) => {
 	return Number.isFinite(parsed) ? parsed : undefined;
 };
 
-const getAllPropertiesFromDB = async (query: TPropertyQuery = {}) => {
-	const { page, limit, skip } = parsePagination(query.page, query.limit);
+const getAllPropertiesFromDB = async (query: TPropertyQuery = {}) => {	const { page, limit, skip } = parsePagination(query.page, query.limit);
 	const term = query.search?.trim();
 
 	const type = Object.values(PropertyType).includes(query.type as PropertyType)
@@ -116,6 +115,23 @@ const getAllPropertiesFromDB = async (query: TPropertyQuery = {}) => {
 	};
 };
 
+const getPropertyByIdFromDB = async (id: string) => {
+	const property = await prisma.property.findFirst({
+		where: {
+			id,
+			isPublished: true,
+		},
+		include: propertyInclude,
+	});
+
+	if (!property) {
+		throw new AppError(httpStatus.NOT_FOUND, "Property not found");
+	}
+
+	return property;
+};
+
 export const propertyService = {
 	getAllPropertiesFromDB,
+	getPropertyByIdFromDB,
 };

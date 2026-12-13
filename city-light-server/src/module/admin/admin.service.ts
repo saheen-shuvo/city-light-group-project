@@ -123,6 +123,19 @@ const getAllPropertiesFromDB = async (query: TAdminPropertyQuery = {}) => {
 	};
 };
 
+const getPropertyByIdFromDB = async (id: string) => {
+	const property = await prisma.property.findUnique({
+		where: { id },
+		include: propertyInclude,
+	});
+
+	if (!property) {
+		throw new AppError(httpStatus.NOT_FOUND, "Property not found");
+	}
+
+	return property;
+};
+
 const createPropertyIntoDB = async (payload: TCreatePropertyPayload) => {
 	await ensureRelationsExist(payload.categoryId, payload.locationId);
 
@@ -169,6 +182,7 @@ const deletePropertyFromDB = async (id: string) => {
 
 export const adminService = {
 	getAllPropertiesFromDB,
+	getPropertyByIdFromDB,
 	createPropertyIntoDB,
 	updatePropertyFromDB,
 	deletePropertyFromDB,

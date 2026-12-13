@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import httpStatus from "http-status";
+import { AppError } from "../../utils/AppError";
 import { catchAsync } from "../../utils/catchAsync";
 import { sendResponse } from "../../utils/sendResponse";
 import type { TPropertyQuery } from "./property.interface";
@@ -19,6 +20,24 @@ const getAllProperties = catchAsync(async (req: Request, res: Response) => {
 	});
 });
 
+const getPropertyById = catchAsync(async (req: Request, res: Response) => {
+	const id = (req.params.id as string).trim();
+
+	if (!id) {
+		throw new AppError(httpStatus.BAD_REQUEST, "Property id is required");
+	}
+
+	const result = await propertyService.getPropertyByIdFromDB(id);
+
+	sendResponse(res, {
+		success: true,
+		statusCode: httpStatus.OK,
+		message: "Property retrieved successfully",
+		data: result,
+	});
+});
+
 export const propertyController = {
 	getAllProperties,
+	getPropertyById,
 };
