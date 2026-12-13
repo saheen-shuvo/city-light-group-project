@@ -45,24 +45,24 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: #f8f7f2;
+  --foreground: #203630;
+  --card: #ffffff;
+  --card-foreground: #203630;
+  --popover: #ffffff;
+  --popover-foreground: #203630;
+  --primary: #29443a;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f0e9;
+  --secondary-foreground: #203630;
+  --muted: #f1f0e9;
+  --muted-foreground: #70766d;
+  --accent: #e9eee8;
+  --accent-foreground: #29443a;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: #e4e3db;
+  --input: #e4e3db;
+  --ring: #9b8054;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -88,5 +88,14 @@
   }
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    margin: 0;
+  }
+  ::selection {
+    background: #d7c8a9;
+    color: #203630;
   }
 }

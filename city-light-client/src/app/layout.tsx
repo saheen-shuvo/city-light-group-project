@@ -16,16 +16,17 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "City Light",
-    template: "%s | City Light",
+    default: "City Light Group | Thoughtful Real Estate",
+    template: "%s | City Light Group",
   },
-  description: "A production-ready real estate platform.",
+  description:
+    "Discover considered homes and thoughtful property guidance with City Light Group.",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ffffff",
+  themeColor: "#f8f7f2",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
