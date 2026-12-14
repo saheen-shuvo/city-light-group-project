@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc",
+    "build": "tsup",
     "start": "node dist/server.js",
     "format:check": "npx biome format ./src",
     "format:fix": "npx biome format --write ./src",
@@ -17,7 +17,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "modiule",
+  "type": "module",
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
     "@types/node": "^26.6.12",

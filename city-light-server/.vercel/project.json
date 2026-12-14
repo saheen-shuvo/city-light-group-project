@@ -1,0 +1,16 @@
+{
+  "projectId": "prj_DNwMM43n8Yt9DwO1VDRNYb39U4S6",
+  "orgId": "team_6JOJvyKuwhaNV5I7Ajtpp95L",
+  "projectName": "city-light-server",
+  "settings": {
+    "createdAt": 1797224749876,
+    "framework": null,
+    "devCommand": null,
+    "installCommand": null,
+    "buildCommand": null,
+    "outputDirectory": null,
+    "rootDirectory": null,
+    "directoryListing": false,
+    "nodeVersion": "26.x"
+  }
+}
