@@ -32,9 +32,9 @@ export async function getPublicProperties(
   return { properties: response.data, meta: response.meta };
 }
 
-export async function getPublicProperty(id: string): Promise<Property> {
+export async function getPublicProperty(slug: string): Promise<Property> {
   const response = await apiGet<PublicPropertyResponse>(
-    endpoints.properties.byId(id),
+    endpoints.properties.bySlug(slug),
   );
 
   return response.data;

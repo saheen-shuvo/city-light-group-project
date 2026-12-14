@@ -19,11 +19,11 @@ export function useFeaturedProperties(limit = 3) {
   return usePublicProperties({ isFeatured: true, limit });
 }
 
-export function usePublicProperty(id: string) {
+export function usePublicProperty(slug: string) {
   return useQuery({
-    queryKey: ["public-property", id],
-    queryFn: () => getPublicProperty(id),
-    enabled: Boolean(id),
+    queryKey: ["public-property", slug],
+    queryFn: () => getPublicProperty(slug),
+    enabled: Boolean(slug),
     staleTime: 60 * 1000,
   });
 }

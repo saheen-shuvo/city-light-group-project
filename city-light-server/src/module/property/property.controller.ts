@@ -20,14 +20,14 @@ const getAllProperties = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
-const getPropertyById = catchAsync(async (req: Request, res: Response) => {
-  const id = (req.params.id as string).trim();
+const getPropertyBySlug = catchAsync(async (req: Request, res: Response) => {
+  const slug = (req.params.slug as string).trim();
 
-  if (!id) {
-    throw new AppError(httpStatus.BAD_REQUEST, "Property id is required");
+  if (!slug) {
+    throw new AppError(httpStatus.BAD_REQUEST, "Property slug is required");
   }
 
-  const result = await propertyService.getPropertyByIdFromDB(id);
+  const result = await propertyService.getPropertyBySlugFromDB(slug);
 
   sendResponse(res, {
     success: true,
@@ -39,5 +39,5 @@ const getPropertyById = catchAsync(async (req: Request, res: Response) => {
 
 export const propertyController = {
   getAllProperties,
-  getPropertyById,
+  getPropertyBySlug,
 };

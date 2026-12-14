@@ -4,6 +4,6 @@ import { propertyController } from "./property.controller";
 const router = Router();
 
 router.get("/", propertyController.getAllProperties);
-router.get("/:id", propertyController.getPropertyById);
+router.get("/:slug", propertyController.getPropertyBySlug);
 
 export const PropertyRoutes = router;

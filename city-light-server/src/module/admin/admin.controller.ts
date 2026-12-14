@@ -19,8 +19,8 @@ const getAllProperties = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
-const getPropertyById = catchAsync(async (req: Request, res: Response) => {
-  const result = await adminService.getPropertyByIdFromDB(req.params.id as string);
+const getPropertyBySlug = catchAsync(async (req: Request, res: Response) => {
+  const result = await adminService.getPropertyBySlugFromDB(req.params.slug as string);
 
   sendResponse(res, {
     success: true,
@@ -42,7 +42,7 @@ const createProperty = catchAsync(async (req: Request, res: Response) => {
 });
 
 const updateProperty = catchAsync(async (req: Request, res: Response) => {
-  const result = await adminService.updatePropertyFromDB(req.params.id as string, req.body);
+  const result = await adminService.updatePropertyFromDB(req.params.slug as string, req.body);
 
   sendResponse(res, {
     success: true,
@@ -53,7 +53,7 @@ const updateProperty = catchAsync(async (req: Request, res: Response) => {
 });
 
 const deleteProperty = catchAsync(async (req: Request, res: Response) => {
-  const result = await adminService.deletePropertyFromDB(req.params.id as string);
+  const result = await adminService.deletePropertyFromDB(req.params.slug as string);
 
   sendResponse(res, {
     success: true,
@@ -65,7 +65,7 @@ const deleteProperty = catchAsync(async (req: Request, res: Response) => {
 
 export const adminController = {
   getAllProperties,
-  getPropertyById,
+  getPropertyBySlug,
   createProperty,
   updateProperty,
   deleteProperty,

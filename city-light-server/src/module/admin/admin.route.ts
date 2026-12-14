@@ -8,7 +8,7 @@ import { AdminPropertyValidation } from "./admin.validation";
 const router = express.Router();
 
 router.get("/properties", auth(Role.ADMIN), adminController.getAllProperties);
-router.get("/properties/:id", auth(Role.ADMIN), adminController.getPropertyById);
+router.get("/properties/:slug", auth(Role.ADMIN), adminController.getPropertyBySlug);
 
 router.post(
   "/properties",
@@ -18,12 +18,12 @@ router.post(
 );
 
 router.patch(
-  "/properties/:id",
+  "/properties/:slug",
   auth(Role.ADMIN),
   validateRequest(AdminPropertyValidation.UpdatePropertyZodSchema),
   adminController.updateProperty,
 );
 
-router.delete("/properties/:id", auth(Role.ADMIN), adminController.deleteProperty);
+router.delete("/properties/:slug", auth(Role.ADMIN), adminController.deleteProperty);
 
 export const adminRoutes = router;

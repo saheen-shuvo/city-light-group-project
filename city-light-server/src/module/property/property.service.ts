@@ -113,16 +113,24 @@ const getAllPropertiesFromDB = async (query: TPropertyQuery = {}) => {
   };
 };
 
-const getPropertyByIdFromDB = async (id: string) => {
-  const property = await prisma.property.findFirst({
-    where: {
-      id,
-      isPublished: true,
-    },
-    include: propertyInclude,
-  });
+const isUuid = (value: string) =>
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 
-  if (!property) {
+const getPropertyBySlugFromDB = async (slug: string) => {
+  const legacyProperty = isUuid(slug)
+    ? await prisma.property.findUnique({
+        where: { id: slug.toLowerCase() },
+        include: propertyInclude,
+      })
+    : null;
+  const property =
+    legacyProperty ??
+    (await prisma.property.findUnique({
+      where: { slug },
+      include: propertyInclude,
+    }));
+
+  if (!property?.isPublished) {
     throw new AppError(httpStatus.NOT_FOUND, "Property not found");
   }
 
@@ -131,5 +139,5 @@ const getPropertyByIdFromDB = async (id: string) => {
 
 export const propertyService = {
   getAllPropertiesFromDB,
-  getPropertyByIdFromDB,
+  getPropertyBySlugFromDB,
 };

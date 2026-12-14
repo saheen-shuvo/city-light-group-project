@@ -97,7 +97,7 @@ export default function PropertyCard({ property }: PropertyCardProps) {
           </div>
         )}
         <Link
-          href={`/properties/${encodeURIComponent(property.id)}`}
+          href={`/properties/${encodeURIComponent(property.slug)}`}
           aria-label={`View details for ${property.title}`}
           className="mt-5 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#29443a] transition-colors hover:text-[#9b8054]"
         >

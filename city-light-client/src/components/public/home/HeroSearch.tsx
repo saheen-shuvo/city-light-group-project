@@ -12,7 +12,7 @@ export default function HeroSearch() {
   const [location, setLocation] = useState("");
   const [hasSearched, setHasSearched] = useState(false);
 
-  function handleSearch(event: FormEvent<HTMLFormElement>) {
+  function handleSearch(event: FormEvent<HTMLFormElement>) { 
     event.preventDefault();
     setHasSearched(true);
     document
@@ -21,7 +21,7 @@ export default function HeroSearch() {
   }
 
   return (
-    <div className="mx-auto max-w-[960px]">
+    <div className="mx-auto max-w-240">
       <form
         onSubmit={handleSearch}
         className="grid gap-3 rounded-[22px] bg-white p-3 text-left shadow-[0_20px_65px_rgba(10,25,19,0.2)] sm:grid-cols-[1fr_1fr_auto] sm:items-center sm:gap-0 sm:rounded-full sm:p-2"

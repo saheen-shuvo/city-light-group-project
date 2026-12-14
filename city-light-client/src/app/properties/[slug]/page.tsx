@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, Bath, BedDouble, Ruler } from "lucide-react";
 import Footer from "@/components/public/layout/Footer";
 import Navbar from "@/components/public/layout/Navbar";
@@ -177,15 +178,26 @@ function PropertyDetails({ property }: { property: Property }) {
 }
 
 export default function PropertyDetailsPage() {
-  const { id } = useParams<{ id: string }>();
-  const { data, isPending, isError, error, refetch } = usePublicProperty(id);
+  const { slug } = useParams<{ slug: string }>();
+  const router = useRouter();
+  const isLegacyUuid =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+      slug,
+    );
+  const { data, isPending, isError, error, refetch } = usePublicProperty(slug);
+
+  useEffect(() => {
+    if (isLegacyUuid && data && data.slug !== slug) {
+      router.replace(`/properties/${encodeURIComponent(data.slug)}`);
+    }
+  }, [data, isLegacyUuid, router, slug]);
 
   return (
     <>
       <Navbar />
       <main className="min-h-screen bg-[#f8f7f2] px-5 pb-24 pt-32 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-[1320px]">
-          {isPending && (
+          {(isPending || (isLegacyUuid && data?.slug !== slug)) && (
             <div
               role="status"
               className="animate-pulse rounded bg-white p-8 text-sm text-[#737970]"
@@ -229,9 +241,12 @@ export default function PropertyDetailsPage() {
               </button>
             </div>
           )}
-          {!isPending && !isError && data && (
+          {!isPending &&
+            !isError &&
+            data &&
+            !(isLegacyUuid && data.slug !== slug) && (
             <PropertyDetails property={data} />
-          )}
+            )}
         </div>
       </main>
       <Footer />

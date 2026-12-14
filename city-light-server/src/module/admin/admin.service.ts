@@ -157,9 +157,9 @@ const getAllPropertiesFromDB = async (query: TAdminPropertyQuery = {}) => {
   };
 };
 
-const getPropertyByIdFromDB = async (id: string) => {
+const getPropertyBySlugFromDB = async (slug: string) => {
   const property = await prisma.property.findUnique({
-    where: { id },
+    where: { slug },
     include: propertyInclude,
   });
 
@@ -208,10 +208,10 @@ const createPropertyIntoDB = async (payload: TCreatePropertyPayload) => {
   throw new AppError(httpStatus.CONFLICT, "Could not generate a unique slug for this property");
 };
 
-const updatePropertyFromDB = async (id: string, payload: TUpdatePropertyPayload) => {
+const updatePropertyFromDB = async (slug: string, payload: TUpdatePropertyPayload) => {
   const exists = await prisma.property.findUnique({
-    where: { id },
-    select: { id: true },
+    where: { slug },
+    select: { slug: true },
   });
 
   if (!exists) {
@@ -221,16 +221,16 @@ const updatePropertyFromDB = async (id: string, payload: TUpdatePropertyPayload)
   await ensureRelationsExist(payload.categoryId, payload.locationId);
 
   return prisma.property.update({
-    where: { id },
+    where: { slug },
     data: payload,
     include: propertyInclude,
   });
 };
 
-const deletePropertyFromDB = async (id: string) => {
+const deletePropertyFromDB = async (slug: string) => {
   const exists = await prisma.property.findUnique({
-    where: { id },
-    select: { id: true },
+    where: { slug },
+    select: { slug: true },
   });
 
   if (!exists) {
@@ -238,14 +238,14 @@ const deletePropertyFromDB = async (id: string) => {
   }
 
   return prisma.property.delete({
-    where: { id },
+    where: { slug },
     include: propertyInclude,
   });
 };
 
 export const adminService = {
   getAllPropertiesFromDB,
-  getPropertyByIdFromDB,
+  getPropertyBySlugFromDB,
   createPropertyIntoDB,
   updatePropertyFromDB,
   deletePropertyFromDB,

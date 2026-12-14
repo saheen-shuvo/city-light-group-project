@@ -5,6 +5,6 @@ export const endpoints = {
   },
   properties: {
     root: "/properties",
-    byId: (id: string) => `/properties/${id}`,
+    bySlug: (slug: string) => `/properties/${slug}`,
   },
 } as const;
