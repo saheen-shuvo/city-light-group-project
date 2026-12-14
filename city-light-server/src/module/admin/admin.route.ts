@@ -11,23 +11,19 @@ router.get("/properties", auth(Role.ADMIN), adminController.getAllProperties);
 router.get("/properties/:id", auth(Role.ADMIN), adminController.getPropertyById);
 
 router.post(
-	"/properties",
-	auth(Role.ADMIN),
-	validateRequest(AdminPropertyValidation.CreatePropertyZodSchema),
-	adminController.createProperty,
+  "/properties",
+  auth(Role.ADMIN),
+  validateRequest(AdminPropertyValidation.CreatePropertyZodSchema),
+  adminController.createProperty,
 );
 
 router.patch(
-	"/properties/:id",
-	auth(Role.ADMIN),
-	validateRequest(AdminPropertyValidation.UpdatePropertyZodSchema),
-	adminController.updateProperty,
+  "/properties/:id",
+  auth(Role.ADMIN),
+  validateRequest(AdminPropertyValidation.UpdatePropertyZodSchema),
+  adminController.updateProperty,
 );
 
-router.delete(
-	"/properties/:id",
-	auth(Role.ADMIN),
-	adminController.deleteProperty,
-);
+router.delete("/properties/:id", auth(Role.ADMIN), adminController.deleteProperty);
 
 export const adminRoutes = router;

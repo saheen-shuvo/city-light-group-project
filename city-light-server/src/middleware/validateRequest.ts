@@ -1,9 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
 import httpStatus from "http-status";
-import { z } from "zod";
+import type { z } from "zod";
 import { catchAsync } from "../utils/catchAsync";
 import { AppError } from "../utils/AppError";
-
 
 export const validateRequest = (zodSchema: z.ZodType) => {
   return catchAsync((req: Request, res: Response, next: NextFunction) => {
@@ -17,7 +16,7 @@ export const validateRequest = (zodSchema: z.ZodType) => {
 
       throw new AppError(
         httpStatus.BAD_REQUEST,
-        field ? `${field}: ${issue?.message}` : issue?.message ?? "Validation failed"
+        field ? `${field}: ${issue?.message}` : (issue?.message ?? "Validation failed"),
       );
     }
 

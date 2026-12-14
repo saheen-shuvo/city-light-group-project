@@ -6,70 +6,67 @@ import type { TAdminPropertyQuery } from "./admin.interface";
 import { adminService } from "./admin.service";
 
 const getAllProperties = catchAsync(async (req: Request, res: Response) => {
-	const result = await adminService.getAllPropertiesFromDB(
-		req.query as unknown as TAdminPropertyQuery,
-	);
+  const result = await adminService.getAllPropertiesFromDB(
+    req.query as unknown as TAdminPropertyQuery,
+  );
 
-	sendResponse(res, {
-		success: true,
-		statusCode: httpStatus.OK,
-		message: "Properties retrieved successfully",
-		data: result.properties,
-		meta: result.meta,
-	});
+  sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.OK,
+    message: "Properties retrieved successfully",
+    data: result.properties,
+    meta: result.meta,
+  });
 });
 
 const getPropertyById = catchAsync(async (req: Request, res: Response) => {
-	const result = await adminService.getPropertyByIdFromDB(req.params.id as string);
+  const result = await adminService.getPropertyByIdFromDB(req.params.id as string);
 
-	sendResponse(res, {
-		success: true,
-		statusCode: httpStatus.OK,
-		message: "Property retrieved successfully",
-		data: result,
-	});
+  sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.OK,
+    message: "Property retrieved successfully",
+    data: result,
+  });
 });
 
 const createProperty = catchAsync(async (req: Request, res: Response) => {
-	const result = await adminService.createPropertyIntoDB(req.body);
+  const result = await adminService.createPropertyIntoDB(req.body);
 
-	sendResponse(res, {
-		success: true,
-		statusCode: httpStatus.CREATED,
-		message: "Property created successfully",
-		data: result,
-	});
+  sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.CREATED,
+    message: "Property created successfully",
+    data: result,
+  });
 });
 
 const updateProperty = catchAsync(async (req: Request, res: Response) => {
-	const result = await adminService.updatePropertyFromDB(
-		req.params.id as string,
-		req.body,
-	);
+  const result = await adminService.updatePropertyFromDB(req.params.id as string, req.body);
 
-	sendResponse(res, {
-		success: true,
-		statusCode: httpStatus.OK,
-		message: "Property updated successfully",
-		data: result,
-	});
+  sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.OK,
+    message: "Property updated successfully",
+    data: result,
+  });
 });
 
 const deleteProperty = catchAsync(async (req: Request, res: Response) => {
-	const result = await adminService.deletePropertyFromDB(req.params.id as string);
+  const result = await adminService.deletePropertyFromDB(req.params.id as string);
 
-	sendResponse(res, {
-		success: true,
-		statusCode: httpStatus.OK,
-		message: "Property deleted successfully",
-		data: result,
-	});
+  sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.OK,
+    message: "Property deleted successfully",
+    data: result,
+  });
 });
 
 export const adminController = {
-	getAllProperties,
-	getPropertyById,
-	createProperty,
-	updateProperty,
-	deleteProperty,
+  getAllProperties,
+  getPropertyById,
+  createProperty,
+  updateProperty,
+  deleteProperty,
 };
