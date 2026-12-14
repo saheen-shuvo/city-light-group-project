@@ -1,7 +1,9 @@
 export const endpoints = {
   health: "/health",
   auth: {
-    session: "/auth/session",
+    login: "/auth/login",
+    me: "/auth/me",
+    logout: "/auth/logout",
   },
   properties: {
     root: "/properties",
