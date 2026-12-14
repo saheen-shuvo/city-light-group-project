@@ -3,9 +3,9 @@ import { ArrowUpRight, Building2, Globe2, ShieldCheck } from "lucide-react";
 
 const quickLinks = [
   {
-    title: "Browse properties",
-    description: "Review the property pages visible to customers.",
-    href: "/properties",
+    title: "Manage properties",
+    description: "Review, update, or remove property listings from the dashboard.",
+    href: "/dashboard/admin/properties",
     icon: Building2,
   },
   {

@@ -42,7 +42,7 @@ const navigation: {
   },
   {
     label: "View properties",
-    href: "/properties",
+    href: "/dashboard/admin/properties",
     icon: Building2,
   },
   {
