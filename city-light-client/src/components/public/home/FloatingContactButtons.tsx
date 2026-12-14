@@ -38,10 +38,10 @@ export default function FloatingContactButtons() {
           href={href}
           aria-label={label}
           title={label}
-          className="group relative flex size-9 items-center justify-center rounded-full border border-white/50 bg-[#29443a] text-white shadow-[0_8px_25px_rgba(13,31,24,0.2)] transition-all duration-200 hover:scale-105 hover:bg-[#9d7c4c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9d7c4c] sm:size-11"
+          className="group relative flex size-9 items-center justify-center rounded-full border border-white/50 bg-primary text-primary-foreground shadow-[0_8px_25px_rgba(13,31,24,0.2)] transition-all duration-200 hover:scale-105 hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:size-11"
         >
           <Icon size={17} strokeWidth={1.8} aria-hidden="true" />
-          <span className="pointer-events-none absolute right-[calc(100%+10px)] hidden whitespace-nowrap rounded-md bg-[#203630] px-3 py-2 text-[11px] font-medium tracking-wide text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 sm:block">
+          <span className="pointer-events-none absolute right-[calc(100%+10px)] hidden whitespace-nowrap rounded-md bg-brand-panel px-3 py-2 text-[11px] font-medium tracking-wide text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 sm:block">
             {label}
           </span>
         </Link>

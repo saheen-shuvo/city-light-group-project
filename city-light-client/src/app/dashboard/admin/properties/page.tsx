@@ -14,7 +14,7 @@ import type {
 const pageSize = 9;
 
 const filterClassName =
-  "mt-2 h-10 w-full rounded-lg border border-[#dddcd2] bg-white px-3 text-sm text-[#203630] outline-none transition-colors focus:border-[#9b8054]";
+  "mt-2 h-10 w-full rounded-lg border border-border bg-card px-3 text-sm text-foreground outline-none transition-colors focus:border-gold";
 
 export default function AdminPropertiesPage() {
   const [page, setPage] = useState(1);
@@ -55,13 +55,13 @@ export default function AdminPropertiesPage() {
     <div className="mx-auto w-full max-w-6xl space-y-7">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9b8054]">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
             Admin workspace
           </p>
-          <h1 className="mt-2 font-serif text-3xl text-[#203630] sm:text-4xl">
+          <h1 className="mt-2 font-serif text-3xl text-foreground sm:text-4xl">
             Property listings
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-[#737970]">
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">
             Review every property, update listing details, or remove a property
             from the database.
           </p>
@@ -73,7 +73,7 @@ export default function AdminPropertiesPage() {
           size="sm"
           disabled={isFetching}
           onClick={() => void refetch()}
-          className="h-9 w-fit border-[#d6d5cc] text-[#29443a]"
+          className="h-9 w-fit border-border text-primary"
         >
           <RefreshCw
             aria-hidden="true"
@@ -85,9 +85,9 @@ export default function AdminPropertiesPage() {
 
       <form
         onSubmit={handleSearch}
-        className="grid gap-3 rounded-xl border border-[#e4e3db] bg-white p-5 sm:grid-cols-2 lg:grid-cols-[minmax(220px,1fr)_160px_160px_160px_auto_auto] lg:items-end"
+        className="grid gap-3 rounded-xl border border-border bg-card p-5 sm:grid-cols-2 lg:grid-cols-[minmax(220px,1fr)_160px_160px_160px_auto_auto] lg:items-end"
       >
-        <label className="text-xs font-medium text-[#737970]">
+        <label className="text-xs font-medium text-muted-foreground">
           Search
           <input
             type="search"
@@ -98,7 +98,7 @@ export default function AdminPropertiesPage() {
           />
         </label>
 
-        <label className="text-xs font-medium text-[#737970]">
+        <label className="text-xs font-medium text-muted-foreground">
           Type
           <select
             value={type}
@@ -115,7 +115,7 @@ export default function AdminPropertiesPage() {
           </select>
         </label>
 
-        <label className="text-xs font-medium text-[#737970]">
+        <label className="text-xs font-medium text-muted-foreground">
           Status
           <select
             value={status}
@@ -132,7 +132,7 @@ export default function AdminPropertiesPage() {
           </select>
         </label>
 
-        <label className="text-xs font-medium text-[#737970]">
+        <label className="text-xs font-medium text-muted-foreground">
           Publication
           <select
             value={published}
@@ -150,21 +150,21 @@ export default function AdminPropertiesPage() {
 
         <button
           type="submit"
-          className="h-10 rounded-lg bg-[#29443a] px-5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#203630]"
+          className="h-10 rounded-lg bg-primary px-5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-primary-hover"
         >
           Apply
         </button>
         <button
           type="button"
           onClick={clearFilters}
-          className="h-10 px-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#29443a] underline-offset-4 hover:underline"
+          className="h-10 px-3 text-xs font-semibold uppercase tracking-[0.12em] text-primary underline-offset-4 hover:underline"
         >
           Clear
         </button>
       </form>
 
       {data && (
-        <p className="text-xs text-[#737970]" aria-live="polite">
+        <p className="text-xs text-muted-foreground" aria-live="polite">
           {data.meta.total} {data.meta.total === 1 ? "property" : "properties"}
           {isFetching ? " · Updating…" : ""}
         </p>
@@ -176,14 +176,14 @@ export default function AdminPropertiesPage() {
             <div
               key={index}
               aria-hidden="true"
-              className="animate-pulse overflow-hidden rounded-xl border border-[#e4e3db] bg-white"
+              className="animate-pulse overflow-hidden rounded-xl border border-border bg-card"
             >
-              <div className="aspect-[1.55] bg-[#e7e6df]" />
+              <div className="aspect-[1.55] bg-muted" />
               <div className="space-y-3 p-5">
-                <div className="h-3 w-1/3 rounded bg-[#e7e6df]" />
-                <div className="h-6 w-2/3 rounded bg-[#e7e6df]" />
-                <div className="h-3 w-full rounded bg-[#e7e6df]" />
-                <div className="h-9 w-full rounded bg-[#e7e6df]" />
+                <div className="h-3 w-1/3 rounded bg-muted" />
+                <div className="h-6 w-2/3 rounded bg-muted" />
+                <div className="h-3 w-full rounded bg-muted" />
+                <div className="h-9 w-full rounded bg-muted" />
               </div>
             </div>
           ))}
@@ -193,7 +193,7 @@ export default function AdminPropertiesPage() {
       {isError && (
         <div
           role="alert"
-          className="rounded-xl border border-[#e8d0ca] bg-white p-6 text-sm text-[#783b32]"
+          className="rounded-xl border border-destructive/30 bg-card p-6 text-sm text-destructive"
         >
           <p>
             Could not load properties:{" "}
@@ -210,7 +210,7 @@ export default function AdminPropertiesPage() {
       )}
 
       {!isPending && !isError && data?.properties.length === 0 && (
-        <p className="rounded-xl border border-[#e4e3db] bg-white px-6 py-12 text-center text-sm text-[#737970]">
+        <p className="rounded-xl border border-border bg-card px-6 py-12 text-center text-sm text-muted-foreground">
           No properties match those filters.
         </p>
       )}
@@ -233,11 +233,11 @@ export default function AdminPropertiesPage() {
               size="sm"
               disabled={page <= 1}
               onClick={() => setPage((current) => current - 1)}
-              className="border-[#d6d5cc] text-[#29443a]"
+              className="border-border text-primary"
             >
               Previous
             </Button>
-            <span className="text-xs text-[#737970]">
+            <span className="text-xs text-muted-foreground">
               Page {data.meta.page} of {Math.max(data.meta.totalPages, 1)}
             </span>
             <Button
@@ -246,7 +246,7 @@ export default function AdminPropertiesPage() {
               size="sm"
               disabled={page >= data.meta.totalPages}
               onClick={() => setPage((current) => current + 1)}
-              className="border-[#d6d5cc] text-[#29443a]"
+              className="border-border text-primary"
             >
               Next
             </Button>

@@ -28,7 +28,7 @@ export default function HeroSection() {
         >
           Find your place
           <br />
-          in the <span className="italic text-[#e2d2ad]">light.</span>
+          in the <span className="italic text-gold-soft">light.</span>
         </h1>
         <p className="mx-auto mt-6 max-w-[470px] text-sm leading-7 text-white/85 sm:text-base">
           Considered spaces. Thoughtful guidance. A more personal way to find
@@ -41,7 +41,7 @@ export default function HeroSection() {
       </div>
 
       <div className="absolute bottom-12 left-12 hidden items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-white/75 xl:flex">
-        <span className="h-px w-9 bg-white/70" />
+        <span className="h-px w-9 bg-card/70" />
         Homes, thoughtfully found
       </div>
       <div className="absolute bottom-12 right-12 hidden text-[10px] uppercase tracking-[0.24em] text-white/75 xl:block">

@@ -67,7 +67,7 @@ export default function MobileMenu({
         aria-hidden={!isOpen}
         inert={!isOpen}
         style={{
-          backgroundColor: "#1c1c1c",
+          backgroundColor: "var(--brand-panel)",
           backgroundImage:
             "repeating-linear-gradient(60deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 18px), repeating-linear-gradient(-60deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 18px)",
         }}
@@ -82,7 +82,7 @@ export default function MobileMenu({
           type="button"
           aria-label="Close menu"
           onClick={onClose}
-          className={`absolute right-6 top-6 flex size-12 items-center justify-center rounded-full border-2 border-white text-white transition-all hover:bg-white hover:text-[#1c1c1c] motion-reduce:transition-none ${EASE} ${
+          className={`absolute right-6 top-6 flex size-12 items-center justify-center rounded-full border-2 border-white text-white transition-all hover:bg-card hover:text-foreground motion-reduce:transition-none ${EASE} ${
             isOpen
               ? "rotate-0 scale-100 delay-300 duration-700"
               : "-rotate-180 scale-50 duration-300"
@@ -105,7 +105,7 @@ export default function MobileMenu({
                 <a
                   href={item.href}
                   onClick={onClose}
-                  className="group flex items-center gap-3 py-3.5 text-[17px] text-white/85 transition-colors hover:text-[#d5bb8c]"
+                  className="group flex items-center gap-3 py-3.5 text-[17px] text-white/85 transition-colors hover:text-gold-soft"
                 >
                   <ChevronRight
                     size={16}

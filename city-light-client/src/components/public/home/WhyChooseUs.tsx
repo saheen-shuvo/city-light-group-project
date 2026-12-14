@@ -35,7 +35,7 @@ const reasons: {
 
 export default function WhyChooseUs() {
   return (
-    <section className="bg-[#203630] px-5 py-24 text-white sm:px-8 sm:py-28 lg:px-12">
+    <section className="bg-brand-panel px-5 py-24 text-white sm:px-8 sm:py-28 lg:px-12">
       <div className="mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
         <SectionHeading
           eyebrow="The City Light difference"
@@ -50,13 +50,13 @@ export default function WhyChooseUs() {
               className="border-t border-white/15 pt-5"
             >
               <div className="flex items-center justify-between">
-                <span className="text-[10px] tracking-[0.16em] text-[#c5ac7d]">
+                <span className="text-[10px] tracking-[0.16em] text-gold-soft">
                   0{index + 1}
                 </span>
                 <Icon
                   size={20}
                   strokeWidth={1.5}
-                  className="text-[#d5bb8c]"
+                  className="text-gold-soft"
                   aria-hidden="true"
                 />
               </div>

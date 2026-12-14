@@ -68,45 +68,45 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f8f7f2] px-5 py-12">
+    <main className="flex min-h-screen items-center justify-center bg-background px-5 py-12">
       <div className="w-full max-w-md">
         <Link
           href="/"
-          className="mb-8 inline-flex items-center gap-2 text-sm text-[#59635c] transition-colors hover:text-[#29443a]"
+          className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
         >
           <ArrowLeft size={16} aria-hidden="true" />
           Back to website
         </Link>
 
-        <section className="rounded-xl border border-[#e4e3db] bg-white p-7 shadow-[0_18px_48px_rgba(26,42,33,0.08)] sm:p-9">
+        <section className="rounded-xl border border-border bg-card p-7 shadow-[0_18px_48px_rgba(26,42,33,0.08)] sm:p-9">
           <div className="mb-8 flex items-center gap-3">
-            <span className="flex size-11 items-center justify-center rounded-full bg-[#e9eee8] text-[#29443a]">
+            <span className="flex size-11 items-center justify-center rounded-full bg-accent text-primary">
               <Building2 size={21} aria-hidden="true" />
             </span>
             <div>
-              <p className="font-serif text-xl text-[#203630]">City Light</p>
-              <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-[#81857b]">
+              <p className="font-serif text-xl text-foreground">City Light</p>
+              <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-muted-foreground">
                 Group · Admin
               </p>
             </div>
           </div>
 
           <div className="mb-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9b8054]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
               Admin access
             </p>
-            <h1 className="mt-2 font-serif text-3xl text-[#203630]">
+            <h1 className="mt-2 font-serif text-3xl text-foreground">
               Sign in to your account
             </h1>
-            <p className="mt-2 text-sm leading-6 text-[#737970]">
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
               Use your City Light Group administrator credentials.
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* TODO: Remove this tester shortcut before production. */}
-            <div className="rounded-lg border border-dashed border-[#c9b17c] bg-[#fdfaf3] p-3">
-              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9b8054]">
+            <div className="rounded-lg border border-dashed border-gold bg-secondary p-3">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-gold">
                 Tester shortcut · temporary
               </p>
               <Button
@@ -115,7 +115,7 @@ export default function AdminLoginPage() {
                 size="sm"
                 disabled={isSubmitting}
                 onClick={fillTestAdminCredentials}
-                className="h-9 w-full border-[#d8c7a1] bg-white text-[#29443a] hover:bg-[#f6f0e3]"
+                className="h-9 w-full border-gold bg-card text-primary hover:bg-secondary"
               >
                 <KeyRound aria-hidden="true" />
                 Fill test admin credentials
@@ -152,7 +152,7 @@ export default function AdminLoginPage() {
             {error && (
               <p
                 role="alert"
-                className="rounded-md border border-[#e8d0ca] bg-[#fff7f5] px-3 py-2.5 text-sm text-[#783b32]"
+                className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-sm text-destructive"
               >
                 {error}
               </p>
@@ -161,7 +161,7 @@ export default function AdminLoginPage() {
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="h-11 w-full bg-[#29443a] text-white hover:bg-[#203630]"
+              className="h-11 w-full bg-primary text-white hover:bg-primary-hover"
             >
               {isSubmitting ? "Signing in…" : "Sign in"}
             </Button>

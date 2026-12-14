@@ -5,7 +5,7 @@ import { MapPin, Search } from "lucide-react";
 import AdvancedSearchLink from "@/components/public/home/AdvancedSearchLink";
 
 const fieldClassName =
-  "mt-2 w-full appearance-none bg-transparent text-[15px] font-medium text-[#23372f] outline-none";
+  "mt-2 w-full appearance-none bg-transparent text-[15px] font-medium text-foreground outline-none";
 
 export default function HeroSearch() {
   const [status, setStatus] = useState("For sale");
@@ -24,10 +24,10 @@ export default function HeroSearch() {
     <div className="mx-auto max-w-240">
       <form
         onSubmit={handleSearch}
-        className="grid gap-3 rounded-[22px] bg-white p-3 text-left shadow-[0_20px_65px_rgba(10,25,19,0.2)] sm:grid-cols-[1fr_1fr_auto] sm:items-center sm:gap-0 sm:rounded-full sm:p-2"
+        className="grid gap-3 rounded-[22px] bg-card p-3 text-left shadow-[0_20px_65px_rgba(10,25,19,0.2)] sm:grid-cols-[1fr_1fr_auto] sm:items-center sm:gap-0 sm:rounded-full sm:p-2"
       >
-        <label className="flex min-h-[64px] flex-col justify-center border-b border-[#e7e5df] px-4 sm:border-b-0 sm:border-r sm:px-7">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8b8c81]">
+        <label className="flex min-h-[64px] flex-col justify-center border-b border-border px-4 sm:border-b-0 sm:border-r sm:px-7">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             I&apos;m looking to
           </span>
           <select
@@ -45,14 +45,14 @@ export default function HeroSearch() {
         </label>
 
         <label className="flex min-h-16 flex-col justify-center px-4 sm:px-7">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8b8c81]">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             Preferred location
           </span>
           <span className="relative flex items-center">
             <MapPin
               aria-hidden="true"
               size={16}
-              className="absolute left-0 text-[#9b8054]"
+              className="absolute left-0 text-gold"
             />
             <select
               aria-label="Property location"
@@ -74,7 +74,7 @@ export default function HeroSearch() {
 
         <button
           type="submit"
-          className="flex min-h-[56px] items-center justify-center gap-2 rounded-full bg-[#29443a] px-8 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#1b332a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#29443a] sm:mr-1 sm:min-w-[172px]"
+          className="flex min-h-[56px] items-center justify-center gap-2 rounded-full bg-primary px-8 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:mr-1 sm:min-w-[172px]"
         >
           <Search size={16} aria-hidden="true" />
           Search homes

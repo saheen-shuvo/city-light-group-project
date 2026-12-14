@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Building2 } from "lucide-react";
 import MobileMenu from "@/components/public/layout/MobileMenu";
+import ThemeToggle from "@/components/public/layout/ThemeToggle";
 
 const navigation = [
   { label: "Home", href: "/" },
@@ -85,6 +86,8 @@ export default function Navbar() {
             >
               Properties
             </Link>
+
+            <ThemeToggle isSolid={isSolid} />
 
             <button
               type="button"

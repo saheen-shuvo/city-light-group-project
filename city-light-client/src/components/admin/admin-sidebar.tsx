@@ -63,14 +63,14 @@ export function AdminSidebar({
     <Sidebar collapsible="icon" variant="inset">
       <SidebarHeader className="border-b border-sidebar-border px-4 py-4">
         <Link href="/dashboard/admin" className="flex items-center gap-3">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#29443a] text-white">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-white">
             <Building2 size={18} aria-hidden="true" />
           </span>
           <span className="min-w-0 group-data-[collapsible=icon]:hidden">
-            <span className="block truncate font-serif text-base text-[#203630]">
+            <span className="block truncate font-serif text-base text-foreground">
               City Light Group
             </span>
-            <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#81857b]">
+            <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
               Admin workspace
             </span>
           </span>
@@ -106,10 +106,10 @@ export function AdminSidebar({
 
       <SidebarFooter className="border-t border-sidebar-border p-3">
         <div className="mb-2 min-w-0 px-2 group-data-[collapsible=icon]:hidden">
-          <p className="truncate text-sm font-medium text-[#203630]">
+          <p className="truncate text-sm font-medium text-foreground">
             {admin.name}
           </p>
-          <p className="truncate text-xs text-[#81857b]">{admin.email}</p>
+          <p className="truncate text-xs text-muted-foreground">{admin.email}</p>
         </div>
         <SidebarMenu>
           <SidebarMenuItem>

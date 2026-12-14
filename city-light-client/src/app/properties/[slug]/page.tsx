@@ -42,7 +42,7 @@ function PropertyPageShell({
   showNewsletter: boolean;
 }) {
   return (
-    <div className="theme-property-dark min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
       <Navbar />
       <main className="px-5 pb-20 pt-28 sm:px-8 sm:pt-32 lg:px-12">
         <div className="mx-auto max-w-[1320px]">{children}</div>

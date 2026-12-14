@@ -12,7 +12,7 @@ export default function FeaturedProperties() {
   return (
     <section
       id="properties"
-      className="scroll-mt-24 bg-[#f8f7f2] px-5 py-24 sm:px-8 sm:py-28 lg:px-12"
+      className="scroll-mt-24 bg-background px-5 py-24 sm:px-8 sm:py-28 lg:px-12"
     >
       <div className="mx-auto max-w-330">
         <div className="mb-12 flex flex-col justify-between gap-7 md:mb-14 md:flex-row md:items-end">
@@ -23,7 +23,7 @@ export default function FeaturedProperties() {
           />
           <Link
             href="/properties"
-            className="group inline-flex shrink-0 items-center gap-3 border-b border-[#bca77e] pb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#29443a] transition-colors hover:text-[#9b8054]"
+            className="group inline-flex shrink-0 items-center gap-3 border-b border-gold pb-2 text-xs font-semibold uppercase tracking-[0.15em] text-primary transition-colors hover:text-gold"
           >
             View all properties
             <ArrowRight
@@ -39,20 +39,20 @@ export default function FeaturedProperties() {
               <div
                 key={index}
                 aria-hidden="true"
-                className="animate-pulse overflow-hidden rounded-[6px] bg-white"
+                className="animate-pulse overflow-hidden rounded-[6px] bg-card"
               >
-                <div className="aspect-[1.42] bg-[#e7e6df]" />
+                <div className="aspect-[1.42] bg-muted" />
                 <div className="space-y-3 p-5 sm:p-6">
-                  <div className="h-3 w-1/3 rounded bg-[#e7e6df]" />
-                  <div className="h-6 w-2/3 rounded bg-[#e7e6df]" />
-                  <div className="h-3 w-1/2 rounded bg-[#e7e6df]" />
+                  <div className="h-3 w-1/3 rounded bg-muted" />
+                  <div className="h-6 w-2/3 rounded bg-muted" />
+                  <div className="h-3 w-1/2 rounded bg-muted" />
                 </div>
               </div>
             ))}
           {isError && (
             <div
               role="alert"
-              className="col-span-full rounded bg-white p-6 text-sm text-[#783b32]"
+              className="col-span-full rounded bg-card p-6 text-sm text-destructive"
             >
               <p>
                 Could not load properties:{" "}
@@ -68,7 +68,7 @@ export default function FeaturedProperties() {
             </div>
           )}
           {!isPending && !isError && data?.properties.length === 0 && (
-            <p className="col-span-full py-10 text-center text-sm text-[#737970]">
+            <p className="col-span-full py-10 text-center text-sm text-muted-foreground">
               No featured properties are available right now.
             </p>
           )}

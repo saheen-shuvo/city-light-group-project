@@ -48,10 +48,10 @@ const propertyTypes: PropertyType[] = ["RESIDENTIAL", "COMMERCIAL", "LAND"];
 const propertyStatuses: PropertyStatus[] = ["UPCOMING", "ONGOING", "COMPLETED"];
 
 const fieldClassName =
-  "h-10 w-full rounded-lg border border-[#dddcd2] bg-white px-3 text-sm text-[#203630] outline-none transition-colors focus:border-[#9b8054] focus:ring-3 focus:ring-[#9b8054]/15";
+  "h-10 w-full rounded-lg border border-border bg-card px-3 text-sm text-foreground outline-none transition-colors focus:border-gold focus:ring-3 focus:ring-gold/15";
 
 const selectClassName =
-  "h-10 w-full rounded-lg border border-[#dddcd2] bg-white px-3 text-sm text-[#203630] outline-none transition-colors focus:border-[#9b8054] focus:ring-3 focus:ring-[#9b8054]/15";
+  "h-10 w-full rounded-lg border border-border bg-card px-3 text-sm text-foreground outline-none transition-colors focus:border-gold focus:ring-3 focus:ring-gold/15";
 
 function formatLabel(value: string) {
   return value
@@ -175,7 +175,7 @@ export function AdminPropertyEditDialog({
     >
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle className="font-serif text-2xl text-[#203630]">
+          <DialogTitle className="font-serif text-2xl text-foreground">
             Edit property
           </DialogTitle>
           <DialogDescription>
@@ -184,19 +184,19 @@ export function AdminPropertyEditDialog({
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-5">
-          <div className="grid gap-1 rounded-lg bg-[#f8f7f2] px-3 py-2.5 text-xs text-[#737970] sm:grid-cols-2">
+          <div className="grid gap-1 rounded-lg bg-background px-3 py-2.5 text-xs text-muted-foreground sm:grid-cols-2">
             <p>
-              <span className="font-semibold text-[#203630]">Category:</span>{" "}
+              <span className="font-semibold text-foreground">Category:</span>{" "}
               {property.category.name}
             </p>
             <p>
-              <span className="font-semibold text-[#203630]">Location:</span>{" "}
+              <span className="font-semibold text-foreground">Location:</span>{" "}
               {[property.location.name, property.location.city, property.location.area]
                 .filter(Boolean)
                 .join(", ")}
             </p>
             <p className="sm:col-span-2">
-              <span className="font-semibold text-[#203630]">Slug:</span>{" "}
+              <span className="font-semibold text-foreground">Slug:</span>{" "}
               <code>{property.slug}</code>
             </p>
           </div>
@@ -220,7 +220,7 @@ export function AdminPropertyEditDialog({
               id="admin-property-description"
               value={form.description}
               onChange={(event) => updateField("description", event.target.value)}
-              className="min-h-28 w-full rounded-lg border border-[#dddcd2] bg-white px-3 py-2 text-sm text-[#203630] outline-none transition-colors focus:border-[#9b8054] focus:ring-3 focus:ring-[#9b8054]/15"
+              className="min-h-28 w-full rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-gold focus:ring-3 focus:ring-gold/15"
               required
               minLength={10}
             />
@@ -339,25 +339,25 @@ export function AdminPropertyEditDialog({
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="flex items-center gap-2 rounded-lg border border-[#e4e3db] px-3 py-2.5 text-sm text-[#203630]">
+            <label className="flex items-center gap-2 rounded-lg border border-border px-3 py-2.5 text-sm text-foreground">
               <input
                 type="checkbox"
                 checked={form.isFeatured}
                 onChange={(event) =>
                   updateField("isFeatured", event.target.checked)
                 }
-                className="size-4 accent-[#29443a]"
+                className="size-4 accent-primary"
               />
               Featured property
             </label>
-            <label className="flex items-center gap-2 rounded-lg border border-[#e4e3db] px-3 py-2.5 text-sm text-[#203630]">
+            <label className="flex items-center gap-2 rounded-lg border border-border px-3 py-2.5 text-sm text-foreground">
               <input
                 type="checkbox"
                 checked={form.isPublished}
                 onChange={(event) =>
                   updateField("isPublished", event.target.checked)
                 }
-                className="size-4 accent-[#29443a]"
+                className="size-4 accent-primary"
               />
               Published on public site
             </label>
@@ -366,13 +366,13 @@ export function AdminPropertyEditDialog({
           {formError && (
             <p
               role="alert"
-              className="rounded-md border border-[#e8d0ca] bg-[#fff7f5] px-3 py-2.5 text-sm text-[#783b32]"
+              className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-sm text-destructive"
             >
               {formError}
             </p>
           )}
 
-          <div className="flex flex-col-reverse gap-2 border-t border-[#ecebe5] pt-4 sm:flex-row sm:justify-end">
+          <div className="flex flex-col-reverse gap-2 border-t border-border pt-4 sm:flex-row sm:justify-end">
             <Button
               type="button"
               variant="outline"
@@ -384,7 +384,7 @@ export function AdminPropertyEditDialog({
             <Button
               type="submit"
               disabled={updateMutation.isPending}
-              className="bg-[#29443a] text-white hover:bg-[#203630]"
+              className="bg-primary text-white hover:bg-primary-hover"
             >
               {updateMutation.isPending ? "Saving…" : "Save changes"}
             </Button>

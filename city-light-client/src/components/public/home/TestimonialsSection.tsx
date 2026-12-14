@@ -24,7 +24,7 @@ const testimonials = [
 
 export default function TestimonialsSection() {
   return (
-    <section className="bg-[#f8f7f2] px-5 py-24 sm:px-8 sm:py-28 lg:px-12">
+    <section className="bg-background px-5 py-24 sm:px-8 sm:py-28 lg:px-12">
       <div className="mx-auto max-w-[1320px]">
         <div className="mb-12 md:mb-14">
           <SectionHeading
@@ -37,11 +37,11 @@ export default function TestimonialsSection() {
           {testimonials.map((testimonial) => (
             <figure
               key={testimonial.name}
-              className="flex min-h-[250px] flex-col rounded-[4px] border border-[#e4e3db] bg-white p-6 sm:p-8"
+              className="flex min-h-[250px] flex-col rounded-[4px] border border-border bg-card p-6 sm:p-8"
             >
               <div
                 aria-label="5 out of 5 stars"
-                className="flex gap-1 text-[#ad8e58]"
+                className="flex gap-1 text-gold"
               >
                 {Array.from({ length: 5 }, (_, index) => (
                   <Star
@@ -53,18 +53,18 @@ export default function TestimonialsSection() {
                   />
                 ))}
               </div>
-              <blockquote className="mt-5 flex-1 font-serif text-[20px] leading-[1.55] text-[#33473e]">
+              <blockquote className="mt-5 flex-1 font-serif text-[20px] leading-[1.55] text-foreground">
                 “{testimonial.quote}”
               </blockquote>
-              <figcaption className="mt-6 flex items-center gap-3 border-t border-[#eeede7] pt-4">
-                <span className="flex size-9 items-center justify-center rounded-full bg-[#e9eee8] font-serif text-sm text-[#29443a]">
+              <figcaption className="mt-6 flex items-center gap-3 border-t border-border pt-4">
+                <span className="flex size-9 items-center justify-center rounded-full bg-accent font-serif text-sm text-primary">
                   {testimonial.name.charAt(0)}
                 </span>
                 <span>
-                  <span className="block text-xs font-semibold text-[#34483f]">
+                  <span className="block text-xs font-semibold text-foreground">
                     {testimonial.name}
                   </span>
-                  <span className="mt-0.5 block text-[10px] text-[#85877e]">
+                  <span className="mt-0.5 block text-[10px] text-muted-foreground">
                     {testimonial.detail}
                   </span>
                 </span>
@@ -72,7 +72,7 @@ export default function TestimonialsSection() {
             </figure>
           ))}
         </div>
-        <p className="mt-5 text-center text-[11px] text-[#85877e]">
+        <p className="mt-5 text-center text-[11px] text-muted-foreground">
           Illustrative testimonials for presentation purposes.
         </p>
       </div>

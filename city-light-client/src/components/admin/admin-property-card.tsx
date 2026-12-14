@@ -55,21 +55,21 @@ export function AdminPropertyCard({ property }: AdminPropertyCardProps) {
 
   return (
     <>
-      <article className="flex flex-col overflow-hidden rounded-xl border border-[#e4e3db] bg-white shadow-[0_8px_28px_rgba(26,42,33,0.045)]">
-        <div className="relative aspect-[1.55] overflow-hidden bg-[#e7e6df]">
+      <article className="flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-[0_8px_28px_rgba(26,42,33,0.045)]">
+        <div className="relative aspect-[1.55] overflow-hidden bg-muted">
           <PropertyImage
             src={image}
             alt={property.title}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             imageClassName="object-cover"
-            fallbackClassName="absolute inset-0 bg-[#e7e6df] text-[#737970]"
+            fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
           />
           <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-            <span className="rounded-full bg-[#29443a] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-white">
+            <span className="rounded-full bg-primary px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-white">
               {property.isPublished ? "Published" : "Draft"}
             </span>
             {property.isFeatured && (
-              <span className="rounded-full bg-[#d5bb8c] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#203630]">
+              <span className="rounded-full bg-gold-soft px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-gold-foreground">
                 Featured
               </span>
             )}
@@ -77,29 +77,29 @@ export function AdminPropertyCard({ property }: AdminPropertyCardProps) {
         </div>
 
         <div className="flex flex-1 flex-col p-5">
-          <p className="flex items-center gap-1.5 text-xs text-[#81857b]">
+          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <MapPin size={13} aria-hidden="true" />
             {getLocationLabel(property)}
           </p>
 
           <div className="mt-2 flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <h2 className="font-serif text-xl leading-tight text-[#203630]">
+              <h2 className="font-serif text-xl leading-tight text-foreground">
                 {property.title}
               </h2>
-              <p className="mt-1 truncate text-[11px] text-[#85877e]">
+              <p className="mt-1 truncate text-[11px] text-muted-foreground">
                 {property.category.name} · {formatLabel(property.type)}
               </p>
             </div>
             {property.price !== null && (
-              <p className="shrink-0 text-sm font-semibold text-[#29443a]">
+              <p className="shrink-0 text-sm font-semibold text-primary">
                 {formatAmount(property.price)}
               </p>
             )}
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-[#737970]">
-            <span className="rounded bg-[#f4f2eb] px-2 py-1 font-medium text-[#59635c]">
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-muted-foreground">
+            <span className="rounded bg-secondary px-2 py-1 font-medium text-muted-foreground">
               {formatLabel(property.status)}
             </span>
             {property.bedrooms !== null && (
@@ -122,17 +122,17 @@ export function AdminPropertyCard({ property }: AdminPropertyCardProps) {
             )}
           </div>
 
-          <p className="mt-4 line-clamp-2 text-sm leading-6 text-[#737970]">
+          <p className="mt-4 line-clamp-2 text-sm leading-6 text-muted-foreground">
             {property.description}
           </p>
 
-          <div className="mt-auto flex gap-2 border-t border-[#ecebe5] pt-4">
+          <div className="mt-auto flex gap-2 border-t border-border pt-4">
             <Button
               type="button"
               variant="outline"
               size="sm"
               onClick={() => setIsEditing(true)}
-              className="h-9 flex-1 border-[#d6d5cc] text-[#29443a] hover:bg-[#f8f7f2]"
+              className="h-9 flex-1 border-border text-primary hover:bg-background"
             >
               <Pencil aria-hidden="true" />
               Edit

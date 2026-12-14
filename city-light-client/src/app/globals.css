@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -19,6 +21,12 @@
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-brand-panel: var(--brand-panel);
+  --color-primary-hover: var(--primary-hover);
+  --color-warm-surface: var(--warm-surface);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -45,6 +53,7 @@
 }
 
 :root {
+  color-scheme: light;
   --background: #f8f7f2;
   --foreground: #203630;
   --card: #ffffff;
@@ -63,6 +72,14 @@
   --border: #e4e3db;
   --input: #e4e3db;
   --ring: #9b8054;
+  --gold: #9b8054;
+  --gold-soft: #d5bb8c;
+  --gold-foreground: #203630;
+  --brand-panel: #203630;
+  --primary-hover: #1b332a;
+  --warm-surface: #eae7dc;
+  --selection-background: #d7c8a9;
+  --selection-foreground: #203630;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -79,33 +96,47 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
-/*
- * Scoped dark surface for the premium property details experience.
- * Defining the existing semantic tokens here keeps every component on the
- * same theme contract; `:root:has(...)` also covers portals (dialogs, menus)
- * that render outside the page wrapper.
- */
-.theme-property-dark,
-:root:has(.theme-property-dark) {
+:root[data-theme="dark"] {
   color-scheme: dark;
-  --background: oklch(0.1774 0.0136 169.62);
-  --foreground: oklch(0.952 0.0124 91.52);
-  --card: oklch(0.2253 0.0207 168.5);
-  --card-foreground: oklch(0.952 0.0124 91.52);
-  --popover: oklch(0.2368 0.0226 165.94);
-  --popover-foreground: oklch(0.952 0.0124 91.52);
-  --primary: oklch(0.8057 0.0711 83.01);
-  --primary-foreground: oklch(0.228 0.0238 162);
-  --secondary: oklch(0.2558 0.0254 165.32);
-  --secondary-foreground: oklch(0.952 0.0124 91.52);
-  --muted: oklch(0.2494 0.0224 166.15);
-  --muted-foreground: oklch(0.737 0.017 148.33);
-  --accent: oklch(0.2986 0.0278 165.19);
-  --accent-foreground: oklch(0.952 0.0124 91.52);
+  --background: #181f1d;
+  --foreground: #f1efe8;
+  --card: #222b27;
+  --card-foreground: #f1efe8;
+  --popover: #252f2b;
+  --popover-foreground: #f1efe8;
+  --primary: #29443a;
+  --primary-foreground: #ffffff;
+  --secondary: #29332f;
+  --secondary-foreground: #f1efe8;
+  --muted: #2b3531;
+  --muted-foreground: #b0b7ad;
+  --accent: #33413a;
+  --accent-foreground: #f1efe8;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(0.3297 0.0283 162.64);
-  --input: oklch(0.3821 0.0294 161.66);
-  --ring: oklch(0.8057 0.0711 83.01);
+  --border: #3a4540;
+  --input: #46524c;
+  --ring: #d5bb8c;
+  --gold: #d5bb8c;
+  --gold-soft: #e2d2ad;
+  --gold-foreground: #203630;
+  --brand-panel: #121a17;
+  --primary-hover: #38594b;
+  --warm-surface: #252f2b;
+  --selection-background: #d5bb8c;
+  --selection-foreground: #203630;
+  --chart-1: #d5bb8c;
+  --chart-2: #809d8c;
+  --chart-3: #637d70;
+  --chart-4: #496254;
+  --chart-5: #34483e;
+  --sidebar: #1d2723;
+  --sidebar-foreground: #f1efe8;
+  --sidebar-primary: #d5bb8c;
+  --sidebar-primary-foreground: #203630;
+  --sidebar-accent: #33413a;
+  --sidebar-accent-foreground: #f1efe8;
+  --sidebar-border: #3a4540;
+  --sidebar-ring: #d5bb8c;
 }
 
 @layer base {
@@ -124,7 +155,13 @@
     margin: 0;
   }
   ::selection {
-    background: #d7c8a9;
-    color: #203630;
+    background: var(--selection-background);
+    color: var(--selection-foreground);
+  }
+
+  [data-sonner-toaster] {
+    --normal-bg: var(--popover);
+    --normal-text: var(--popover-foreground);
+    --normal-border: var(--border);
   }
 }

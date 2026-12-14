@@ -37,7 +37,7 @@ export default function Footer() {
               className="inline-flex items-center gap-2.5"
               aria-label="City Light Group home"
             >
-              <span className="flex size-10 items-center justify-center rounded-full border border-[#d5bb8c]/70 text-[#d5bb8c]">
+              <span className="flex size-10 items-center justify-center rounded-full border border-gold-soft/70 text-gold-soft">
                 <Building2 size={20} strokeWidth={1.5} />
               </span>
               <span className="flex flex-col leading-none">
@@ -59,7 +59,7 @@ export default function Footer() {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="flex size-9 items-center justify-center rounded-full border border-white/20 text-white/70 transition-colors hover:border-[#d5bb8c] hover:text-[#d5bb8c]"
+                  className="flex size-9 items-center justify-center rounded-full border border-white/20 text-white/70 transition-colors hover:border-gold-soft hover:text-gold-soft"
                 >
                   <Icon size={16} aria-hidden="true" />
                 </Link>
@@ -68,7 +68,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#d5bb8c]">
+            <h2 className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-soft">
               Explore
             </h2>
             <ul className="mt-5 space-y-3">
@@ -86,7 +86,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#d5bb8c]">
+            <h2 className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-soft">
               Get in touch
             </h2>
             <div className="mt-5 space-y-3 text-sm text-white/65">
@@ -109,7 +109,7 @@ export default function Footer() {
               </p>
               <Link
                 href="/#contact"
-                className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#d5bb8c] transition-colors hover:text-white"
+                className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-soft transition-colors hover:text-white"
               >
                 Reach out to our team
                 <ArrowUpRight size={13} aria-hidden="true" />

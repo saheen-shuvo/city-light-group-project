@@ -88,8 +88,8 @@ export function AdminDashboardShell({ children }: { children: ReactNode }) {
 
   if (isLoading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#f8f7f2] px-6">
-        <p role="status" className="text-sm text-[#737970]">
+      <main className="flex min-h-screen items-center justify-center bg-background px-6">
+        <p role="status" className="text-sm text-muted-foreground">
           Verifying admin session…
         </p>
       </main>
@@ -98,18 +98,18 @@ export function AdminDashboardShell({ children }: { children: ReactNode }) {
 
   if (!admin) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#f8f7f2] px-6">
-        <div className="max-w-md rounded-xl border border-[#e4e3db] bg-white p-7 text-center">
-          <h1 className="font-serif text-2xl text-[#203630]">
+      <main className="flex min-h-screen items-center justify-center bg-background px-6">
+        <div className="max-w-md rounded-xl border border-border bg-card p-7 text-center">
+          <h1 className="font-serif text-2xl text-foreground">
             Dashboard unavailable
           </h1>
-          <p role="alert" className="mt-3 text-sm text-[#737970]">
+          <p role="alert" className="mt-3 text-sm text-muted-foreground">
             {error || "Your admin session could not be verified."}
           </p>
           <button
             type="button"
             onClick={retrySessionCheck}
-            className="mt-5 text-sm font-semibold text-[#29443a] underline underline-offset-4"
+            className="mt-5 text-sm font-semibold text-primary underline underline-offset-4"
           >
             Try again
           </button>
@@ -127,13 +127,13 @@ export function AdminDashboardShell({ children }: { children: ReactNode }) {
           onSignOut={handleSignOut}
         />
         <SidebarInset className="min-h-svh">
-          <header className="flex h-16 shrink-0 items-center gap-3 border-b border-[#e4e3db] px-4 md:px-8">
+          <header className="flex h-16 shrink-0 items-center gap-3 border-b border-border px-4 md:px-8">
             <SidebarTrigger aria-label="Toggle admin navigation" />
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9b8054]">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
                 City Light Group
               </p>
-              <p className="truncate text-sm font-medium text-[#203630]">
+              <p className="truncate text-sm font-medium text-foreground">
                 Admin dashboard
               </p>
             </div>
@@ -141,7 +141,7 @@ export function AdminDashboardShell({ children }: { children: ReactNode }) {
           {error && (
             <p
               role="alert"
-              className="mx-4 mt-4 rounded-md border border-[#e8d0ca] bg-[#fff7f5] px-4 py-3 text-sm text-[#783b32] md:mx-8"
+              className="mx-4 mt-4 rounded-md border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive md:mx-8"
             >
               {error}
             </p>

@@ -21,14 +21,14 @@ export default function SectionHeading({
     >
       <p
         className={`mb-4 text-[10px] font-semibold uppercase tracking-[0.25em] ${
-          light ? "text-[#d5bb8c]" : "text-[#9b8054]"
+          light ? "text-gold-soft" : "text-gold"
         }`}
       >
         {eyebrow}
       </p>
       <h2
         className={`font-serif text-[clamp(2.3rem,4.4vw,4rem)] leading-[1.08] tracking-[-0.035em] ${
-          light ? "text-white" : "text-[#203630]"
+          light ? "text-white" : "text-foreground"
         }`}
       >
         {title}
@@ -37,7 +37,7 @@ export default function SectionHeading({
         <p
           className={`mt-5 max-w-[540px] text-sm leading-7 sm:text-[15px] ${
             centered ? "mx-auto" : ""
-          } ${light ? "text-white/70" : "text-[#70766d]"}`}
+          } ${light ? "text-white/70" : "text-muted-foreground"}`}
         >
           {description}
         </p>

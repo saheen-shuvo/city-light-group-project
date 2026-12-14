@@ -13,7 +13,7 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="scroll-mt-20 bg-white px-5 py-24 sm:px-8 sm:py-28 lg:px-12"
+      className="scroll-mt-20 bg-card px-5 py-24 sm:px-8 sm:py-28 lg:px-12"
     >
       <div className="mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
         <div className="relative mx-auto w-full max-w-[570px]">
@@ -26,7 +26,7 @@ export default function AboutSection() {
               className="object-cover"
             />
           </div>
-          <div className="absolute -bottom-5 right-4 rounded-[4px] bg-[#29443a] px-5 py-4 text-white shadow-lg sm:-right-7 sm:px-7 sm:py-5">
+          <div className="absolute -bottom-5 right-4 rounded-[4px] bg-primary px-5 py-4 text-white shadow-lg sm:-right-7 sm:px-7 sm:py-5">
             <p className="font-serif text-[25px] leading-none">A place</p>
             <p className="mt-2 text-[9px] uppercase tracking-[0.2em] text-white/75">
               to feel at home
@@ -43,9 +43,9 @@ export default function AboutSection() {
             {commitments.map((commitment) => (
               <li
                 key={commitment}
-                className="flex items-start gap-3 text-sm text-[#5f6b61]"
+                className="flex items-start gap-3 text-sm text-muted-foreground"
               >
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#e9eee8] text-[#29443a]">
+                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-accent text-primary">
                   <Check size={12} strokeWidth={2.2} aria-hidden="true" />
                 </span>
                 {commitment}
@@ -54,7 +54,7 @@ export default function AboutSection() {
           </ul>
           <Link
             href="#contact"
-            className="group mt-8 inline-flex items-center gap-3 rounded-full border border-[#29443a]/25 px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#29443a] transition-colors hover:border-[#29443a] hover:bg-[#29443a] hover:text-white"
+            className="group mt-8 inline-flex items-center gap-3 rounded-full border border-primary/25 px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
           >
             Get to know us
             <ArrowRight

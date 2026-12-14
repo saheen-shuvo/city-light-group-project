@@ -57,7 +57,7 @@ export function AdminPropertyDeleteDialog({
     >
       <DialogContent>
         <DialogHeader>
-          <DialogTitle className="font-serif text-2xl text-[#203630]">
+          <DialogTitle className="font-serif text-2xl text-foreground">
             Delete property
           </DialogTitle>
           <DialogDescription>
@@ -69,13 +69,13 @@ export function AdminPropertyDeleteDialog({
         {deleteError && (
           <p
             role="alert"
-            className="rounded-md border border-[#e8d0ca] bg-[#fff7f5] px-3 py-2.5 text-sm text-[#783b32]"
+            className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-sm text-destructive"
           >
             {deleteError}
           </p>
         )}
 
-        <div className="flex flex-col-reverse gap-2 border-t border-[#ecebe5] pt-4 sm:flex-row sm:justify-end">
+        <div className="flex flex-col-reverse gap-2 border-t border-border pt-4 sm:flex-row sm:justify-end">
           <Button
             type="button"
             variant="outline"
