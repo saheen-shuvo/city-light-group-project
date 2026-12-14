@@ -10,6 +10,7 @@ interface PropertyImageProps {
   sizes: string;
   imageClassName: string;
   fallbackClassName: string;
+  priority?: boolean;
 }
 
 export default function PropertyImage({
@@ -18,6 +19,7 @@ export default function PropertyImage({
   sizes,
   imageClassName,
   fallbackClassName,
+  priority = false,
 }: PropertyImageProps) {
   const [failedSource, setFailedSource] = useState<string | null>(null);
   const source = src?.trim();
@@ -41,6 +43,7 @@ export default function PropertyImage({
       fill
       sizes={sizes}
       unoptimized
+      priority={priority}
       className={imageClassName}
       onError={() => setFailedSource(source)}
     />

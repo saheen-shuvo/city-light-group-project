@@ -1,179 +1,138 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { ArrowLeft, Bath, BedDouble, Ruler } from "lucide-react";
+import { ArrowLeft, Building2 } from "lucide-react";
 import Footer from "@/components/public/layout/Footer";
 import Navbar from "@/components/public/layout/Navbar";
-import FloatingContactButtons from "@/components/public/home/FloatingContactButtons";
-import PropertyImage from "@/components/public/shared/PropertyImage";
+import { NewsletterSection } from "@/components/public/property/newsletter-section";
+import { PropertyAtAGlance } from "@/components/public/property/property-at-a-glance";
+import { PropertyDetailsSkeleton } from "@/components/public/property/property-details-skeleton";
+import { PropertyGallery } from "@/components/public/property/property-gallery";
+import { PropertyInquiryForm } from "@/components/public/property/property-inquiry-form";
+import {
+  PropertyFloorPlans,
+  PropertyLocation,
+  PropertyVideo,
+} from "@/components/public/property/property-media-sections";
+import { PropertySummary } from "@/components/public/property/property-summary";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { usePublicProperty } from "@/hooks/use-public-properties";
 import { ApiError } from "@/services/api-client";
 import type { Property } from "@/types/property.types";
 
-function formatAmount(value: string) {
-  const amount = Number(value);
-  return Number.isFinite(amount)
-    ? new Intl.NumberFormat("en-BD", { maximumFractionDigits: 2 }).format(
-        amount,
-      )
-    : value;
-}
-
-function formatLabel(value: string) {
-  return value
-    .toLowerCase()
-    .split("_")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-}
-
-function PropertyDetails({ property }: { property: Property }) {
-  const gallery = [
-    ...new Set(
-      [property.thumbnail, ...property.images]
-        .filter((source): source is string => Boolean(source?.trim()))
-        .map((source) => source.trim()),
-    ),
-  ];
-  const location = [
-    property.location.area,
-    property.location.name,
-    property.location.city,
-  ]
-    .filter((value): value is string => Boolean(value))
-    .filter((value, index, values) => values.indexOf(value) === index)
-    .join(", ");
-
+function PropertyBreadcrumb() {
   return (
-    <article>
+    <Link
+      href="/properties"
+      className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-primary"
+    >
+      <ArrowLeft size={14} aria-hidden="true" />
+      All properties
+    </Link>
+  );
+}
+
+function PropertyPageShell({
+  children,
+  showNewsletter,
+}: {
+  children: ReactNode;
+  showNewsletter: boolean;
+}) {
+  return (
+    <div className="theme-property-dark min-h-screen bg-background text-foreground">
+      <Navbar />
+      <main className="px-5 pb-20 pt-28 sm:px-8 sm:pt-32 lg:px-12">
+        <div className="mx-auto max-w-[1320px]">{children}</div>
+      </main>
+      {showNewsletter ? <NewsletterSection /> : null}
+      <Footer />
+    </div>
+  );
+}
+
+function PropertyDetailsContent({ property }: { property: Property }) {
+  return (
+    <>
+      <div className="mt-5">
+        <PropertyGallery key={property.id} property={property} />
+      </div>
+
+      <div className="mt-10 grid min-w-0 gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-[auto_1fr] xl:grid-cols-[minmax(0,1fr)_420px]">
+        <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+          <PropertySummary property={property} />
+        </div>
+
+        <aside className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div className="min-w-0 space-y-6 lg:sticky lg:top-24">
+            <PropertyAtAGlance property={property} />
+            <PropertyInquiryForm property={property} />
+          </div>
+        </aside>
+
+        <div className="min-w-0 space-y-10 lg:col-start-1 lg:row-start-2">
+          <PropertyFloorPlans property={property} />
+          <PropertyVideo property={property} />
+          <PropertyLocation property={property} />
+        </div>
+      </div>
+    </>
+  );
+}
+
+function PropertyNotFound() {
+  return (
+    <div className="mt-10 rounded-2xl border border-border bg-card p-8 sm:p-10">
+      <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+        <Building2 size={22} aria-hidden="true" />
+      </span>
+      <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
+        Property unavailable
+      </p>
+      <h1 className="mt-3 font-serif text-3xl text-foreground sm:text-4xl">
+        Property not found
+      </h1>
+      <p className="mt-3 max-w-xl text-sm leading-7 text-muted-foreground">
+        This property may no longer be available. Browse the current collection
+        to find another place worth seeing.
+      </p>
       <Link
         href="/properties"
-        className="mb-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#29443a] hover:text-[#9b8054]"
+        className={buttonVariants({ className: "mt-6 h-10 px-5" })}
       >
-        <ArrowLeft size={15} aria-hidden="true" />
-        All properties
+        Browse properties
       </Link>
+    </div>
+  );
+}
 
-      <div className="grid gap-3 md:grid-cols-[1.5fr_1fr]">
-        <div className="relative aspect-[1.4] overflow-hidden rounded bg-[#e7e6df] md:row-span-2 md:aspect-auto md:min-h-[480px]">
-          <PropertyImage
-            src={gallery[0] ?? null}
-            alt={property.title}
-            sizes="(max-width: 768px) 100vw, 60vw"
-            imageClassName="object-cover"
-            fallbackClassName="absolute inset-0 bg-[#e7e6df] text-[#737970]"
-          />
-        </div>
-        {gallery.slice(1, 3).map((source, index) => (
-          <div
-            key={source}
-            className="relative aspect-[1.7] overflow-hidden rounded bg-[#e7e6df]"
-          >
-            <PropertyImage
-              src={source}
-              alt={`${property.title} image ${index + 2}`}
-              sizes="(max-width: 768px) 100vw, 40vw"
-              imageClassName="object-cover"
-              fallbackClassName="absolute inset-0 bg-[#e7e6df] text-[#737970]"
-            />
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9b8054]">
-            {property.category.name}
-          </p>
-          <h1 className="mt-3 font-serif text-4xl leading-tight text-[#203630] sm:text-5xl">
-            {property.title}
-          </h1>
-          <p className="mt-4 text-sm text-[#737970]">
-            {location || property.address || "Location not specified"}
-          </p>
-          <div className="mt-8 border-t border-[#e4e3db] pt-7">
-            <h2 className="font-serif text-2xl text-[#203630]">Overview</h2>
-            <p className="mt-4 whitespace-pre-line text-sm leading-7 text-[#59635c]">
-              {property.description}
-            </p>
-          </div>
-          {property.address && (
-            <div className="mt-8 border-t border-[#e4e3db] pt-7">
-              <h2 className="font-serif text-2xl text-[#203630]">Address</h2>
-              <p className="mt-3 text-sm leading-6 text-[#59635c]">
-                {property.address}
-              </p>
-            </div>
-          )}
-        </div>
-
-        <aside className="h-fit rounded bg-white p-6 shadow-[0_8px_28px_rgba(26,42,33,0.045)]">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9b8054]">
-            {formatLabel(property.status)}
-          </p>
-          <p className="mt-2 text-2xl font-semibold text-[#29443a]">
-            {property.price === null
-              ? "Price not listed"
-              : formatAmount(property.price)}
-          </p>
-          <dl className="mt-6 space-y-4 border-t border-[#ecebe5] pt-5 text-sm text-[#59635c]">
-            <div className="flex justify-between gap-3">
-              <dt>Type</dt>
-              <dd className="text-right font-medium text-[#203630]">
-                {formatLabel(property.type)}
-              </dd>
-            </div>
-            {property.bedrooms !== null && (
-              <div className="flex items-center justify-between gap-3">
-                <dt className="inline-flex items-center gap-2">
-                  <BedDouble size={16} aria-hidden="true" />
-                  Bedrooms
-                </dt>
-                <dd className="font-medium text-[#203630]">
-                  {property.bedrooms}
-                </dd>
-              </div>
-            )}
-            {property.bathrooms !== null && (
-              <div className="flex items-center justify-between gap-3">
-                <dt className="inline-flex items-center gap-2">
-                  <Bath size={16} aria-hidden="true" />
-                  Bathrooms
-                </dt>
-                <dd className="font-medium text-[#203630]">
-                  {property.bathrooms}
-                </dd>
-              </div>
-            )}
-            {property.area !== null && (
-              <div className="flex items-center justify-between gap-3">
-                <dt className="inline-flex items-center gap-2">
-                  <Ruler size={16} aria-hidden="true" />
-                  Area
-                </dt>
-                <dd className="font-medium text-[#203630]">
-                  {formatAmount(property.area)}
-                </dd>
-              </div>
-            )}
-            <div className="flex justify-between gap-3">
-              <dt>Category</dt>
-              <dd className="text-right font-medium text-[#203630]">
-                {property.category.name}
-              </dd>
-            </div>
-            {property.isFeatured && (
-              <div className="flex justify-between gap-3">
-                <dt>Listing</dt>
-                <dd className="font-medium text-[#203630]">Featured</dd>
-              </div>
-            )}
-          </dl>
-        </aside>
-      </div>
-    </article>
+function PropertyLoadError({
+  message,
+  onRetry,
+}: {
+  message: string;
+  onRetry: () => void;
+}) {
+  return (
+    <div
+      role="alert"
+      className="mt-10 rounded-2xl border border-border bg-card p-8 sm:p-10"
+    >
+      <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
+        Something went wrong
+      </p>
+      <h1 className="mt-3 font-serif text-3xl text-foreground sm:text-4xl">
+        Unable to load this property
+      </h1>
+      <p className="mt-3 max-w-xl text-sm leading-7 text-muted-foreground">
+        {message}
+      </p>
+      <Button type="button" onClick={onRetry} className="mt-6 h-10 px-5">
+        Try again
+      </Button>
+    </div>
   );
 }
 
@@ -185,6 +144,8 @@ export default function PropertyDetailsPage() {
       slug,
     );
   const { data, isPending, isError, error, refetch } = usePublicProperty(slug);
+  const isRedirecting = isLegacyUuid && Boolean(data) && data?.slug !== slug;
+  const property = !isError && !isRedirecting ? data : undefined;
 
   useEffect(() => {
     if (isLegacyUuid && data && data.slug !== slug) {
@@ -192,65 +153,31 @@ export default function PropertyDetailsPage() {
     }
   }, [data, isLegacyUuid, router, slug]);
 
+  const isNotFound =
+    isError && error instanceof ApiError && error.status === 404;
+  const errorMessage =
+    error instanceof Error ? error.message : "Please try again.";
+
   return (
-    <>
-      <Navbar />
-      <main className="min-h-screen bg-[#f8f7f2] px-5 pb-24 pt-32 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-[1320px]">
-          {(isPending || (isLegacyUuid && data?.slug !== slug)) && (
-            <div
-              role="status"
-              className="animate-pulse rounded bg-white p-8 text-sm text-[#737970]"
-            >
-              Loading property details…
-            </div>
-          )}
-          {isError && error instanceof ApiError && error.status === 404 && (
-            <div className="rounded bg-white p-8 text-center">
-              <h1 className="font-serif text-3xl text-[#203630]">
-                Property not found
-              </h1>
-              <p className="mt-3 text-sm text-[#737970]">
-                This property may no longer be available.
-              </p>
-              <Link
-                href="/properties"
-                className="mt-6 inline-flex text-xs font-semibold uppercase tracking-[0.12em] text-[#29443a] underline"
-              >
-                Browse properties
-              </Link>
-            </div>
-          )}
-          {isError && !(error instanceof ApiError && error.status === 404) && (
-            <div
-              role="alert"
-              className="rounded bg-white p-8 text-sm text-[#783b32]"
-            >
-              <h1 className="font-serif text-2xl">
-                Unable to load this property
-              </h1>
-              <p className="mt-3">
-                {error instanceof Error ? error.message : "Please try again."}
-              </p>
-              <button
-                type="button"
-                onClick={() => void refetch()}
-                className="mt-4 font-semibold underline"
-              >
-                Try again
-              </button>
-            </div>
-          )}
-          {!isPending &&
-            !isError &&
-            data &&
-            !(isLegacyUuid && data.slug !== slug) && (
-            <PropertyDetails property={data} />
-            )}
+    <PropertyPageShell showNewsletter={Boolean(property)}>
+      <PropertyBreadcrumb />
+
+      {isPending || isRedirecting ? (
+        <div className="mt-5">
+          <PropertyDetailsSkeleton />
         </div>
-      </main>
-      <Footer />
-      <FloatingContactButtons />
-    </>
+      ) : null}
+
+      {isNotFound ? <PropertyNotFound /> : null}
+
+      {isError && !isNotFound ? (
+        <PropertyLoadError
+          message={errorMessage}
+          onRetry={() => void refetch()}
+        />
+      ) : null}
+
+      {property ? <PropertyDetailsContent property={property} /> : null}
+    </PropertyPageShell>
   );
 }

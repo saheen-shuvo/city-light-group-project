@@ -48,8 +48,8 @@ export default function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           isSolid
-            ? "bg-[#f8f7f2]/95 py-3 text-[#203630] shadow-[0_8px_30px_rgba(19,35,29,0.08)] backdrop-blur-md"
-            : "bg-transparent py-5 text-white"
+            ? "border-b border-border/60 bg-background/95 py-3 text-foreground shadow-lg backdrop-blur-md"
+            : "bg-transparent py-5 text-primary-foreground"
         }`}
       >
         <div className="mx-auto flex max-w-[1320px] items-center justify-between px-5 sm:px-8 lg:px-12">
@@ -61,8 +61,8 @@ export default function Navbar() {
             <span
               className={`flex size-10 items-center justify-center rounded-full border transition-colors ${
                 isSolid
-                  ? "border-[#c9b17c]/70 text-[#3d5549]"
-                  : "border-white/45 text-white"
+                  ? "border-ring/60 text-foreground"
+                  : "border-primary-foreground/45 text-primary-foreground"
               }`}
             >
               <Building2 size={20} strokeWidth={1.5} />

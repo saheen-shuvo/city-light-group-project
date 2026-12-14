@@ -30,6 +30,9 @@ export interface Property {
   address: string | null;
   thumbnail: string | null;
   images: string[];
+  /** Optional media fields for listings that supply richer content. */
+  floorPlans?: string[];
+  videoUrl?: string | null;
   isFeatured: boolean;
   isPublished: boolean;
   categoryId: string;

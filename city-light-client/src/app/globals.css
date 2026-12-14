@@ -79,6 +79,35 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
+/*
+ * Scoped dark surface for the premium property details experience.
+ * Defining the existing semantic tokens here keeps every component on the
+ * same theme contract; `:root:has(...)` also covers portals (dialogs, menus)
+ * that render outside the page wrapper.
+ */
+.theme-property-dark,
+:root:has(.theme-property-dark) {
+  color-scheme: dark;
+  --background: oklch(0.1774 0.0136 169.62);
+  --foreground: oklch(0.952 0.0124 91.52);
+  --card: oklch(0.2253 0.0207 168.5);
+  --card-foreground: oklch(0.952 0.0124 91.52);
+  --popover: oklch(0.2368 0.0226 165.94);
+  --popover-foreground: oklch(0.952 0.0124 91.52);
+  --primary: oklch(0.8057 0.0711 83.01);
+  --primary-foreground: oklch(0.228 0.0238 162);
+  --secondary: oklch(0.2558 0.0254 165.32);
+  --secondary-foreground: oklch(0.952 0.0124 91.52);
+  --muted: oklch(0.2494 0.0224 166.15);
+  --muted-foreground: oklch(0.737 0.017 148.33);
+  --accent: oklch(0.2986 0.0278 165.19);
+  --accent-foreground: oklch(0.952 0.0124 91.52);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(0.3297 0.0283 162.64);
+  --input: oklch(0.3821 0.0294 161.66);
+  --ring: oklch(0.8057 0.0711 83.01);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
