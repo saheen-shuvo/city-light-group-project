@@ -7,23 +7,31 @@ import { AdminPropertyValidation } from "./admin.validation";
 
 const router = express.Router();
 
-router.get("/properties", auth(Role.ADMIN), adminController.getAllProperties);
-router.get("/properties/:slug", auth(Role.ADMIN), adminController.getPropertyBySlug);
+router.get("/properties", auth(Role.ADMIN, Role.SUPER_ADMIN), adminController.getAllProperties);
+router.get(
+  "/properties/:slug",
+  auth(Role.ADMIN, Role.SUPER_ADMIN),
+  adminController.getPropertyBySlug,
+);
 
 router.post(
   "/properties",
-  auth(Role.ADMIN),
+  auth(Role.ADMIN, Role.SUPER_ADMIN),
   validateRequest(AdminPropertyValidation.CreatePropertyZodSchema),
   adminController.createProperty,
 );
 
 router.patch(
   "/properties/:slug",
-  auth(Role.ADMIN),
+  auth(Role.ADMIN, Role.SUPER_ADMIN),
   validateRequest(AdminPropertyValidation.UpdatePropertyZodSchema),
   adminController.updateProperty,
 );
 
-router.delete("/properties/:slug", auth(Role.ADMIN), adminController.deleteProperty);
+router.delete(
+  "/properties/:slug",
+  auth(Role.ADMIN, Role.SUPER_ADMIN),
+  adminController.deleteProperty,
+);
 
 export const adminRoutes = router;

@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Building2 } from "lucide-react";
 import { ApiError } from "@/services/api-client";
-import { loginAdmin } from "@/services/admin-auth-service";
+import { getCurrentAdmin, loginAdmin } from "@/services/admin-auth-service";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,6 +16,25 @@ export default function AdminLoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // An admin with a valid session should never see the login form.
+  useEffect(() => {
+    let active = true;
+
+    getCurrentAdmin()
+      .then(() => {
+        if (active) {
+          router.replace("/dashboard/admin");
+        }
+      })
+      .catch(() => {
+        // No active session; keep the login form available.
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [router]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

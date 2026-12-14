@@ -7,6 +7,7 @@ const footerNavigation = [
   { label: "About us", href: "/#about" },
   { label: "Services", href: "/#services" },
   { label: "Contact", href: "/#contact" },
+  { label: "Admin login", href: "/admin-login" },
 ];
 
 export default function Footer() {

@@ -8,7 +8,7 @@ import { UserValidation } from "./auth.validation";
 const router = Router();
 
 router.post("/login", validateRequest(UserValidation.LoginZodSchema), AuthController.loginUser);
-router.get("/me", auth(Role.ADMIN), AuthController.getMe);
+router.get("/me", auth(Role.ADMIN, Role.SUPER_ADMIN), AuthController.getMe);
 router.post("/refresh-token", AuthController.refreshToken);
 router.post("/logout", AuthController.logout);
 
