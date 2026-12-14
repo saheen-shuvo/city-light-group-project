@@ -73,7 +73,7 @@ export default function Navbar() {
                 City Light
               </span>
               <span className="mt-1 text-[9px] font-medium tracking-[0.32em]">
-                GROUP
+                Properties Ltd.
               </span>
             </span>
           </Link>
