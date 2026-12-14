@@ -1,24 +1,12 @@
 import { z } from "zod";
 import { PropertyStatus, PropertyType } from "../../../prisma/generated/prisma/enums";
 
-const slugSchema = z
-  .string({ message: "Slug is required" })
-  .trim()
-  .toLowerCase()
-  .min(3, "Slug must be at least 3 characters")
-  .max(255, "Slug must be at most 255 characters")
-  .regex(
-    /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
-    "Slug may only contain lowercase letters, numbers and single hyphens",
-  );
-
 export const CreatePropertyZodSchema = z.object({
   title: z
     .string({ message: "Title is required" })
     .trim()
     .min(3, "Title must be at least 3 characters")
     .max(255, "Title must be at most 255 characters"),
-  slug: slugSchema,
   description: z
     .string({ message: "Description is required" })
     .trim()
