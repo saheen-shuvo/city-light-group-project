@@ -3,12 +3,18 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Building2 } from "lucide-react";
+import { ArrowLeft, Building2, KeyRound } from "lucide-react";
 import { ApiError } from "@/services/api-client";
 import { getCurrentAdmin, loginAdmin } from "@/services/admin-auth-service";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+
+// TODO: Remove this tester shortcut before production.
+const TEST_ADMIN_CREDENTIALS = {
+  email: "admin@citylight.com",
+  password: "Admin@123456",
+};
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -35,6 +41,12 @@ export default function AdminLoginPage() {
       active = false;
     };
   }, [router]);
+
+  function fillTestAdminCredentials() {
+    setEmail(TEST_ADMIN_CREDENTIALS.email);
+    setPassword(TEST_ADMIN_CREDENTIALS.password);
+    setError("");
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -92,6 +104,24 @@ export default function AdminLoginPage() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
+            {/* TODO: Remove this tester shortcut before production. */}
+            <div className="rounded-lg border border-dashed border-[#c9b17c] bg-[#fdfaf3] p-3">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9b8054]">
+                Tester shortcut · temporary
+              </p>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={isSubmitting}
+                onClick={fillTestAdminCredentials}
+                className="h-9 w-full border-[#d8c7a1] bg-white text-[#29443a] hover:bg-[#f6f0e3]"
+              >
+                <KeyRound aria-hidden="true" />
+                Fill test admin credentials
+              </Button>
+            </div>
+
             <div className="space-y-2">
               <Label htmlFor="admin-email">Email address</Label>
               <Input
