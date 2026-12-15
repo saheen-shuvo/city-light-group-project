@@ -103,45 +103,39 @@ export const leadershipProfiles: LeadershipProfile[] = [
 ];
 
 /**
- * Employee directory. Designations and departments are generic roles, not
- * invented people; `name` stays the placeholder "Full Name" and every phone
- * number is null until a public office line is confirmed.
+ * Employee directory.
+ *
+ * Names come from the photographs supplied in
+ * `public/images/about/employees/` (renamed to URL-safe slugs). Positions,
+ * departments and phone numbers are intentionally left empty — they are not
+ * known yet — so each card shows only what is confirmed:
+ *
+ *   { id, name, designation: "…", department: "…", phone: "+880…", image }
+ *
+ * Anything left empty simply does not render. Only fill `phone` with a number
+ * the company has approved for public display.
  */
 export const employees: Employee[] = [
-  {
-    id: "employee-01",
-    name: "Full Name",
-    designation: "Head of Sales",
-    department: "Sales",
-    phone: null,
-    image: "/images/about/team-sales.jpg",
-  },
-  { id: "employee-02", name: "Full Name", designation: "Sales Executive", department: "Sales", phone: null, image: null },
-  { id: "employee-03", name: "Full Name", designation: "Customer Care Officer", department: "Customer Care", phone: null, image: null },
-  { id: "employee-04", name: "Full Name", designation: "Project Engineer", department: "Engineering", phone: null, image: null },
-  { id: "employee-05", name: "Full Name", designation: "Site Supervisor", department: "Construction", phone: null, image: null },
-  { id: "employee-06", name: "Full Name", designation: "Architect", department: "Design", phone: null, image: null },
-  {
-    id: "employee-07",
-    name: "Full Name",
-    designation: "Interior Designer",
-    department: "Design",
-    phone: null,
-    image: "/images/about/team-design.jpg",
-  },
-  { id: "employee-08", name: "Full Name", designation: "Quantity Surveyor", department: "Procurement", phone: null, image: null },
-  { id: "employee-09", name: "Full Name", designation: "Accounts Officer", department: "Finance", phone: null, image: null },
-  { id: "employee-10", name: "Full Name", designation: "Legal Advisor", department: "Legal", phone: null, image: null },
-  { id: "employee-11", name: "Full Name", designation: "Marketing Executive", department: "Marketing", phone: null, image: null },
-  {
-    id: "employee-12",
-    name: "Full Name",
-    designation: "Operations Manager",
-    department: "Operations",
-    phone: null,
-    image: "/images/about/team-operations.jpg",
-  },
-  { id: "employee-13", name: "Full Name", designation: "Quality Inspector", department: "Quality", phone: null, image: null },
-  { id: "employee-14", name: "Full Name", designation: "Handover Coordinator", department: "Handover", phone: null, image: null },
-  { id: "employee-15", name: "Full Name", designation: "HR & Admin Officer", department: "People & Admin", phone: null, image: null },
+  { id: "abduk-hasim", name: "Abduk Hasim", designation: "", department: "", phone: null, image: "/images/about/employees/abduk-hasim.webp" },
+  { id: "abdul-mannan", name: "Abdul Mannan", designation: "", department: "", phone: null, image: "/images/about/employees/abdul-mannan.webp" },
+  { id: "bishnu", name: "Bishnu", designation: "", department: "", phone: null, image: "/images/about/employees/bishnu.webp" },
+  { id: "engr-sajal", name: "Engr. Sajal", designation: "", department: "", phone: null, image: "/images/about/employees/engr-sajal.webp" },
+  { id: "faysal", name: "Faysal", designation: "", department: "", phone: null, image: "/images/about/employees/faysal.webp" },
+  { id: "ferdous", name: "Ferdous", designation: "", department: "", phone: null, image: "/images/about/employees/ferdous.webp" },
+  { id: "hasan-ali", name: "Hasan Ali", designation: "", department: "", phone: null, image: "/images/about/employees/hasan-ali.webp" },
+  { id: "md-habib", name: "Md Habib", designation: "", department: "", phone: null, image: "/images/about/employees/md-habib.webp" },
+  { id: "md-abed-ali", name: "Md. Abed Ali", designation: "", department: "", phone: null, image: "/images/about/employees/md-abed-ali.webp" },
+  { id: "md-amzad", name: "Md. Amzad", designation: "", department: "", phone: null, image: "/images/about/employees/md-amzad.webp" },
+  { id: "md-fayez", name: "Md. Fayez", designation: "", department: "", phone: null, image: "/images/about/employees/md-fayez.webp" },
+  { id: "md-idris-ali", name: "Md. Idris Ali", designation: "", department: "", phone: null, image: "/images/about/employees/md-idris-ali.webp" },
+  { id: "md-jabed-ali", name: "Md. Jabed Ali", designation: "", department: "", phone: null, image: "/images/about/employees/md-jabed-ali.webp" },
+  { id: "md-kamal-hossain", name: "Md. Kamal Hossain", designation: "", department: "", phone: null, image: "/images/about/employees/md-kamal-hossain.webp" },
+  { id: "md-khabir", name: "Md. Khabir", designation: "", department: "", phone: null, image: "/images/about/employees/md-khabir.webp" },
+  { id: "md-mannan", name: "Md. Mannan", designation: "", department: "", phone: null, image: "/images/about/employees/md-mannan.webp" },
+  { id: "md-mozaffar", name: "Md. Mozaffar", designation: "", department: "", phone: null, image: "/images/about/employees/md-mozaffar.webp" },
+  { id: "md-nasir-mizhi", name: "Md. Nasir Mizhi", designation: "", department: "", phone: null, image: "/images/about/employees/md-nasir-mizhi.webp" },
+  { id: "md-raonak", name: "Md. Raonak", designation: "", department: "", phone: null, image: "/images/about/employees/md-raonak.webp" },
+  { id: "mohammad", name: "Mohammad", designation: "", department: "", phone: null, image: "/images/about/employees/mohammad.webp" },
+  { id: "qaa", name: "Qaa", designation: "", department: "", phone: null, image: "/images/about/employees/qaa.webp" },
+  { id: "sheikh-shamim", name: "Sheikh Shamim", designation: "", department: "", phone: null, image: "/images/about/employees/sheikh-shamim.webp" },
 ];

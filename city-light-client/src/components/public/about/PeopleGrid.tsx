@@ -9,7 +9,7 @@ import type { Messages } from "@/lib/i18n";
 import { useLocale } from "@/providers/locale-provider";
 import "./about-reveal.css";
 
-const pageSize = 10;
+const pageSize = 15;
 
 type PeopleMessages = Messages["aboutPage"]["people"];
 
@@ -40,8 +40,8 @@ function EmployeeCard({
     <article
       className="group flex w-full min-w-0 flex-col overflow-hidden rounded-[3px] border border-border bg-card transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_22px_44px_-30px_rgba(13,31,24,0.45)] focus-within:border-gold/60 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
-      {/* Portrait-first: the tiles are vertical, so 3:4 photographs fit exactly */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-warm-surface">
+      {/* Portrait-first: the supplied photographs are 4:5, so nothing is cropped */}
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-warm-surface">
         {employee.image ? (
           <Image
             src={employee.image}
@@ -67,9 +67,11 @@ function EmployeeCard({
         <h3 className="font-serif text-[17px] leading-snug text-foreground">
           {employee.name}
         </h3>
-        <p className="mt-1 text-[9px] font-semibold uppercase leading-4 tracking-[0.2em] text-gold">
-          {employee.designation}
-        </p>
+        {employee.designation ? (
+          <p className="mt-1 text-[9px] font-semibold uppercase leading-4 tracking-[0.2em] text-gold">
+            {employee.designation}
+          </p>
+        ) : null}
 
         {employee.phone && phoneHref ? (
           <a
@@ -80,12 +82,7 @@ function EmployeeCard({
             <span className="sr-only">{messages.phoneLabel}: </span>
             {employee.phone}
           </a>
-        ) : (
-          <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-            <Phone size={12} strokeWidth={1.9} aria-hidden="true" />
-            {messages.phoneOnRequest}
-          </p>
-        )}
+        ) : null}
       </div>
     </article>
   );
