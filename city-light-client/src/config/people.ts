@@ -58,8 +58,6 @@ export type Employee = {
   /** Published office line only. `null` hides the row entirely. */
   phone: string | null;
   image: PersonImage;
-  /** Renders as a wider, image-led tile in the directory grid. */
-  feature?: boolean;
 };
 
 export const chairmanProfile: ChairmanProfile = {
@@ -117,7 +115,6 @@ export const employees: Employee[] = [
     department: "Sales",
     phone: null,
     image: "/images/about/team-sales.jpg",
-    feature: true,
   },
   { id: "employee-02", name: "Full Name", designation: "Sales Executive", department: "Sales", phone: null, image: null },
   { id: "employee-03", name: "Full Name", designation: "Customer Care Officer", department: "Customer Care", phone: null, image: null },
@@ -131,7 +128,6 @@ export const employees: Employee[] = [
     department: "Design",
     phone: null,
     image: "/images/about/team-design.jpg",
-    feature: true,
   },
   { id: "employee-08", name: "Full Name", designation: "Quantity Surveyor", department: "Procurement", phone: null, image: null },
   { id: "employee-09", name: "Full Name", designation: "Accounts Officer", department: "Finance", phone: null, image: null },
@@ -144,7 +140,6 @@ export const employees: Employee[] = [
     department: "Operations",
     phone: null,
     image: "/images/about/team-operations.jpg",
-    feature: true,
   },
   { id: "employee-13", name: "Full Name", designation: "Quality Inspector", department: "Quality", phone: null, image: null },
   { id: "employee-14", name: "Full Name", designation: "Handover Coordinator", department: "Handover", phone: null, image: null },
