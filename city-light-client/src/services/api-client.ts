@@ -22,7 +22,7 @@ export class ApiError extends Error {
 }
 
 export const apiClient = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5001/api",
+  baseURL: process.env.NEXT_PUBLIC_API_URL ?? "/api",
   timeout: 15_000,
   withCredentials: true,
   headers: {

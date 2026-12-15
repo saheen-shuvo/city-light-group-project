@@ -9,7 +9,7 @@ export default {
   database_url: process.env.DATABASE_URL,
   app_url: process.env.APP_URL,
   google_client_id: process.env.GOOGLE_CLIENT_ID!,
-  bycrypt_salt: process.env.BYCRYPT_SALT,
+  bcrypt_salt: process.env.BCRYPT_SALT,
   jwt_access_secret: process.env.JWT_ACCESS_SECRET!,
   jwt_refresh_secret: process.env.JWT_REFRESH_SECRET!,
   jwt_access_expires_in: process.env.JWT_ACCESS_EXPIRES_IN!,

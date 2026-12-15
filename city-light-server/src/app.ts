@@ -13,9 +13,17 @@ const app: Application = express();
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 app.use(cookieParser());
+
+// APP_URL can hold a comma-separated list so both the production and preview
+// frontends (plus localhost during development) are allowed.
+const allowedOrigins = (config.app_url ?? "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 app.use(
   cors({
-    origin: config.app_url,
+    origin: allowedOrigins,
     credentials: true,
   }),
 );

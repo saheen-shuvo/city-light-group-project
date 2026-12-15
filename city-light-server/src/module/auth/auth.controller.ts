@@ -9,10 +9,14 @@ import { AuthService } from "./auth.service";
 const ACCESS_TOKEN_MAX_AGE = 1000 * 60 * 60 * 24; // 1 day
 const REFRESH_TOKEN_MAX_AGE = 1000 * 60 * 60 * 24 * 7; // 7 days
 
+const isProduction = config.node_env === "production";
+
 const baseCookieOptions: CookieOptions = {
   httpOnly: true,
-  secure: config.node_env === "production",
-  sameSite: "lax",
+  secure: isProduction,
+  // The API and the web app are separate sites in production, so the auth
+  // cookie must be sent on cross-site requests. SameSite=None requires Secure.
+  sameSite: isProduction ? "none" : "lax",
   path: "/",
 };
 
