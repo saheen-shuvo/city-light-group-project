@@ -26,6 +26,8 @@ export default function AdminRootLayout({
     <html
       lang="en"
       className={`${dmSans.variable} ${geistMono.variable} ${notoSansBengali.variable} h-full antialiased`}
+      // Disables the global `scroll-behavior: smooth` during route transitions.
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>

@@ -47,6 +47,10 @@ export default async function LocaleRootLayout({
     <html
       lang={localeParam}
       className={`${dmSans.variable} ${geistMono.variable} ${notoSansBengali.variable} h-full antialiased`}
+      // Tells Next.js to disable the global `scroll-behavior: smooth` during route
+      // transitions, so opening /properties lands at the top instead of slowly
+      // smooth-scrolling up from the previous page's offset.
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
