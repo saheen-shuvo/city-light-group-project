@@ -96,7 +96,7 @@ export default function LeadershipStack({
                   </div>
 
                   {/* Details */}
-                  <div className="flex min-w-0 flex-col justify-center gap-5 p-6 sm:p-8 lg:min-h-0 lg:overflow-y-auto lg:p-9">
+                  <div className="leadership-deck__panel flex min-w-0 flex-col justify-center gap-6 p-8 sm:p-10 lg:min-h-0 lg:overflow-y-auto lg:p-14">
                     <div className="min-w-0">
                       <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-gold">
                         {designation}
