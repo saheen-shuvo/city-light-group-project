@@ -3,7 +3,6 @@ import Footer from "@/components/public/layout/Footer";
 import Navbar from "@/components/public/layout/Navbar";
 import FloatingContactButtons from "@/components/public/home/FloatingContactButtons";
 import CompanyIntroduction from "@/components/public/about/CompanyIntroduction";
-import ChairmanSpotlight from "@/components/public/about/ChairmanSpotlight";
 import LeadershipStack from "@/components/public/about/LeadershipStack";
 import CompanyHighlights from "@/components/public/about/CompanyHighlights";
 import PeopleGrid from "@/components/public/about/PeopleGrid";
@@ -40,7 +39,6 @@ export default async function AboutPage({ params }: AboutPageProps) {
       <Navbar />
       <main className="min-h-screen bg-background">
         <CompanyIntroduction messages={messages.aboutPage} />
-        <ChairmanSpotlight messages={messages.aboutPage.chairman} />
         <LeadershipStack messages={messages.aboutPage.leadership} />
         <CompanyHighlights messages={messages.aboutPage.highlights} />
         <PeopleGrid />

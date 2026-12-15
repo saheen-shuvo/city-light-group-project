@@ -1,0 +1,72 @@
+/*
+ * Scroll-driven leadership deck.
+ *
+ * Geometry: the section is one viewport tall for the pinned deck plus 70vh per
+ * extra card, so the deck has a continuous scroll range to travel through. The
+ * deck viewport itself is `position: sticky; top: 0; height: 100vh`, and the
+ * cards are layered on top of each other inside it.
+ *
+ * Motion: LeadershipDeckDriver.tsx maps the scroll position inside the section
+ * to a continuous deck position (0 → cards - 1) and moves every card from it.
+ * The incoming card rises from the bottom of the viewport, the cards already
+ * shown lift and shrink behind it, and the whole transition runs backwards when
+ * the user scrolls up. Nothing sits still while the section is on screen, and
+ * there is no dead runway at the end.
+ *
+ * Reduced motion and phones (where a pinned deck hurts usability) fall back to
+ * a plain vertical list with no transforms at all.
+ */
+
+@media (min-width: 768px) {
+  .leadership-deck {
+    height: calc(100vh + (var(--deck-count, 1) - 1) * 70vh);
+  }
+
+  .leadership-deck__viewport {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .leadership-deck__card {
+    position: absolute;
+    inset: 0;
+    /* Clears the fixed navbar and leaves breathing room at the bottom. */
+    padding-top: 6.5rem;
+    padding-bottom: 2rem;
+    will-change: transform;
+    /* No CSS transition: the driver writes a transform every scroll frame, so a
+       transition here would lag behind the scrollbar. */
+  }
+}
+
+@media (max-width: 767px) {
+  .leadership-deck__viewport {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No pinned deck: the section becomes a normal vertical list of cards. */
+  .leadership-deck {
+    height: auto;
+  }
+
+  .leadership-deck__viewport {
+    position: static;
+    height: auto;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .leadership-deck__card {
+    position: static;
+    padding: 0;
+    transform: none !important;
+  }
+}

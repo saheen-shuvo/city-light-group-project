@@ -2,10 +2,10 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { ExternalLink, Mail, Phone, UserRound } from "lucide-react";
 import SectionHeading from "@/components/public/shared/SectionHeading";
-import StackScrollDriver from "@/components/public/about/StackScrollDriver";
+import LeadershipDeckDriver from "@/components/public/about/LeadershipDeckDriver";
 import { leadershipProfiles } from "@/config/people";
 import type { Messages } from "@/lib/i18n";
-import "./about-stack.css";
+import "./about-deck.css";
 import "./about-reveal.css";
 import "./portrait-placeholder.css";
 
@@ -27,7 +27,7 @@ export default function LeadershipStack({
     <section
       id="leadership"
       aria-labelledby="leadership-title"
-      className="scroll-mt-24 overflow-x-clip bg-background px-5 pb-24 pt-20 sm:px-8 sm:pt-24 lg:px-12"
+      className="scroll-mt-24 overflow-x-clip bg-background px-5 pb-20 pt-20 sm:px-8 sm:pt-24 lg:px-12"
     >
       <div className="mx-auto max-w-[1180px]">
         <div className="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -45,10 +45,15 @@ export default function LeadershipStack({
           </p>
         </div>
 
-        <div className="about-stack mt-12 flex flex-col gap-6 sm:mt-14">
-          <StackScrollDriver />
+        <div
+          className="leadership-deck mt-10 sm:mt-12"
+          data-leadership-deck
+          style={{ "--deck-count": leadershipProfiles.length } as CSSProperties}
+        >
+          <LeadershipDeckDriver />
 
-          {leadershipProfiles.map((profile, index) => {
+          <div className="leadership-deck__viewport">
+            {leadershipProfiles.map((profile) => {
             const designation = messages.roles[profile.role];
             const speech = messages.speeches[profile.role];
             const displayName = profile.name.trim() || designation;
@@ -63,15 +68,9 @@ export default function LeadershipStack({
               <article
                 key={profile.id}
                 aria-labelledby={`leader-${profile.id}-name`}
-                className="about-stack__card"
-                style={{ "--stack-index": index } as CSSProperties}
+                className="leadership-deck__card"
               >
-                <div className="relative grid overflow-hidden rounded-[3px] border border-border bg-card shadow-[0_26px_70px_-38px_rgba(13,31,24,0.55)] md:min-h-[42rem] md:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
-                  {/* Depth shade, opacity driven linearly by the scroll driver */}
-                  <div
-                    aria-hidden="true"
-                    className="about-stack__shade pointer-events-none absolute inset-0 z-10 bg-foreground"
-                  />
+                <div className="relative grid overflow-hidden rounded-[3px] border border-border bg-card shadow-[0_-20px_44px_-22px_rgba(13,31,24,0.4),0_26px_70px_-38px_rgba(13,31,24,0.55)] md:h-full md:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
                   {/* Portrait */}
                   <div className="relative aspect-[16/11] w-full overflow-hidden bg-muted md:aspect-auto md:h-full">
                     {profile.image ? (
@@ -94,16 +93,10 @@ export default function LeadershipStack({
                       </div>
                     )}
 
-                    <span
-                      aria-hidden="true"
-                      className="absolute left-4 top-4 rounded-full bg-brand-panel/90 px-3 py-1 font-serif text-[11px] tracking-[0.18em] text-gold-soft backdrop-blur-sm"
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
                   </div>
 
                   {/* Details */}
-                  <div className="flex min-w-0 flex-col justify-center gap-6 p-6 sm:p-9 lg:p-10">
+                  <div className="flex min-w-0 flex-col justify-center gap-6 p-6 sm:p-9 lg:p-10 md:min-h-0 md:overflow-y-auto">
                     <div className="min-w-0">
                       <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-gold">
                         {designation}
@@ -193,16 +186,8 @@ export default function LeadershipStack({
                 </div>
               </article>
             );
-          })}
-
-          {/*
-            Release runway. Padding does not extend the sticky constraint
-            rectangle in Chrome, so a real child is used: it keeps every card
-            pinned until the stack is already leaving the viewport. Without it
-            the last card unpins first and the earlier cards overtake it, which
-            is what looked broken when scrolling back up.
-          */}
-          <div aria-hidden="true" className="hidden md:block md:h-[46vh]" />
+            })}
+          </div>
         </div>
       </div>
     </section>
