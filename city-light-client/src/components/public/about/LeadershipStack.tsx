@@ -96,14 +96,14 @@ export default function LeadershipStack({
                   </div>
 
                   {/* Details */}
-                  <div className="flex min-w-0 flex-col justify-center gap-6 p-6 sm:p-9 lg:p-10 md:min-h-0 md:overflow-y-auto">
+                  <div className="flex min-w-0 flex-col justify-center gap-5 p-6 sm:p-8 lg:min-h-0 lg:overflow-y-auto lg:p-9">
                     <div className="min-w-0">
                       <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-gold">
                         {designation}
                       </p>
                       <h3
                         id={`leader-${profile.id}-name`}
-                        className="mt-3 font-serif text-[clamp(1.7rem,2.6vw,2.4rem)] leading-tight tracking-[-0.02em] text-foreground"
+                        className="mt-2.5 font-serif text-[clamp(1.5rem,2.1vw,2rem)] leading-tight tracking-[-0.02em] text-foreground"
                       >
                         {displayName}
                       </h3>
@@ -111,14 +111,14 @@ export default function LeadershipStack({
 
                     {speech.length > 0 ? (
                       <blockquote
-                        className={`min-w-0 ${
+                        className={`leadership-deck__speech min-w-0 ${
                           speech.length >= 4 ? "md:columns-2 md:gap-9" : ""
                         }`}
                       >
                         {speech.map((paragraph) => (
                           <p
                             key={paragraph}
-                            className="mb-3.5 break-inside-avoid font-serif text-[14.5px] leading-[1.8] text-muted-foreground last:mb-0"
+                            className="mb-3 break-inside-avoid font-serif text-[13.5px] leading-[1.7] text-muted-foreground last:mb-0"
                           >
                             {paragraph}
                           </p>
@@ -140,7 +140,7 @@ export default function LeadershipStack({
 
                     {/* Public contact — rendered only when it exists. */}
                     {hasContact ? (
-                      <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border pt-5 text-sm">
+                      <ul className="flex flex-wrap items-center gap-x-6 gap-y-1.5 border-t border-border pt-4 text-sm">
                         {profile.email ? (
                           <li>
                             <a
@@ -178,7 +178,7 @@ export default function LeadershipStack({
                         ) : null}
                       </ul>
                     ) : (
-                      <p className="border-t border-border pt-5 text-xs text-muted-foreground">
+                      <p className="border-t border-border pt-4 text-xs text-muted-foreground">
                         {messages.contactOnRequest}
                       </p>
                     )}
