@@ -1,25 +1,21 @@
 /*
- * Sticky, scroll-driven leadership stack for the About page.
+ * Sticky, scroll-linked leadership stack for the About page.
  *
- * Every card is `position: sticky` with its own top offset and z-index, so as
- * the page scrolls the next card rises from the bottom of the viewport, covers
- * the card before it and leaves a thin strip of the earlier cards visible. The
- * movement is driven purely by page scroll — no timers, no animation library.
+ * Positioning: every card is `position: sticky` with its own top offset and
+ * z-index, so the next card rises from the bottom of the viewport, covers the
+ * card before it, and leaves a thin strip of the earlier cards visible.
  *
- * Depth comes from a fixed per-card scale (the card in front is the largest)
- * plus the layered shadows applied in the component. The scale is static rather
- * than scroll-linked, so a pinned card can never be caught half-scaled on any
- * viewport height.
+ * Depth: each card exposes a `--cover` custom property (0 → 1) that a tiny
+ * scroll driver updates *linearly* with the scroll position — card i's value is
+ * exactly how far the next card has travelled up to cover it. The scale and the
+ * shade below are computed from that value, so the shrinking is continuous with
+ * the scroll instead of jumping when a card pins. Without JavaScript `--cover`
+ * stays 0 and the stack still works, just with flat depth.
  *
  * Phones are the exception: a card there is taller than the viewport, and a
  * sticky element taller than the scrollport hides its own lower half while
- * pinned. Below 768px the cards therefore stay in normal flow.
+ * pinned. Below 768px the cards stay in normal flow.
  */
-
-.about-stack {
-  --stack-scale-step: 0.02;
-  --stack-count: 1;
-}
 
 @media (min-width: 768px) {
   .about-stack {
@@ -29,22 +25,33 @@
   }
 
   .about-stack__card {
+    --cover: 0;
     position: sticky;
     top: calc(var(--stack-top) + var(--stack-index, 0) * var(--stack-step));
     /* Later cards paint above earlier ones. */
     z-index: calc(var(--stack-index, 0) + 1);
     transform-origin: top center;
-    transform: scale(
-      calc(
-        1 - (var(--stack-count) - 1 - var(--stack-index, 0)) *
-          var(--stack-scale-step)
-      )
-    );
+    /*
+     * Linear interpolation driven by scroll: a covered card eases down to 95%
+     * while the card in front stays at 100%, which keeps the front card the
+     * largest at every scroll position.
+     */
+    transform: scale(calc(1 - var(--cover) * 0.05));
+    will-change: transform;
   }
+}
+
+/* Gentle shading on cards that are being covered. */
+.about-stack__shade {
+  opacity: calc(var(--cover, 0) * 0.16);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .about-stack__card {
     transform: none;
+  }
+
+  .about-stack__shade {
+    opacity: 0;
   }
 }

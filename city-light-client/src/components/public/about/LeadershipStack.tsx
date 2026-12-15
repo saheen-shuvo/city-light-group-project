@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { ExternalLink, Mail, Phone, UserRound } from "lucide-react";
 import SectionHeading from "@/components/public/shared/SectionHeading";
+import StackScrollDriver from "@/components/public/about/StackScrollDriver";
 import { leadershipProfiles } from "@/config/people";
 import type { Messages } from "@/lib/i18n";
 import "./about-stack.css";
@@ -44,10 +45,9 @@ export default function LeadershipStack({
           </p>
         </div>
 
-        <div
-          className="about-stack mt-12 flex flex-col gap-6 sm:mt-14"
-          style={{ "--stack-count": leadershipProfiles.length } as CSSProperties}
-        >
+        <div className="about-stack mt-12 flex flex-col gap-6 sm:mt-14">
+          <StackScrollDriver />
+
           {leadershipProfiles.map((profile, index) => {
             const designation = messages.roles[profile.role];
             const speech = messages.speeches[profile.role];
@@ -66,7 +66,12 @@ export default function LeadershipStack({
                 className="about-stack__card"
                 style={{ "--stack-index": index } as CSSProperties}
               >
-                <div className="grid overflow-hidden rounded-[3px] border border-border bg-card shadow-[0_26px_70px_-38px_rgba(13,31,24,0.55)] md:min-h-[42rem] md:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
+                <div className="relative grid overflow-hidden rounded-[3px] border border-border bg-card shadow-[0_26px_70px_-38px_rgba(13,31,24,0.55)] md:min-h-[42rem] md:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
+                  {/* Depth shade, opacity driven linearly by the scroll driver */}
+                  <div
+                    aria-hidden="true"
+                    className="about-stack__shade pointer-events-none absolute inset-0 z-10 bg-foreground"
+                  />
                   {/* Portrait */}
                   <div className="relative aspect-[16/11] w-full overflow-hidden bg-muted md:aspect-auto md:h-full">
                     {profile.image ? (
