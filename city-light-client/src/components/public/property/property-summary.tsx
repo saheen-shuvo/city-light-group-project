@@ -1,19 +1,22 @@
+"use client";
+
 import { Building2, CalendarDays, MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
   formatPropertyDate,
-  formatPropertyLabel,
   getPropertyLocation,
 } from "@/lib/property-format";
 import type { Property } from "@/types/property.types";
+import { useLocale } from "@/providers/locale-provider";
 
 interface PropertySummaryProps {
   property: Property;
 }
 
 export function PropertySummary({ property }: PropertySummaryProps) {
+  const { locale, messages } = useLocale();
   const location = getPropertyLocation(property);
-  const listedOn = formatPropertyDate(property.createdAt);
+  const listedOn = formatPropertyDate(property.createdAt, locale);
 
   return (
     <header className="min-w-0">
@@ -22,17 +25,17 @@ export function PropertySummary({ property }: PropertySummaryProps) {
           variant="secondary"
           className="h-6 rounded-full px-3 text-[10px] font-semibold uppercase tracking-[0.16em]"
         >
-          {formatPropertyLabel(property.status)}
+          {messages.property.statuses[property.status]}
         </Badge>
         <Badge
           variant="outline"
           className="h-6 rounded-full border-primary/30 bg-primary/5 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary"
         >
-          {formatPropertyLabel(property.type)}
+          {messages.property.types[property.type]}
         </Badge>
         {property.isFeatured ? (
           <Badge className="h-6 rounded-full px-3 text-[10px] font-semibold uppercase tracking-[0.16em]">
-            Featured
+            {messages.propertyCard.featured}
           </Badge>
         ) : null}
       </div>
@@ -44,7 +47,9 @@ export function PropertySummary({ property }: PropertySummaryProps) {
       <div className="mt-5 flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
         <span className="inline-flex max-w-full min-w-0 items-center gap-2">
           <MapPin size={16} className="shrink-0 text-primary" aria-hidden="true" />
-          <span className="break-words">{location || "Location not specified"}</span>
+          <span className="break-words">
+            {location || messages.property.locationNotSpecified}
+          </span>
         </span>
         <span className="inline-flex max-w-full min-w-0 items-center gap-2">
           <Building2 size={16} className="shrink-0 text-primary" aria-hidden="true" />
@@ -57,7 +62,7 @@ export function PropertySummary({ property }: PropertySummaryProps) {
               className="shrink-0 text-primary"
               aria-hidden="true"
             />
-            Listed {listedOn}
+            {messages.property.listed} {listedOn}
           </span>
         ) : null}
       </div>

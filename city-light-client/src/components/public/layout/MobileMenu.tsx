@@ -2,6 +2,8 @@
 
 import { useEffect } from "react";
 import { ChevronRight, X } from "lucide-react";
+import { useLocale } from "@/providers/locale-provider";
+import type { ReactNode } from "react";
 
 type NavigationItem = {
   label: string;
@@ -12,6 +14,7 @@ interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
   navigation: NavigationItem[];
+  languageSwitcher: ReactNode;
 }
 
 // Starts fast, then slows into place
@@ -21,7 +24,9 @@ export default function MobileMenu({
   isOpen,
   onClose,
   navigation,
+  languageSwitcher,
 }: MobileMenuProps) {
+  const { messages } = useLocale();
   // Close on Escape + lock page scroll while open
   useEffect(() => {
     if (!isOpen) return;
@@ -63,7 +68,7 @@ export default function MobileMenu({
       {/* Side drawer */}
       <aside
         id="mobile-navigation"
-        aria-label="Site menu"
+        aria-label={messages.navigation.siteMenu}
         aria-hidden={!isOpen}
         inert={!isOpen}
         style={{
@@ -80,7 +85,7 @@ export default function MobileMenu({
         {/* Close button */}
         <button
           type="button"
-          aria-label="Close menu"
+          aria-label={messages.navigation.closeMenu}
           onClick={onClose}
           className={`absolute right-6 top-6 flex size-12 items-center justify-center rounded-full border-2 border-white text-white transition-all hover:bg-card hover:text-foreground motion-reduce:transition-none ${EASE} ${
             isOpen
@@ -93,11 +98,11 @@ export default function MobileMenu({
 
         {/* Menu content */}
         <nav
-          aria-label="Mobile navigation"
+          aria-label={messages.navigation.mobileNavigation}
           className="my-auto px-8 pb-16 pt-28 sm:px-10"
         >
           <h2 style={delay(0)} className={`mb-8 text-[28px] font-semibold ${reveal}`}>
-            Menu
+            {messages.navigation.menu}
           </h2>
           <ul>
             {navigation.map((item, index) => (
@@ -118,6 +123,9 @@ export default function MobileMenu({
               </li>
             ))}
           </ul>
+          <div style={delay(navigation.length + 1)} className={`mt-8 ${reveal}`}>
+            {languageSwitcher}
+          </div>
         </nav>
       </aside>
     </>

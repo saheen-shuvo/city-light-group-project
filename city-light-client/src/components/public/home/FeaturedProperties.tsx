@@ -5,9 +5,19 @@ import { ArrowRight } from "lucide-react";
 import PropertyCard from "@/components/public/home/PropertyCard";
 import SectionHeading from "@/components/public/shared/SectionHeading";
 import { useFeaturedProperties } from "@/hooks/use-public-properties";
+import { useLocale } from "@/providers/locale-provider";
+import type { PublicPropertiesResult } from "@/types/property.types";
 
-export default function FeaturedProperties() {
-  const { data, isPending, isError, error, refetch } = useFeaturedProperties();
+export default function FeaturedProperties({
+  initialData,
+}: {
+  initialData?: PublicPropertiesResult;
+}) {
+  const { locale, messages } = useLocale();
+  const { data, isPending, isError, error, refetch } = useFeaturedProperties(
+    3,
+    initialData,
+  );
 
   return (
     <section
@@ -17,15 +27,15 @@ export default function FeaturedProperties() {
       <div className="mx-auto max-w-330">
         <div className="mb-12 flex flex-col justify-between gap-7 md:mb-14 md:flex-row md:items-end">
           <SectionHeading
-            eyebrow="A few places to inspire"
-            title="Homes with a point of view."
-            description="Discover considered homes chosen for their character, quality and potential to feel like yours."
+            eyebrow={messages.home.featured.eyebrow}
+            title={messages.home.featured.title}
+            description={messages.home.featured.description}
           />
           <Link
-            href="/properties"
+            href={`/${locale}/properties`}
             className="group inline-flex shrink-0 items-center gap-3 border-b border-gold pb-2 text-xs font-semibold uppercase tracking-[0.15em] text-primary transition-colors hover:text-gold"
           >
-            View all properties
+            {messages.home.featured.viewAll}
             <ArrowRight
               size={15}
               className="transition-transform group-hover:translate-x-1"
@@ -55,21 +65,23 @@ export default function FeaturedProperties() {
               className="col-span-full rounded bg-card p-6 text-sm text-destructive"
             >
               <p>
-                Could not load properties:{" "}
-                {error instanceof Error ? error.message : "Please try again."}
+                {messages.home.featured.loadError}{" "}
+                {error instanceof Error
+                  ? error.message
+                  : messages.home.featured.tryAgain}
               </p>
               <button
                 type="button"
                 onClick={() => void refetch()}
                 className="mt-3 font-semibold underline"
               >
-                Try again
+                {messages.home.featured.tryAgain}
               </button>
             </div>
           )}
           {!isPending && !isError && data?.properties.length === 0 && (
             <p className="col-span-full py-10 text-center text-sm text-muted-foreground">
-              No featured properties are available right now.
+              {messages.home.featured.empty}
             </p>
           )}
           {!isPending &&

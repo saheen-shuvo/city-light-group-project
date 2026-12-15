@@ -1,46 +1,37 @@
 import { Star } from "lucide-react";
 import SectionHeading from "@/components/public/shared/SectionHeading";
+import type { Messages } from "@/lib/i18n";
 
-const testimonials = [
-  {
-    quote:
-      "The whole experience felt thoughtful from the very first conversation. We always knew what came next.",
-    name: "A. Rahman",
-    detail: "Homebuyer",
-  },
-  {
-    quote:
-      "Patient, attentive and genuinely helpful. We found a place that feels like it was meant for us.",
-    name: "N. Hasan",
-    detail: "Homebuyer",
-  },
-  {
-    quote:
-      "Clear advice made a big decision feel manageable. We appreciated the personal attention throughout.",
-    name: "S. Ahmed",
-    detail: "Property client",
-  },
-];
+const testimonialNames = ["A. Rahman", "N. Hasan", "S. Ahmed"];
 
-export default function TestimonialsSection() {
+export default function TestimonialsSection({
+  messages,
+}: {
+  messages: Messages["home"]["testimonials"];
+}) {
   return (
     <section className="bg-background px-5 py-24 sm:px-8 sm:py-28 lg:px-12">
       <div className="mx-auto max-w-[1320px]">
         <div className="mb-12 md:mb-14">
           <SectionHeading
-            eyebrow="Kind words, shared"
-            title="A good experience stays with you."
+            eyebrow={messages.eyebrow}
+            title={messages.title}
             align="center"
           />
         </div>
         <div className="grid gap-4 lg:grid-cols-3">
-          {testimonials.map((testimonial) => (
+          {messages.quotes.map((quote, index) => {
+            const name = testimonialNames[index];
+            const detail =
+              index === 2 ? messages.propertyClient : messages.homebuyer;
+
+            return (
             <figure
-              key={testimonial.name}
+              key={name}
               className="flex min-h-[250px] flex-col rounded-[4px] border border-border bg-card p-6 sm:p-8"
             >
               <div
-                aria-label="5 out of 5 stars"
+                aria-label={messages.rating}
                 className="flex gap-1 text-gold"
               >
                 {Array.from({ length: 5 }, (_, index) => (
@@ -54,26 +45,27 @@ export default function TestimonialsSection() {
                 ))}
               </div>
               <blockquote className="mt-5 flex-1 font-serif text-[20px] leading-[1.55] text-foreground">
-                “{testimonial.quote}”
+                “{quote}”
               </blockquote>
               <figcaption className="mt-6 flex items-center gap-3 border-t border-border pt-4">
                 <span className="flex size-9 items-center justify-center rounded-full bg-accent font-serif text-sm text-primary">
-                  {testimonial.name.charAt(0)}
+                  {name.charAt(0)}
                 </span>
                 <span>
                   <span className="block text-xs font-semibold text-foreground">
-                    {testimonial.name}
+                    {name}
                   </span>
                   <span className="mt-0.5 block text-[10px] text-muted-foreground">
-                    {testimonial.detail}
+                    {detail}
                   </span>
                 </span>
               </figcaption>
             </figure>
-          ))}
+            );
+          })}
         </div>
         <p className="mt-5 text-center text-[11px] text-muted-foreground">
-          Illustrative testimonials for presentation purposes.
+          {messages.disclaimer}
         </p>
       </div>
     </section>

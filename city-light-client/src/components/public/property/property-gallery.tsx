@@ -5,10 +5,10 @@ import { ChevronLeft, ChevronRight, Expand, ImageOff, Images } from "lucide-reac
 import PropertyImage from "@/components/public/shared/PropertyImage";
 import { PropertyLightbox } from "@/components/public/property/property-lightbox";
 import {
-  formatPropertyLabel,
   getPropertyGallery,
 } from "@/lib/property-format";
 import type { Property } from "@/types/property.types";
+import { useLocale } from "@/providers/locale-provider";
 
 interface PropertyGalleryProps {
   property: Property;
@@ -18,6 +18,8 @@ const arrowClassName =
   "absolute top-1/2 z-20 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/85 text-foreground opacity-100 backdrop-blur transition-all hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100";
 
 export function PropertyGallery({ property }: PropertyGalleryProps) {
+  const { messages } = useLocale();
+  const text = messages.property.gallery;
   const images = getPropertyGallery(property);
   const total = images.length;
   const [activeIndex, setActiveIndex] = useState(0);
@@ -36,22 +38,24 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
       <div className="flex min-h-[320px] flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card px-6 text-center">
         <ImageOff size={28} className="text-muted-foreground" aria-hidden="true" />
         <p className="text-sm font-medium text-foreground">
-          Photography coming soon
+          {text.comingSoon}
         </p>
         <p className="max-w-sm text-sm leading-6 text-muted-foreground">
-          Contact the team to arrange a private viewing of this property.
+          {text.contactForViewing}
         </p>
       </div>
     );
   }
 
   return (
-    <section aria-label={`${property.title} photo gallery`}>
+    <section aria-label={text.photoGallery.replace("{title}", property.title)}>
       <div className="group relative overflow-hidden rounded-2xl border border-border bg-muted">
         <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[2.15/1]">
           <PropertyImage
             src={images[activeIndex]}
-            alt={`${property.title} – photo ${activeIndex + 1}`}
+            alt={text.photo
+              .replace("{title}", property.title)
+              .replace("{number}", String(activeIndex + 1))}
             sizes="(max-width: 1024px) 100vw, 1320px"
             imageClassName="object-cover"
             fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
@@ -60,18 +64,18 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
 
           <button
             type="button"
-            aria-label="Open full-screen photo gallery"
+            aria-label={text.openFullScreen}
             onClick={() => setIsLightboxOpen(true)}
             className="absolute inset-0 z-10 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-ring"
           />
 
           <div className="absolute left-4 top-4 z-20 flex flex-wrap gap-2">
             <span className="rounded-full border border-primary/30 bg-primary/15 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary backdrop-blur">
-              {formatPropertyLabel(property.status)}
+              {messages.property.statuses[property.status]}
             </span>
             {property.isFeatured ? (
               <span className="rounded-full bg-primary px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-foreground">
-                Featured
+                {messages.propertyCard.featured}
               </span>
             ) : null}
           </div>
@@ -82,7 +86,7 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
             className="absolute right-4 top-4 z-20 inline-flex items-center gap-2 rounded-full border border-border bg-background/85 px-3 py-2 text-[11px] font-semibold text-foreground backdrop-blur transition-colors hover:bg-muted"
           >
             <Images size={15} aria-hidden="true" />
-            <span className="hidden sm:inline">View all photos</span>
+            <span className="hidden sm:inline">{text.viewAllPhotos}</span>
             <span className="tabular-nums">{total}</span>
           </button>
 
@@ -90,7 +94,7 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
             <>
               <button
                 type="button"
-                aria-label="Previous photo"
+                aria-label={text.previousPhoto}
                 onClick={showPrevious}
                 className={`${arrowClassName} left-3 sm:left-5`}
               >
@@ -98,7 +102,7 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
               </button>
               <button
                 type="button"
-                aria-label="Next photo"
+                aria-label={text.nextPhoto}
                 onClick={showNext}
                 className={`${arrowClassName} right-3 sm:right-5`}
               >
@@ -122,7 +126,7 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
             <button
               key={source}
               type="button"
-              aria-label={`View photo ${index + 1}`}
+              aria-label={text.viewPhoto.replace("{number}", String(index + 1))}
               aria-current={index === activeIndex ? "true" : undefined}
               onClick={() => setActiveIndex(index)}
               className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border bg-muted transition-opacity sm:h-20 sm:w-28 ${

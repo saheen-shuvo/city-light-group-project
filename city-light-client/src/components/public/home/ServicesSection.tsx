@@ -2,37 +2,21 @@ import Link from "next/link";
 import { ArrowUpRight, KeyRound, Search, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import SectionHeading from "@/components/public/shared/SectionHeading";
+import {
+  localizedPath,
+  type Locale,
+  type Messages,
+} from "@/lib/i18n";
 
-const services: {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-  number: string;
-}[] = [
-  {
-    title: "Find a home",
-    description:
-      "A clear, considered search for a property that fits your life today and where you want to go next.",
-    icon: Search,
-    number: "01",
-  },
-  {
-    title: "Make your move",
-    description:
-      "Practical, personal guidance to help you navigate decisions with confidence and care.",
-    icon: KeyRound,
-    number: "02",
-  },
-  {
-    title: "Explore what’s next",
-    description:
-      "Thoughtful property advice for new opportunities, changing needs and future plans.",
-    icon: Sparkles,
-    number: "03",
-  },
-];
+const serviceIcons: LucideIcon[] = [Search, KeyRound, Sparkles];
 
-export default function ServicesSection() {
+export default function ServicesSection({
+  messages,
+  locale,
+}: {
+  messages: Messages["home"]["services"];
+  locale: Locale;
+}) {
   return (
     <section
       id="services"
@@ -41,13 +25,17 @@ export default function ServicesSection() {
       <div className="mx-auto max-w-[1320px]">
         <div className="mb-12 md:mb-14">
           <SectionHeading
-            eyebrow="Here for every next step"
-            title="Property, made more personal."
-            description="Whether you’re just beginning or ready to make a move, we’ll meet you where you are."
+            eyebrow={messages.eyebrow}
+            title={messages.title}
+            description={messages.description}
           />
         </div>
         <div className="grid gap-4 md:grid-cols-3">
-          {services.map(({ title, description, icon: Icon, number }) => (
+          {messages.items.map(({ title, description }, index) => {
+            const Icon = serviceIcons[index];
+            const number = `0${index + 1}`;
+
+            return (
             <article
               key={number}
               className="group relative flex min-h-[270px] flex-col rounded-[4px] border border-border bg-background p-7 transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_14px_36px_rgba(26,42,33,0.08)] sm:p-8"
@@ -65,14 +53,15 @@ export default function ServicesSection() {
                 {description}
               </p>
               <Link
-                href="#contact"
-                aria-label={`Learn more about ${title}`}
+                href={localizedPath(locale, "/contact")}
+                aria-label={messages.learnMore.replace("{title}", title)}
                 className="absolute bottom-7 right-7 flex size-9 items-center justify-center rounded-full border border-border text-primary transition-all hover:border-primary hover:bg-primary hover:text-primary-foreground"
               >
                 <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             </article>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

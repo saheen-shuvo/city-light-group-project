@@ -1,0 +1,345 @@
+{
+  "metadata": {
+    "siteTitle": "City Light Group | Thoughtful Real Estate",
+    "siteDescription": "Discover considered homes and thoughtful property guidance with City Light Group.",
+    "homeTitle": "Thoughtful Real Estate",
+    "homeDescription": "Discover considered homes and thoughtful property guidance with City Light Group.",
+    "propertiesTitle": "Properties",
+    "propertiesDescription": "Explore published properties and refine the results by keyword, type, or status.",
+    "contactTitle": "Contact",
+    "contactDescription": "Get in touch with City Light Group for thoughtful property guidance.",
+    "propertyUnavailable": "Property unavailable",
+    "propertyTitleFallback": "Property details",
+    "propertyDescriptionFallback": "Explore this property with City Light Group."
+  },
+  "navigation": {
+    "home": "Home",
+    "about": "About us",
+    "properties": "Properties",
+    "services": "Services",
+    "contact": "Contact us",
+    "menu": "Menu",
+    "siteMenu": "Site menu",
+    "mobileNavigation": "Mobile navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "homeLabel": "City Light Group home",
+    "language": "Choose language"
+  },
+  "languageSwitcher": {
+    "english": "English",
+    "bangla": "বাংলা",
+    "switchTo": "Switch language to"
+  },
+  "contactActions": {
+    "label": "Quick contact options",
+    "call": "Call",
+    "reachUs": "Reach us",
+    "whatsapp": "WhatsApp"
+  },
+  "theme": {
+    "colorTheme": "Color theme",
+    "chooseTheme": "Choose theme",
+    "chooseColorTheme": "Choose color theme",
+    "appearance": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "saveError": "The theme preference could not be saved."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "A better place to begin",
+      "imageAlt": "Contemporary residence framed by clean architectural lines",
+      "titleLine1": "Find your place",
+      "titleLine2": "in the light.",
+      "description": "Considered spaces. Thoughtful guidance. A more personal way to find where life happens.",
+      "homes": "Homes, thoughtfully found",
+      "scroll": "Scroll to discover"
+    },
+    "search": {
+      "lookingTo": "I'm looking to",
+      "forSale": "For sale",
+      "forRent": "For rent",
+      "preferredLocation": "Preferred location",
+      "allLocations": "All locations",
+      "gulshan": "Gulshan",
+      "banani": "Banani",
+      "dhanmondi": "Dhanmondi",
+      "uttara": "Uttara",
+      "searchHomes": "Search homes",
+      "advancedSearch": "Advanced search",
+      "showing": "Showing {status} homes{location}.",
+      "locationSuffix": " in {location}",
+      "goodPlaceToStart": "A good place to start."
+    },
+    "featured": {
+      "eyebrow": "A few places to inspire",
+      "title": "Homes with a point of view.",
+      "description": "Discover considered homes chosen for their character, quality and potential to feel like yours.",
+      "viewAll": "View all properties",
+      "loadError": "Could not load properties:",
+      "tryAgain": "Try again",
+      "empty": "No featured properties are available right now."
+    },
+    "about": {
+      "eyebrow": "A more personal approach",
+      "title": "A home is more than an address.",
+      "description": "At City Light Group, we believe finding the right property should feel as considered as the place itself. We bring a thoughtful, people-first approach to every conversation.",
+      "commitments": [
+        "Guidance shaped around your priorities",
+        "A thoughtful eye for lasting value",
+        "Clear communication, from first visit onward"
+      ],
+      "place": "A place",
+      "placeCaption": "to feel at home",
+      "cta": "Get to know us"
+    },
+    "services": {
+      "eyebrow": "Here for every next step",
+      "title": "Property, made more personal.",
+      "description": "Whether you're just beginning or ready to make a move, we'll meet you where you are.",
+      "items": [
+        {
+          "title": "Find a home",
+          "description": "A clear, considered search for a property that fits your life today and where you want to go next."
+        },
+        {
+          "title": "Make your move",
+          "description": "Practical, personal guidance to help you navigate decisions with confidence and care."
+        },
+        {
+          "title": "Explore what's next",
+          "description": "Thoughtful property advice for new opportunities, changing needs and future plans."
+        }
+      ],
+      "learnMore": "Learn more about {title}"
+    },
+    "difference": {
+      "eyebrow": "The City Light difference",
+      "title": "Good guidance changes everything.",
+      "description": "Property is personal. The experience of finding it should be, too.",
+      "reasons": [
+        {
+          "title": "People come first",
+          "description": "We begin by listening, so the advice you receive reflects what matters to you."
+        },
+        {
+          "title": "A clear way forward",
+          "description": "Thoughtful guidance at every step helps make complex decisions feel simpler."
+        },
+        {
+          "title": "Care in every detail",
+          "description": "From the first conversation to the final details, we stay attentive and present."
+        },
+        {
+          "title": "Built for the long view",
+          "description": "We look beyond today to help you consider the lasting value of a place."
+        }
+      ]
+    },
+    "testimonials": {
+      "eyebrow": "Kind words, shared",
+      "title": "A good experience stays with you.",
+      "quotes": [
+        "The whole experience felt thoughtful from the very first conversation. We always knew what came next.",
+        "Patient, attentive and genuinely helpful. We found a place that feels like it was meant for us.",
+        "Clear advice made a big decision feel manageable. We appreciated the personal attention throughout."
+      ],
+      "homebuyer": "Homebuyer",
+      "propertyClient": "Property client",
+      "disclaimer": "Illustrative testimonials for presentation purposes.",
+      "rating": "5 out of 5 stars"
+    },
+    "cta": {
+      "eyebrow": "A good next step starts here",
+      "title": "Let's find a place that feels like yours.",
+      "description": "Tell us what you're looking for. We'd love to help you find your next place.",
+      "button": "Start a conversation"
+    }
+  },
+  "listing": {
+    "eyebrow": "City Light Group",
+    "title": "Properties",
+    "description": "Explore published properties and refine the results by keyword, type, or status.",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Title, description, or address",
+    "type": "Type",
+    "allTypes": "All types",
+    "residential": "Residential",
+    "commercial": "Commercial",
+    "land": "Land",
+    "status": "Status",
+    "allStatuses": "All statuses",
+    "upcoming": "Upcoming",
+    "ongoing": "Ongoing",
+    "completed": "Completed",
+    "search": "Search",
+    "clear": "Clear",
+    "propertySingular": "property",
+    "propertyPlural": "properties",
+    "loadError": "Could not load properties:",
+    "tryAgain": "Try again",
+    "empty": "No properties match those filters.",
+    "paginationLabel": "Property result pages",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page",
+    "of": "of"
+  },
+  "propertyCard": {
+    "featured": "Featured",
+    "locationNotSpecified": "Location not specified",
+    "beds": "beds",
+    "baths": "baths",
+    "viewDetails": "View details",
+    "viewDetailsFor": "View details for {title}"
+  },
+  "property": {
+    "types": {
+      "RESIDENTIAL": "Residential",
+      "COMMERCIAL": "Commercial",
+      "LAND": "Land"
+    },
+    "statuses": {
+      "UPCOMING": "Upcoming",
+      "ONGOING": "Ongoing",
+      "COMPLETED": "Completed"
+    },
+    "breadcrumb": "All properties",
+    "unavailableEyebrow": "Property unavailable",
+    "notFoundTitle": "Property not found",
+    "notFoundDescription": "This property may no longer be available. Browse the current collection to find another place worth seeing.",
+    "browseProperties": "Browse properties",
+    "errorEyebrow": "Something went wrong",
+    "loadErrorTitle": "Unable to load this property",
+    "tryAgain": "Try again",
+    "pleaseTryAgain": "Please try again.",
+    "locationNotSpecified": "Location not specified",
+    "listed": "Listed",
+    "labels": {
+      "price": "Price",
+      "onRequest": "On request",
+      "atAGlance": "At a glance",
+      "type": "Type",
+      "category": "Category",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "area": "Area",
+      "location": "Location",
+      "listed": "Listed",
+      "featuredListing": "Featured listing"
+    },
+    "gallery": {
+      "comingSoon": "Photography coming soon",
+      "contactForViewing": "Contact the team to arrange a private viewing of this property.",
+      "photoGallery": "{title} photo gallery",
+      "photo": "{title} – photo {number}",
+      "openFullScreen": "Open full-screen photo gallery",
+      "viewAllPhotos": "View all photos",
+      "previousPhoto": "Previous photo",
+      "nextPhoto": "Next photo",
+      "viewPhoto": "View photo {number}",
+      "galleryDescription": "Full-screen property photo gallery. Use the arrow keys to move between photos."
+    },
+    "inquiry": {
+      "eyebrow": "Private enquiry",
+      "title": "Arrange a viewing",
+      "description": "Share your details and our team will follow up about this property.",
+      "fullName": "Full name",
+      "yourName": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "phone": "Phone (optional)",
+      "message": "Message",
+      "messagePlaceholder": "Tell us what you would like to know about {title}.",
+      "send": "Send enquiry",
+      "preparing": "Preparing enquiry…",
+      "nameError": "Please enter your full name.",
+      "emailError": "Please enter a valid email address.",
+      "phoneError": "Please enter a valid phone number.",
+      "messageError": "Please share a little more detail (at least 10 characters).",
+      "checkFields": "Please check the highlighted fields.",
+      "emailUnavailable": "Email enquiries are not available right now. Please use the contact section.",
+      "emailOpening": "Your email app is opening with the enquiry details.",
+      "emailInstructions": "This opens your email app with the enquiry ready to send. You can also email",
+      "speakFirst": "Prefer to speak with us first? Reach our team through the",
+      "contactSection": "contact section",
+      "emailSubject": "Property enquiry",
+      "propertyLabel": "Property",
+      "locationLabel": "Location",
+      "nameLabel": "Name",
+      "phoneLabel": "Phone",
+      "emailBody": "Please contact me about this property."
+    },
+    "media": {
+      "layout": "Layout",
+      "floorPlans": "Floor plans",
+      "floorPlansDescription": "Room-by-room layouts help you picture how the space comes together.",
+      "open": "Open",
+      "floorPlansAvailable": "Floor plans available on request",
+      "floorPlanRequest": "Ask our team for the detailed layout of this residence.",
+      "requestPlans": "Request plans",
+      "walkthrough": "Walkthrough",
+      "video": "Property video",
+      "videoDescription": "See the light, proportions, and flow of the home before you visit.",
+      "videoUnsupported": "Your browser does not support the video tag.",
+      "privateVideo": "A private video walkthrough is available",
+      "videoRequest": "Our team can share a guided tour of the residence on request.",
+      "requestTour": "Request a tour",
+      "setting": "The setting",
+      "location": "Location",
+      "locationDescription": "A closer look at the neighbourhood and how to find the property.",
+      "address": "Address",
+      "openMaps": "Open in Google Maps",
+      "mapUnavailable": "Map details are not available yet."
+    },
+    "newsletter": {
+      "eyebrow": "Stay in the know",
+      "title": "New listings, quietly delivered.",
+      "description": "A considered note when a property worth seeing joins the collection. No noise, no daily inbox clutter.",
+      "email": "Email address",
+      "placeholder": "Your email address",
+      "subscribe": "Subscribe",
+      "emailSubject": "Newsletter subscription",
+      "emailBody": "Please add {email} to the City Light Group newsletter list.",
+      "subscribing": "Subscribing…",
+      "emailError": "Enter a valid email address to subscribe.",
+      "unavailable": "Newsletter subscriptions are not available right now.",
+      "opening": "Your email app is opening to confirm your subscription.",
+      "body": "We respect your inbox. Unsubscribe at any time."
+    },
+    "loading": "Loading property details…"
+  },
+  "footer": {
+    "description": "A thoughtful, people-first approach to finding a place to call home.",
+    "explore": "Explore",
+    "properties": "Properties",
+    "about": "About us",
+    "services": "Services",
+    "contact": "Contact",
+    "adminLogin": "Admin login",
+    "getInTouch": "Get in touch",
+    "emailOnRequest": "Email details available on request",
+    "phoneOnRequest": "Phone details available on request",
+    "reachOut": "Reach out to our team",
+    "copyright": "© {year} City Light Group. All rights reserved.",
+    "tagline": "Thoughtfully finding your next place."
+  },
+  "contactPage": {
+    "eyebrow": "Get in touch",
+    "title": "Let's talk about your next move.",
+    "description": "Our team is here to help you find the right property and answer your questions.",
+    "email": "Email",
+    "phone": "Phone",
+    "emailOnRequest": "Email details available on request",
+    "phoneOnRequest": "Phone details available on request",
+    "browseProperties": "Browse properties"
+  },
+  "common": {
+    "notFound": "404 - Page not found",
+    "loading": "Loading...",
+    "somethingWentWrong": "Something went wrong",
+    "tryAgain": "Try again"
+  }
+}

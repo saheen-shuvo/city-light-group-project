@@ -1,0 +1,66 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import Script from "next/script";
+import { notFound } from "next/navigation";
+import { RootProviders } from "@/app/root-providers";
+import { dmSans, geistMono, notoSansBengali } from "@/lib/fonts";
+import { isLocale } from "@/lib/i18n";
+import { getMessages } from "@/lib/messages";
+import { localizedMetadata } from "@/lib/seo";
+import { themeBootstrapScript } from "@/lib/theme";
+import "../../globals.css";
+
+type LocaleLayoutProps = {
+  children: ReactNode;
+  params: Promise<{ locale: string }>;
+};
+
+export async function generateMetadata({
+  params,
+}: LocaleLayoutProps): Promise<Metadata> {
+  const { locale: localeParam } = await params;
+  if (!isLocale(localeParam)) {
+    return {};
+  }
+
+  const messages = await getMessages(localeParam);
+  return localizedMetadata({
+    locale: localeParam,
+    pathname: "/",
+    title: messages.metadata.siteTitle,
+    description: messages.metadata.siteDescription,
+  });
+}
+
+export default async function LocaleRootLayout({
+  children,
+  params,
+}: LocaleLayoutProps) {
+  const { locale: localeParam } = await params;
+  if (!isLocale(localeParam)) {
+    notFound();
+  }
+
+  const messages = await getMessages(localeParam);
+
+  return (
+    <html
+      lang={localeParam}
+      className={`${dmSans.variable} ${geistMono.variable} ${notoSansBengali.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <Script
+          id="city-light-theme-bootstrap"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: themeBootstrapScript }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col">
+        <RootProviders locale={localeParam} messages={messages}>
+          {children}
+        </RootProviders>
+      </body>
+    </html>
+  );
+}

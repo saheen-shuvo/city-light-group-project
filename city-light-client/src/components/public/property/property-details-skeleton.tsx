@@ -1,10 +1,15 @@
+"use client";
+
 import { Skeleton } from "@/components/ui/skeleton";
+import { useLocale } from "@/providers/locale-provider";
 
 export function PropertyDetailsSkeleton() {
+  const { messages } = useLocale();
+
   return (
     <div>
       <p role="status" className="sr-only">
-        Loading property details…
+        {messages.property.loading}
       </p>
 
       <Skeleton className="h-4 w-28" />

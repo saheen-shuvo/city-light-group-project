@@ -10,10 +10,17 @@ import type {
   PropertyStatus,
   PropertyType,
 } from "@/types/property.types";
+import type { PublicPropertiesResult } from "@/types/property.types";
+import { useLocale } from "@/providers/locale-provider";
 
 const pageSize = 9;
 
-export default function PropertiesPage() {
+export default function PropertiesPage({
+  initialData,
+}: {
+  initialData: PublicPropertiesResult;
+}) {
+  const { locale, messages } = useLocale();
   const [page, setPage] = useState(1);
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
@@ -27,8 +34,10 @@ export default function PropertiesPage() {
     ...(type && { type }),
     ...(status && { status }),
   };
-  const { data, isPending, isError, error, refetch } =
-    usePublicProperties(filters);
+  const { data, isPending, isError, error, refetch } = usePublicProperties(
+    filters,
+    page === 1 && !search && !type && !status ? initialData : undefined,
+  );
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -51,14 +60,13 @@ export default function PropertiesPage() {
         <div className="mx-auto max-w-[1320px]">
           <div className="mb-10">
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
-              City Light Group
+              {messages.listing.eyebrow}
             </p>
             <h1 className="mt-3 font-serif text-4xl text-foreground sm:text-5xl">
-              Properties
+              {messages.listing.title}
             </h1>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">
-              Explore published properties and refine the results by keyword,
-              type, or status.
+              {messages.listing.description}
             </p>
           </div>
 
@@ -67,17 +75,17 @@ export default function PropertiesPage() {
             className="mb-8 grid gap-4 rounded-[6px] bg-card p-5 shadow-[0_8px_28px_rgba(26,42,33,0.045)] sm:grid-cols-2 lg:grid-cols-[minmax(220px,1fr)_190px_190px_auto_auto] lg:items-end"
           >
             <label className="text-xs font-medium text-muted-foreground">
-              Search
+              {messages.listing.searchLabel}
               <input
                 type="search"
                 value={searchInput}
                 onChange={(event) => setSearchInput(event.target.value)}
-                placeholder="Title, description, or address"
+                placeholder={messages.listing.searchPlaceholder}
                 className="mt-2 h-11 w-full rounded border border-border px-3 text-sm text-foreground outline-none focus:border-gold"
               />
             </label>
             <label className="text-xs font-medium text-muted-foreground">
-              Type
+              {messages.listing.type}
               <select
                 value={type}
                 onChange={(event) => {
@@ -86,14 +94,14 @@ export default function PropertiesPage() {
                 }}
                 className="mt-2 h-11 w-full rounded border border-border bg-card px-3 text-sm text-foreground outline-none focus:border-gold"
               >
-                <option value="">All types</option>
-                <option value="RESIDENTIAL">Residential</option>
-                <option value="COMMERCIAL">Commercial</option>
-                <option value="LAND">Land</option>
+                <option value="">{messages.listing.allTypes}</option>
+                <option value="RESIDENTIAL">{messages.listing.residential}</option>
+                <option value="COMMERCIAL">{messages.listing.commercial}</option>
+                <option value="LAND">{messages.listing.land}</option>
               </select>
             </label>
             <label className="text-xs font-medium text-muted-foreground">
-              Status
+              {messages.listing.status}
               <select
                 value={status}
                 onChange={(event) => {
@@ -102,30 +110,33 @@ export default function PropertiesPage() {
                 }}
                 className="mt-2 h-11 w-full rounded border border-border bg-card px-3 text-sm text-foreground outline-none focus:border-gold"
               >
-                <option value="">All statuses</option>
-                <option value="UPCOMING">Upcoming</option>
-                <option value="ONGOING">Ongoing</option>
-                <option value="COMPLETED">Completed</option>
+                <option value="">{messages.listing.allStatuses}</option>
+                <option value="UPCOMING">{messages.listing.upcoming}</option>
+                <option value="ONGOING">{messages.listing.ongoing}</option>
+                <option value="COMPLETED">{messages.listing.completed}</option>
               </select>
             </label>
             <button
               type="submit"
               className="h-11 rounded bg-primary px-5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-primary-hover"
             >
-              Search
+              {messages.listing.search}
             </button>
             <button
               type="button"
               onClick={clearFilters}
               className="h-11 px-3 text-xs font-semibold uppercase tracking-[0.12em] text-primary underline-offset-4 hover:underline"
             >
-              Clear
+              {messages.listing.clear}
             </button>
           </form>
 
           {data && (
             <p className="mb-5 text-xs text-muted-foreground" aria-live="polite">
-              {data.meta.total} {data.meta.total === 1 ? "property" : "properties"}
+              {new Intl.NumberFormat(locale === "bn" ? "bn-BD" : "en-BD").format(data.meta.total)}{" "}
+              {data.meta.total === 1
+                ? messages.listing.propertySingular
+                : messages.listing.propertyPlural}
             </p>
           )}
 
@@ -153,34 +164,40 @@ export default function PropertiesPage() {
               className="rounded bg-card p-6 text-sm text-destructive"
             >
               <p>
-                Could not load properties:{" "}
-                {error instanceof Error ? error.message : "Please try again."}
+                {messages.listing.loadError}{" "}
+                {error instanceof Error
+                  ? error.message
+                  : messages.listing.tryAgain}
               </p>
               <button
                 type="button"
                 onClick={() => void refetch()}
                 className="mt-3 font-semibold underline"
               >
-                Try again
+                {messages.listing.tryAgain}
               </button>
             </div>
           )}
 
           {!isPending && !isError && data?.properties.length === 0 && (
             <p className="rounded bg-card px-6 py-12 text-center text-sm text-muted-foreground">
-              No properties match those filters.
+              {messages.listing.empty}
             </p>
           )}
 
           {!isPending && !isError && data && data.properties.length > 0 && (
             <>
               <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                {data.properties.map((property) => (
-                  <PropertyCard key={property.id} property={property} />
+                {data.properties.map((property, index) => (
+                  <PropertyCard
+                    key={property.id}
+                    property={property}
+                    priority={index === 0}
+                  />
                 ))}
               </div>
               <nav
-                aria-label="Property result pages"
+                aria-label={messages.listing.paginationLabel}
                 className="mt-10 flex items-center justify-center gap-5"
               >
                 <button
@@ -189,10 +206,13 @@ export default function PropertiesPage() {
                   onClick={() => setPage((current) => current - 1)}
                   className="rounded border border-border px-4 py-2 text-xs font-semibold text-primary disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  Previous
+                  {messages.listing.previous}
                 </button>
                 <span className="text-xs text-muted-foreground">
-                  Page {data.meta.page} of {Math.max(data.meta.totalPages, 1)}
+                  {messages.listing.page}{" "}
+                  {new Intl.NumberFormat(locale === "bn" ? "bn-BD" : "en-BD").format(data.meta.page)}{" "}
+                  {messages.listing.of}{" "}
+                  {new Intl.NumberFormat(locale === "bn" ? "bn-BD" : "en-BD").format(Math.max(data.meta.totalPages, 1))}
                 </span>
                 <button
                   type="button"
@@ -200,14 +220,18 @@ export default function PropertiesPage() {
                   onClick={() => setPage((current) => current + 1)}
                   className="rounded border border-border px-4 py-2 text-xs font-semibold text-primary disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  Next
+                  {messages.listing.next}
                 </button>
               </nav>
             </>
           )}
         </div>
       </main>
-      <Footer />
+      <Footer
+        locale={locale}
+        messages={messages.footer}
+        homeLabel={messages.navigation.homeLabel}
+      />
       <FloatingContactButtons />
     </>
   );

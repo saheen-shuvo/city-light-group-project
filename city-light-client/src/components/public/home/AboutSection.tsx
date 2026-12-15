@@ -2,14 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import SectionHeading from "@/components/public/shared/SectionHeading";
+import { localizedPath, type Locale, type Messages } from "@/lib/i18n";
 
-const commitments = [
-  "Guidance shaped around your priorities",
-  "A thoughtful eye for lasting value",
-  "Clear communication, from first visit onward",
-];
-
-export default function AboutSection() {
+export default function AboutSection({
+  messages,
+  locale,
+}: {
+  messages: Messages["home"]["about"];
+  locale: Locale;
+}) {
   return (
     <section
       id="about"
@@ -20,27 +21,27 @@ export default function AboutSection() {
           <div className="relative aspect-[0.98] overflow-hidden rounded-[4px]">
             <Image
               src="/images/about-residence.jpg"
-              alt="A calm, light-filled contemporary living room"
+              alt={messages.title}
               fill
               sizes="(max-width: 1024px) 90vw, 48vw"
               className="object-cover"
             />
           </div>
           <div className="absolute -bottom-5 right-4 rounded-[4px] bg-primary px-5 py-4 text-white shadow-lg sm:-right-7 sm:px-7 sm:py-5">
-            <p className="font-serif text-[25px] leading-none">A place</p>
+            <p className="font-serif text-[25px] leading-none">{messages.place}</p>
             <p className="mt-2 text-[9px] uppercase tracking-[0.2em] text-white/75">
-              to feel at home
+              {messages.placeCaption}
             </p>
           </div>
         </div>
         <div className="pt-3 lg:pt-0">
           <SectionHeading
-            eyebrow="A more personal approach"
-            title="A home is more than an address."
-            description="At City Light Group, we believe finding the right property should feel as considered as the place itself. We bring a thoughtful, people-first approach to every conversation."
+            eyebrow={messages.eyebrow}
+            title={messages.title}
+            description={messages.description}
           />
           <ul className="mt-7 space-y-3">
-            {commitments.map((commitment) => (
+            {messages.commitments.map((commitment) => (
               <li
                 key={commitment}
                 className="flex items-start gap-3 text-sm text-muted-foreground"
@@ -53,10 +54,10 @@ export default function AboutSection() {
             ))}
           </ul>
           <Link
-            href="#contact"
+            href={localizedPath(locale, "/contact")}
             className="group mt-8 inline-flex items-center gap-3 rounded-full border border-primary/25 px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
           >
-            Get to know us
+            {messages.cta}
             <ArrowRight
               size={14}
               className="transition-transform group-hover:translate-x-1"

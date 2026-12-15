@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Property } from "@/types/property.types";
+import { useLocale } from "@/providers/locale-provider";
 
 interface PropertyInquiryFormProps {
   property: Property;
@@ -56,7 +57,10 @@ function InquiryField({ id, label, error, children }: InquiryFieldProps) {
   );
 }
 
-function validateInquiry(values: InquiryValues): InquiryErrors {
+function validateInquiry(
+  values: InquiryValues,
+  messages: ReturnType<typeof useLocale>["messages"]["property"]["inquiry"],
+): InquiryErrors {
   const errors: InquiryErrors = {};
   const name = values.name.trim();
   const email = values.email.trim();
@@ -64,25 +68,27 @@ function validateInquiry(values: InquiryValues): InquiryErrors {
   const message = values.message.trim();
 
   if (name.length < 2) {
-    errors.name = "Please enter your full name.";
+    errors.name = messages.nameError;
   }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    errors.email = "Please enter a valid email address.";
+    errors.email = messages.emailError;
   }
 
   if (phone && !/^[+\d][\d\s().-]{6,}$/.test(phone)) {
-    errors.phone = "Please enter a valid phone number.";
+    errors.phone = messages.phoneError;
   }
 
   if (message.length < 10) {
-    errors.message = "Please share a little more detail (at least 10 characters).";
+    errors.message = messages.messageError;
   }
 
   return errors;
 }
 
 export function PropertyInquiryForm({ property }: PropertyInquiryFormProps) {
+  const { locale, messages } = useLocale();
+  const text = messages.property.inquiry;
   const recipient = siteConfig.contact.email.trim();
   const [values, setValues] = useState<InquiryValues>({
     name: "",
@@ -104,25 +110,26 @@ export function PropertyInquiryForm({ property }: PropertyInquiryFormProps) {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const nextErrors = validateInquiry(values);
+    const nextErrors = validateInquiry(values, text);
     setErrors(nextErrors);
 
     if (Object.keys(nextErrors).length > 0) {
-      toast.error("Please check the highlighted fields.");
+      toast.error(text.checkFields);
       return;
     }
 
     setIsSubmitting(true);
 
-    const subject = `Property enquiry: ${property.title}`;
+    const subject = `${text.emailSubject}: ${property.title}`;
     const body = [
-      `Property: ${property.title}`,
-      `Location: ${property.address ?? property.location.name}`,
+      `${text.propertyLabel}: ${property.title}`,
+      `${text.locationLabel}: ${property.address ?? property.location.name}`,
       "",
-      `Name: ${values.name.trim()}`,
-      `Email: ${values.email.trim()}`,
-      values.phone.trim() ? `Phone: ${values.phone.trim()}` : "",
+      `${text.nameLabel}: ${values.name.trim()}`,
+      `${text.email}: ${values.email.trim()}`,
+      values.phone.trim() ? `${text.phoneLabel}: ${values.phone.trim()}` : "",
       "",
+      text.emailBody,
       values.message.trim(),
     ]
       .filter(Boolean)
@@ -136,13 +143,13 @@ export function PropertyInquiryForm({ property }: PropertyInquiryFormProps) {
 
     if (!recipient) {
       toast.error(
-        "Email enquiries are not available right now. Please use the contact section.",
+        text.emailUnavailable,
       );
       setIsSubmitting(false);
       return;
     }
 
-    toast.success("Your email app is opening with the enquiry details.");
+    toast.success(text.emailOpening);
     window.location.href = mailtoUrl;
     setIsSubmitting(false);
   }
@@ -155,20 +162,20 @@ export function PropertyInquiryForm({ property }: PropertyInquiryFormProps) {
     >
       <span className="block h-1 w-12 rounded-full bg-primary" aria-hidden="true" />
       <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
-        Private enquiry
+        {text.eyebrow}
       </p>
       <h2
         id="inquiry-title"
         className="mt-2 font-serif text-2xl leading-tight text-foreground"
       >
-        Arrange a viewing
+        {text.title}
       </h2>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">
-        Share your details and our team will follow up about this property.
+        {text.description}
       </p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
-        <InquiryField id="inquiry-name" label="Full name" error={errors.name}>
+        <InquiryField id="inquiry-name" label={text.fullName} error={errors.name}>
           <Input
             id="inquiry-name"
             name="name"
@@ -178,11 +185,11 @@ export function PropertyInquiryForm({ property }: PropertyInquiryFormProps) {
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "inquiry-name-error" : undefined}
             className={fieldClassName}
-            placeholder="Your name"
+            placeholder={text.yourName}
           />
         </InquiryField>
 
-        <InquiryField id="inquiry-email" label="Email" error={errors.email}>
+        <InquiryField id="inquiry-email" label={text.email} error={errors.email}>
           <Input
             id="inquiry-email"
             name="email"
@@ -194,13 +201,13 @@ export function PropertyInquiryForm({ property }: PropertyInquiryFormProps) {
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "inquiry-email-error" : undefined}
             className={fieldClassName}
-            placeholder="you@example.com"
+            placeholder={text.emailPlaceholder}
           />
         </InquiryField>
 
         <InquiryField
           id="inquiry-phone"
-          label="Phone (optional)"
+          label={text.phone}
           error={errors.phone}
         >
           <Input
@@ -220,7 +227,7 @@ export function PropertyInquiryForm({ property }: PropertyInquiryFormProps) {
 
         <InquiryField
           id="inquiry-message"
-          label="Message"
+          label={text.message}
           error={errors.message}
         >
           <textarea
@@ -233,7 +240,10 @@ export function PropertyInquiryForm({ property }: PropertyInquiryFormProps) {
               errors.message ? "inquiry-message-error" : undefined
             }
             className={textareaClassName}
-            placeholder={`Tell us what you would like to know about ${property.title}.`}
+            placeholder={text.messagePlaceholder.replace(
+              "{title}",
+              property.title,
+            )}
           />
         </InquiryField>
 
@@ -247,14 +257,13 @@ export function PropertyInquiryForm({ property }: PropertyInquiryFormProps) {
           ) : (
             <Send aria-hidden="true" />
           )}
-          {isSubmitting ? "Preparing enquiry…" : "Send enquiry"}
+          {isSubmitting ? text.preparing : text.send}
         </Button>
 
         <p className="text-xs leading-5 text-muted-foreground">
           {recipient ? (
             <>
-              This opens your email app with the enquiry ready to send. You can
-              also email{" "}
+              {text.emailInstructions}{" "}
               <a
                 href={`mailto:${recipient}`}
                 className="text-primary underline underline-offset-4"
@@ -265,12 +274,12 @@ export function PropertyInquiryForm({ property }: PropertyInquiryFormProps) {
             </>
           ) : (
             <>
-              Prefer to speak with us first? Reach our team through the{" "}
+              {text.speakFirst}{" "}
               <Link
-                href="/#contact"
+                href={`/${locale}/contact`}
                 className="text-primary underline underline-offset-4"
               >
-                contact section
+                {text.contactSection}
               </Link>
               .
             </>

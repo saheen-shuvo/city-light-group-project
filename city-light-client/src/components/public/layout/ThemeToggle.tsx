@@ -12,17 +12,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useTheme } from "@/providers/theme-provider";
+import { useLocale } from "@/providers/locale-provider";
 import type { ThemePreference } from "@/lib/theme";
-
-const themeOptions: {
-  value: ThemePreference;
-  label: string;
-  Icon: typeof Sun;
-}[] = [
-  { value: "light", label: "Light", Icon: Sun },
-  { value: "dark", label: "Dark", Icon: Moon },
-  { value: "system", label: "System", Icon: Monitor },
-];
 
 interface ThemeToggleProps {
   isSolid: boolean;
@@ -30,9 +21,22 @@ interface ThemeToggleProps {
 
 export default function ThemeToggle({ isSolid }: ThemeToggleProps) {
   const { preference, setPreference } = useTheme();
+  const { messages } = useLocale();
   const [storageError, setStorageError] = useState("");
+  const themeOptions: {
+    value: ThemePreference;
+    label: string;
+    Icon: typeof Sun;
+  }[] = [
+    { value: "light", label: messages.theme.light, Icon: Sun },
+    { value: "dark", label: messages.theme.dark, Icon: Moon },
+    { value: "system", label: messages.theme.system, Icon: Monitor },
+  ];
   const CurrentIcon =
     themeOptions.find((option) => option.value === preference)?.Icon ?? Sun;
+  const currentLabel =
+    themeOptions.find((option) => option.value === preference)?.label ??
+    messages.theme.system;
 
   function handlePreferenceChange(value: string) {
     if (value !== "light" && value !== "dark" && value !== "system") {
@@ -46,7 +50,7 @@ export default function ThemeToggle({ isSolid }: ThemeToggleProps) {
       setStorageError(
         error instanceof Error
           ? error.message
-          : "The theme preference could not be saved.",
+          : messages.theme.saveError,
       );
     }
   }
@@ -55,8 +59,8 @@ export default function ThemeToggle({ isSolid }: ThemeToggleProps) {
     <DropdownMenu>
       <DropdownMenuTrigger
         type="button"
-        aria-label={`Color theme: ${preference}. Choose theme`}
-        title={`Color theme: ${preference}`}
+        aria-label={`${messages.theme.colorTheme}: ${currentLabel}. ${messages.theme.chooseTheme}`}
+        title={`${messages.theme.colorTheme}: ${currentLabel}`}
         className={`flex size-10 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
           isSolid
             ? "text-foreground hover:bg-muted"
@@ -64,11 +68,11 @@ export default function ThemeToggle({ isSolid }: ThemeToggleProps) {
         }`}
       >
         <CurrentIcon size={18} aria-hidden="true" />
-        <span className="sr-only">Choose color theme</span>
+        <span className="sr-only">{messages.theme.chooseColorTheme}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-40">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Appearance</DropdownMenuLabel>
+          <DropdownMenuLabel>{messages.theme.appearance}</DropdownMenuLabel>
           <DropdownMenuRadioGroup
             value={preference}
             onValueChange={handlePreferenceChange}

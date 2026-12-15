@@ -6,24 +6,39 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Building2 } from "lucide-react";
 import MobileMenu from "@/components/public/layout/MobileMenu";
+import LanguageSwitcher from "@/components/public/layout/LanguageSwitcher";
 import ThemeToggle from "@/components/public/layout/ThemeToggle";
-
-const navigation = [
-  { label: "Home", href: "/" },
-  { label: "About us", href: "/#about" },
-  { label: "Properties", href: "/properties" },
-  { label: "Services", href: "/#services" },
-  { label: "Contact us", href: "/#contact" },
-];
+import { localizedPath } from "@/lib/i18n";
+import { useLocale } from "@/providers/locale-provider";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const { locale, messages } = useLocale();
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   // Only homepage starts with a transparent navbar
-  const isHomePage = pathname === "/";
+  const isHomePage = pathname === `/${locale}`;
+  const navigation = [
+    { label: messages.navigation.home, href: localizedPath(locale, "/") },
+    {
+      label: messages.navigation.about,
+      href: localizedPath(locale, "/#about"),
+    },
+    {
+      label: messages.navigation.properties,
+      href: localizedPath(locale, "/properties"),
+    },
+    {
+      label: messages.navigation.services,
+      href: localizedPath(locale, "/#services"),
+    },
+    {
+      label: messages.navigation.contact,
+      href: localizedPath(locale, "/contact"),
+    },
+  ];
 
   // Solid navbar on every other page
   const isSolid = !isHomePage || isScrolled;
@@ -55,8 +70,8 @@ export default function Navbar() {
       >
         <div className="mx-auto flex max-w-[1320px] items-center justify-between px-5 sm:px-8 lg:px-12">
           <Link
-            href="/"
-            aria-label="City Light Group home"
+            href={`/${locale}`}
+            aria-label={messages.navigation.homeLabel}
             className="group flex items-center gap-2.5"
           >
             <span
@@ -81,17 +96,20 @@ export default function Navbar() {
 
           <div className="flex items-center gap-6 sm:gap-8">
             <Link
-              href="/properties"
+              href={localizedPath(locale, "/properties")}
               className="hidden text-[15px] font-medium tracking-wide opacity-90 transition-opacity hover:opacity-65 sm:inline"
             >
-              Properties
+              {messages.navigation.properties}
             </Link>
 
             <ThemeToggle isSolid={isSolid} />
+            <div className="hidden sm:block">
+              <LanguageSwitcher />
+            </div>
 
             <button
               type="button"
-              aria-label="Open menu"
+              aria-label={messages.navigation.openMenu}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-navigation"
               onClick={() => setIsMenuOpen(true)}
@@ -114,6 +132,7 @@ export default function Navbar() {
         isOpen={isMenuOpen}
         onClose={() => setIsMenuOpen(false)}
         navigation={navigation}
+        languageSwitcher={<LanguageSwitcher />}
       />
     </>
   );

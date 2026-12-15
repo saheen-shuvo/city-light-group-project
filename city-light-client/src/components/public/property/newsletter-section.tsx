@@ -7,10 +7,13 @@ import { siteConfig } from "@/config/site.config";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useLocale } from "@/providers/locale-provider";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function NewsletterSection() {
+  const { messages } = useLocale();
+  const text = messages.property.newsletter;
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -21,7 +24,7 @@ export function NewsletterSection() {
     const value = email.trim();
 
     if (!emailPattern.test(value)) {
-      setError("Enter a valid email address to subscribe.");
+      setError(text.emailError);
       return;
     }
 
@@ -29,21 +32,21 @@ export function NewsletterSection() {
     const recipient = siteConfig.contact.email.trim();
 
     if (!recipient) {
-      setError("Newsletter subscriptions are not available right now.");
+      setError(text.unavailable);
       return;
     }
 
     setIsSubmitting(true);
 
-    const subject = "Newsletter subscription";
-    const body = `Please add ${value} to the City Light Group newsletter list.`;
+    const subject = text.emailSubject;
+    const body = text.emailBody.replace("{email}", value);
     const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
     await new Promise<void>((resolve) => {
       window.setTimeout(resolve, 300);
     });
 
-    toast.success("Your email app is opening to confirm your subscription.");
+    toast.success(text.opening);
     window.location.href = mailtoUrl;
     setIsSubmitting(false);
   }
@@ -56,23 +59,22 @@ export function NewsletterSection() {
       <div className="mx-auto grid max-w-[1320px] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,520px)] lg:items-center lg:gap-14">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
-            Stay in the know
+            {text.eyebrow}
           </p>
           <h2
             id="newsletter-title"
             className="mt-3 max-w-xl font-serif text-3xl leading-tight text-secondary-foreground sm:text-4xl"
           >
-            New listings, quietly delivered.
+            {text.title}
           </h2>
           <p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground">
-            A considered note when a property worth seeing joins the
-            collection. No noise, no daily inbox clutter.
+            {text.description}
           </p>
         </div>
 
         <form onSubmit={handleSubmit} noValidate>
           <Label htmlFor="newsletter-email" className="sr-only">
-            Email address
+            {text.email}
           </Label>
           <div className="flex flex-col gap-2 sm:flex-row">
             <Input
@@ -88,7 +90,7 @@ export function NewsletterSection() {
               }}
               aria-invalid={Boolean(error)}
               aria-describedby={error ? "newsletter-error" : undefined}
-              placeholder="Your email address"
+              placeholder={text.placeholder}
               className="h-12 rounded-full border-input bg-background/50 px-5 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/40"
             />
             <Button
@@ -101,7 +103,7 @@ export function NewsletterSection() {
               ) : (
                 <ArrowRight aria-hidden="true" />
               )}
-              {isSubmitting ? "Subscribing…" : "Subscribe"}
+              {isSubmitting ? text.subscribing : text.subscribe}
             </Button>
           </div>
 
@@ -116,7 +118,7 @@ export function NewsletterSection() {
           ) : null}
 
           <p className="mt-3 text-xs leading-5 text-muted-foreground">
-            We respect your inbox. Unsubscribe at any time.
+            {text.body}
           </p>
         </form>
       </div>

@@ -9,6 +9,7 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useLocale } from "@/providers/locale-provider";
 
 interface PropertyLightboxProps {
   open: boolean;
@@ -30,6 +31,8 @@ export function PropertyLightbox({
   activeIndex,
   onActiveIndexChange,
 }: PropertyLightboxProps) {
+  const { messages } = useLocale();
+  const text = messages.property.gallery;
   const total = images.length;
 
   useEffect(() => {
@@ -67,8 +70,7 @@ export function PropertyLightbox({
               {title}
             </DialogTitle>
             <DialogDescription className="sr-only">
-              Full-screen property photo gallery. Use the arrow keys to move
-              between photos.
+              {text.galleryDescription}
             </DialogDescription>
           </div>
           <p
@@ -82,7 +84,9 @@ export function PropertyLightbox({
         <div className="relative h-[52vh] w-full bg-muted sm:h-[68vh]">
           <PropertyImage
             src={images[activeIndex]}
-            alt={`${title} – photo ${activeIndex + 1}`}
+            alt={text.photo
+              .replace("{title}", title)
+              .replace("{number}", String(activeIndex + 1))}
             sizes="96vw"
             imageClassName="object-contain"
             fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
@@ -93,7 +97,7 @@ export function PropertyLightbox({
             <>
               <button
                 type="button"
-                aria-label="Previous photo"
+                aria-label={text.previousPhoto}
                 onClick={() =>
                   onActiveIndexChange((activeIndex - 1 + total) % total)
                 }
@@ -103,7 +107,7 @@ export function PropertyLightbox({
               </button>
               <button
                 type="button"
-                aria-label="Next photo"
+                aria-label={text.nextPhoto}
                 onClick={() => onActiveIndexChange((activeIndex + 1) % total)}
                 className={`${controlClassName} right-3 sm:right-5`}
               >
@@ -119,7 +123,7 @@ export function PropertyLightbox({
               <button
                 key={source}
                 type="button"
-                aria-label={`View photo ${index + 1}`}
+                aria-label={text.viewPhoto.replace("{number}", String(index + 1))}
                 aria-current={index === activeIndex ? "true" : undefined}
                 onClick={() => onActiveIndexChange(index)}
                 className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border bg-muted transition-opacity ${

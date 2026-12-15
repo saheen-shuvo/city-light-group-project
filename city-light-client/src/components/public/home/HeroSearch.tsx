@@ -3,12 +3,17 @@
 import { FormEvent, useState } from "react";
 import { MapPin, Search } from "lucide-react";
 import AdvancedSearchLink from "@/components/public/home/AdvancedSearchLink";
+import type { Messages } from "@/lib/i18n";
 
 const fieldClassName =
   "mt-2 w-full appearance-none bg-transparent text-[15px] font-medium text-foreground outline-none";
 
-export default function HeroSearch() {
-  const [status, setStatus] = useState("For sale");
+export default function HeroSearch({
+  messages,
+}: {
+  messages: Messages["home"]["search"];
+}) {
+  const [status, setStatus] = useState<"sale" | "rent">("sale");
   const [location, setLocation] = useState("");
   const [hasSearched, setHasSearched] = useState(false);
 
@@ -28,25 +33,25 @@ export default function HeroSearch() {
       >
         <label className="flex min-h-[64px] flex-col justify-center border-b border-border px-4 sm:border-b-0 sm:border-r sm:px-7">
           <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-            I&apos;m looking to
+            {messages.lookingTo}
           </span>
           <select
-            aria-label="Property status"
+            aria-label={messages.lookingTo}
             value={status}
             onChange={(event) => {
-              setStatus(event.target.value);
+              setStatus(event.target.value === "rent" ? "rent" : "sale");
               setHasSearched(false);
             }}
             className={fieldClassName}
           >
-            <option>For sale</option>
-            <option>For rent</option>
+            <option value="sale">{messages.forSale}</option>
+            <option value="rent">{messages.forRent}</option>
           </select>
         </label>
 
         <label className="flex min-h-16 flex-col justify-center px-4 sm:px-7">
           <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-            Preferred location
+            {messages.preferredLocation}
           </span>
           <span className="relative flex items-center">
             <MapPin
@@ -55,7 +60,7 @@ export default function HeroSearch() {
               className="absolute left-0 text-gold"
             />
             <select
-              aria-label="Property location"
+              aria-label={messages.preferredLocation}
               value={location}
               onChange={(event) => {
                 setLocation(event.target.value);
@@ -63,11 +68,11 @@ export default function HeroSearch() {
               }}
               className={`${fieldClassName} pl-6`}
             >
-              <option value="">All locations</option>
-              <option value="Gulshan">Gulshan</option>
-              <option value="Banani">Banani</option>
-              <option value="Dhanmondi">Dhanmondi</option>
-              <option value="Uttara">Uttara</option>
+              <option value="">{messages.allLocations}</option>
+              <option value="Gulshan">{messages.gulshan}</option>
+              <option value="Banani">{messages.banani}</option>
+              <option value="Dhanmondi">{messages.dhanmondi}</option>
+              <option value="Uttara">{messages.uttara}</option>
             </select>
           </span>
         </label>
@@ -77,7 +82,7 @@ export default function HeroSearch() {
           className="flex min-h-[56px] items-center justify-center gap-2 rounded-full bg-primary px-8 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:mr-1 sm:min-w-[172px]"
         >
           <Search size={16} aria-hidden="true" />
-          Search homes
+          {messages.searchHomes}
         </button>
       </form>
 
@@ -88,8 +93,15 @@ export default function HeroSearch() {
           className="sr-only text-xs text-white/85 sm:not-sr-only sm:block"
         >
           {hasSearched
-            ? `Showing ${status.toLowerCase()} homes${location ? ` in ${location}` : ""}.`
-            : "A good place to start."}
+            ? messages.showing
+                .replace("{status}", status === "sale" ? messages.forSale : messages.forRent)
+                .replace(
+                  "{location}",
+                  location
+                    ? messages.locationSuffix.replace("{location}", location)
+                    : "",
+                )
+            : messages.goodPlaceToStart}
         </p>
       </div>
     </div>

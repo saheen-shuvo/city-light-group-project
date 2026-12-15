@@ -1,17 +1,9 @@
 import type { Property } from "@/types/property.types";
-
-const amountFormatter = new Intl.NumberFormat("en-BD", {
-  maximumFractionDigits: 2,
-});
-
-const dateFormatter = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-});
+import type { Locale } from "@/lib/i18n";
 
 export function formatPropertyAmount(
   value: string | number | null | undefined,
+  locale: Locale = "en",
 ): string | null {
   if (value === null || value === undefined || value === "") {
     return null;
@@ -19,7 +11,11 @@ export function formatPropertyAmount(
 
   const amount = typeof value === "number" ? value : Number(value);
 
-  return Number.isFinite(amount) ? amountFormatter.format(amount) : String(value);
+  return Number.isFinite(amount)
+    ? new Intl.NumberFormat(locale === "bn" ? "bn-BD" : "en-BD", {
+        maximumFractionDigits: 2,
+      }).format(amount)
+    : String(value);
 }
 
 export function formatPropertyLabel(value: string): string {
@@ -30,10 +26,19 @@ export function formatPropertyLabel(value: string): string {
     .join(" ");
 }
 
-export function formatPropertyDate(value: string): string | null {
+export function formatPropertyDate(
+  value: string,
+  locale: Locale = "en",
+): string | null {
   const date = new Date(value);
 
-  return Number.isNaN(date.getTime()) ? null : dateFormatter.format(date);
+  return Number.isNaN(date.getTime())
+    ? null
+    : new Intl.DateTimeFormat(locale === "bn" ? "bn-BD" : "en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }).format(date);
 }
 
 export function getPropertyLocation(property: Property): string {

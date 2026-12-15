@@ -9,6 +9,26 @@ const apiProxyTarget = (
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  async redirects() {
+    return [
+      { source: "/", destination: "/en", permanent: true },
+      {
+        source: "/properties",
+        destination: "/en/properties",
+        permanent: true,
+      },
+      {
+        source: "/properties/:slug",
+        destination: "/en/properties/:slug",
+        permanent: true,
+      },
+      {
+        source: "/contact",
+        destination: "/en/contact",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {

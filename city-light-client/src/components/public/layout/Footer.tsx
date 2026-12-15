@@ -1,26 +1,34 @@
 import Link from "next/link";
 import { ArrowUpRight, Building2, Globe, UsersRound } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
+import { localizedPath, type Locale, type Messages } from "@/lib/i18n";
 
-const footerNavigation = [
-  { label: "Properties", href: "/#properties" },
-  { label: "About us", href: "/#about" },
-  { label: "Services", href: "/#services" },
-  { label: "Contact", href: "/#contact" },
-  { label: "Admin login", href: "/admin-login" },
-];
-
-export default function Footer() {
+export default function Footer({
+  locale,
+  messages,
+  homeLabel,
+}: {
+  locale: Locale;
+  messages: Messages["footer"];
+  homeLabel: Messages["navigation"]["homeLabel"];
+}) {
+  const footerNavigation = [
+    { label: messages.properties, href: localizedPath(locale, "/properties") },
+    { label: messages.about, href: localizedPath(locale, "/#about") },
+    { label: messages.services, href: localizedPath(locale, "/#services") },
+    { label: messages.contact, href: localizedPath(locale, "/contact") },
+    { label: messages.adminLogin, href: "/admin-login" },
+  ];
   const socialLinks = [
     {
       label: "Instagram",
       icon: Globe,
-      href: siteConfig.social.instagram || "/#contact",
+      href: siteConfig.social.instagram || localizedPath(locale, "/contact"),
     },
     {
       label: "LinkedIn",
       icon: UsersRound,
-      href: siteConfig.social.linkedin || "/#contact",
+      href: siteConfig.social.linkedin || localizedPath(locale, "/contact"),
     },
   ];
 
@@ -33,9 +41,9 @@ export default function Footer() {
         <div className="grid gap-12 border-b border-white/15 pb-12 md:grid-cols-[1.3fr_0.7fr_0.9fr] md:gap-10">
           <div className="max-w-[350px]">
             <Link
-              href="/"
+              href={`/${locale}`}
               className="inline-flex items-center gap-2.5"
-              aria-label="City Light Group home"
+              aria-label={homeLabel}
             >
               <span className="flex size-10 items-center justify-center rounded-full border border-gold-soft/70 text-gold-soft">
                 <Building2 size={20} strokeWidth={1.5} />
@@ -50,8 +58,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="mt-5 text-sm leading-6 text-white/60">
-              A thoughtful, people-first approach to finding a place to call
-              home.
+              {messages.description}
             </p>
             <div className="mt-5 flex gap-2">
               {socialLinks.map(({ label, icon: Icon, href }) => (
@@ -69,7 +76,7 @@ export default function Footer() {
 
           <div>
             <h2 className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-soft">
-              Explore
+              {messages.explore}
             </h2>
             <ul className="mt-5 space-y-3">
               {footerNavigation.map((item) => (
@@ -87,7 +94,7 @@ export default function Footer() {
 
           <div>
             <h2 className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-soft">
-              Get in touch
+              {messages.getInTouch}
             </h2>
             <div className="mt-5 space-y-3 text-sm text-white/65">
               <p>
@@ -99,19 +106,19 @@ export default function Footer() {
                     {siteConfig.contact.email}
                   </a>
                 ) : (
-                  "Email details available on request"
+                  messages.emailOnRequest
                 )}
               </p>
               <p>
                 {siteConfig.contact.phone
                   ? siteConfig.contact.phone
-                  : "Phone details available on request"}
+                  : messages.phoneOnRequest}
               </p>
               <Link
-                href="/#contact"
+                href={localizedPath(locale, "/contact")}
                 className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-soft transition-colors hover:text-white"
               >
-                Reach out to our team
+                {messages.reachOut}
                 <ArrowUpRight size={13} aria-hidden="true" />
               </Link>
             </div>
@@ -119,8 +126,10 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col justify-between gap-2 pt-5 text-[10px] text-white/45 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} City Light Group. All rights reserved.</p>
-          <p>Thoughtfully finding your next place.</p>
+          <p>
+            {messages.copyright.replace("{year}", String(new Date().getFullYear()))}
+          </p>
+          <p>{messages.tagline}</p>
         </div>
       </div>
     </footer>

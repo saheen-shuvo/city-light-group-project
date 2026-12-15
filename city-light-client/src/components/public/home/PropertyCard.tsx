@@ -1,38 +1,40 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight, Bath, BedDouble, Ruler } from "lucide-react";
 import PropertyImage from "@/components/public/shared/PropertyImage";
+import { useLocale } from "@/providers/locale-provider";
 import type { Property } from "@/types/property.types";
 
 interface PropertyCardProps {
   property: Property;
+  priority?: boolean;
 }
 
-function formatAmount(value: string) {
+function formatAmount(value: string, locale: "en" | "bn") {
   const amount = Number(value);
   return Number.isFinite(amount)
-    ? new Intl.NumberFormat("en-BD", { maximumFractionDigits: 2 }).format(
+    ? new Intl.NumberFormat(locale === "bn" ? "bn-BD" : "en-BD", {
+        maximumFractionDigits: 2,
+      }).format(
         amount,
       )
     : value;
 }
 
-function formatLabel(value: string) {
-  return value
-    .toLowerCase()
-    .split("_")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-}
-
-function getLocationLabel(property: Property) {
+function getLocationLabel(property: Property, fallback: string) {
   const location = [property.location.name, property.location.city]
     .filter((value): value is string => Boolean(value))
     .join(", ");
 
-  return location || property.address || "Location not specified";
+  return location || property.address || fallback;
 }
 
-export default function PropertyCard({ property }: PropertyCardProps) {
+export default function PropertyCard({
+  property,
+  priority = false,
+}: PropertyCardProps) {
+  const { locale, messages } = useLocale();
   const image =
     property.thumbnail?.trim() ||
     property.images.find((source) => source.trim()) ||
@@ -45,17 +47,20 @@ export default function PropertyCard({ property }: PropertyCardProps) {
           src={image}
           alt={property.title}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          priority={priority}
           imageClassName="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
           fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
         />
         <span className="absolute left-4 top-4 rounded-full bg-background/95 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-primary">
-          {property.isFeatured ? "Featured" : formatLabel(property.type)}
+          {property.isFeatured
+            ? messages.propertyCard.featured
+            : messages.property.types[property.type]}
         </span>
       </div>
       <div className="p-5 sm:p-6">
         <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <span className="size-1.5 rounded-full bg-gold" />
-          {getLocationLabel(property)}
+          {getLocationLabel(property, messages.propertyCard.locationNotSpecified)}
         </p>
         <div className="mt-2 flex items-start justify-between gap-3">
           <div>
@@ -63,12 +68,13 @@ export default function PropertyCard({ property }: PropertyCardProps) {
               {property.title}
             </h3>
             <p className="mt-1 text-xs text-muted-foreground">
-              {formatLabel(property.type)} · {formatLabel(property.status)}
+              {messages.property.types[property.type]} ·{" "}
+              {messages.property.statuses[property.status]}
             </p>
           </div>
           {property.price !== null && (
             <p className="shrink-0 pt-1 text-sm font-semibold text-primary">
-              {formatAmount(property.price)}
+              {formatAmount(property.price, locale)}
             </p>
           )}
         </div>
@@ -79,29 +85,34 @@ export default function PropertyCard({ property }: PropertyCardProps) {
             {property.bedrooms !== null && (
               <span className="inline-flex items-center gap-1.5">
                 <BedDouble size={15} aria-hidden="true" />
-                {property.bedrooms} beds
+                {new Intl.NumberFormat(locale === "bn" ? "bn-BD" : "en-BD").format(property.bedrooms)}{" "}
+                {messages.propertyCard.beds}
               </span>
             )}
             {property.bathrooms !== null && (
               <span className="inline-flex items-center gap-1.5">
                 <Bath size={15} aria-hidden="true" />
-                {property.bathrooms} baths
+                {new Intl.NumberFormat(locale === "bn" ? "bn-BD" : "en-BD").format(property.bathrooms)}{" "}
+                {messages.propertyCard.baths}
               </span>
             )}
             {property.area !== null && (
               <span className="inline-flex items-center gap-1.5">
                 <Ruler size={14} aria-hidden="true" />
-                {formatAmount(property.area)}
+                {formatAmount(property.area, locale)}
               </span>
             )}
           </div>
         )}
         <Link
-          href={`/properties/${encodeURIComponent(property.slug)}`}
-          aria-label={`View details for ${property.title}`}
+          href={`/${locale}/properties/${encodeURIComponent(property.slug)}`}
+          aria-label={messages.propertyCard.viewDetailsFor.replace(
+            "{title}",
+            property.title,
+          )}
           className="mt-5 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary transition-colors hover:text-gold"
         >
-          View details
+          {messages.propertyCard.viewDetails}
           <ArrowUpRight size={14} aria-hidden="true" />
         </Link>
       </div>

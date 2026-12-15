@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, Building2 } from "lucide-react";
 import Footer from "@/components/public/layout/Footer";
 import Navbar from "@/components/public/layout/Navbar";
@@ -21,15 +20,18 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { usePublicProperty } from "@/hooks/use-public-properties";
 import { ApiError } from "@/services/api-client";
 import type { Property } from "@/types/property.types";
+import { useLocale } from "@/providers/locale-provider";
 
 function PropertyBreadcrumb() {
+  const { locale, messages } = useLocale();
+
   return (
     <Link
-      href="/properties"
+      href={`/${locale}/properties`}
       className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-primary"
     >
       <ArrowLeft size={14} aria-hidden="true" />
-      All properties
+      {messages.property.breadcrumb}
     </Link>
   );
 }
@@ -41,6 +43,8 @@ function PropertyPageShell({
   children: ReactNode;
   showNewsletter: boolean;
 }) {
+  const { locale, messages } = useLocale();
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
@@ -48,7 +52,11 @@ function PropertyPageShell({
         <div className="mx-auto max-w-[1320px]">{children}</div>
       </main>
       {showNewsletter ? <NewsletterSection /> : null}
-      <Footer />
+      <Footer
+        locale={locale}
+        messages={messages.footer}
+        homeLabel={messages.navigation.homeLabel}
+      />
     </div>
   );
 }
@@ -83,26 +91,27 @@ function PropertyDetailsContent({ property }: { property: Property }) {
 }
 
 function PropertyNotFound() {
+  const { locale, messages } = useLocale();
+
   return (
     <div className="mt-10 rounded-2xl border border-border bg-card p-8 sm:p-10">
       <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
         <Building2 size={22} aria-hidden="true" />
       </span>
       <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
-        Property unavailable
+        {messages.property.unavailableEyebrow}
       </p>
       <h1 className="mt-3 font-serif text-3xl text-foreground sm:text-4xl">
-        Property not found
+        {messages.property.notFoundTitle}
       </h1>
       <p className="mt-3 max-w-xl text-sm leading-7 text-muted-foreground">
-        This property may no longer be available. Browse the current collection
-        to find another place worth seeing.
+        {messages.property.notFoundDescription}
       </p>
       <Link
-        href="/properties"
+        href={`/${locale}/properties`}
         className={buttonVariants({ className: "mt-6 h-10 px-5" })}
       >
-        Browse properties
+        {messages.property.browseProperties}
       </Link>
     </div>
   );
@@ -115,54 +124,53 @@ function PropertyLoadError({
   message: string;
   onRetry: () => void;
 }) {
+  const { messages } = useLocale();
+
   return (
     <div
       role="alert"
       className="mt-10 rounded-2xl border border-border bg-card p-8 sm:p-10"
     >
       <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
-        Something went wrong
+        {messages.property.errorEyebrow}
       </p>
       <h1 className="mt-3 font-serif text-3xl text-foreground sm:text-4xl">
-        Unable to load this property
+        {messages.property.loadErrorTitle}
       </h1>
       <p className="mt-3 max-w-xl text-sm leading-7 text-muted-foreground">
         {message}
       </p>
       <Button type="button" onClick={onRetry} className="mt-6 h-10 px-5">
-        Try again
+        {messages.property.tryAgain}
       </Button>
     </div>
   );
 }
 
-export default function PropertyDetailsPage() {
-  const { slug } = useParams<{ slug: string }>();
-  const router = useRouter();
-  const isLegacyUuid =
-    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-      slug,
-    );
-  const { data, isPending, isError, error, refetch } = usePublicProperty(slug);
-  const isRedirecting = isLegacyUuid && Boolean(data) && data?.slug !== slug;
-  const property = !isError && !isRedirecting ? data : undefined;
-
-  useEffect(() => {
-    if (isLegacyUuid && data && data.slug !== slug) {
-      router.replace(`/properties/${encodeURIComponent(data.slug)}`);
-    }
-  }, [data, isLegacyUuid, router, slug]);
+export default function PropertyDetailsClient({
+  slug,
+  initialProperty,
+}: {
+  slug: string;
+  initialProperty: Property;
+}) {
+  const { messages } = useLocale();
+  const { data, isPending, isError, error, refetch } = usePublicProperty(
+    slug,
+    initialProperty,
+  );
+  const property = !isError ? data : undefined;
 
   const isNotFound =
     isError && error instanceof ApiError && error.status === 404;
   const errorMessage =
-    error instanceof Error ? error.message : "Please try again.";
+    error instanceof Error ? error.message : messages.property.pleaseTryAgain;
 
   return (
     <PropertyPageShell showNewsletter={Boolean(property)}>
       <PropertyBreadcrumb />
 
-      {isPending || isRedirecting ? (
+      {isPending ? (
         <div className="mt-5">
           <PropertyDetailsSkeleton />
         </div>

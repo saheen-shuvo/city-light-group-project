@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Bath,
   BedDouble,
@@ -13,56 +15,66 @@ import { Badge } from "@/components/ui/badge";
 import {
   formatPropertyAmount,
   formatPropertyDate,
-  formatPropertyLabel,
   getPropertyLocation,
 } from "@/lib/property-format";
 import type { Property } from "@/types/property.types";
+import { useLocale } from "@/providers/locale-provider";
 
 interface PropertyAtAGlanceProps {
   property: Property;
 }
 
 export function PropertyAtAGlance({ property }: PropertyAtAGlanceProps) {
-  const price = formatPropertyAmount(property.price);
-  const area = formatPropertyAmount(property.area);
+  const { locale, messages } = useLocale();
+  const labels = messages.property.labels;
+  const price = formatPropertyAmount(property.price, locale);
+  const area = formatPropertyAmount(property.area, locale);
   const location = getPropertyLocation(property);
-  const listedOn = formatPropertyDate(property.createdAt);
+  const listedOn = formatPropertyDate(property.createdAt, locale);
 
   const rows = [
     {
-      label: "Type",
-      value: formatPropertyLabel(property.type),
+      label: labels.type,
+      value: messages.property.types[property.type],
       icon: Building2,
     },
     {
-      label: "Category",
+      label: labels.category,
       value: property.category.name,
       icon: Layers,
     },
     {
-      label: "Bedrooms",
+      label: labels.bedrooms,
       value:
-        property.bedrooms !== null ? String(property.bedrooms) : undefined,
+        property.bedrooms !== null
+          ? new Intl.NumberFormat(locale === "bn" ? "bn-BD" : "en-BD").format(
+              property.bedrooms,
+            )
+          : undefined,
       icon: BedDouble,
     },
     {
-      label: "Bathrooms",
+      label: labels.bathrooms,
       value:
-        property.bathrooms !== null ? String(property.bathrooms) : undefined,
+        property.bathrooms !== null
+          ? new Intl.NumberFormat(locale === "bn" ? "bn-BD" : "en-BD").format(
+              property.bathrooms,
+            )
+          : undefined,
       icon: Bath,
     },
     {
-      label: "Area",
+      label: labels.area,
       value: area ?? undefined,
       icon: Ruler,
     },
     {
-      label: "Location",
+      label: labels.location,
       value: location || undefined,
       icon: MapPin,
     },
     {
-      label: "Listed",
+      label: labels.listed,
       value: listedOn ?? undefined,
       icon: CalendarDays,
     },
@@ -79,17 +91,17 @@ export function PropertyAtAGlance({ property }: PropertyAtAGlanceProps) {
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
-            Price
+            {labels.price}
           </p>
           <p className="mt-2 font-serif text-3xl leading-none text-foreground">
-            {price ?? "On request"}
+            {price ?? labels.onRequest}
           </p>
         </div>
         <Badge
           variant="outline"
           className="h-6 shrink-0 rounded-full border-primary/30 bg-primary/5 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary"
         >
-          {formatPropertyLabel(property.status)}
+          {messages.property.statuses[property.status]}
         </Badge>
       </div>
 
@@ -97,7 +109,7 @@ export function PropertyAtAGlance({ property }: PropertyAtAGlanceProps) {
         id="at-a-glance-title"
         className="mt-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-muted-foreground"
       >
-        At a glance
+        {labels.atAGlance}
       </h2>
 
       <dl className="mt-3 divide-y divide-border border-t border-border">
@@ -117,7 +129,7 @@ export function PropertyAtAGlance({ property }: PropertyAtAGlanceProps) {
       {property.isFeatured ? (
         <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
           <Tag size={12} aria-hidden="true" />
-          Featured listing
+          {labels.featuredListing}
         </p>
       ) : null}
     </aside>

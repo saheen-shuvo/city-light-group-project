@@ -71,7 +71,7 @@ export default function AdminLoginPage() {
     <main className="flex min-h-screen items-center justify-center bg-background px-5 py-12">
       <div className="w-full max-w-md">
         <Link
-          href="/"
+          href="/en"
           className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
         >
           <ArrowLeft size={16} aria-hidden="true" />
