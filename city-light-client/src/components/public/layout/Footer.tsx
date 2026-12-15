@@ -14,7 +14,7 @@ export default function Footer({
 }) {
   const footerNavigation = [
     { label: messages.properties, href: localizedPath(locale, "/properties") },
-    { label: messages.about, href: localizedPath(locale, "/#about") },
+    { label: messages.about, href: localizedPath(locale, "/about") },
     { label: messages.services, href: localizedPath(locale, "/#services") },
     { label: messages.contact, href: localizedPath(locale, "/contact") },
     { label: messages.adminLogin, href: "/admin-login" },

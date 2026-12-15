@@ -48,6 +48,7 @@ export function equivalentLocalePath(
   const pathWithoutLocale = pathname.replace(/^\/(en|bn)(?=\/|$)/, "") || "/";
   const supportsEquivalent =
     pathWithoutLocale === "/" ||
+    pathWithoutLocale === "/about" ||
     pathWithoutLocale === "/properties" ||
     /^\/properties\/[^/]+$/.test(pathWithoutLocale) ||
     pathWithoutLocale === "/contact";

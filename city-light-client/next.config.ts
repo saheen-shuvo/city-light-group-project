@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
     return [
       { source: "/", destination: "/en", permanent: true },
       {
+        source: "/about",
+        destination: "/en/about",
+        permanent: true,
+      },
+      {
         source: "/properties",
         destination: "/en/properties",
         permanent: true,

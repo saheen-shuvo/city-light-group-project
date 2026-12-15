@@ -1,0 +1,50 @@
+/*
+ * Sticky, scroll-driven leadership stack for the About page.
+ *
+ * Every card is `position: sticky` with its own top offset and z-index, so as
+ * the page scrolls the next card rises from the bottom of the viewport, covers
+ * the card before it and leaves a thin strip of the earlier cards visible. The
+ * movement is driven purely by page scroll — no timers, no animation library.
+ *
+ * Depth comes from a fixed per-card scale (the card in front is the largest)
+ * plus the layered shadows applied in the component. The scale is static rather
+ * than scroll-linked, so a pinned card can never be caught half-scaled on any
+ * viewport height.
+ *
+ * Phones are the exception: a card there is taller than the viewport, and a
+ * sticky element taller than the scrollport hides its own lower half while
+ * pinned. Below 768px the cards therefore stay in normal flow.
+ */
+
+.about-stack {
+  --stack-scale-step: 0.02;
+  --stack-count: 1;
+}
+
+@media (min-width: 768px) {
+  .about-stack {
+    /* Clears the fixed navbar, then one step per card. */
+    --stack-top: 6.5rem;
+    --stack-step: 1.25rem;
+  }
+
+  .about-stack__card {
+    position: sticky;
+    top: calc(var(--stack-top) + var(--stack-index, 0) * var(--stack-step));
+    /* Later cards paint above earlier ones. */
+    z-index: calc(var(--stack-index, 0) + 1);
+    transform-origin: top center;
+    transform: scale(
+      calc(
+        1 - (var(--stack-count) - 1 - var(--stack-index, 0)) *
+          var(--stack-scale-step)
+      )
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-stack__card {
+    transform: none;
+  }
+}

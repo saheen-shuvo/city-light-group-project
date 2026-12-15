@@ -340,5 +340,105 @@
     "loading": "Loading...",
     "somethingWentWrong": "Something went wrong",
     "tryAgain": "Try again"
+  },
+  "aboutPage": {
+    "eyebrow": "About City Light",
+    "title": "About City Light Properties Ltd",
+    "established": "Established in 2004",
+    "heroImageAlt": "A City Light residential building",
+    "overview": [
+      "Welcome to City Light Properties Ltd, your premier destination for all your real estate needs. At City Light Properties Ltd, we're more than just a real estate company; we're your trusted partner in navigating the exciting journey of property investment, buying, and selling.",
+      "With a commitment to excellence, integrity, and innovation, we strive to redefine the real estate experience for our clients. Founded on the principles of professionalism, transparency, and customer satisfaction, City Light Properties Ltd has quickly risen to prominence in the industry.",
+      "Our dedicated team of real estate experts brings together a wealth of experience, market insights, and unparalleled expertise to deliver exceptional results for our clients.",
+      "Thank you for choosing City Light Properties Ltd. Let's embark on this journey together and turn your real estate dreams into reality."
+    ],
+    "chairman": {
+      "eyebrow": "Message from the Chairman",
+      "roleLabel": "Chairman",
+      "namePlaceholder": "Name to be confirmed",
+      "portraitAlt": "Portrait of the Chairman of City Light Properties Ltd",
+      "speech": [
+        "Dear Patrons,",
+        "As-Salamu-Alaikum-Wa-Rahmatullah,",
+        "City Light Properties Limited had been established in 2004 with a view to 'Desires into Reality' for the construction of 'Luxurious & Quality' residential apartments as well as commercial spaces in different prime locations of Dhaka City.",
+        "Nowadays, a lot of companies have been engaging themselves in the real estate sector to address housing accommodation needs. City Light Properties Limited has a plan to introduce an innovative idea to represent buildings comprising modern facilities for the comfort of clients.",
+        "Our team of Engineers, Architects, Marketing and other supporting professional staff were chosen on the basis of their excellent management and entrepreneurial skills. We are a company committed to quality, efficiency and professionalism.",
+        "We hope that you will continue to be with us in all our future endeavors. With your inputs, our performance can improve even further. We want you to share your views for the successful building of our country in the real estate sector.",
+        "Our motto actually means, 'Affordable Home Solution'."
+      ],
+      "highlights": [
+        "Desires into Reality",
+        "Affordable Home Solution"
+      ],
+      "signatureCaption": "Chairman",
+      "salutationCount": 2
+    },
+    "leadership": {
+      "eyebrow": "Leadership",
+      "title": "The people who carry the vision",
+      "description": "After the Chairman, our leadership team carries the work forward. Each card holds the position and its message.",
+      "stackHint": "Scroll to meet the leadership",
+      "portraitAlt": "{name}, {designation}",
+      "photoPending": "Portrait to be added",
+      "profilePending": "A detailed profile for this position will be published here.",
+      "emailLabel": "Email",
+      "linkedinLabel": "LinkedIn profile",
+      "contactOnRequest": "Contact details available from the head office",
+      "roles": {
+        "managingDirector": "Managing Director",
+        "seniorDirector": "Senior Director",
+        "director": "Director"
+      },
+      "speeches": {
+        "managingDirector": [
+          "Ladies and Gentlemen,",
+          "As the Managing Director of City Light Properties Ltd, it brings me great pleasure to welcome you all today.",
+          "Our journey in the real estate industry has been one of growth, resilience, and dedication. I stand here today not just as a representative of our company, but as a steward of our shared vision for excellence in real estate.",
+          "As we look to the future, let us continue to embrace change with optimism and resilience. Let us build upon our strengths, learn from our experiences, and remain steadfast in our commitment to excellence.",
+          "Together, we have the power to shape the landscapes of tomorrow and redefine the standards of real estate.",
+          "In closing, I would like to express my sincerest appreciation to each and every one of you. Your dedication, passion, and expertise inspire us to reach greater heights.",
+          "As we embark on this journey together, let us forge ahead with courage, integrity, and a shared sense of purpose.",
+          "Thank you."
+        ],
+        "seniorDirector": [],
+        "director": []
+      }
+    },
+    "highlights": {
+      "eyebrow": "The company at a glance",
+      "title": "Established. Focused. Accountable.",
+      "mottoLabel": "Our motto",
+      "motto": "Affordable Home Solution",
+      "visionLabel": "Vision",
+      "visionValue": "Turning desires into reality",
+      "items": [
+        {
+          "label": "Established",
+          "value": "2004"
+        },
+        {
+          "label": "Industry",
+          "value": "Real Estate"
+        },
+        {
+          "label": "Primary focus",
+          "value": "Residential apartments and commercial spaces"
+        },
+        {
+          "label": "Geographic focus",
+          "value": "Prime locations in Dhaka City"
+        }
+      ]
+    },
+    "people": {
+      "eyebrow": "Our people",
+      "title": "The People Behind Our Progress",
+      "description": "Behind every successful project is a dedicated team of professionals. Our engineers, architects, marketing specialists, and supporting teams work together to turn our vision into reality.",
+      "departmentLabel": "Department",
+      "phoneLabel": "Office line",
+      "loadMore": "Load more colleagues",
+      "remaining": "{count} more colleagues to view",
+      "allShown": "You have reached the end of the directory"
+    }
   }
 }

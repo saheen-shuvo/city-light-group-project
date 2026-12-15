@@ -24,7 +24,7 @@ export default function Navbar() {
     { label: messages.navigation.home, href: localizedPath(locale, "/") },
     {
       label: messages.navigation.about,
-      href: localizedPath(locale, "/#about"),
+      href: localizedPath(locale, "/about"),
     },
     {
       label: messages.navigation.properties,

@@ -1,0 +1,8 @@
+/* Soft diagonal texture used behind portrait placeholders. */
+.portrait-placeholder {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--border), transparent 45%) 0 1px,
+    transparent 1px 14px
+  );
+}
