@@ -1,4 +1,9 @@
-import { DM_Sans, Geist_Mono, Noto_Sans_Bengali } from "next/font/google";
+import {
+  DM_Sans,
+  Geist_Mono,
+  Hind_Siliguri,
+  Tiro_Bangla,
+} from "next/font/google";
 
 export const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -10,8 +15,16 @@ export const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const notoSansBengali = Noto_Sans_Bengali({
-  variable: "--font-noto-sans-bengali",
+export const tiroBangla = Tiro_Bangla({
+  variable: "--font-tiro-bangla",
   subsets: ["bengali"],
+  weight: "400",
+  display: "swap",
+});
+
+export const hindSiliguri = Hind_Siliguri({
+  variable: "--font-hind-siliguri",
+  subsets: ["bengali"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });

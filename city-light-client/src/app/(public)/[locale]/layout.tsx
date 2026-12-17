@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import Script from "next/script";
 import { notFound } from "next/navigation";
 import { RootProviders } from "@/app/root-providers";
-import { dmSans, geistMono, notoSansBengali } from "@/lib/fonts";
+import { dmSans, geistMono, hindSiliguri, tiroBangla } from "@/lib/fonts";
 import { isLocale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
 import { localizedMetadata } from "@/lib/seo";
@@ -46,7 +46,11 @@ export default async function LocaleRootLayout({
   return (
     <html
       lang={localeParam}
-      className={`${dmSans.variable} ${geistMono.variable} ${notoSansBengali.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${geistMono.variable} ${
+        localeParam === "bn"
+          ? `${tiroBangla.variable} ${hindSiliguri.variable}`
+          : ""
+      } h-full antialiased`}
       // Tells Next.js to disable the global `scroll-behavior: smooth` during route
       // transitions, so opening /properties lands at the top instead of slowly
       // smooth-scrolling up from the previous page's offset.

@@ -41,7 +41,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
         <CompanyIntroduction messages={messages.aboutPage} />
         <LeadershipStack messages={messages.aboutPage.leadership} />
         <CompanyHighlights messages={messages.aboutPage.highlights} />
-        <PeopleGrid />
+        <PeopleGrid messages={messages.aboutPage.people} />
       </main>
       <Footer
         locale={locale}

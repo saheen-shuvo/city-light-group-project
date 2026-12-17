@@ -3,11 +3,17 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 html[lang="bn"] body {
-  font-family: var(--font-noto-sans-bengali), var(--font-dm-sans), sans-serif;
+  font-family: var(--font-hind-siliguri), sans-serif;
+  line-height: 1.65;
 }
 
 html[lang="bn"] .font-serif {
-  font-family: var(--font-noto-sans-bengali), sans-serif;
+  font-family: var(--font-tiro-bangla), serif;
+  line-height: 1.35;
+}
+
+html[lang="bn"] [class*="tracking-"] {
+  letter-spacing: normal !important;
 }
 
 @theme inline {

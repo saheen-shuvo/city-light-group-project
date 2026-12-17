@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
 import { RootProviders } from "@/app/root-providers";
-import { dmSans, geistMono, notoSansBengali } from "@/lib/fonts";
+import { dmSans, geistMono } from "@/lib/fonts";
 import { themeBootstrapScript } from "@/lib/theme";
 import "../globals.css";
 
@@ -25,7 +25,7 @@ export default function AdminRootLayout({
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${geistMono.variable} ${notoSansBengali.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${geistMono.variable} h-full antialiased`}
       // Disables the global `scroll-behavior: smooth` during route transitions.
       data-scroll-behavior="smooth"
       suppressHydrationWarning

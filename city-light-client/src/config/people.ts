@@ -52,12 +52,21 @@ export type LeadershipProfile = {
 export type Employee = {
   id: string;
   name: string;
+  /** Actual employee ID when supplied by the company. */
+  employeeId: string | null;
   /** Job title, stored as the backend would return it (not translated). */
-  designation: string;
-  department: string;
+  designation: string | null;
+  department: DepartmentId;
   /** Published office line only. `null` hides the row entirely. */
   phone: string | null;
   image: PersonImage;
+};
+
+export type DepartmentId = "finance" | "accounts" | "it" | "staff";
+
+export type EmployeeDepartment = {
+  id: DepartmentId;
+  employees: Employee[];
 };
 
 export const chairmanProfile: ChairmanProfile = {
@@ -105,37 +114,47 @@ export const leadershipProfiles: LeadershipProfile[] = [
 /**
  * Employee directory.
  *
- * Names come from the photographs supplied in
- * `public/images/about/employees/` (renamed to URL-safe slugs). Positions,
- * departments and phone numbers are intentionally left empty — they are not
- * known yet — so each card shows only what is confirmed:
- *
- *   { id, name, designation: "…", department: "…", phone: "+880…", image }
- *
- * Anything left empty simply does not render. Only fill `phone` with a number
- * the company has approved for public display.
+ * Names and photographs come from the supplied assets. Employee IDs and
+ * positions are not present in the project data, so those fields stay null.
+ * Department assignments are provisional: the source data does not provide a
+ * department mapping, so the existing directory order is grouped into the
+ * requested quotas until the company confirms the mapping.
  */
 export const employees: Employee[] = [
-  { id: "abduk-hasim", name: "Abduk Hasim", designation: "", department: "", phone: null, image: "/images/about/employees/abduk-hasim.webp" },
-  { id: "abdul-mannan", name: "Abdul Mannan", designation: "", department: "", phone: null, image: "/images/about/employees/abdul-mannan.webp" },
-  { id: "bishnu", name: "Bishnu", designation: "", department: "", phone: null, image: "/images/about/employees/bishnu.webp" },
-  { id: "engr-sajal", name: "Engr. Sajal", designation: "", department: "", phone: null, image: "/images/about/employees/engr-sajal.webp" },
-  { id: "faysal", name: "Faysal", designation: "", department: "", phone: null, image: "/images/about/employees/faysal.webp" },
-  { id: "ferdous", name: "Ferdous", designation: "", department: "", phone: null, image: "/images/about/employees/ferdous.webp" },
-  { id: "hasan-ali", name: "Hasan Ali", designation: "", department: "", phone: null, image: "/images/about/employees/hasan-ali.webp" },
-  { id: "md-habib", name: "Md Habib", designation: "", department: "", phone: null, image: "/images/about/employees/md-habib.webp" },
-  { id: "md-abed-ali", name: "Md. Abed Ali", designation: "", department: "", phone: null, image: "/images/about/employees/md-abed-ali.webp" },
-  { id: "md-amzad", name: "Md. Amzad", designation: "", department: "", phone: null, image: "/images/about/employees/md-amzad.webp" },
-  { id: "md-fayez", name: "Md. Fayez", designation: "", department: "", phone: null, image: "/images/about/employees/md-fayez.webp" },
-  { id: "md-idris-ali", name: "Md. Idris Ali", designation: "", department: "", phone: null, image: "/images/about/employees/md-idris-ali.webp" },
-  { id: "md-jabed-ali", name: "Md. Jabed Ali", designation: "", department: "", phone: null, image: "/images/about/employees/md-jabed-ali.webp" },
-  { id: "md-kamal-hossain", name: "Md. Kamal Hossain", designation: "", department: "", phone: null, image: "/images/about/employees/md-kamal-hossain.webp" },
-  { id: "md-khabir", name: "Md. Khabir", designation: "", department: "", phone: null, image: "/images/about/employees/md-khabir.webp" },
-  { id: "md-mannan", name: "Md. Mannan", designation: "", department: "", phone: null, image: "/images/about/employees/md-mannan.webp" },
-  { id: "md-mozaffar", name: "Md. Mozaffar", designation: "", department: "", phone: null, image: "/images/about/employees/md-mozaffar.webp" },
-  { id: "md-nasir-mizhi", name: "Md. Nasir Mizhi", designation: "", department: "", phone: null, image: "/images/about/employees/md-nasir-mizhi.webp" },
-  { id: "md-raonak", name: "Md. Raonak", designation: "", department: "", phone: null, image: "/images/about/employees/md-raonak.webp" },
-  { id: "mohammad", name: "Mohammad", designation: "", department: "", phone: null, image: "/images/about/employees/mohammad.webp" },
-  { id: "qaa", name: "Qaa", designation: "", department: "", phone: null, image: "/images/about/employees/qaa.webp" },
-  { id: "sheikh-shamim", name: "Sheikh Shamim", designation: "", department: "", phone: null, image: "/images/about/employees/sheikh-shamim.webp" },
+  { id: "abduk-hasim", name: "Abduk Hasim", employeeId: null, designation: null, department: "finance", phone: null, image: "/images/about/employees/abduk-hasim.webp" },
+  { id: "abdul-mannan", name: "Abdul Mannan", employeeId: null, designation: null, department: "finance", phone: null, image: "/images/about/employees/abdul-mannan.webp" },
+  { id: "bishnu", name: "Bishnu", employeeId: null, designation: null, department: "finance", phone: null, image: "/images/about/employees/bishnu.webp" },
+  { id: "engr-sajal", name: "Engr. Sajal", employeeId: null, designation: null, department: "finance", phone: null, image: "/images/about/employees/engr-sajal.webp" },
+  { id: "faysal", name: "Faysal", employeeId: null, designation: null, department: "finance", phone: null, image: "/images/about/employees/faysal.webp" },
+  { id: "ferdous", name: "Ferdous", employeeId: null, designation: null, department: "finance", phone: null, image: "/images/about/employees/ferdous.webp" },
+  { id: "hasan-ali", name: "Hasan Ali", employeeId: null, designation: null, department: "accounts", phone: null, image: "/images/about/employees/hasan-ali.webp" },
+  { id: "md-habib", name: "Md Habib", employeeId: null, designation: null, department: "accounts", phone: null, image: "/images/about/employees/md-habib.webp" },
+  { id: "md-abed-ali", name: "Md. Abed Ali", employeeId: null, designation: null, department: "accounts", phone: null, image: "/images/about/employees/md-abed-ali.webp" },
+  { id: "md-amzad", name: "Md. Amzad", employeeId: null, designation: null, department: "accounts", phone: null, image: "/images/about/employees/md-amzad.webp" },
+  { id: "md-fayez", name: "Md. Fayez", employeeId: null, designation: null, department: "accounts", phone: null, image: "/images/about/employees/md-fayez.webp" },
+  { id: "md-idris-ali", name: "Md. Idris Ali", employeeId: null, designation: null, department: "accounts", phone: null, image: "/images/about/employees/md-idris-ali.webp" },
+  { id: "md-jabed-ali", name: "Md. Jabed Ali", employeeId: null, designation: null, department: "it", phone: null, image: "/images/about/employees/md-jabed-ali.webp" },
+  { id: "md-kamal-hossain", name: "Md. Kamal Hossain", employeeId: null, designation: null, department: "it", phone: null, image: "/images/about/employees/md-kamal-hossain.webp" },
+  { id: "md-khabir", name: "Md. Khabir", employeeId: null, designation: null, department: "it", phone: null, image: "/images/about/employees/md-khabir.webp" },
+  { id: "md-mannan", name: "Md. Mannan", employeeId: null, designation: null, department: "it", phone: null, image: "/images/about/employees/md-mannan.webp" },
+  { id: "md-mozaffar", name: "Md. Mozaffar", employeeId: null, designation: null, department: "it", phone: null, image: "/images/about/employees/md-mozaffar.webp" },
+  { id: "md-nasir-mizhi", name: "Md. Nasir Mizhi", employeeId: null, designation: null, department: "staff", phone: null, image: "/images/about/employees/md-nasir-mizhi.webp" },
+  { id: "md-raonak", name: "Md. Raonak", employeeId: null, designation: null, department: "staff", phone: null, image: "/images/about/employees/md-raonak.webp" },
+  { id: "mohammad", name: "Mohammad", employeeId: null, designation: null, department: "staff", phone: null, image: "/images/about/employees/mohammad.webp" },
+  { id: "qaa", name: "Qaa", employeeId: null, designation: null, department: "staff", phone: null, image: "/images/about/employees/qaa.webp" },
+  { id: "sheikh-shamim", name: "Sheikh Shamim", employeeId: null, designation: null, department: "staff", phone: null, image: "/images/about/employees/sheikh-shamim.webp" },
 ];
+
+const departmentIds: DepartmentId[] = [
+  "finance",
+  "accounts",
+  "it",
+  "staff",
+];
+
+export const employeeDepartments: EmployeeDepartment[] = departmentIds.map(
+  (department) => ({
+  id: department,
+  employees: employees.filter((employee) => employee.department === department),
+  }),
+);

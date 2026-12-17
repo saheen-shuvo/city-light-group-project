@@ -434,10 +434,30 @@
       "eyebrow": "Our people",
       "title": "The People Behind Our Progress",
       "description": "Behind every successful project is a dedicated team of professionals. Our engineers, architects, marketing specialists, and supporting teams work together to turn our vision into reality.",
-      "phoneLabel": "Office line",
-      "loadMore": "Load more colleagues",
-      "remaining": "{count} more colleagues to view",
-      "allShown": "You have reached the end of the directory"
+      "portraitAlt": "{name} employee profile photograph",
+      "employeeIdLabel": "Employee ID",
+      "employeeIdPending": "Pending confirmation",
+      "positionPending": "Position pending confirmation",
+      "departmentAssignmentPending": "Department assignments are provisional and pending company confirmation.",
+      "colleagueLabel": "colleagues",
+      "departments": {
+        "finance": {
+          "title": "Finance",
+          "description": "Financial planning, reporting, and governance supporting every stage of our work."
+        },
+        "accounts": {
+          "title": "Accounts",
+          "description": "Day-to-day accounting, reconciliations, and financial records for our operations."
+        },
+        "it": {
+          "title": "IT",
+          "description": "Technology systems, digital support, and reliable infrastructure for the company."
+        },
+        "staff": {
+          "title": "Staff",
+          "description": "Dedicated operational and administrative colleagues supporting our team."
+        }
+      }
     }
   }
 }
