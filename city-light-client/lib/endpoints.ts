@@ -10,6 +10,15 @@ export const endpoints = {
       root: "/admin/properties",
       bySlug: (slug: string) => `/admin/properties/${encodeURIComponent(slug)}`,
     },
+    categories: {
+      root: "/admin/categories",
+    },
+    locations: {
+      root: "/admin/locations",
+    },
+    uploads: {
+      propertyImage: "/upload/property-image",
+    },
   },
   properties: {
     root: "/properties",

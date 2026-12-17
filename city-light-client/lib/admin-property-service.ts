@@ -1,7 +1,9 @@
-import { apiClient, apiGet } from "@/lib/api-client";
+import { ApiError, apiClient, apiGet } from "@/lib/api-client";
 import { endpoints } from "@/lib/endpoints";
 import type {
   Property,
+  PropertyCategory,
+  PropertyLocation,
   PropertyPagination,
   PropertyStatus,
   PropertyType,
@@ -22,6 +24,35 @@ export interface AdminPropertyFilters {
 export interface AdminPropertiesResult {
   properties: Property[];
   meta: PropertyPagination;
+}
+
+export interface CreateAdminPropertyPayload {
+  title: string;
+  description: string;
+  type: PropertyType;
+  status?: PropertyStatus;
+  price?: number | null;
+  area?: number | null;
+  bedrooms?: number | null;
+  bathrooms?: number | null;
+  address?: string | null;
+  thumbnail?: string | null;
+  images?: string[];
+  isFeatured?: boolean;
+  isPublished?: boolean;
+  categoryId: string;
+  locationId: string;
+}
+
+export interface UploadedPropertyImage {
+  url: string;
+  filename: string;
+  size: number;
+}
+
+export interface AdminPropertyOptions {
+  categories: PropertyCategory[];
+  locations: PropertyLocation[];
 }
 
 export interface UpdateAdminPropertyPayload {
@@ -55,6 +86,89 @@ interface AdminPropertyResponse {
   data: Property;
 }
 
+interface UploadImageResponse {
+  success: boolean;
+  statusCode: number;
+  message: string;
+  data: UploadedPropertyImage;
+}
+
+export async function uploadAdminPropertyImage(
+  file: File,
+): Promise<UploadedPropertyImage> {
+  const formData = new FormData();
+  formData.append("image", file);
+
+  const response = await fetch(endpoints.admin.uploads.propertyImage, {
+    method: "POST",
+    body: formData,
+    credentials: "include",
+  });
+
+  const payload = (await response.json().catch(() => null)) as
+    | UploadImageResponse
+    | { message?: string }
+    | null;
+
+  if (!response.ok) {
+    throw new ApiError(
+      payload?.message ?? "Unable to upload the image. Please try again.",
+      response.status,
+    );
+  }
+
+  if (!payload || !("data" in payload)) {
+    throw new ApiError("Unexpected response from the upload endpoint.");
+  }
+
+  return payload.data;
+}
+
+/**
+ * Derives category and location choices from the existing admin properties
+ * endpoint so the add-property form works with every deployed API version.
+ */
+export async function getAdminPropertyOptions(): Promise<AdminPropertyOptions> {
+  const categories = new Map<string, PropertyCategory>();
+  const locations = new Map<string, PropertyLocation>();
+  const limit = 100;
+  let page = 1;
+
+  while (true) {
+    const response = await apiGet<AdminPropertyListResponse>(
+      endpoints.admin.properties.root,
+      { params: { page, limit } },
+    );
+
+    response.data.forEach((property) => {
+      if (property.category) {
+        categories.set(property.category.id, property.category);
+      }
+
+      if (property.location) {
+        locations.set(property.location.id, property.location);
+      }
+    });
+
+    const totalPages = response.meta?.totalPages ?? 1;
+
+    if (page >= totalPages) {
+      break;
+    }
+
+    page += 1;
+  }
+
+  return {
+    categories: Array.from(categories.values()).sort((a, b) =>
+      a.name.localeCompare(b.name),
+    ),
+    locations: Array.from(locations.values()).sort((a, b) =>
+      a.name.localeCompare(b.name),
+    ),
+  };
+}
+
 export async function getAdminProperties(
   filters: AdminPropertyFilters = {},
 ): Promise<AdminPropertiesResult> {
@@ -72,6 +186,17 @@ export async function getAdminProperty(slug: string): Promise<Property> {
   );
 
   return response.data;
+}
+
+export async function createAdminProperty(
+  payload: CreateAdminPropertyPayload,
+): Promise<Property> {
+  const response = await apiClient.post<AdminPropertyResponse>(
+    endpoints.admin.properties.root,
+    payload,
+  );
+
+  return response.data.data;
 }
 
 export async function updateAdminProperty(

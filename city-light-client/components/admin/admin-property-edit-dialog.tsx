@@ -330,7 +330,8 @@ export function AdminPropertyEditDialog({
             <Label htmlFor="admin-property-thumbnail">Thumbnail URL</Label>
             <Input
               id="admin-property-thumbnail"
-              type="url"
+              type="text"
+              inputMode="url"
               value={form.thumbnail}
               onChange={(event) => updateField("thumbnail", event.target.value)}
               className={fieldClassName}

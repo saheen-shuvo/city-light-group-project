@@ -7,6 +7,7 @@ import {
   ExternalLink,
   LayoutDashboard,
   LogOut,
+  PlusCircle,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -39,6 +40,11 @@ const navigation: {
     label: "Overview",
     href: "/dashboard/admin",
     icon: LayoutDashboard,
+  },
+  {
+    label: "Add properties",
+    href: "/dashboard/admin/add-properties",
+    icon: PlusCircle,
   },
   {
     label: "View properties",

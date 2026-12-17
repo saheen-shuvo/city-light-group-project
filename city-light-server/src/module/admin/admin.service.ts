@@ -243,10 +243,26 @@ const deletePropertyFromDB = async (slug: string) => {
   });
 };
 
+const getAllCategoriesFromDB = async () => {
+  return prisma.category.findMany({
+    orderBy: { name: "asc" },
+    select: { id: true, name: true, slug: true },
+  });
+};
+
+const getAllLocationsFromDB = async () => {
+  return prisma.location.findMany({
+    orderBy: { name: "asc" },
+    select: { id: true, name: true, slug: true, city: true, area: true },
+  });
+};
+
 export const adminService = {
   getAllPropertiesFromDB,
   getPropertyBySlugFromDB,
   createPropertyIntoDB,
   updatePropertyFromDB,
   deletePropertyFromDB,
+  getAllCategoriesFromDB,
+  getAllLocationsFromDB,
 };

@@ -63,10 +63,34 @@ const deleteProperty = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const getCategories = catchAsync(async (_req: Request, res: Response) => {
+  const result = await adminService.getAllCategoriesFromDB();
+
+  sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.OK,
+    message: "Categories retrieved successfully",
+    data: result,
+  });
+});
+
+const getLocations = catchAsync(async (_req: Request, res: Response) => {
+  const result = await adminService.getAllLocationsFromDB();
+
+  sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.OK,
+    message: "Locations retrieved successfully",
+    data: result,
+  });
+});
+
 export const adminController = {
   getAllProperties,
   getPropertyBySlug,
   createProperty,
   updateProperty,
   deleteProperty,
+  getCategories,
+  getLocations,
 };

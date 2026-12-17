@@ -1,7 +1,19 @@
 import Link from "next/link";
-import { ArrowUpRight, Building2, Globe2, ShieldCheck } from "lucide-react";
+import {
+  ArrowUpRight,
+  Building2,
+  Globe2,
+  PlusCircle,
+  ShieldCheck,
+} from "lucide-react";
 
 const quickLinks = [
+  {
+    title: "Add property",
+    description: "Create a new property listing and publish it to the public site.",
+    href: "/dashboard/admin/add-properties",
+    icon: PlusCircle,
+  },
   {
     title: "Manage properties",
     description: "Review, update, or remove property listings from the dashboard.",

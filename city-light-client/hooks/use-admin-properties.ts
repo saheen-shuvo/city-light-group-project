@@ -2,10 +2,14 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  createAdminProperty,
   deleteAdminProperty,
   getAdminProperties,
+  getAdminPropertyOptions,
   updateAdminProperty,
+  uploadAdminPropertyImage,
   type AdminPropertyFilters,
+  type CreateAdminPropertyPayload,
   type UpdateAdminPropertyPayload,
 } from "@/lib/admin-property-service";
 import type { Property } from "@/lib/types/property.types";
@@ -20,6 +24,36 @@ export function useAdminProperties(filters: AdminPropertyFilters = {}) {
     queryKey: ["admin-properties", filters],
     queryFn: () => getAdminProperties(filters),
     staleTime: 30 * 1000,
+  });
+}
+
+export function useAdminPropertyOptions() {
+  return useQuery({
+    queryKey: ["admin-property-options"],
+    queryFn: getAdminPropertyOptions,
+    staleTime: 60 * 1000,
+  });
+}
+
+export function useUploadAdminPropertyImage() {
+  return useMutation({
+    mutationFn: uploadAdminPropertyImage,
+  });
+}
+
+export function useCreateAdminProperty() {
+  const queryClient = useQueryClient();
+
+  return useMutation<Property, Error, CreateAdminPropertyPayload>({
+    mutationFn: createAdminProperty,
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["admin-properties"] }),
+        queryClient.invalidateQueries({ queryKey: ["admin-property-options"] }),
+        queryClient.invalidateQueries({ queryKey: ["public-properties"] }),
+        queryClient.invalidateQueries({ queryKey: ["public-property"] }),
+      ]);
+    },
   });
 }
 
