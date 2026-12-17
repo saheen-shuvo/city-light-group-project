@@ -179,3 +179,23 @@ html[lang="bn"] [class*="tracking-"] {
     --normal-border: var(--border);
   }
 }
+@keyframes dashboard-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dashboard-rise {
+  animation: dashboard-fade-up 0.55s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-rise {
+    animation: none;
+  }
+}

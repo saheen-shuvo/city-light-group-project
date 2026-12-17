@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
 import { notFound } from "next/navigation";
+import VisitorTracker from "@/components/public/shared/VisitorTracker";
 import { RootProviders } from "@/lib/providers/root-providers";
 import { dmSans, geistMono, hindSiliguri, tiroBangla } from "@/lib/fonts";
 import { isLocale } from "@/lib/i18n";
@@ -66,6 +67,7 @@ export default async function LocaleRootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         <RootProviders locale={localeParam} messages={messages}>
+          <VisitorTracker />
           {children}
         </RootProviders>
       </body>

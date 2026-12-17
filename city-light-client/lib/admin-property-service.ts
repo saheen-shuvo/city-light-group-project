@@ -180,6 +180,31 @@ export async function getAdminProperties(
   return { properties: response.data, meta: response.meta };
 }
 
+export async function getAllAdminProperties(): Promise<Property[]> {
+  const properties: Property[] = [];
+  const limit = 100;
+  let page = 1;
+
+  while (true) {
+    const response = await apiGet<AdminPropertyListResponse>(
+      endpoints.admin.properties.root,
+      { params: { page, limit } },
+    );
+
+    properties.push(...response.data);
+
+    const totalPages = response.meta?.totalPages ?? 1;
+
+    if (page >= totalPages) {
+      break;
+    }
+
+    page += 1;
+  }
+
+  return properties;
+}
+
 export async function getAdminProperty(slug: string): Promise<Property> {
   const response = await apiGet<AdminPropertyResponse>(
     endpoints.admin.properties.bySlug(slug),

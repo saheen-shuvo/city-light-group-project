@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   createAdminProperty,
   deleteAdminProperty,
+  getAllAdminProperties,
   getAdminProperties,
   getAdminPropertyOptions,
   updateAdminProperty,
@@ -28,6 +29,14 @@ export function useAdminProperties(filters: AdminPropertyFilters = {}) {
   return useQuery({
     queryKey: ["admin-properties", filters],
     queryFn: () => getAdminProperties(filters),
+    staleTime: 30 * 1000,
+  });
+}
+
+export function useAllAdminProperties() {
+  return useQuery({
+    queryKey: ["admin-properties", "all"],
+    queryFn: getAllAdminProperties,
     staleTime: 30 * 1000,
   });
 }
