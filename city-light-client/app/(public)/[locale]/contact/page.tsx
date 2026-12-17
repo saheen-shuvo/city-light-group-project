@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Footer from "@/components/public/layout/Footer";
 import Navbar from "@/components/public/layout/Navbar";
 import FloatingContactButtons from "@/components/public/home/FloatingContactButtons";
@@ -60,17 +60,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
           />
 
           <div className="relative mx-auto max-w-[1180px]">
-            <div className="contact-enter-fade flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-gold">
-                {text.eyebrow}
-              </p>
-              <p className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-card px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold">
-                <Sparkles size={12} aria-hidden="true" />
-                {text.heroBadge}
-              </p>
-            </div>
-
-            <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
               <div className="contact-enter max-w-[760px]" style={delay(80)}>
                 <h1
                   id="contact-title"
