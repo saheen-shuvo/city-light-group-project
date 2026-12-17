@@ -41,7 +41,15 @@ export default function PropertyCard({
     null;
 
   return (
-    <article className="group overflow-hidden rounded-[6px] bg-card shadow-[0_8px_28px_rgba(26,42,33,0.045)] transition-shadow duration-300 hover:shadow-[0_18px_48px_rgba(26,42,33,0.12)]">
+    <article className="group relative overflow-hidden rounded-[6px] bg-card shadow-[0_8px_28px_rgba(26,42,33,0.045)] transition-shadow duration-300 hover:shadow-[0_18px_48px_rgba(26,42,33,0.12)]">
+      <Link
+        href={`/${locale}/properties/${encodeURIComponent(property.slug)}`}
+        aria-label={messages.propertyCard.viewDetailsFor.replace(
+          "{title}",
+          property.title,
+        )}
+        className="absolute inset-0 z-10 rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+      />
       <div className="relative aspect-[1.42] overflow-hidden bg-muted">
         <PropertyImage
           src={image}
@@ -104,17 +112,14 @@ export default function PropertyCard({
             )}
           </div>
         )}
-        <Link
-          href={`/${locale}/properties/${encodeURIComponent(property.slug)}`}
-          aria-label={messages.propertyCard.viewDetailsFor.replace(
-            "{title}",
-            property.title,
-          )}
-          className="mt-5 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary transition-colors hover:text-gold"
-        >
+        <span className="mt-5 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary transition-colors group-hover:text-gold">
           {messages.propertyCard.viewDetails}
-          <ArrowUpRight size={14} aria-hidden="true" />
-        </Link>
+          <ArrowUpRight
+            size={14}
+            aria-hidden="true"
+            className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
+        </span>
       </div>
     </article>
   );
