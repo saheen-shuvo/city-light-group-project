@@ -427,7 +427,13 @@
       "eyebrow": "Leadership",
       "title": "The people who carry the vision",
       "description": "After the Chairman, our leadership team carries the work forward. Each card holds the position and its message.",
-      "stackHint": "Scroll to meet the leadership",
+      "stackHint": "Swipe or use the arrows to meet the leadership",
+      "carouselLabel": "Leadership team carousel",
+      "slideLabel": "Slide {index} of {total}",
+      "previousSlide": "Previous leadership member",
+      "nextSlide": "Next leadership member",
+      "goToSlide": "Go to slide {index}",
+      "paginationLabel": "Choose a leadership slide",
       "portraitAlt": "{name}, {designation}",
       "photoPending": "Portrait to be added",
       "profilePending": "A detailed profile for this position will be published here.",
@@ -441,17 +447,17 @@
       },
       "speeches": {
         "managingDirector": [
-          "Ladies and Gentlemen,",
-          "As the Managing Director of City Light Properties Ltd, it brings me great pleasure to welcome you all today.",
-          "Our journey in the real estate industry has been one of growth, resilience, and dedication. I stand here today not just as a representative of our company, but as a steward of our shared vision for excellence in real estate.",
-          "As we look to the future, let us continue to embrace change with optimism and resilience. Let us build upon our strengths, learn from our experiences, and remain steadfast in our commitment to excellence.",
-          "Together, we have the power to shape the landscapes of tomorrow and redefine the standards of real estate.",
-          "In closing, I would like to express my sincerest appreciation to each and every one of you. Your dedication, passion, and expertise inspire us to reach greater heights.",
-          "As we embark on this journey together, let us forge ahead with courage, integrity, and a shared sense of purpose.",
-          "Thank you."
+          "At City Light Properties Ltd, our mission has always been simple: turn our clients' dreams into secure, comfortable, and lasting homes. Every project we take on is guided by quality craftsmanship, honest dealing, and a deep respect for the trust our clients place in us, and I am proud of the team that works tirelessly to deliver that promise every single day.",
+          "My advice: take your time, ask questions, and choose a home built for the life your family wants to live."
         ],
-        "seniorDirector": [],
-        "director": []
+        "seniorDirector": [
+          "Over the years, I have learned that a successful property is not measured only by its size or location, but by the peace of mind it gives the people who live and work there. At City Light Properties Ltd, we plan carefully, build responsibly, and stand behind every project long after the keys are handed over.",
+          "My advice: look beyond the brochure — check the construction quality, the surrounding community, and the reputation of the people building it."
+        ],
+        "director": [
+          "Every home we build carries a promise of comfort, safety, and a better tomorrow. At City Light Properties Ltd, we listen closely to our clients, pay attention to the smallest details, and work with honesty at every stage of the journey, because your confidence in us is something we never take for granted.",
+          "My advice: write down what matters most to your family, and let those priorities — not pressure — guide your decision."
+        ]
       }
     },
     "highlights": {

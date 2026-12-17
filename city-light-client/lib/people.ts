@@ -4,9 +4,9 @@
  *
  * The backend has no people/employee model yet (see
  * `city-light-server/prisma/schema`: Admin, User, Category, Location, Property),
- * so nothing here is fetched. Names and photos are never invented: `name` is the
- * literal placeholder "Full Name" until the company supplies the real details,
- * and every contact field stays empty until a *public* company contact exists.
+ * so nothing here is fetched. Leadership names and portraits are supplied by
+ * the company; every contact field stays empty until a *public* company contact
+ * exists.
  *
  * Speeches are official company content and live in `messages/{locale}.json`
  * under `aboutPage.chairman.speech` and `aboutPage.leadership.speeches`, keyed
@@ -85,8 +85,8 @@ export const leadershipProfiles: LeadershipProfile[] = [
   {
     id: "managing-director",
     role: "managingDirector",
-    name: "Full Name",
-    image: "/images/about/managing-director.jpg",
+    name: "MD SHOFIQUL ISLAM",
+    image: "/images/about/MD SHOFIQUL ISLAM.webp",
     email: "",
     phone: "",
     linkedin: "",
@@ -94,8 +94,8 @@ export const leadershipProfiles: LeadershipProfile[] = [
   {
     id: "senior-director",
     role: "seniorDirector",
-    name: "Full Name",
-    image: "/images/about/senior-director.jpg",
+    name: "MD ABDUL ALIM",
+    image: "/images/about/MD ABDUL ALIM.webp",
     email: "",
     phone: "",
     linkedin: "",
@@ -103,8 +103,8 @@ export const leadershipProfiles: LeadershipProfile[] = [
   {
     id: "director",
     role: "director",
-    name: "Full Name",
-    image: "/images/about/director.jpg",
+    name: "MD SANOWAR HOSSAIN",
+    image: "/images/about/Sanorwar_MD.webp",
     email: "",
     phone: "",
     linkedin: "",
