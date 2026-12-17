@@ -211,6 +211,44 @@ export async function updateAdminProperty(
   return response.data.data;
 }
 
-export async function deleteAdminProperty(slug: string): Promise<void> {
+async function cleanupPropertyImages(imageUrls: string[]): Promise<void> {
+  const localUrls = imageUrls.filter((url) =>
+    url.startsWith("/images/property/"),
+  );
+
+  if (localUrls.length === 0) {
+    return;
+  }
+
+  const response = await fetch(endpoints.admin.uploads.propertyImage, {
+    method: "DELETE",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ urls: localUrls }),
+    credentials: "include",
+  });
+
+  if (!response.ok) {
+    const payload = (await response.json().catch(() => null)) as {
+      message?: string;
+    } | null;
+    throw new ApiError(
+      payload?.message ?? "Unable to delete property images.",
+      response.status,
+    );
+  }
+}
+
+export async function deleteAdminProperty(
+  slug: string,
+  imageUrls: string[] = [],
+): Promise<void> {
   await apiClient.delete(endpoints.admin.properties.bySlug(slug));
+
+  try {
+    await cleanupPropertyImages(imageUrls);
+  } catch (error) {
+    // The property itself is already deleted; report cleanup issues without
+    // blocking the delete flow.
+    console.error("Failed to clean up property images:", error);
+  }
 }

@@ -32,7 +32,15 @@ export function AdminPropertyDeleteDialog({
     setDeleteError("");
 
     try {
-      await deleteMutation.mutateAsync(property.slug);
+      const imageUrls = Array.from(
+        new Set(
+          [property.thumbnail, ...property.images].filter(
+            (url): url is string => Boolean(url?.trim()),
+          ),
+        ),
+      );
+
+      await deleteMutation.mutateAsync({ slug: property.slug, imageUrls });
       toast.success("Property deleted successfully.");
       onOpenChange(false);
     } catch (error) {
