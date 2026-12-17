@@ -13,12 +13,12 @@ export function PropertyDetailsSkeleton() {
       </p>
 
       <Skeleton className="h-4 w-28" />
-      <Skeleton className="mt-5 aspect-[4/3] w-full rounded-2xl sm:aspect-[16/10] lg:aspect-[2.15/1]" />
+      <Skeleton className="mt-5 aspect-[4/3] w-full rounded-[6px] sm:aspect-[16/10] lg:aspect-[2.15/1]" />
       <div className="mt-3 flex gap-2">
         {Array.from({ length: 4 }, (_, index) => (
           <Skeleton
             key={index}
-            className="h-16 w-24 shrink-0 rounded-lg sm:h-20 sm:w-28"
+            className="h-16 w-24 shrink-0 rounded-[6px] sm:h-20 sm:w-28"
           />
         ))}
       </div>
@@ -31,8 +31,8 @@ export function PropertyDetailsSkeleton() {
           <Skeleton className="h-28 w-full" />
         </div>
         <div className="space-y-6">
-          <Skeleton className="h-96 w-full rounded-2xl" />
-          <Skeleton className="h-80 w-full rounded-2xl" />
+          <Skeleton className="h-96 w-full rounded-[6px]" />
+          <Skeleton className="h-80 w-full rounded-[6px]" />
         </div>
       </div>
     </div>

@@ -126,7 +126,7 @@ export function PropertyLightbox({
                 aria-label={text.viewPhoto.replace("{number}", String(index + 1))}
                 aria-current={index === activeIndex ? "true" : undefined}
                 onClick={() => onActiveIndexChange(index)}
-                className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border bg-muted transition-opacity ${
+                className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-[6px] border bg-muted transition-opacity ${
                   index === activeIndex
                     ? "border-primary opacity-100"
                     : "border-border opacity-60 hover:opacity-100"

@@ -94,7 +94,7 @@ function PropertyNotFound() {
   const { locale, messages } = useLocale();
 
   return (
-    <div className="mt-10 rounded-2xl border border-border bg-card p-8 sm:p-10">
+    <div className="mt-10 rounded-[6px] border border-border bg-card p-8 sm:p-10">
       <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
         <Building2 size={22} aria-hidden="true" />
       </span>
@@ -129,7 +129,7 @@ function PropertyLoadError({
   return (
     <div
       role="alert"
-      className="mt-10 rounded-2xl border border-border bg-card p-8 sm:p-10"
+      className="mt-10 rounded-[6px] border border-border bg-card p-8 sm:p-10"
     >
       <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
         {messages.property.errorEyebrow}

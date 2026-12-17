@@ -86,7 +86,7 @@ export function PropertyAtAGlance({ property }: PropertyAtAGlanceProps) {
   return (
     <aside
       aria-labelledby="at-a-glance-title"
-      className="min-w-0 rounded-2xl border border-border bg-card p-6 shadow-xl"
+      className="min-w-0 rounded-[6px] border border-border bg-card p-6 shadow-xl"
     >
       <div className="flex items-start justify-between gap-4">
         <div>

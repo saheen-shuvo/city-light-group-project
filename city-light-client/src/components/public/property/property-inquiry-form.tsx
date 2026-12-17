@@ -32,10 +32,10 @@ interface InquiryFieldProps {
 }
 
 const fieldClassName =
-  "h-11 rounded-lg border-input bg-background/50 px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/40";
+  "h-11 rounded-[6px] border-input bg-background/50 px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/40";
 
 const textareaClassName =
-  "min-h-32 w-full resize-y rounded-lg border border-input bg-background/50 px-3.5 py-3 text-sm leading-6 text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-3 focus:ring-ring/40 aria-invalid:border-destructive";
+  "min-h-32 w-full resize-y rounded-[6px] border border-input bg-background/50 px-3.5 py-3 text-sm leading-6 text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-3 focus:ring-ring/40 aria-invalid:border-destructive";
 
 function InquiryField({ id, label, error, children }: InquiryFieldProps) {
   return (
@@ -158,7 +158,7 @@ export function PropertyInquiryForm({ property }: PropertyInquiryFormProps) {
     <section
       id="inquiry"
       aria-labelledby="inquiry-title"
-      className="min-w-0 scroll-mt-28 rounded-2xl border border-border bg-card p-6 shadow-xl"
+      className="min-w-0 scroll-mt-28 rounded-[6px] border border-border bg-card p-6 shadow-xl"
     >
       <span className="block h-1 w-12 rounded-full bg-primary" aria-hidden="true" />
       <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">

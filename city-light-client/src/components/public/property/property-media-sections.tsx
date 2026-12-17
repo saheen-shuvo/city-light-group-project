@@ -22,7 +22,7 @@ interface PropertyMediaProps {
 }
 
 const emptyStateClassName =
-  "mt-6 flex flex-col items-start gap-4 rounded-2xl border border-dashed border-border bg-card/60 p-6 sm:flex-row sm:items-center sm:justify-between";
+  "mt-6 flex flex-col items-start gap-4 rounded-[6px] border border-dashed border-border bg-card/60 p-6 sm:flex-row sm:items-center sm:justify-between";
 
 const emptyIconClassName =
   "flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary";
@@ -52,7 +52,7 @@ export function PropertyFloorPlans({ property }: PropertyMediaProps) {
               href={source}
               target="_blank"
               rel="noreferrer"
-              className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-muted"
+              className="group relative aspect-[4/3] overflow-hidden rounded-[6px] border border-border bg-muted"
             >
               <PropertyImage
                 src={source}
@@ -107,7 +107,7 @@ export function PropertyVideo({ property }: PropertyMediaProps) {
       />
 
       {property.videoUrl ? (
-        <div className="mt-6 overflow-hidden rounded-2xl border border-border bg-card">
+        <div className="mt-6 overflow-hidden rounded-[6px] border border-border bg-card">
           <video
             controls
             preload="metadata"
@@ -165,7 +165,7 @@ export function PropertyLocation({ property }: PropertyMediaProps) {
       />
 
       <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-        <div className="rounded-2xl border border-border bg-card p-6">
+        <div className="rounded-[6px] border border-border bg-card p-6">
           <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary">
             <MapPin size={20} aria-hidden="true" />
           </span>
@@ -194,7 +194,7 @@ export function PropertyLocation({ property }: PropertyMediaProps) {
           ) : null}
         </div>
 
-        <div className="relative min-h-[320px] overflow-hidden rounded-2xl border border-border bg-muted">
+        <div className="relative min-h-[320px] overflow-hidden rounded-[6px] border border-border bg-muted">
           {mapEmbedUrl ? (
             <iframe
               title={`${text.location}: ${property.title}`}

@@ -35,7 +35,7 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
 
   if (total === 0) {
     return (
-      <div className="flex min-h-[320px] flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-card px-6 text-center">
+      <div className="flex min-h-[320px] flex-col items-center justify-center gap-3 rounded-[6px] border border-border bg-card px-6 text-center">
         <ImageOff size={28} className="text-muted-foreground" aria-hidden="true" />
         <p className="text-sm font-medium text-foreground">
           {text.comingSoon}
@@ -49,7 +49,7 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
 
   return (
     <section aria-label={text.photoGallery.replace("{title}", property.title)}>
-      <div className="group relative overflow-hidden rounded-2xl border border-border bg-muted">
+      <div className="group relative overflow-hidden rounded-[6px] border border-border bg-muted">
         <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[2.15/1]">
           <PropertyImage
             src={images[activeIndex]}
@@ -129,7 +129,7 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
               aria-label={text.viewPhoto.replace("{number}", String(index + 1))}
               aria-current={index === activeIndex ? "true" : undefined}
               onClick={() => setActiveIndex(index)}
-              className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border bg-muted transition-opacity sm:h-20 sm:w-28 ${
+              className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-[6px] border bg-muted transition-opacity sm:h-20 sm:w-28 ${
                 index === activeIndex
                   ? "border-primary opacity-100"
                   : "border-border opacity-55 hover:opacity-100"
