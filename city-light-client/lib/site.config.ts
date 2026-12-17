@@ -7,9 +7,11 @@ export const siteConfig = {
   apiUrl:
     process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5001/api",
   contact: {
-    phone: process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "",
-    whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+    phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "01778472676",
+    whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "01778472676",
+    email:
+      process.env.NEXT_PUBLIC_CONTACT_EMAIL ||
+      "citylightpropertiesltd.bd@gmail.com",
   },
   social: {
     instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "",

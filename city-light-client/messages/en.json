@@ -333,7 +333,57 @@
     "phone": "Phone",
     "emailOnRequest": "Email details available on request",
     "phoneOnRequest": "Phone details available on request",
-    "browseProperties": "Browse properties"
+    "browseProperties": "Browse properties",
+    "heroBadge": "We usually respond within one business day",
+    "info": {
+      "cardLabel": "Contact info",
+      "officeLabel": "Corporate Office",
+      "officeName": "City Light Properties Limited",
+      "addressLabel": "Address",
+      "address": "City Light Square, City Light Properties Limited, 108, North Kalshi, DOHS Main Road, Pallabi, Dhaka 1216",
+      "emailLabel": "Email",
+      "email": "citylightpropertiesltd.bd@gmail.com",
+      "phoneLabel": "Phone",
+      "phones": ["01778472676", "01910361320", "01910361328"],
+      "callLabel": "Call",
+      "emailAction": "Send email",
+      "directionsLabel": "Get directions"
+    },
+    "form": {
+      "eyebrow": "Send a message",
+      "title": "We would love to hear from you",
+      "description": "Share a few details and our team will get back to you shortly.",
+      "nameLabel": "Full name",
+      "namePlaceholder": "Your full name",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@example.com",
+      "subjectLabel": "Subject",
+      "subjectPlaceholder": "How can we help?",
+      "locationLabel": "Location",
+      "locationPlaceholder": "Area, city (e.g. Gulshan, Dhaka)",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Tell us about the property or service you need...",
+      "submit": "Send message",
+      "sending": "Opening email...",
+      "mailHint": "This opens your email app with your message pre-filled.",
+      "success": "Your email app is opening with your message ready to send.",
+      "unavailable": "Email is not configured right now. Please call our office instead.",
+      "emailSubjectPrefix": "Website enquiry",
+      "errors": {
+        "name": "Please enter your full name.",
+        "email": "Please enter a valid email address.",
+        "subject": "Please enter a subject.",
+        "location": "Please enter your location.",
+        "message": "Please write at least 10 characters.",
+        "checkFields": "Please check the highlighted fields."
+      }
+    },
+    "map": {
+      "eyebrow": "Find us",
+      "title": "Visit our corporate office",
+      "description": "We are located at City Light Square in Pallabi, Dhaka. Drop by or use the map for directions.",
+      "iframeTitle": "City Light Properties Limited location on Google Maps"
+    }
   },
   "common": {
     "notFound": "404 - Page not found",

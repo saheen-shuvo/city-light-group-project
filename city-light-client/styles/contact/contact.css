@@ -1,0 +1,185 @@
+/*
+ * Animated Contact page styles.
+ *
+ * - Entrance motion uses short CSS animations with staggered delays.
+ * - Scroll reveals use CSS scroll-driven animation (`animation-timeline: view()`)
+ *   so they follow scroll position without JavaScript. Browsers without
+ *   support simply show the content.
+ * - Everything is disabled for `prefers-reduced-motion: reduce`.
+ */
+
+.contact-enter {
+  opacity: 1;
+}
+
+@keyframes contact-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes contact-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes contact-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) scale(1.04);
+  }
+}
+
+@keyframes contact-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, 16px, 0) scale(0.96);
+  }
+}
+
+@keyframes contact-pin-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--gold) 45%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 14px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes contact-shimmer {
+  from {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  to {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+@keyframes contact-line-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-enter {
+    animation: contact-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--contact-delay, 0ms);
+  }
+
+  .contact-enter-fade {
+    animation: contact-fade-in 0.9s ease-out both;
+    animation-delay: var(--contact-delay, 0ms);
+  }
+
+  .contact-orb {
+    animation: contact-float 12s ease-in-out infinite;
+  }
+
+  .contact-orb-late {
+    animation: contact-float-slow 15s ease-in-out infinite;
+  }
+
+  .contact-pin-pulse {
+    animation: contact-pin-pulse 2.4s ease-out infinite;
+  }
+
+  .contact-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.28) 50%,
+      transparent 80%
+    );
+    animation: contact-shimmer 3.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .contact-hero-rule {
+    transform-origin: left;
+    animation: contact-line-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .contact-reveal {
+      animation: contact-fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 6% entry 55%;
+    }
+
+    .contact-reveal-scale {
+      animation: contact-reveal-scale linear both;
+      animation-timeline: view();
+      animation-range: entry 4% entry 60%;
+    }
+  }
+}
+
+@keyframes contact-reveal-scale {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.contact-card {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--gold) 45%, var(--border));
+  box-shadow: 0 26px 50px -30px rgba(13, 31, 24, 0.45);
+}
+
+.contact-info-row {
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.contact-info-row:hover {
+  transform: translateX(3px);
+}
+
+.contact-map-frame {
+  transition:
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.contact-map-frame:hover {
+  border-color: color-mix(in srgb, var(--gold) 45%, var(--border));
+  box-shadow: 0 30px 60px -34px rgba(13, 31, 24, 0.5);
+}
