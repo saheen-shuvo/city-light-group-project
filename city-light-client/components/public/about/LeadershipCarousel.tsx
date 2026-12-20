@@ -38,7 +38,7 @@ function fillTemplate(template: string, values: Record<string, string>) {
 }
 
 const arrowClassName =
-  "absolute top-1/2 z-30 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/60 bg-white/20 text-white shadow-[0_8px_24px_rgba(13,31,24,0.3)] backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-white/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:size-11";
+  "absolute top-1/2 z-30 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center text-gold drop-shadow-[0_1px_3px_rgba(0,0,0,0.35)] transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:size-11";
 
 export default function LeadershipCarousel({
   profiles,
@@ -390,11 +390,7 @@ export default function LeadershipCarousel({
                             </li>
                           ) : null}
                         </ul>
-                      ) : (
-                        <p className="border-t border-border pt-4 text-xs text-muted-foreground">
-                          {messages.contactOnRequest}
-                        </p>
-                      )}
+                      ) : null}
                     </div>
                   </div>
                 </div>
