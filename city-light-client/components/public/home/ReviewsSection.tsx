@@ -177,7 +177,7 @@ export default function ReviewsSection({
               {reviews.map((review, index) => (
                 <figure
                   key={review.id}
-                  className="group w-full shrink-0 snap-start overflow-hidden rounded-[4px] border border-border bg-card shadow-[0_8px_28px_rgba(26,42,33,0.045)] transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_14px_36px_rgba(26,42,33,0.1)] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
+                  className="group w-full shrink-0 snap-start overflow-hidden rounded-[4px] border border-border bg-card shadow-[0_8px_28px_rgba(26,42,33,0.045)] transition-all duration-300 hover:border-gold hover:shadow-[0_14px_36px_rgba(26,42,33,0.1)] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
                 >
                   <div className="relative aspect-[1.42] w-full overflow-hidden bg-muted">
                     <PropertyImage
