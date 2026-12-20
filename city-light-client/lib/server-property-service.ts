@@ -1,6 +1,7 @@
 import "server-only";
 import type {
   Property,
+  PropertyFilterOptions,
   PublicPropertiesResult,
   PublicPropertyFilters,
 } from "@/lib/types/property.types";
@@ -74,4 +75,12 @@ export async function getPublicPropertiesForPage(
   }
 
   return { properties: response.data, meta: response.meta };
+}
+
+export async function getPublicPropertyFilterOptionsForPage(): Promise<PropertyFilterOptions> {
+  const response = await getApiResponse<ApiEnvelope<PropertyFilterOptions>>(
+    "/properties/filters",
+  );
+
+  return response.data;
 }

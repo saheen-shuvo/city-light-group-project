@@ -1,6 +1,53 @@
 import { z } from "zod";
 import { PropertyStatus, PropertyType } from "../../../prisma/generated/prisma/enums";
 
+const emptyStringToNull = (value: unknown) =>
+  typeof value === "string" && value.trim() === "" ? null : value;
+
+const nullableText = (label: string, max = 2000) =>
+  z.preprocess(
+    emptyStringToNull,
+    z
+      .string({ message: `${label} must be text` })
+      .trim()
+      .max(max, `${label} must be at most ${max} characters`)
+      .nullable()
+      .optional(),
+  );
+
+const nullableNumber = (label: string) =>
+  z.preprocess(
+    emptyStringToNull,
+    z
+      .number({ message: `${label} must be a number` })
+      .nonnegative(`${label} cannot be negative`)
+      .nullable()
+      .optional(),
+  );
+
+const nullableInt = (label: string) =>
+  z.preprocess(
+    emptyStringToNull,
+    z
+      .number({ message: `${label} must be a number` })
+      .int(`${label} must be a whole number`)
+      .nonnegative(`${label} cannot be negative`)
+      .nullable()
+      .optional(),
+  );
+
+const nullableDate = z.preprocess(
+  emptyStringToNull,
+  z
+    .string({ message: "Completion date must be a valid date" })
+    .trim()
+    .refine((value) => !Number.isNaN(Date.parse(value)), {
+      message: "Completion date must be a valid date",
+    })
+    .nullable()
+    .optional(),
+);
+
 export const CreatePropertyZodSchema = z.object({
   title: z
     .string({ message: "Title is required" })
@@ -15,17 +62,53 @@ export const CreatePropertyZodSchema = z.object({
     message: "Type must be RESIDENTIAL, COMMERCIAL or LAND",
   }),
   status: z.enum(PropertyStatus).optional(),
-  price: z.number().nonnegative("Price cannot be negative").nullish(),
-  area: z.number().nonnegative("Area cannot be negative").nullish(),
-  bedrooms: z.number().int("Bedrooms must be a whole number").nonnegative().nullish(),
-  bathrooms: z.number().int("Bathrooms must be a whole number").nonnegative().nullish(),
-  address: z.string().trim().nullish(),
-  thumbnail: z.string().trim().nullish(),
-  images: z.array(z.string()).optional(),
+
+  // Basic property information
+  price: nullableNumber("Price"),
+  area: nullableNumber("Area"),
+  bedrooms: nullableInt("Bedrooms"),
+  bathrooms: nullableInt("Bathrooms"),
+  address: nullableText("Address", 500),
+
+  // Project information
+  projectAddress: nullableText("Project address", 1000),
+  landFullLocation: nullableText("Land full location", 1000),
+  designConsultant: nullableText("Design consultant", 500),
+  completionDate: nullableDate,
+
+  // Land and building specifications
+  landArea: nullableNumber("Land area"),
+  landAreaUnit: nullableText("Land area unit", 32),
+  buildingCount: nullableInt("Number of buildings"),
+  totalFloors: nullableInt("Number of levels/stories"),
+  buildingStructure: nullableText("Building structure", 500),
+  basementArea: nullableNumber("Basement area"),
+  typicalFloorArea: nullableNumber("Typical floor area"),
+  parkingCount: nullableInt("Number of parking spaces"),
+  liftCount: nullableInt("Number of lifts"),
+  staircaseCount: nullableInt("Number of staircases"),
+
+  // Apartment specifications
+  apartmentSize: nullableNumber("Apartment size"),
+  carpetArea: nullableNumber("Carpet area"),
+  unitsPerFloor: nullableInt("Units per floor"),
+  totalUnits: nullableInt("Total units"),
+
+  // Media
+  thumbnail: nullableText("Thumbnail", 2000),
+  images: z.array(z.string().trim().min(1)).optional(),
+
+  // Publishing
   isFeatured: z.boolean().optional(),
   isPublished: z.boolean().optional(),
+
+  // Relations
   categoryId: z.uuid("Category id must be a valid uuid"),
   locationId: z.uuid("Location id must be a valid uuid"),
+  amenityIds: z
+    .array(z.uuid("Amenity id must be a valid uuid"))
+    .max(100, "At most 100 amenities can be assigned")
+    .optional(),
 });
 
 export const UpdatePropertyZodSchema = CreatePropertyZodSchema.partial().refine(

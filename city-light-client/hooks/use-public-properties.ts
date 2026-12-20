@@ -4,8 +4,13 @@ import { useQuery } from "@tanstack/react-query";
 import {
   getPublicProperties,
   getPublicProperty,
+  getPublicPropertyFilterOptions,
 } from "@/lib/property-service";
-import type { Property, PublicPropertyFilters } from "@/lib/types/property.types";
+import type {
+  Property,
+  PropertyFilterOptions,
+  PublicPropertyFilters,
+} from "@/lib/types/property.types";
 
 export function usePublicProperties(
   filters: PublicPropertyFilters = {},
@@ -16,6 +21,17 @@ export function usePublicProperties(
     queryFn: () => getPublicProperties(filters),
     initialData,
     staleTime: 60 * 1000,
+  });
+}
+
+export function usePublicPropertyFilterOptions(
+  initialData?: PropertyFilterOptions,
+) {
+  return useQuery({
+    queryKey: ["public-property-filter-options"],
+    queryFn: getPublicPropertyFilterOptions,
+    initialData,
+    staleTime: 5 * 60 * 1000,
   });
 }
 

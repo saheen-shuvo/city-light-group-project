@@ -1,0 +1,26 @@
+
+model Amenity {
+  id         String @id @default(uuid())
+  name       String @unique
+  slug       String @unique
+  properties PropertyAmenity[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("amenities")
+}
+
+model PropertyAmenity {
+  id         String @id @default(uuid())
+
+  propertyId String
+  amenityId  String
+
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  amenity Amenity @relation( fields: [amenityId], references: [id],onDelete: Cascade)
+
+  @@unique([propertyId, amenityId])
+  @@map("property_amenities")
+}

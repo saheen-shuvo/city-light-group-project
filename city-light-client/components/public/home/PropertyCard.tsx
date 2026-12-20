@@ -56,7 +56,7 @@ export default function PropertyCard({
           alt={property.title}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           priority={priority}
-          imageClassName="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+          imageClassName="object-contain transition-transform duration-700 group-hover:scale-[1.04]"
           fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
         />
         <span className="absolute left-4 top-4 rounded-full bg-background/95 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-primary">

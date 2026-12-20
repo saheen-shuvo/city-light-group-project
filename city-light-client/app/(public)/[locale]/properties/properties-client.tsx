@@ -5,20 +5,26 @@ import Footer from "@/components/public/layout/Footer";
 import Navbar from "@/components/public/layout/Navbar";
 import PropertyCard from "@/components/public/home/PropertyCard";
 import FloatingContactButtons from "@/components/public/home/FloatingContactButtons";
-import { usePublicProperties } from "@/hooks/use-public-properties";
+import {
+  usePublicProperties,
+  usePublicPropertyFilterOptions,
+} from "@/hooks/use-public-properties";
 import type {
+  PropertyFilterOptions,
   PropertyStatus,
   PropertyType,
+  PublicPropertiesResult,
 } from "@/lib/types/property.types";
-import type { PublicPropertiesResult } from "@/lib/types/property.types";
 import { useLocale } from "@/lib/providers/locale-provider";
 
 const pageSize = 9;
 
 export default function PropertiesPage({
   initialData,
+  filterOptions,
 }: {
-  initialData: PublicPropertiesResult;
+  initialData?: PublicPropertiesResult;
+  filterOptions?: PropertyFilterOptions;
 }) {
   const { locale, messages } = useLocale();
   const [page, setPage] = useState(1);
@@ -26,6 +32,11 @@ export default function PropertiesPage({
   const [search, setSearch] = useState("");
   const [type, setType] = useState<PropertyType | "">("");
   const [status, setStatus] = useState<PropertyStatus | "">("");
+  const [categorySlug, setCategorySlug] = useState("");
+  const [locationSlug, setLocationSlug] = useState("");
+  const optionsQuery = usePublicPropertyFilterOptions(filterOptions);
+  const categories = optionsQuery.data?.categories ?? [];
+  const locations = optionsQuery.data?.locations ?? [];
 
   const filters = {
     page,
@@ -33,10 +44,15 @@ export default function PropertiesPage({
     ...(search && { search }),
     ...(type && { type }),
     ...(status && { status }),
+    ...(categorySlug && { categorySlug }),
+    ...(locationSlug && { locationSlug }),
   };
+  const hasActiveFilters = Boolean(
+    search || type || status || categorySlug || locationSlug,
+  );
   const { data, isPending, isError, error, refetch } = usePublicProperties(
     filters,
-    page === 1 && !search && !type && !status ? initialData : undefined,
+    page === 1 && !hasActiveFilters ? initialData : undefined,
   );
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
@@ -51,6 +67,8 @@ export default function PropertiesPage({
     setSearch("");
     setType("");
     setStatus("");
+    setCategorySlug("");
+    setLocationSlug("");
   }
 
   return (
@@ -72,7 +90,7 @@ export default function PropertiesPage({
 
           <form
             onSubmit={handleSearch}
-            className="mb-8 grid gap-4 rounded-[6px] bg-card p-5 shadow-[0_8px_28px_rgba(26,42,33,0.045)] sm:grid-cols-2 lg:grid-cols-[minmax(220px,1fr)_190px_190px_auto_auto] lg:items-end"
+            className="mb-8 grid gap-4 rounded-[6px] bg-card p-5 shadow-[0_8px_28px_rgba(26,42,33,0.045)] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[minmax(200px,1fr)_repeat(4,minmax(140px,165px))_auto_auto] xl:items-end"
           >
             <label className="text-xs font-medium text-muted-foreground">
               {messages.listing.searchLabel}
@@ -83,6 +101,42 @@ export default function PropertiesPage({
                 placeholder={messages.listing.searchPlaceholder}
                 className="mt-2 h-11 w-full rounded border border-border px-3 text-sm text-foreground outline-none focus:border-gold"
               />
+            </label>
+            <label className="text-xs font-medium text-muted-foreground">
+              {messages.listing.category}
+              <select
+                value={categorySlug}
+                onChange={(event) => {
+                  setPage(1);
+                  setCategorySlug(event.target.value);
+                }}
+                className="mt-2 h-11 w-full rounded border border-border bg-card px-3 text-sm text-foreground outline-none focus:border-gold"
+              >
+                <option value="">{messages.listing.allCategories}</option>
+                {categories.map((category) => (
+                  <option key={category.id} value={category.slug}>
+                    {category.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="text-xs font-medium text-muted-foreground">
+              {messages.listing.location}
+              <select
+                value={locationSlug}
+                onChange={(event) => {
+                  setPage(1);
+                  setLocationSlug(event.target.value);
+                }}
+                className="mt-2 h-11 w-full rounded border border-border bg-card px-3 text-sm text-foreground outline-none focus:border-gold"
+              >
+                <option value="">{messages.listing.allLocations}</option>
+                {locations.map((location) => (
+                  <option key={location.id} value={location.slug}>
+                    {location.name}
+                  </option>
+                ))}
+              </select>
             </label>
             <label className="text-xs font-medium text-muted-foreground">
               {messages.listing.type}

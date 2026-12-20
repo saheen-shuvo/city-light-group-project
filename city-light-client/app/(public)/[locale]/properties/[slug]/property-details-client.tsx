@@ -15,6 +15,10 @@ import {
   PropertyLocation,
   PropertyVideo,
 } from "@/components/public/property/property-media-sections";
+import {
+  PropertyAmenities,
+  PropertySpecifications,
+} from "@/components/public/property/property-specifications";
 import { PropertySummary } from "@/components/public/property/property-summary";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { usePublicProperty } from "@/hooks/use-public-properties";
@@ -81,6 +85,8 @@ function PropertyDetailsContent({ property }: { property: Property }) {
         </aside>
 
         <div className="min-w-0 space-y-10 lg:col-start-1 lg:row-start-2">
+          <PropertySpecifications property={property} />
+          <PropertyAmenities property={property} />
           <PropertyFloorPlans property={property} />
           <PropertyVideo property={property} />
           <PropertyLocation property={property} />

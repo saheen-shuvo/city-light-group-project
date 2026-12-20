@@ -1,4 +1,4 @@
-import type { Property } from "@/lib/types/property.types";
+import type { Amenity, Property } from "@/lib/types/property.types";
 import type { Locale } from "@/lib/i18n";
 
 export function formatPropertyAmount(
@@ -27,9 +27,13 @@ export function formatPropertyLabel(value: string): string {
 }
 
 export function formatPropertyDate(
-  value: string,
+  value: string | null | undefined,
   locale: Locale = "en",
 ): string | null {
+  if (!value) {
+    return null;
+  }
+
   const date = new Date(value);
 
   return Number.isNaN(date.getTime())
@@ -64,11 +68,25 @@ export function getPropertyLocation(property: Property): string {
 export function getPropertyGallery(property: Property): string[] {
   return [
     ...new Set(
-      [property.thumbnail, ...property.images]
+      [property.thumbnail, ...(property.images ?? [])]
         .filter((source): source is string => Boolean(source?.trim()))
         .map((source) => source.trim()),
     ),
   ];
+}
+
+export function getPropertyAmenities(property: Property): Amenity[] {
+  const amenities = new Map<string, Amenity>();
+
+  for (const relation of property.amenities ?? []) {
+    if (relation?.amenity?.id) {
+      amenities.set(relation.amenity.id, relation.amenity);
+    }
+  }
+
+  return Array.from(amenities.values()).sort((a, b) =>
+    a.name.localeCompare(b.name),
+  );
 }
 
 /**
@@ -87,7 +105,7 @@ export function getPropertyFloorPlans(property: Property): string[] {
 
   return [
     ...new Set(
-      property.images
+      (property.images ?? [])
         .filter((source) => Boolean(source?.trim()))
         .filter((source) => /floor[\s_-]?plan|layout|plan[\s_-]?\d/i.test(source)),
     ),

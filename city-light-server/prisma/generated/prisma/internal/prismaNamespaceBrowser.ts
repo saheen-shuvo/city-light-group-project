@@ -52,6 +52,8 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Admin: 'Admin',
+  Amenity: 'Amenity',
+  PropertyAmenity: 'PropertyAmenity',
   Category: 'Category',
   Location: 'Location',
   Property: 'Property',
@@ -89,6 +91,26 @@ export const AdminScalarFieldEnum = {
 } as const
 
 export type AdminScalarFieldEnum = (typeof AdminScalarFieldEnum)[keyof typeof AdminScalarFieldEnum]
+
+
+export const AmenityScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AmenityScalarFieldEnum = (typeof AmenityScalarFieldEnum)[keyof typeof AmenityScalarFieldEnum]
+
+
+export const PropertyAmenityScalarFieldEnum = {
+  id: 'id',
+  propertyId: 'propertyId',
+  amenityId: 'amenityId'
+} as const
+
+export type PropertyAmenityScalarFieldEnum = (typeof PropertyAmenityScalarFieldEnum)[keyof typeof PropertyAmenityScalarFieldEnum]
 
 
 export const CategoryScalarFieldEnum = {
@@ -129,6 +151,24 @@ export const PropertyScalarFieldEnum = {
   bedrooms: 'bedrooms',
   bathrooms: 'bathrooms',
   address: 'address',
+  projectAddress: 'projectAddress',
+  landFullLocation: 'landFullLocation',
+  designConsultant: 'designConsultant',
+  completionDate: 'completionDate',
+  landArea: 'landArea',
+  landAreaUnit: 'landAreaUnit',
+  buildingCount: 'buildingCount',
+  totalFloors: 'totalFloors',
+  buildingStructure: 'buildingStructure',
+  basementArea: 'basementArea',
+  typicalFloorArea: 'typicalFloorArea',
+  apartmentSize: 'apartmentSize',
+  carpetArea: 'carpetArea',
+  unitsPerFloor: 'unitsPerFloor',
+  totalUnits: 'totalUnits',
+  parkingCount: 'parkingCount',
+  liftCount: 'liftCount',
+  staircaseCount: 'staircaseCount',
   thumbnail: 'thumbnail',
   images: 'images',
   isFeatured: 'isFeatured',

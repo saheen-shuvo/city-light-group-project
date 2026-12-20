@@ -16,6 +16,7 @@ router.get(
 
 router.get("/categories", auth(Role.ADMIN, Role.SUPER_ADMIN), adminController.getCategories);
 router.get("/locations", auth(Role.ADMIN, Role.SUPER_ADMIN), adminController.getLocations);
+router.get("/amenities", auth(Role.ADMIN, Role.SUPER_ADMIN), adminController.getAmenities);
 
 router.post(
   "/properties",

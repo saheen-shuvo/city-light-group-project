@@ -4,7 +4,10 @@ import { useState, type FormEvent } from "react";
 import { RefreshCw } from "lucide-react";
 import { AdminPropertyCard } from "@/components/admin/admin-property-card";
 import { Button } from "@/components/ui/button";
-import { useAdminProperties } from "@/hooks/use-admin-properties";
+import {
+  useAdminProperties,
+  useAdminPropertyOptions,
+} from "@/hooks/use-admin-properties";
 import type { AdminPropertyFilters } from "@/lib/admin-property-service";
 import type {
   PropertyStatus,
@@ -23,6 +26,11 @@ export default function AdminPropertiesPage() {
   const [type, setType] = useState<PropertyType | "">("");
   const [status, setStatus] = useState<PropertyStatus | "">("");
   const [published, setPublished] = useState<"" | "true" | "false">("");
+  const [categoryId, setCategoryId] = useState("");
+  const [locationId, setLocationId] = useState("");
+  const optionsQuery = useAdminPropertyOptions();
+  const categories = optionsQuery.data?.categories ?? [];
+  const locations = optionsQuery.data?.locations ?? [];
 
   const filters: AdminPropertyFilters = {
     page,
@@ -31,6 +39,8 @@ export default function AdminPropertiesPage() {
     ...(type && { type }),
     ...(status && { status }),
     ...(published && { isPublished: published === "true" }),
+    ...(categoryId && { categoryId }),
+    ...(locationId && { locationId }),
   };
 
   const { data, isPending, isError, error, isFetching, refetch } =
@@ -49,6 +59,8 @@ export default function AdminPropertiesPage() {
     setType("");
     setStatus("");
     setPublished("");
+    setCategoryId("");
+    setLocationId("");
   }
 
   return (
@@ -85,7 +97,7 @@ export default function AdminPropertiesPage() {
 
       <form
         onSubmit={handleSearch}
-        className="grid gap-3 rounded-xl border border-border bg-card p-5 sm:grid-cols-2 lg:grid-cols-[minmax(220px,1fr)_160px_160px_160px_auto_auto] lg:items-end"
+        className="grid gap-3 rounded-xl border border-border bg-card p-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
       >
         <label className="text-xs font-medium text-muted-foreground">
           Search
@@ -96,6 +108,46 @@ export default function AdminPropertiesPage() {
             placeholder="Title, description, or address"
             className={filterClassName}
           />
+        </label>
+
+        <label className="text-xs font-medium text-muted-foreground">
+          Category
+          <select
+            value={categoryId}
+            onChange={(event) => {
+              setPage(1);
+              setCategoryId(event.target.value);
+            }}
+            className={filterClassName}
+            disabled={optionsQuery.isPending}
+          >
+            <option value="">All categories</option>
+            {categories.map((category) => (
+              <option key={category.id} value={category.id}>
+                {category.name}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="text-xs font-medium text-muted-foreground">
+          Location
+          <select
+            value={locationId}
+            onChange={(event) => {
+              setPage(1);
+              setLocationId(event.target.value);
+            }}
+            className={filterClassName}
+            disabled={optionsQuery.isPending}
+          >
+            <option value="">All locations</option>
+            {locations.map((location) => (
+              <option key={location.id} value={location.id}>
+                {location.name}
+              </option>
+            ))}
+          </select>
         </label>
 
         <label className="text-xs font-medium text-muted-foreground">

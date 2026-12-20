@@ -1,6 +1,7 @@
 import { ApiError, apiClient, apiGet } from "@/lib/api-client";
 import { endpoints } from "@/lib/endpoints";
 import type {
+  Amenity,
   Property,
   PropertyCategory,
   PropertyLocation,
@@ -36,12 +37,36 @@ export interface CreateAdminPropertyPayload {
   bedrooms?: number | null;
   bathrooms?: number | null;
   address?: string | null;
+
+  projectAddress?: string | null;
+  landFullLocation?: string | null;
+  designConsultant?: string | null;
+  completionDate?: string | null;
+
+  landArea?: number | null;
+  landAreaUnit?: string | null;
+  buildingCount?: number | null;
+  totalFloors?: number | null;
+  buildingStructure?: string | null;
+  basementArea?: number | null;
+  typicalFloorArea?: number | null;
+
+  apartmentSize?: number | null;
+  carpetArea?: number | null;
+  unitsPerFloor?: number | null;
+  totalUnits?: number | null;
+
+  parkingCount?: number | null;
+  liftCount?: number | null;
+  staircaseCount?: number | null;
+
   thumbnail?: string | null;
   images?: string[];
   isFeatured?: boolean;
   isPublished?: boolean;
   categoryId: string;
   locationId: string;
+  amenityIds?: string[];
 }
 
 export interface UploadedPropertyImage {
@@ -53,45 +78,23 @@ export interface UploadedPropertyImage {
 export interface AdminPropertyOptions {
   categories: PropertyCategory[];
   locations: PropertyLocation[];
+  amenities: Amenity[];
 }
 
-export interface UpdateAdminPropertyPayload {
-  title?: string;
-  description?: string;
-  type?: PropertyType;
-  status?: PropertyStatus;
-  price?: number | null;
-  area?: number | null;
-  bedrooms?: number | null;
-  bathrooms?: number | null;
-  address?: string | null;
-  thumbnail?: string | null;
-  images?: string[];
-  isFeatured?: boolean;
-  isPublished?: boolean;
-}
+export type UpdateAdminPropertyPayload = Partial<CreateAdminPropertyPayload>;
 
-interface AdminPropertyListResponse {
+interface ApiEnvelope<T> {
   success: boolean;
   statusCode: number;
   message: string;
-  data: Property[];
+  data: T;
+}
+
+interface AdminPropertyListResponse extends ApiEnvelope<Property[]> {
   meta: PropertyPagination;
 }
 
-interface AdminPropertyResponse {
-  success: boolean;
-  statusCode: number;
-  message: string;
-  data: Property;
-}
-
-interface UploadImageResponse {
-  success: boolean;
-  statusCode: number;
-  message: string;
-  data: UploadedPropertyImage;
-}
+type UploadImageResponse = ApiEnvelope<UploadedPropertyImage>;
 
 export async function uploadAdminPropertyImage(
   file: File,
@@ -124,46 +127,37 @@ export async function uploadAdminPropertyImage(
   return payload.data;
 }
 
-/**
- * Derives category and location choices from the existing admin properties
- * endpoint so the add-property form works with every deployed API version.
- */
 export async function getAdminPropertyOptions(): Promise<AdminPropertyOptions> {
-  const categories = new Map<string, PropertyCategory>();
-  const locations = new Map<string, PropertyLocation>();
-  const limit = 100;
-  let page = 1;
+  const [categoriesResponse, locationsResponse, amenitiesResponse] =
+    await Promise.all([
+      apiGet<ApiEnvelope<PropertyCategory[]>>(endpoints.admin.categories.root),
+      apiGet<ApiEnvelope<PropertyLocation[]>>(endpoints.admin.locations.root),
+      // Keep the form usable if an older API deployment does not expose the
+      // amenities endpoint yet. Auth/other failures still propagate.
+      apiGet<ApiEnvelope<Amenity[]>>(endpoints.admin.amenities.root).catch(
+        (error: unknown) => {
+          if (error instanceof ApiError && error.status === 404) {
+            return {
+              success: true,
+              statusCode: 200,
+              message: "Amenities endpoint unavailable",
+              data: [] as Amenity[],
+            };
+          }
 
-  while (true) {
-    const response = await apiGet<AdminPropertyListResponse>(
-      endpoints.admin.properties.root,
-      { params: { page, limit } },
-    );
-
-    response.data.forEach((property) => {
-      if (property.category) {
-        categories.set(property.category.id, property.category);
-      }
-
-      if (property.location) {
-        locations.set(property.location.id, property.location);
-      }
-    });
-
-    const totalPages = response.meta?.totalPages ?? 1;
-
-    if (page >= totalPages) {
-      break;
-    }
-
-    page += 1;
-  }
+          throw error;
+        },
+      ),
+    ]);
 
   return {
-    categories: Array.from(categories.values()).sort((a, b) =>
+    categories: [...categoriesResponse.data].sort((a, b) =>
       a.name.localeCompare(b.name),
     ),
-    locations: Array.from(locations.values()).sort((a, b) =>
+    locations: [...locationsResponse.data].sort((a, b) =>
+      a.name.localeCompare(b.name),
+    ),
+    amenities: [...amenitiesResponse.data].sort((a, b) =>
       a.name.localeCompare(b.name),
     ),
   };
@@ -206,7 +200,7 @@ export async function getAllAdminProperties(): Promise<Property[]> {
 }
 
 export async function getAdminProperty(slug: string): Promise<Property> {
-  const response = await apiGet<AdminPropertyResponse>(
+  const response = await apiGet<ApiEnvelope<Property>>(
     endpoints.admin.properties.bySlug(slug),
   );
 
@@ -216,7 +210,7 @@ export async function getAdminProperty(slug: string): Promise<Property> {
 export async function createAdminProperty(
   payload: CreateAdminPropertyPayload,
 ): Promise<Property> {
-  const response = await apiClient.post<AdminPropertyResponse>(
+  const response = await apiClient.post<ApiEnvelope<Property>>(
     endpoints.admin.properties.root,
     payload,
   );
@@ -228,7 +222,7 @@ export async function updateAdminProperty(
   slug: string,
   payload: UpdateAdminPropertyPayload,
 ): Promise<Property> {
-  const response = await apiClient.patch<AdminPropertyResponse>(
+  const response = await apiClient.patch<ApiEnvelope<Property>>(
     endpoints.admin.properties.bySlug(slug),
     payload,
   );

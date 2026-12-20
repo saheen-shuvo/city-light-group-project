@@ -16,12 +16,16 @@ export const endpoints = {
     locations: {
       root: "/admin/locations",
     },
+    amenities: {
+      root: "/admin/amenities",
+    },
     uploads: {
       propertyImage: "/upload/property-image",
     },
   },
   properties: {
     root: "/properties",
+    filters: "/properties/filters",
     bySlug: (slug: string) => `/properties/${slug}`,
   },
 } as const;

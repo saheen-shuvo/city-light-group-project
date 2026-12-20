@@ -20,6 +20,17 @@ const getAllProperties = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const getPropertyFilterOptions = catchAsync(async (_req: Request, res: Response) => {
+  const result = await propertyService.getPropertyFilterOptionsFromDB();
+
+  sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.OK,
+    message: "Property filter options retrieved successfully",
+    data: result,
+  });
+});
+
 const getPropertyBySlug = catchAsync(async (req: Request, res: Response) => {
   const slug = (req.params.slug as string).trim();
 
@@ -39,5 +50,6 @@ const getPropertyBySlug = catchAsync(async (req: Request, res: Response) => {
 
 export const propertyController = {
   getAllProperties,
+  getPropertyFilterOptions,
   getPropertyBySlug,
 };

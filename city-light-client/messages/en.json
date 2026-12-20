@@ -160,9 +160,13 @@
   "listing": {
     "eyebrow": "City Light Group",
     "title": "Properties",
-    "description": "Explore published properties and refine the results by keyword, type, or status.",
+    "description": "Explore published properties and refine the results by keyword, category, location, type, or status.",
     "searchLabel": "Search",
     "searchPlaceholder": "Title, description, or address",
+    "category": "Category",
+    "allCategories": "All categories",
+    "location": "Location",
+    "allLocations": "All locations",
     "type": "Type",
     "allTypes": "All types",
     "residential": "Residential",
@@ -228,6 +232,49 @@
       "location": "Location",
       "listed": "Listed",
       "featuredListing": "Featured listing"
+    },
+    "specifications": {
+      "eyebrow": "Project details",
+      "title": "Project specifications",
+      "description": "A closer look at the project location, building plan, and apartment layout.",
+      "project": {
+        "title": "Project information",
+        "description": "Address, design team, and completion schedule."
+      },
+      "building": {
+        "title": "Land and building specifications",
+        "description": "Site area, building structure, and shared circulation."
+      },
+      "apartment": {
+        "title": "Apartment specifications",
+        "description": "Apartment sizes, layout, and unit counts."
+      },
+      "amenities": {
+        "eyebrow": "Facilities",
+        "title": "Amenities and facilities",
+        "description": "Facilities and services available to residents and visitors."
+      },
+      "fields": {
+        "projectAddress": "Project address",
+        "landFullLocation": "Land full location",
+        "designConsultant": "Design consultant",
+        "completionDate": "Completion date",
+        "landArea": "Land area",
+        "buildingCount": "Number of buildings",
+        "totalFloors": "Number of levels / stories",
+        "buildingStructure": "Building structure",
+        "basementArea": "Basement area",
+        "typicalFloorArea": "Typical floor area",
+        "parkingCount": "Number of parking spaces",
+        "liftCount": "Number of lifts",
+        "staircaseCount": "Number of staircases",
+        "apartmentSize": "Apartment size",
+        "carpetArea": "Carpet area",
+        "unitsPerFloor": "Units per floor",
+        "totalUnits": "Total units",
+        "bedrooms": "Bedrooms",
+        "bathrooms": "Bathrooms"
+      }
     },
     "gallery": {
       "comingSoon": "Photography coming soon",

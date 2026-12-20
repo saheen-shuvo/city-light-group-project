@@ -7,6 +7,33 @@ const ADMIN_NAME = process.env.ADMIN_NAME ?? "Super Admin";
 const ADMIN_EMAIL = (process.env.ADMIN_EMAIL ?? "admin@citylight.com").trim().toLowerCase();
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? "Admin@123456";
 
+const AMENITIES = [
+	{ name: "Parking", slug: "parking" },
+	{ name: "Lift", slug: "lift" },
+	{ name: "Generator Backup", slug: "generator-backup" },
+	{ name: "24/7 Security", slug: "24-7-security" },
+	{ name: "CCTV Surveillance", slug: "cctv-surveillance" },
+	{ name: "Intercom", slug: "intercom" },
+	{ name: "Reserve Water Supply", slug: "reserve-water-supply" },
+	{ name: "Rooftop Terrace", slug: "rooftop-terrace" },
+	{ name: "Community Hall", slug: "community-hall" },
+	{ name: "Landscaped Garden", slug: "landscaped-garden" },
+	{ name: "Gymnasium", slug: "gymnasium" },
+	{ name: "Fire Safety System", slug: "fire-safety-system" },
+];
+
+const seedAmenities = async () => {
+	for (const amenity of AMENITIES) {
+		await prisma.amenity.upsert({
+			where: { slug: amenity.slug },
+			update: { name: amenity.name },
+			create: amenity,
+		});
+	}
+
+	console.log(`Amenities seeded successfully (${AMENITIES.length})`);
+};
+
 const seedAdmin = async () => {
 	const hashedPassword = await bcrypt.hash(ADMIN_PASSWORD, 10);
 
@@ -37,7 +64,7 @@ const seedAdmin = async () => {
 	console.log(`  status   : ${admin.status}`);
 };
 
-seedAdmin()
+Promise.all([seedAdmin(), seedAmenities()])
 	.catch((error) => {
 		console.error("Seeding failed:", error);
 		process.exitCode = 1;

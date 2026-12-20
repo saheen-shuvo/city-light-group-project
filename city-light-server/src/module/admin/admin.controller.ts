@@ -85,6 +85,17 @@ const getLocations = catchAsync(async (_req: Request, res: Response) => {
   });
 });
 
+const getAmenities = catchAsync(async (_req: Request, res: Response) => {
+  const result = await adminService.getAllAmenitiesFromDB();
+
+  sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.OK,
+    message: "Amenities retrieved successfully",
+    data: result,
+  });
+});
+
 export const adminController = {
   getAllProperties,
   getPropertyBySlug,
@@ -93,4 +104,5 @@ export const adminController = {
   deleteProperty,
   getCategories,
   getLocations,
+  getAmenities,
 };

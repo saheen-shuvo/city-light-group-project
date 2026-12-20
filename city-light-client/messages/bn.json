@@ -160,9 +160,13 @@
   "listing": {
     "eyebrow": "সিটি লাইট গ্রুপ",
     "title": "সম্পত্তি",
-    "description": "প্রকাশিত সম্পত্তিগুলো দেখুন এবং নাম, ধরন বা অবস্থা অনুযায়ী খুঁজুন।",
+    "description": "প্রকাশিত সম্পত্তিগুলো দেখুন এবং নাম, বিভাগ, অবস্থান, ধরন বা অবস্থা অনুযায়ী খুঁজুন।",
     "searchLabel": "খুঁজুন",
     "searchPlaceholder": "নাম, বিবরণ বা ঠিকানা",
+    "category": "বিভাগ",
+    "allCategories": "সব বিভাগ",
+    "location": "অবস্থান",
+    "allLocations": "সব অবস্থান",
     "type": "ধরন",
     "allTypes": "সব ধরন",
     "residential": "আবাসিক",
@@ -228,6 +232,49 @@
       "location": "অবস্থান",
       "listed": "তালিকাভুক্ত",
       "featuredListing": "বিশেষভাবে বাছাই করা"
+    },
+    "specifications": {
+      "eyebrow": "প্রকল্পের বিবরণ",
+      "title": "প্রকল্পের স্পেসিফিকেশন",
+      "description": "প্রকল্পের অবস্থান, ভবন পরিকল্পনা ও অ্যাপার্টমেন্টের বিন্যাস সম্পর্কে বিস্তারিত।",
+      "project": {
+        "title": "প্রকল্পের তথ্য",
+        "description": "ঠিকানা, ডিজাইন টিম ও সমাপ্তির সময়সূচি।"
+      },
+      "building": {
+        "title": "জমি ও ভবনের স্পেসিফিকেশন",
+        "description": "জমির পরিমাণ, ভবনের গঠন ও সাধারণ চলাচলের ব্যবস্থা।"
+      },
+      "apartment": {
+        "title": "অ্যাপার্টমেন্টের স্পেসিফিকেশন",
+        "description": "অ্যাপার্টমেন্টের আকার, বিন্যাস ও ইউনিটের সংখ্যা।"
+      },
+      "amenities": {
+        "eyebrow": "সুবিধাসমূহ",
+        "title": "সুবিধা ও সুযোগ-সুবিধা",
+        "description": "বাসিন্দা ও অতিথিদের জন্য প্রযোজ্য সুবিধা ও সেবা।"
+      },
+      "fields": {
+        "projectAddress": "প্রকল্পের ঠিকানা",
+        "landFullLocation": "জমির পূর্ণ অবস্থান",
+        "designConsultant": "ডিজাইন কনসালট্যান্ট",
+        "completionDate": "সমাপ্তির তারিখ",
+        "landArea": "জমির পরিমাণ",
+        "buildingCount": "ভবনের সংখ্যা",
+        "totalFloors": "তলার সংখ্যা / স্তর",
+        "buildingStructure": "ভবনের গঠন",
+        "basementArea": "বেসমেন্টের আয়তন",
+        "typicalFloorArea": "সাধারণ তলার আয়তন",
+        "parkingCount": "পার্কিং স্পেসের সংখ্যা",
+        "liftCount": "লিফটের সংখ্যা",
+        "staircaseCount": "সিঁড়ির সংখ্যা",
+        "apartmentSize": "অ্যাপার্টমেন্টের আকার",
+        "carpetArea": "কাপেট এরিয়া",
+        "unitsPerFloor": "প্রতি তলায় ইউনিট",
+        "totalUnits": "মোট ইউনিট",
+        "bedrooms": "শয়নকক্ষ",
+        "bathrooms": "বাথরুম"
+      }
     },
     "gallery": {
       "comingSoon": "ছবি শিগগিরই যোগ করা হবে",

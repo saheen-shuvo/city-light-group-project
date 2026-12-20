@@ -5,15 +5,7 @@ import { prisma } from "../../lib/prisma";
 import { AppError } from "../../utils/AppError";
 import { parsePagination } from "../../utils/pagination";
 import type { TPropertyQuery } from "./property.interface";
-
-const propertyInclude = {
-  category: {
-    select: { id: true, name: true, slug: true },
-  },
-  location: {
-    select: { id: true, name: true, slug: true, city: true, area: true },
-  },
-} satisfies Prisma.PropertyInclude;
+import { buildPropertySearchWhere, propertyInclude } from "./property.include";
 
 const toBoolean = (value?: string | boolean) => {
   if (value === undefined) {
@@ -81,14 +73,7 @@ const getAllPropertiesFromDB = async (query: TPropertyQuery = {}) => {
         ...(maxPrice !== undefined && { lte: maxPrice }),
       },
     }),
-    ...(term && {
-      OR: [
-        { title: { contains: term, mode: "insensitive" as const } },
-        { slug: { contains: term, mode: "insensitive" as const } },
-        { description: { contains: term, mode: "insensitive" as const } },
-        { address: { contains: term, mode: "insensitive" as const } },
-      ],
-    }),
+    ...(term ? buildPropertySearchWhere(term) : {}),
   };
 
   const [properties, total] = await Promise.all([
@@ -137,7 +122,24 @@ const getPropertyBySlugFromDB = async (slug: string) => {
   return property;
 };
 
+const getPropertyFilterOptionsFromDB = async () => {
+  const [categories, locations] = await Promise.all([
+    prisma.category.findMany({
+      where: { isActive: true },
+      orderBy: { name: "asc" },
+      select: { id: true, name: true, slug: true },
+    }),
+    prisma.location.findMany({
+      orderBy: { name: "asc" },
+      select: { id: true, name: true, slug: true, city: true, area: true },
+    }),
+  ]);
+
+  return { categories, locations };
+};
+
 export const propertyService = {
   getAllPropertiesFromDB,
   getPropertyBySlugFromDB,
+  getPropertyFilterOptionsFromDB,
 };

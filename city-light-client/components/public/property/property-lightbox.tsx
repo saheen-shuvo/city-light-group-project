@@ -136,7 +136,7 @@ export function PropertyLightbox({
                   src={source}
                   alt=""
                   sizes="96px"
-                  imageClassName="object-cover"
+                  imageClassName="object-contain"
                   fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
                 />
               </button>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import {
   Bath,
   BedDouble,
+  ListChecks,
   MapPin,
   Pencil,
   Ruler,
@@ -13,6 +14,7 @@ import PropertyImage from "@/components/public/shared/PropertyImage";
 import { Button } from "@/components/ui/button";
 import { AdminPropertyDeleteDialog } from "@/components/admin/admin-property-delete-dialog";
 import { AdminPropertyEditDialog } from "@/components/admin/admin-property-edit-dialog";
+import { getPropertyAmenities } from "@/lib/property-format";
 import type { Property } from "@/lib/types/property.types";
 
 interface AdminPropertyCardProps {
@@ -52,6 +54,7 @@ export function AdminPropertyCard({ property }: AdminPropertyCardProps) {
     property.thumbnail?.trim() ||
     property.images.find((source) => source.trim()) ||
     null;
+  const amenityCount = getPropertyAmenities(property).length;
 
   return (
     <>
@@ -61,7 +64,7 @@ export function AdminPropertyCard({ property }: AdminPropertyCardProps) {
             src={image}
             alt={property.title}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            imageClassName="object-cover"
+            imageClassName="object-contain"
             fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
           />
           <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
@@ -118,6 +121,12 @@ export function AdminPropertyCard({ property }: AdminPropertyCardProps) {
               <span className="inline-flex items-center gap-1.5">
                 <Ruler size={13} aria-hidden="true" />
                 {formatAmount(property.area)}
+              </span>
+            )}
+            {amenityCount > 0 && (
+              <span className="inline-flex items-center gap-1.5">
+                <ListChecks size={14} aria-hidden="true" />
+                {amenityCount} {amenityCount === 1 ? "amenity" : "amenities"}
               </span>
             )}
           </div>

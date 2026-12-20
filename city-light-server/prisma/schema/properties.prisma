@@ -1,12 +1,15 @@
+
 model Property {
   id          String @id @default(uuid())
   title       String
   slug        String @unique
   description String @db.Text
 
+  // Property classification
   type   PropertyType
   status PropertyStatus @default(UPCOMING)
 
+  // Basic property information
   price Decimal? @db.Decimal(15, 2)
   area  Decimal? @db.Decimal(10, 2)
 
@@ -14,12 +17,44 @@ model Property {
   bathrooms Int?
   address   String?
 
+  // Project information
+  projectAddress String?
+  landFullLocation String?
+
+  designConsultant String?
+  completionDate   DateTime?
+
+  // Land and building specifications
+  landArea     Decimal? @db.Decimal(10, 2)
+  landAreaUnit String? @default("KATHA")
+
+  buildingCount     Int?
+  totalFloors       Int?
+  buildingStructure String?
+
+  basementArea     Decimal? @db.Decimal(10, 2)
+  typicalFloorArea Decimal? @db.Decimal(10, 2)
+
+  // Apartment specifications
+  apartmentSize Decimal? @db.Decimal(10, 2)
+  carpetArea    Decimal? @db.Decimal(10, 2)
+
+  unitsPerFloor Int?
+  totalUnits    Int?
+
+  parkingCount  Int?
+  liftCount     Int?
+  staircaseCount Int?
+
+  // Media
   thumbnail String?
   images    String[] @default([])
 
+  // Publishing
   isFeatured  Boolean @default(false)
   isPublished Boolean @default(false)
 
+  // Relations
   categoryId String
   locationId String
 
@@ -28,11 +63,13 @@ model Property {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  amenities PropertyAmenity[]
 
   @@index([type])
   @@index([status])
   @@index([categoryId])
   @@index([locationId])
   @@index([isPublished])
+
   @@map("properties")
 }

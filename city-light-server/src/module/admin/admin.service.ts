@@ -1,21 +1,16 @@
+import httpStatus from "http-status";
 import { Prisma } from "../../../prisma/generated/prisma/client";
 import { PropertyStatus, PropertyType } from "../../../prisma/generated/prisma/enums";
 import { prisma } from "../../lib/prisma";
 import { AppError } from "../../utils/AppError";
 import { parsePagination } from "../../utils/pagination";
 import { buildPropertySlug } from "../../utils/slug";
-import httpStatus from "http-status";
+import {
+  buildPropertySearchWhere,
+  propertyInclude,
+} from "../property/property.include";
 import type { TAdminPropertyQuery } from "./admin.interface";
 import type { TCreatePropertyPayload, TUpdatePropertyPayload } from "./admin.validation";
-
-const propertyInclude = {
-  category: {
-    select: { id: true, name: true, slug: true },
-  },
-  location: {
-    select: { id: true, name: true, slug: true, city: true, area: true },
-  },
-} satisfies Prisma.PropertyInclude;
 
 const toBoolean = (value?: string | boolean) => {
   if (value === undefined) {
@@ -63,6 +58,61 @@ const ensureRelationsExist = async (categoryId?: string | null, locationId?: str
   }
 
   return null;
+};
+
+const normalizeAmenityIds = (amenityIds?: string[]) =>
+  amenityIds ? [...new Set(amenityIds)] : undefined;
+
+const ensureAmenitiesExist = async (amenityIds: string[]) => {
+  if (amenityIds.length === 0) {
+    return;
+  }
+
+  const amenities = await prisma.amenity.findMany({
+    where: { id: { in: amenityIds } },
+    select: { id: true },
+  });
+
+  if (amenities.length !== amenityIds.length) {
+    const foundIds = new Set(amenities.map((amenity) => amenity.id));
+    const missingIds = amenityIds.filter((amenityId) => !foundIds.has(amenityId));
+
+    throw new AppError(
+      httpStatus.BAD_REQUEST,
+      `Amenity not found: ${missingIds.join(", ")}`,
+    );
+  }
+};
+
+const parseCompletionDate = (value: string | null | undefined) => {
+  if (value === undefined) {
+    return undefined;
+  }
+
+  if (value === null) {
+    return null;
+  }
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    throw new AppError(httpStatus.BAD_REQUEST, "Completion date must be a valid date");
+  }
+
+  return date;
+};
+
+const preparePropertyData = (
+  payload: TCreatePropertyPayload | TUpdatePropertyPayload,
+) => {
+  const { amenityIds: _amenityIds, completionDate, ...scalarFields } = payload;
+
+  return {
+    ...scalarFields,
+    ...(completionDate !== undefined
+      ? { completionDate: parseCompletionDate(completionDate) }
+      : {}),
+  };
 };
 
 const MAX_SLUG_ATTEMPTS = 100;
@@ -125,14 +175,7 @@ const getAllPropertiesFromDB = async (query: TAdminPropertyQuery = {}) => {
     ...(query.locationId && { locationId: query.locationId }),
     ...(isFeatured !== undefined && { isFeatured }),
     ...(isPublished !== undefined && { isPublished }),
-    ...(term && {
-      OR: [
-        { title: { contains: term, mode: "insensitive" as const } },
-        { slug: { contains: term, mode: "insensitive" as const } },
-        { description: { contains: term, mode: "insensitive" as const } },
-        { address: { contains: term, mode: "insensitive" as const } },
-      ],
-    }),
+    ...(term ? buildPropertySearchWhere(term) : {}),
   };
 
   const [properties, total] = await Promise.all([
@@ -177,6 +220,9 @@ const createPropertyIntoDB = async (payload: TCreatePropertyPayload) => {
     throw new AppError(httpStatus.BAD_REQUEST, "Location not found");
   }
 
+  const amenityIds = normalizeAmenityIds(payload.amenityIds) ?? [];
+  await ensureAmenitiesExist(amenityIds);
+
   // The slug comes from the stored location data, never from frontend-supplied names.
   const baseSlug = buildPropertySlug({
     title: payload.title,
@@ -186,14 +232,34 @@ const createPropertyIntoDB = async (payload: TCreatePropertyPayload) => {
   });
 
   const takenSlugs = await getTakenSlugs(baseSlug);
+  const propertyData = preparePropertyData(payload);
 
   for (let attempt = 0; attempt < MAX_SLUG_ATTEMPTS; attempt += 1) {
     const slug = getNextSlug(baseSlug, takenSlugs);
 
     try {
-      return await prisma.property.create({
-        data: { ...payload, slug },
-        include: propertyInclude,
+      return await prisma.$transaction(async (tx) => {
+        const created = await tx.property.create({
+          data: {
+            ...(propertyData as Prisma.PropertyUncheckedCreateInput),
+            slug,
+          },
+        });
+
+        if (amenityIds.length > 0) {
+          await tx.propertyAmenity.createMany({
+            data: amenityIds.map((amenityId) => ({
+              propertyId: created.id,
+              amenityId,
+            })),
+            skipDuplicates: true,
+          });
+        }
+
+        return tx.property.findUniqueOrThrow({
+          where: { id: created.id },
+          include: propertyInclude,
+        });
       });
     } catch (error) {
       // Another request may have claimed this slug between the lookup and the insert.
@@ -211,7 +277,7 @@ const createPropertyIntoDB = async (payload: TCreatePropertyPayload) => {
 const updatePropertyFromDB = async (slug: string, payload: TUpdatePropertyPayload) => {
   const exists = await prisma.property.findUnique({
     where: { slug },
-    select: { slug: true },
+    select: { id: true, slug: true },
   });
 
   if (!exists) {
@@ -220,10 +286,46 @@ const updatePropertyFromDB = async (slug: string, payload: TUpdatePropertyPayloa
 
   await ensureRelationsExist(payload.categoryId, payload.locationId);
 
-  return prisma.property.update({
-    where: { slug },
-    data: payload,
-    include: propertyInclude,
+  const amenityIds = normalizeAmenityIds(payload.amenityIds);
+
+  if (amenityIds) {
+    await ensureAmenitiesExist(amenityIds);
+  }
+
+  const propertyData = preparePropertyData(payload);
+
+  return prisma.$transaction(async (tx) => {
+    await tx.property.update({
+      where: { id: exists.id },
+      data: propertyData as Prisma.PropertyUncheckedUpdateInput,
+    });
+
+    if (amenityIds !== undefined) {
+      if (amenityIds.length === 0) {
+        await tx.propertyAmenity.deleteMany({
+          where: { propertyId: exists.id },
+        });
+      } else {
+        await tx.propertyAmenity.deleteMany({
+          where: {
+            propertyId: exists.id,
+            amenityId: { notIn: amenityIds },
+          },
+        });
+        await tx.propertyAmenity.createMany({
+          data: amenityIds.map((amenityId) => ({
+            propertyId: exists.id,
+            amenityId,
+          })),
+          skipDuplicates: true,
+        });
+      }
+    }
+
+    return tx.property.findUniqueOrThrow({
+      where: { id: exists.id },
+      include: propertyInclude,
+    });
   });
 };
 
@@ -257,6 +359,13 @@ const getAllLocationsFromDB = async () => {
   });
 };
 
+const getAllAmenitiesFromDB = async () => {
+  return prisma.amenity.findMany({
+    orderBy: { name: "asc" },
+    select: { id: true, name: true, slug: true },
+  });
+};
+
 export const adminService = {
   getAllPropertiesFromDB,
   getPropertyBySlugFromDB,
@@ -265,4 +374,5 @@ export const adminService = {
   deletePropertyFromDB,
   getAllCategoriesFromDB,
   getAllLocationsFromDB,
+  getAllAmenitiesFromDB,
 };

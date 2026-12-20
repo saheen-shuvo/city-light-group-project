@@ -50,14 +50,14 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
   return (
     <section aria-label={text.photoGallery.replace("{title}", property.title)}>
       <div className="group relative overflow-hidden rounded-[6px] border border-border bg-muted">
-        <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[2.15/1]">
+        <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/9]">
           <PropertyImage
             src={images[activeIndex]}
             alt={text.photo
               .replace("{title}", property.title)
               .replace("{number}", String(activeIndex + 1))}
             sizes="(max-width: 1024px) 100vw, 1320px"
-            imageClassName="object-cover"
+            imageClassName="object-contain"
             fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
             priority
           />
@@ -139,7 +139,7 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
                 src={source}
                 alt=""
                 sizes="112px"
-                imageClassName="object-cover"
+                imageClassName="object-contain"
                 fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
               />
             </button>
