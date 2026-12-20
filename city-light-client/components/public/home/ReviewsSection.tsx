@@ -55,6 +55,28 @@ export default function ReviewsSection({
     return () => window.removeEventListener("resize", updateVisibleCount);
   }, []);
 
+  useEffect(() => {
+    if (maxIndex <= 0) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      const nextIndex = activeIndex >= maxIndex ? 0 : activeIndex + 1;
+      const track = trackRef.current;
+
+      if (track) {
+        track.scrollTo({
+          left: nextIndex * getScrollStep(track),
+          behavior: "smooth",
+        });
+      }
+
+      setCurrentIndex(nextIndex);
+    }, 3000);
+
+    return () => window.clearInterval(timer);
+  }, [activeIndex, maxIndex]);
+
   function goToIndex(targetIndex: number) {
     const safeIndex = Math.max(0, Math.min(targetIndex, maxIndex));
     const track = trackRef.current;
@@ -134,9 +156,9 @@ export default function ReviewsSection({
               <div
                 key={index}
                 aria-hidden="true"
-                className="overflow-hidden rounded-[4px] border border-border bg-card p-3"
+                className="overflow-hidden rounded-[4px] border border-border bg-card"
               >
-                <div className="aspect-[4/5] animate-pulse rounded-[2px] bg-muted" />
+                <div className="aspect-[1.42] animate-pulse bg-muted" />
               </div>
             ))}
           </div>
@@ -155,9 +177,9 @@ export default function ReviewsSection({
               {reviews.map((review, index) => (
                 <figure
                   key={review.id}
-                  className="group w-full shrink-0 snap-start overflow-hidden rounded-[4px] border border-border bg-card p-3 shadow-[0_8px_28px_rgba(26,42,33,0.045)] transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_14px_36px_rgba(26,42,33,0.1)] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
+                  className="group w-full shrink-0 snap-start overflow-hidden rounded-[4px] border border-border bg-card shadow-[0_8px_28px_rgba(26,42,33,0.045)] transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_14px_36px_rgba(26,42,33,0.1)] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
                 >
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-[2px] bg-muted">
+                  <div className="relative aspect-[1.42] w-full overflow-hidden bg-muted">
                     <PropertyImage
                       src={review.imageUrl}
                       alt={sectionMessages.imageAlt.replace(
