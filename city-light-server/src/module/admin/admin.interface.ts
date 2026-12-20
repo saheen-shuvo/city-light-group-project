@@ -9,3 +9,8 @@ export type TAdminPropertyQuery = {
   isFeatured?: string | boolean;
   isPublished?: string | boolean;
 };
+
+export type TAdminReviewQuery = {
+  page?: string | number;
+  limit?: string | number;
+};

@@ -9,8 +9,12 @@ import {
   buildPropertySearchWhere,
   propertyInclude,
 } from "../property/property.include";
-import type { TAdminPropertyQuery } from "./admin.interface";
-import type { TCreatePropertyPayload, TUpdatePropertyPayload } from "./admin.validation";
+import type { TAdminPropertyQuery, TAdminReviewQuery } from "./admin.interface";
+import type {
+  TCreatePropertyPayload,
+  TCreateReviewPayload,
+  TUpdatePropertyPayload,
+} from "./admin.validation";
 
 const toBoolean = (value?: string | boolean) => {
   if (value === undefined) {
@@ -366,6 +370,52 @@ const getAllAmenitiesFromDB = async () => {
   });
 };
 
+const getAllReviewsFromDB = async (query: TAdminReviewQuery = {}) => {
+  const { page, limit, skip } = parsePagination(query.page, query.limit);
+
+  const [reviews, total] = await Promise.all([
+    prisma.review.findMany({
+      orderBy: { createdAt: "desc" },
+      skip,
+      take: limit,
+    }),
+    prisma.review.count(),
+  ]);
+
+  return {
+    reviews,
+    meta: {
+      page,
+      limit,
+      total,
+      totalPages: Math.ceil(total / limit),
+    },
+  };
+};
+
+const createReviewIntoDB = async (payload: TCreateReviewPayload) => {
+  return prisma.review.create({
+    data: {
+      imageUrl: payload.imageUrl,
+    },
+  });
+};
+
+const deleteReviewFromDB = async (id: string) => {
+  const review = await prisma.review.findUnique({
+    where: { id },
+    select: { id: true },
+  });
+
+  if (!review) {
+    throw new AppError(httpStatus.NOT_FOUND, "Review not found");
+  }
+
+  return prisma.review.delete({
+    where: { id: review.id },
+  });
+};
+
 export const adminService = {
   getAllPropertiesFromDB,
   getPropertyBySlugFromDB,
@@ -375,4 +425,7 @@ export const adminService = {
   getAllCategoriesFromDB,
   getAllLocationsFromDB,
   getAllAmenitiesFromDB,
+  getAllReviewsFromDB,
+  createReviewIntoDB,
+  deleteReviewFromDB,
 };

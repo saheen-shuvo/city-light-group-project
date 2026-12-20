@@ -72,6 +72,11 @@ export type Location = Prisma.LocationModel
  */
 export type Property = Prisma.PropertyModel
 /**
+ * Model Review
+ * 
+ */
+export type Review = Prisma.ReviewModel
+/**
  * Model User
  * 
  */

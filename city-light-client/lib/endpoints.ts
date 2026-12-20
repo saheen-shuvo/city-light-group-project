@@ -19,13 +19,21 @@ export const endpoints = {
     amenities: {
       root: "/admin/amenities",
     },
+    reviews: {
+      root: "/admin/reviews",
+      byId: (id: string) => `/admin/reviews/${encodeURIComponent(id)}`,
+    },
     uploads: {
       propertyImage: "/upload/property-image",
+      reviewImage: "/upload/review-image",
     },
   },
   properties: {
     root: "/properties",
     filters: "/properties/filters",
     bySlug: (slug: string) => `/properties/${slug}`,
+  },
+  reviews: {
+    root: "/reviews",
   },
 } as const;

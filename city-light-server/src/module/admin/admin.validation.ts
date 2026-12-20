@@ -123,3 +123,24 @@ export const AdminPropertyValidation = {
   CreatePropertyZodSchema,
   UpdatePropertyZodSchema,
 };
+
+const REVIEW_IMAGE_URL_PATTERN =
+  /^\/images\/reviews\/[A-Za-z0-9][A-Za-z0-9._-]*\.(?:jpg|jpeg|png|webp|gif|avif)$/;
+
+export const CreateReviewZodSchema = z.object({
+  imageUrl: z
+    .string({ message: "Review image URL is required" })
+    .trim()
+    .min(1, "Review image URL is required")
+    .max(2048, "Review image URL must be at most 2048 characters")
+    .regex(
+      REVIEW_IMAGE_URL_PATTERN,
+      "Review image must be an uploaded image stored in /images/reviews/",
+    ),
+});
+
+export type TCreateReviewPayload = z.infer<typeof CreateReviewZodSchema>;
+
+export const AdminReviewValidation = {
+  CreateReviewZodSchema,
+};

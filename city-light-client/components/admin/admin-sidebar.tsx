@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import {
   Building2,
   ExternalLink,
+  ImagePlus,
+  Images,
   LayoutDashboard,
   LogOut,
   PlusCircle,
@@ -50,6 +52,16 @@ const navigation: {
     label: "View properties",
     href: "/dashboard/admin/properties",
     icon: Building2,
+  },
+  {
+    label: "Add reviews",
+    href: "/dashboard/admin/add-reviews",
+    icon: ImagePlus,
+  },
+  {
+    label: "View reviews",
+    href: "/dashboard/admin/reviews",
+    icon: Images,
   },
   {
     label: "Public website",

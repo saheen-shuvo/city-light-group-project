@@ -7,6 +7,7 @@ import { globalErrorHandler } from "./middleware/globalErrorHandler";
 import { adminRoutes } from "./module/admin/admin.route";
 import { AuthRoutes } from "./module/auth/auth.route";
 import { PropertyRoutes } from "./module/property/property.route";
+import { ReviewRoutes } from "./module/review/review.route";
 
 const app: Application = express();
 
@@ -30,6 +31,7 @@ app.use(
 
 app.use("/api/auth", AuthRoutes);
 app.use("/api/properties", PropertyRoutes);
+app.use("/api/reviews", ReviewRoutes);
 app.use("/api/admin", adminRoutes);
 
 app.get("/", async (req: Request, res: Response) => {

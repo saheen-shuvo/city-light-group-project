@@ -3,7 +3,7 @@ import { Role } from "../../../prisma/generated/prisma/client";
 import { auth } from "../../middleware/checkAuth";
 import { validateRequest } from "../../middleware/validateRequest";
 import { adminController } from "./admin.controller";
-import { AdminPropertyValidation } from "./admin.validation";
+import { AdminPropertyValidation, AdminReviewValidation } from "./admin.validation";
 
 const router = express.Router();
 
@@ -37,5 +37,16 @@ router.delete(
   auth(Role.ADMIN, Role.SUPER_ADMIN),
   adminController.deleteProperty,
 );
+
+router.get("/reviews", auth(Role.ADMIN, Role.SUPER_ADMIN), adminController.getAllReviews);
+
+router.post(
+  "/reviews",
+  auth(Role.ADMIN, Role.SUPER_ADMIN),
+  validateRequest(AdminReviewValidation.CreateReviewZodSchema),
+  adminController.createReview,
+);
+
+router.delete("/reviews/:id", auth(Role.ADMIN, Role.SUPER_ADMIN), adminController.deleteReview);
 
 export const adminRoutes = router;

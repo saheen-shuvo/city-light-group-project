@@ -137,18 +137,16 @@
         }
       ]
     },
-    "testimonials": {
+    "reviews": {
       "eyebrow": "Kind words, shared",
       "title": "A good experience stays with you.",
-      "quotes": [
-        "The whole experience felt thoughtful from the very first conversation. We always knew what came next.",
-        "Patient, attentive and genuinely helpful. We found a place that feels like it was meant for us.",
-        "Clear advice made a big decision feel manageable. We appreciated the personal attention throughout."
-      ],
-      "homebuyer": "Homebuyer",
-      "propertyClient": "Property client",
-      "disclaimer": "Illustrative testimonials for presentation purposes.",
-      "rating": "5 out of 5 stars"
+      "description": "Real messages from clients who found their place with City Light Group.",
+      "imageAlt": "Client review {number}",
+      "empty": "Client reviews will appear here soon.",
+      "carouselLabel": "Client reviews",
+      "previous": "Previous reviews",
+      "next": "Next reviews",
+      "goToSlide": "Show review slide {number}"
     },
     "cta": {
       "eyebrow": "A good next step starts here",

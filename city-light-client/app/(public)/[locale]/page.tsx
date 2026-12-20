@@ -4,8 +4,8 @@ import CTASection from "@/components/public/home/CTASection";
 import FeaturedProperties from "@/components/public/home/FeaturedProperties";
 import FloatingContactButtons from "@/components/public/home/FloatingContactButtons";
 import HeroSection from "@/components/public/home/HeroSection";
+import ReviewsSection from "@/components/public/home/ReviewsSection";
 import ServicesSection from "@/components/public/home/ServicesSection";
-import TestimonialsSection from "@/components/public/home/TestimonialsSection";
 import WhyChooseUs from "@/components/public/home/WhyChooseUs";
 import Footer from "@/components/public/layout/Footer";
 import Navbar from "@/components/public/layout/Navbar";
@@ -16,7 +16,12 @@ import {
   getPublicPropertiesForPage,
   PublicPropertyApiError,
 } from "@/lib/server-property-service";
+import {
+  getPublicReviewsForPage,
+  PublicReviewApiError,
+} from "@/lib/server-review-service";
 import type { PublicPropertiesResult } from "@/lib/types/property.types";
+import type { PublicReviewsResult } from "@/lib/types/review.types";
 
 type HomePageProps = {
   params: Promise<{ locale: string }>;
@@ -42,6 +47,7 @@ export default async function HomePage({ params }: HomePageProps) {
   const locale: Locale = isLocale(localeParam) ? localeParam : "en";
   const messages = await getMessages(locale);
   let featuredProperties: PublicPropertiesResult | undefined;
+  let reviews: PublicReviewsResult | undefined;
 
   try {
     featuredProperties = await getPublicPropertiesForPage({
@@ -54,6 +60,14 @@ export default async function HomePage({ params }: HomePageProps) {
     }
   }
 
+  try {
+    reviews = await getPublicReviewsForPage({ limit: 12 });
+  } catch (error) {
+    if (!(error instanceof PublicReviewApiError)) {
+      throw error;
+    }
+  }
+
   return (
     <>
       <Navbar />
@@ -62,8 +76,8 @@ export default async function HomePage({ params }: HomePageProps) {
         <FeaturedProperties initialData={featuredProperties} />
         <AboutSection messages={messages.home.about} locale={locale} />
         <ServicesSection messages={messages.home.services} locale={locale} />
+        <ReviewsSection initialData={reviews} />
         <WhyChooseUs messages={messages.home.difference} />
-        <TestimonialsSection messages={messages.home.testimonials} />
         <CTASection messages={messages.home.cta} locale={locale} />
       </main>
       <Footer

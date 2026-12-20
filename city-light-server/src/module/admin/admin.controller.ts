@@ -1,8 +1,9 @@
 import type { Request, Response } from "express";
 import httpStatus from "http-status";
+import { AppError } from "../../utils/AppError";
 import { catchAsync } from "../../utils/catchAsync";
 import { sendResponse } from "../../utils/sendResponse";
-import type { TAdminPropertyQuery } from "./admin.interface";
+import type { TAdminPropertyQuery, TAdminReviewQuery } from "./admin.interface";
 import { adminService } from "./admin.service";
 
 const getAllProperties = catchAsync(async (req: Request, res: Response) => {
@@ -96,6 +97,48 @@ const getAmenities = catchAsync(async (_req: Request, res: Response) => {
   });
 });
 
+const getAllReviews = catchAsync(async (req: Request, res: Response) => {
+  const result = await adminService.getAllReviewsFromDB(
+    req.query as unknown as TAdminReviewQuery,
+  );
+
+  sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.OK,
+    message: "Reviews retrieved successfully",
+    data: result.reviews,
+    meta: result.meta,
+  });
+});
+
+const createReview = catchAsync(async (req: Request, res: Response) => {
+  const result = await adminService.createReviewIntoDB(req.body);
+
+  sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.CREATED,
+    message: "Review created successfully",
+    data: result,
+  });
+});
+
+const deleteReview = catchAsync(async (req: Request, res: Response) => {
+  const id = (req.params.id as string | undefined)?.trim();
+
+  if (!id) {
+    throw new AppError(httpStatus.BAD_REQUEST, "Review id is required");
+  }
+
+  const result = await adminService.deleteReviewFromDB(id);
+
+  sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.OK,
+    message: "Review deleted successfully",
+    data: result,
+  });
+});
+
 export const adminController = {
   getAllProperties,
   getPropertyBySlug,
@@ -105,4 +148,7 @@ export const adminController = {
   getCategories,
   getLocations,
   getAmenities,
+  getAllReviews,
+  createReview,
+  deleteReview,
 };

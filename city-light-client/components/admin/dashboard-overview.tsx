@@ -9,6 +9,7 @@ import {
   Clock3,
   Eye,
   Globe2,
+  Images,
   PlusCircle,
   RefreshCw,
   ShieldCheck,
@@ -44,6 +45,12 @@ const quickLinks = [
     description: "Review, update, or remove property listings from the dashboard.",
     href: "/dashboard/admin/properties",
     icon: Building2,
+  },
+  {
+    title: "Manage reviews",
+    description: "Upload and manage customer review images from the dashboard.",
+    href: "/dashboard/admin/reviews",
+    icon: Images,
   },
   {
     title: "Open public website",
@@ -514,7 +521,7 @@ export function DashboardOverview() {
 
       <section
         aria-label="Dashboard quick links"
-        className="grid gap-4 md:grid-cols-3"
+        className="grid gap-4 md:grid-cols-2 xl:grid-cols-4"
       >
         {quickLinks.map((item) => {
           const Icon = item.icon;
