@@ -97,7 +97,7 @@ export default function AdminPropertiesPage() {
 
       <form
         onSubmit={handleSearch}
-        className="grid gap-3 rounded-xl border border-border bg-card p-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+        className="grid items-end gap-3 rounded-xl border border-border bg-card p-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
       >
         <label className="text-xs font-medium text-muted-foreground">
           Search
@@ -202,16 +202,16 @@ export default function AdminPropertiesPage() {
 
         <button
           type="submit"
-          className="h-10 rounded-lg bg-primary px-5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-primary-hover"
+          className="h-10 w-full rounded-lg bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
-          Apply
+          Apply filters
         </button>
         <button
           type="button"
           onClick={clearFilters}
-          className="h-10 px-3 text-xs font-semibold uppercase tracking-[0.12em] text-primary underline-offset-4 hover:underline"
+          className="h-10 w-full rounded-lg border border-border bg-background px-5 text-sm font-medium text-primary transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
-          Clear
+          Clear filters
         </button>
       </form>
 
