@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Quote, X, ZoomIn } from "lucide-react";
+import Image from "next/image";
+import { ChevronLeft, ChevronRight, ImageOff, Quote, X, ZoomIn } from "lucide-react";
 import {
   Dialog,
   DialogBackdrop,
@@ -20,6 +21,44 @@ import "@/styles/home/reviews.css";
 
 const controlClassName =
   "flex size-10 items-center justify-center rounded-full border border-border bg-card text-primary transition-all duration-300 hover:scale-105 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40";
+
+function ReviewCardImage({
+  src,
+  alt,
+  sizes,
+}: {
+  src: string;
+  alt: string;
+  sizes: string;
+}) {
+  const [failed, setFailed] = useState(false);
+  const source = src.trim();
+
+  if (!source || failed) {
+    return (
+      <div
+        role="img"
+        aria-label={alt}
+        className="flex min-h-[220px] w-full items-center justify-center bg-muted text-muted-foreground"
+      >
+        <ImageOff size={28} aria-hidden="true" className="opacity-50" />
+      </div>
+    );
+  }
+
+  return (
+    <Image
+      src={source}
+      alt={alt}
+      width={0}
+      height={0}
+      sizes={sizes}
+      unoptimized
+      onError={() => setFailed(true)}
+      className="review-card__image block h-auto w-full object-contain"
+    />
+  );
+}
 
 function getScrollStep(track: HTMLDivElement) {
   const first = track.children[0] as HTMLElement | undefined;
@@ -235,12 +274,12 @@ export default function ReviewsSection({
               aria-roledescription="carousel"
               aria-label={sectionMessages.carouselLabel}
               onScroll={handleScroll}
-              className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-3 pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="flex snap-x snap-mandatory items-start gap-5 overflow-x-auto scroll-smooth pb-3 pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {reviews.map((review, index) => (
                 <figure
                   key={review.id}
-                  className="review-card w-full shrink-0 snap-start overflow-hidden rounded-[4px] border border-border bg-card shadow-[0_8px_28px_rgba(26,42,33,0.045)] sm:w-[calc((100%-1.25rem)/2)] md:w-[calc((100%-3.75rem)/4)]"
+                  className="review-card w-full shrink-0 snap-start overflow-hidden rounded-lg border border-gold/40 bg-card shadow-[0_10px_30px_-18px_rgba(20,38,31,0.3)] sm:w-[calc((100%-1.25rem)/2)] md:w-[calc((100%-3.75rem)/4)]"
                 >
                   <button
                     type="button"
@@ -249,17 +288,15 @@ export default function ReviewsSection({
                       "{number}",
                       String(index + 1),
                     )}
-                    className="review-card__media relative block aspect-[1.42] w-full cursor-zoom-in overflow-hidden bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+                    className="review-card__media relative block w-full cursor-zoom-in overflow-hidden bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
                   >
-                    <PropertyImage
+                    <ReviewCardImage
                       src={review.imageUrl}
                       alt={sectionMessages.imageAlt.replace(
                         "{number}",
                         String(index + 1),
                       )}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      imageClassName="review-card__image object-contain"
-                      fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
+                      sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 25vw"
                     />
                     <span
                       aria-hidden="true"
