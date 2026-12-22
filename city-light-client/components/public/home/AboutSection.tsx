@@ -20,7 +20,7 @@ export default function AboutSection({
         <div className="relative mx-auto w-full max-w-[570px]">
           <div className="relative aspect-[0.98] overflow-hidden rounded-[4px]">
             <Image
-              src="/images/about-residence.jpg"
+              src="/images/home-page-about-image.webp"
               alt={messages.title}
               fill
               sizes="(max-width: 1024px) 90vw, 48vw"
