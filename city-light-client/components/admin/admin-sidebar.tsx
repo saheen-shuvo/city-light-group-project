@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { cn } from "cn";
 import {
   Building2,
   ExternalLink,
@@ -26,6 +28,7 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 import type { AdminProfile } from "@/lib/admin-auth-service";
+import logo from "../../public/images/logo/logo.png";
 
 interface AdminSidebarProps {
   admin: AdminProfile;
@@ -80,17 +83,24 @@ export function AdminSidebar({
   return (
     <Sidebar collapsible="icon" variant="inset">
       <SidebarHeader className="border-b border-sidebar-border px-4 py-4">
-        <Link href="/dashboard/admin" className="flex items-center gap-3">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-white">
-            <Building2 size={18} aria-hidden="true" />
-          </span>
-          <span className="min-w-0 group-data-[collapsible=icon]:hidden">
-            <span className="block truncate font-serif text-base text-foreground">
-              City Light Group
-            </span>
-            <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
-              Admin workspace
-            </span>
+        <Link
+          href="/dashboard/admin"
+          aria-label="City Light Group admin dashboard"
+          className="flex items-center gap-2.5"
+        >
+          <Image
+            src={logo}
+            alt=""
+            priority
+            className="h-10 w-auto group-data-[collapsible=icon]:hidden"
+          />
+          <Building2
+            size={20}
+            aria-hidden="true"
+            className="hidden shrink-0 text-primary group-data-[collapsible=icon]:block"
+          />
+          <span className="rounded-full border border-gold/30 bg-accent px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-primary group-data-[collapsible=icon]:hidden">
+            Admin
           </span>
         </Link>
       </SidebarHeader>
@@ -102,14 +112,29 @@ export function AdminSidebar({
             <SidebarMenu>
               {navigation.map((item) => {
                 const Icon = item.icon;
-                const isActive = pathname === item.href;
+                const isActive =
+                  pathname === item.href ||
+                  (item.href !== "/dashboard/admin" &&
+                    item.href !== "/" &&
+                    pathname.startsWith(`${item.href}/`));
 
                 return (
                   <SidebarMenuItem key={item.href}>
                     <SidebarMenuButton
-                      render={<Link href={item.href} />}
+                      render={
+                        <Link
+                          href={item.href}
+                          aria-current={isActive ? "page" : undefined}
+                        />
+                      }
                       isActive={isActive}
                       tooltip={item.label}
+                      className={cn(
+                        "h-10 rounded-lg transition-all duration-300",
+                        isActive
+                          ? "bg-primary text-white shadow-[0_10px_22px_-12px_rgba(41,68,58,0.85)] hover:bg-primary-hover hover:text-white data-active:bg-primary data-active:text-white data-active:hover:bg-primary-hover data-active:hover:text-white [&_svg]:text-gold-soft"
+                          : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                      )}
                     >
                       <Icon aria-hidden="true" />
                       <span>{item.label}</span>

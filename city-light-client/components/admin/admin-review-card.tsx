@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarDays, Eye, Trash2, X } from "lucide-react";
+import Image from "next/image";
+import { CalendarDays, Eye, ImageOff, Trash2, X } from "lucide-react";
 import { AdminReviewDeleteDialog } from "@/components/admin/admin-review-delete-dialog";
 import PropertyImage from "@/components/public/shared/PropertyImage";
 import { Button } from "@/components/ui/button";
@@ -26,6 +27,44 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Dhaka",
 });
 
+function ReviewCardImage({
+  src,
+  alt,
+  sizes,
+}: {
+  src: string;
+  alt: string;
+  sizes: string;
+}) {
+  const [failed, setFailed] = useState(false);
+  const source = src.trim();
+
+  if (!source || failed) {
+    return (
+      <div
+        role="img"
+        aria-label={alt}
+        className="flex min-h-[200px] w-full items-center justify-center bg-muted text-muted-foreground"
+      >
+        <ImageOff size={26} aria-hidden="true" className="opacity-50" />
+      </div>
+    );
+  }
+
+  return (
+    <Image
+      src={source}
+      alt={alt}
+      width={0}
+      height={0}
+      sizes={sizes}
+      unoptimized
+      onError={() => setFailed(true)}
+      className="block h-auto w-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+    />
+  );
+}
+
 export function AdminReviewCard({ review, index }: AdminReviewCardProps) {
   const [isDeleting, setIsDeleting] = useState(false);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
@@ -38,14 +77,12 @@ export function AdminReviewCard({ review, index }: AdminReviewCardProps) {
           type="button"
           onClick={() => setIsPreviewOpen(true)}
           aria-label={`Preview review image${index ? ` ${index}` : ""}`}
-          className="relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden bg-[linear-gradient(135deg,var(--muted),var(--secondary))] p-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+          className="relative block w-full cursor-zoom-in overflow-hidden bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
         >
-          <PropertyImage
+          <ReviewCardImage
             src={review.imageUrl}
             alt="Customer review"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-            imageClassName="object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-            fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
           />
           <span
             aria-hidden="true"
@@ -83,12 +120,13 @@ export function AdminReviewCard({ review, index }: AdminReviewCardProps) {
             <Button
               type="button"
               variant="destructive"
-              size="sm"
+              size="icon"
               onClick={() => setIsDeleting(true)}
-              className="h-9 rounded-lg px-3"
+              aria-label="Delete review"
+              title="Delete review"
+              className="size-9 rounded-lg p-0"
             >
               <Trash2 aria-hidden="true" />
-              Delete
             </Button>
           </div>
         </div>

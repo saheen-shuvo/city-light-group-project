@@ -80,7 +80,10 @@ export default function AdminReviewsPage() {
                   <div className="h-2.5 w-24 rounded bg-muted" />
                   <div className="h-3 w-20 rounded bg-muted" />
                 </div>
-                <div className="h-9 w-24 rounded-lg bg-muted" />
+                <div className="flex items-center gap-1.5">
+                  <div className="size-9 rounded-lg bg-muted" />
+                  <div className="size-9 rounded-lg bg-muted" />
+                </div>
               </div>
             </div>
           ))}
@@ -122,7 +125,7 @@ export default function AdminReviewsPage() {
 
       {!isPending && !isError && data && data.reviews.length > 0 && (
         <>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {data.reviews.map((review, index) => (
               <AdminReviewCard
                 key={review.id}
