@@ -35,7 +35,20 @@
     "label": "Quick contact options",
     "call": "Call",
     "reachUs": "Reach us",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "chat": "Chat with us",
+    "chatTitle": "City Light support",
+    "chatDescription": "We usually reply within a few minutes.",
+    "chatGreeting": "Hi! How can we help you today?",
+    "chatPlaceholder": "Type your message...",
+    "closeChat": "Close chat",
+    "backToTop": "Back to top",
+    "send": "Send message",
+    "quickOptions": [
+      "I want to know about available properties",
+      "Tell me about your current projects",
+      "I would like to book a site visit"
+    ]
   },
   "theme": {
     "colorTheme": "Color theme",
