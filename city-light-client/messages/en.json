@@ -57,20 +57,16 @@
       "scroll": "Scroll to discover"
     },
     "search": {
-      "lookingTo": "I'm looking to",
-      "forSale": "For sale",
-      "forRent": "For rent",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "upcoming": "Upcoming",
+      "ongoing": "Ongoing",
+      "completed": "Completed",
       "preferredLocation": "Preferred location",
       "allLocations": "All locations",
-      "gulshan": "Gulshan",
-      "banani": "Banani",
-      "dhanmondi": "Dhanmondi",
-      "uttara": "Uttara",
       "searchHomes": "Search homes",
       "advancedSearch": "Advanced search",
-      "showing": "Showing {status} homes{location}.",
-      "locationSuffix": " in {location}",
-      "goodPlaceToStart": "A good place to start."
+      "goodPlaceToStart": "Find properties by status or location."
     },
     "featured": {
       "eyebrow": "A few places to inspire",

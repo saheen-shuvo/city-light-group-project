@@ -57,20 +57,16 @@
       "scroll": "আরও দেখতে স্ক্রল করুন"
     },
     "search": {
-      "lookingTo": "আমি খুঁজছি",
-      "forSale": "কেনার জন্য",
-      "forRent": "ভাড়ার জন্য",
+      "status": "অবস্থা",
+      "allStatuses": "সব অবস্থা",
+      "upcoming": "আসন্ন",
+      "ongoing": "চলমান",
+      "completed": "সম্পন্ন",
       "preferredLocation": "পছন্দের এলাকা",
       "allLocations": "সব এলাকা",
-      "gulshan": "গুলশান",
-      "banani": "বনানী",
-      "dhanmondi": "ধানমন্ডি",
-      "uttara": "উত্তরা",
       "searchHomes": "বাড়ি খুঁজুন",
       "advancedSearch": "বিস্তারিত খোঁজ",
-      "showing": "{status} বাড়ি দেখানো হচ্ছে{location}।",
-      "locationSuffix": " — {location} এলাকায়",
-      "goodPlaceToStart": "শুরু করার জন্য ভালো জায়গা।"
+      "goodPlaceToStart": "অবস্থা বা অবস্থান দিয়ে সম্পত্তি খুঁজুন।"
     },
     "featured": {
       "eyebrow": "অনুপ্রেরণার জন্য কয়েকটি ঠিকানা",

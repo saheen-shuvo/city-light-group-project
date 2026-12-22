@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type TransitionEvent } from "react";
+import { useEffect, useState } from "react";
 
 const images = [
   "/images/banner/building-1.jpg",
@@ -10,6 +10,9 @@ const images = [
   "/images/banner/building-4.jpg",
   "/images/banner/building-5.jpg",
 ];
+
+const SLIDE_INTERVAL_MS = 2000;
+const TRANSITION_DURATION_MS = 700;
 
 export default function HeroCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -35,36 +38,44 @@ export default function HeroCarousel() {
       return;
     }
 
-    const interval = window.setInterval(() => {
-      setActiveSlide((current) => current + 1);
-    }, 2000);
+    if (activeSlide === images.length) {
+      // The extra slide is a clone of the first image. Once its slide-in
+      // transition finishes, snap back to the real first slide without
+      // animating. Using a timer instead of transitionend keeps the loop
+      // running even if the transition is interrupted or the tab is hidden.
+      const timeout = window.setTimeout(() => {
+        setTransitionEnabled(false);
+        setActiveSlide(0);
+      }, TRANSITION_DURATION_MS);
 
-    return () => window.clearInterval(interval);
-  }, [prefersReducedMotion]);
+      return () => window.clearTimeout(timeout);
+    }
+
+    const timeout = window.setTimeout(() => {
+      setActiveSlide((current) => current + 1);
+    }, SLIDE_INTERVAL_MS);
+
+    return () => window.clearTimeout(timeout);
+  }, [activeSlide, prefersReducedMotion]);
 
   useEffect(() => {
     if (transitionEnabled) {
       return;
     }
 
-    const timeout = window.setTimeout(() => setTransitionEnabled(true), 20);
-    return () => window.clearTimeout(timeout);
+    // Re-enable the transition only after the snapped frame has painted so
+    // the loop never jumps backwards across all slides.
+    let frame = window.requestAnimationFrame(() => {
+      frame = window.requestAnimationFrame(() => setTransitionEnabled(true));
+    });
+
+    return () => window.cancelAnimationFrame(frame);
   }, [transitionEnabled]);
-
-  function handleTransitionEnd(event: TransitionEvent<HTMLDivElement>) {
-    if (event.target !== event.currentTarget || activeSlide !== images.length) {
-      return;
-    }
-
-    setTransitionEnabled(false);
-    setActiveSlide(0);
-  }
 
   return (
     <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
       <div
         data-testid="hero-carousel-track"
-        onTransitionEnd={handleTransitionEnd}
         className={`flex h-full w-full ${
           transitionEnabled && !prefersReducedMotion
             ? "transition-transform duration-700 ease-in-out"

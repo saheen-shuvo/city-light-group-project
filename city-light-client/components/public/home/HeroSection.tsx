@@ -1,13 +1,16 @@
 import HeroCarousel from "@/components/public/home/HeroCarousel";
 import HeroSearch from "@/components/public/home/HeroSearch";
 import type { Messages } from "@/lib/i18n";
+import type { PropertyLocation } from "@/lib/types/property.types";
 
 export default function HeroSection({
   messages,
   searchMessages,
+  locations,
 }: {
   messages: Messages["home"]["hero"];
   searchMessages: Messages["home"]["search"];
+  locations: PropertyLocation[];
 }) {
   return (
     <section
@@ -36,7 +39,7 @@ export default function HeroSection({
       </div>
 
       <div className="absolute inset-x-0 bottom-8 z-20 px-5 sm:bottom-10 sm:px-8">
-        <HeroSearch messages={searchMessages} />
+        <HeroSearch messages={searchMessages} locations={locations} />
       </div>
 
       <div className="absolute bottom-12 left-12 hidden items-center gap-3 text-[10px] uppercase tracking-[0.24em] text-white/75 xl:flex">

@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import Footer from "@/components/public/layout/Footer";
 import Navbar from "@/components/public/layout/Navbar";
 import PropertyCard from "@/components/public/home/PropertyCard";
@@ -19,21 +19,41 @@ import { useLocale } from "@/lib/providers/locale-provider";
 
 const pageSize = 9;
 
+export interface PropertiesInitialFilters {
+  search: string;
+  type: PropertyType | "";
+  status: PropertyStatus | "";
+  categorySlug: string;
+  locationSlug: string;
+}
+
+const emptyInitialFilters: PropertiesInitialFilters = {
+  search: "",
+  type: "",
+  status: "",
+  categorySlug: "",
+  locationSlug: "",
+};
+
 export default function PropertiesPage({
   initialData,
   filterOptions,
+  initialFilters = emptyInitialFilters,
 }: {
   initialData?: PublicPropertiesResult;
   filterOptions?: PropertyFilterOptions;
+  initialFilters?: PropertiesInitialFilters;
 }) {
   const { locale, messages } = useLocale();
   const [page, setPage] = useState(1);
-  const [searchInput, setSearchInput] = useState("");
-  const [search, setSearch] = useState("");
-  const [type, setType] = useState<PropertyType | "">("");
-  const [status, setStatus] = useState<PropertyStatus | "">("");
-  const [categorySlug, setCategorySlug] = useState("");
-  const [locationSlug, setLocationSlug] = useState("");
+  const [searchInput, setSearchInput] = useState(initialFilters.search);
+  const [search, setSearch] = useState(initialFilters.search);
+  const [type, setType] = useState<PropertyType | "">(initialFilters.type);
+  const [status, setStatus] = useState<PropertyStatus | "">(
+    initialFilters.status,
+  );
+  const [categorySlug, setCategorySlug] = useState(initialFilters.categorySlug);
+  const [locationSlug, setLocationSlug] = useState(initialFilters.locationSlug);
   const optionsQuery = usePublicPropertyFilterOptions(filterOptions);
   const categories = optionsQuery.data?.categories ?? [];
   const locations = optionsQuery.data?.locations ?? [];
@@ -47,13 +67,32 @@ export default function PropertiesPage({
     ...(categorySlug && { categorySlug }),
     ...(locationSlug && { locationSlug }),
   };
-  const hasActiveFilters = Boolean(
-    search || type || status || categorySlug || locationSlug,
-  );
+  const matchesInitialFilters =
+    page === 1 &&
+    search === initialFilters.search &&
+    type === initialFilters.type &&
+    status === initialFilters.status &&
+    categorySlug === initialFilters.categorySlug &&
+    locationSlug === initialFilters.locationSlug;
   const { data, isPending, isError, error, refetch } = usePublicProperties(
     filters,
-    page === 1 && !hasActiveFilters ? initialData : undefined,
+    matchesInitialFilters ? initialData : undefined,
   );
+
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (search) params.set("search", search);
+    if (type) params.set("type", type);
+    if (status) params.set("status", status);
+    if (categorySlug) params.set("categorySlug", categorySlug);
+    if (locationSlug) params.set("locationSlug", locationSlug);
+    const query = params.toString();
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`,
+    );
+  }, [search, type, status, categorySlug, locationSlug]);
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
