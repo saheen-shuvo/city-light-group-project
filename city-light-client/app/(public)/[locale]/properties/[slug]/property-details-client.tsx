@@ -32,7 +32,7 @@ function PropertyBreadcrumb() {
   return (
     <Link
       href={`/${locale}/properties`}
-      className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-primary"
+      className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-primary-text"
     >
       <ArrowLeft size={14} aria-hidden="true" />
       {messages.property.breadcrumb}
@@ -101,10 +101,10 @@ function PropertyNotFound() {
 
   return (
     <div className="mt-10 rounded-[6px] border border-border bg-card p-8 sm:p-10">
-      <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+      <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary-text">
         <Building2 size={22} aria-hidden="true" />
       </span>
-      <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
+      <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-primary-text">
         {messages.property.unavailableEyebrow}
       </p>
       <h1 className="mt-3 font-serif text-3xl text-foreground sm:text-4xl">
@@ -137,7 +137,7 @@ function PropertyLoadError({
       role="alert"
       className="mt-10 rounded-[6px] border border-border bg-card p-8 sm:p-10"
     >
-      <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
+      <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-primary-text">
         {messages.property.errorEyebrow}
       </p>
       <h1 className="mt-3 font-serif text-3xl text-foreground sm:text-4xl">

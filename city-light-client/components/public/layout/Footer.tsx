@@ -11,7 +11,6 @@ import {
 import { siteConfig } from "@/lib/site.config";
 import { localizedPath, type Locale, type Messages } from "@/lib/i18n";
 import logo from "../../../public/images/logo/logo.png";
-import "@/styles/layout/footer.css";
 
 export default function Footer({
   locale,
@@ -48,7 +47,7 @@ export default function Footer({
               aria-label={homeLabel}
               className="inline-flex transition-opacity hover:opacity-80"
             >
-              <Image src={logo} alt="" className="footer-logo h-10 w-auto" />
+              <Image src={logo} alt="" className="theme-logo h-10 w-auto" />
             </Link>
 
             <p className="mt-5 text-sm leading-6 text-muted-foreground">

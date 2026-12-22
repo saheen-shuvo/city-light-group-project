@@ -888,7 +888,7 @@ export function PropertyForm({
 
           <div className="flex flex-wrap items-center gap-3">
             <label
-              className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-border bg-background px-4 text-sm font-medium text-primary transition-colors hover:bg-muted ${
+              className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-border bg-background px-4 text-sm font-medium text-primary-text transition-colors hover:bg-muted ${
                 isUploadingThumbnail ? "pointer-events-none opacity-60" : ""
               }`}
             >
@@ -943,7 +943,7 @@ export function PropertyForm({
 
           <div className="flex flex-wrap items-center gap-3">
             <label
-              className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-border bg-background px-4 text-sm font-medium text-primary transition-colors hover:bg-muted ${
+              className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-border bg-background px-4 text-sm font-medium text-primary-text transition-colors hover:bg-muted ${
                 isUploadingGallery ? "pointer-events-none opacity-60" : ""
               }`}
             >
@@ -1090,7 +1090,7 @@ export function PropertyForm({
           created.{" "}
           <Link
             href="/dashboard/admin/properties"
-            className="font-semibold text-primary underline underline-offset-4"
+            className="font-semibold text-primary-text underline underline-offset-4"
           >
             View properties
           </Link>

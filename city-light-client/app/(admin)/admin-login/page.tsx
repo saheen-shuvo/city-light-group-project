@@ -72,7 +72,7 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-md">
         <Link
           href="/en"
-          className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+          className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary-text"
         >
           <ArrowLeft size={16} aria-hidden="true" />
           Back to website
@@ -80,7 +80,7 @@ export default function AdminLoginPage() {
 
         <section className="rounded-xl border border-border bg-card p-7 shadow-[0_18px_48px_rgba(26,42,33,0.08)] sm:p-9">
           <div className="mb-8 flex items-center gap-3">
-            <span className="flex size-11 items-center justify-center rounded-full bg-accent text-primary">
+            <span className="flex size-11 items-center justify-center rounded-full bg-accent text-primary-text">
               <Building2 size={21} aria-hidden="true" />
             </span>
             <div>
@@ -115,7 +115,7 @@ export default function AdminLoginPage() {
                 size="sm"
                 disabled={isSubmitting}
                 onClick={fillTestAdminCredentials}
-                className="h-9 w-full border-gold bg-card text-primary hover:bg-secondary"
+                className="h-9 w-full border-gold bg-card text-primary-text hover:bg-secondary"
               >
                 <KeyRound aria-hidden="true" />
                 Fill test admin credentials

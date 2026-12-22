@@ -8,7 +8,7 @@ export default function LocaleNotFound() {
       </h1>
       <Link
         href="/en"
-        className="text-sm font-semibold text-primary underline underline-offset-4"
+        className="text-sm font-semibold text-primary-text underline underline-offset-4"
       >
         City Light Group
       </Link>

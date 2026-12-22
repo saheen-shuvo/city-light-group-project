@@ -33,7 +33,7 @@ export default function FeaturedProperties({
           />
           <Link
             href={`/${locale}/properties`}
-            className="group inline-flex shrink-0 items-center gap-3 border-b border-gold pb-2 text-xs font-semibold uppercase tracking-[0.15em] text-primary transition-colors hover:text-gold"
+            className="group inline-flex shrink-0 items-center gap-3 border-b border-gold pb-2 text-xs font-semibold uppercase tracking-[0.15em] text-primary-text transition-colors hover:text-gold"
           >
             {messages.home.featured.viewAll}
             <ArrowRight

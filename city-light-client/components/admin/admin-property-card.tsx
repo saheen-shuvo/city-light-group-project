@@ -95,7 +95,7 @@ export function AdminPropertyCard({ property }: AdminPropertyCardProps) {
               </p>
             </div>
             {property.price !== null && (
-              <p className="shrink-0 text-sm font-semibold text-primary">
+              <p className="shrink-0 text-sm font-semibold text-primary-text">
                 {formatAmount(property.price)}
               </p>
             )}
@@ -141,7 +141,7 @@ export function AdminPropertyCard({ property }: AdminPropertyCardProps) {
               variant="outline"
               size="sm"
               onClick={() => setIsEditing(true)}
-              className="h-9 flex-1 border-border text-primary hover:bg-background"
+              className="h-9 flex-1 border-border text-primary-text hover:bg-background"
             >
               <Pencil aria-hidden="true" />
               Edit

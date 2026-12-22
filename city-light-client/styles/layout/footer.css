@@ -1,4 +1,0 @@
-/* Keep the brand logo readable on the dark theme footer. */
-[data-theme="dark"] .footer-logo {
-  filter: invert(1) hue-rotate(180deg);
-}

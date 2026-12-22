@@ -265,7 +265,7 @@ export function PropertyAmenities({ property }: PropertySpecificationsProps) {
           >
             <span
               aria-hidden="true"
-              className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
+              className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary-text"
             >
               <Check size={13} strokeWidth={2} />
             </span>

@@ -126,7 +126,7 @@ export function AdminReviewForm() {
 
         <div className="flex flex-wrap items-center gap-3">
           <label
-            className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-border bg-background px-4 text-sm font-medium text-primary transition-colors hover:bg-muted ${
+            className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-border bg-background px-4 text-sm font-medium text-primary-text transition-colors hover:bg-muted ${
               isUploading || isSaving
                 ? "pointer-events-none opacity-60"
                 : ""
@@ -208,12 +208,12 @@ export function AdminReviewForm() {
       {createdReview ? (
         <div className="rounded-md border border-primary/30 bg-primary/5 px-3 py-2.5 text-sm text-foreground">
           <p className="flex items-center gap-2 font-semibold">
-            <CheckCircle2 size={16} aria-hidden="true" className="text-primary" />
+            <CheckCircle2 size={16} aria-hidden="true" className="text-primary-text" />
             Review added successfully.
           </p>
           <Link
             href="/dashboard/admin/reviews"
-            className="mt-1 inline-block font-semibold text-primary underline-offset-4 hover:underline"
+            className="mt-1 inline-block font-semibold text-primary-text underline-offset-4 hover:underline"
           >
             View all reviews
           </Link>
@@ -223,7 +223,7 @@ export function AdminReviewForm() {
       <div className="flex flex-col-reverse gap-2 border-t border-border pt-4 sm:flex-row sm:justify-end">
         <Link
           href="/dashboard/admin/reviews"
-          className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-background px-4 text-sm font-medium text-primary transition-colors hover:bg-muted"
+          className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-background px-4 text-sm font-medium text-primary-text transition-colors hover:bg-muted"
         >
           View reviews
         </Link>

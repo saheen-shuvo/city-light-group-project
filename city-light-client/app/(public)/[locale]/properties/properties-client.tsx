@@ -218,7 +218,7 @@ export default function PropertiesPage({
             <button
               type="button"
               onClick={clearFilters}
-              className="h-11 px-3 text-xs font-semibold uppercase tracking-[0.12em] text-primary underline-offset-4 hover:underline"
+              className="h-11 px-3 text-xs font-semibold uppercase tracking-[0.12em] text-primary-text underline-offset-4 hover:underline"
             >
               {messages.listing.clear}
             </button>
@@ -297,7 +297,7 @@ export default function PropertiesPage({
                   type="button"
                   disabled={page <= 1}
                   onClick={() => setPage((current) => current - 1)}
-                  className="rounded border border-border px-4 py-2 text-xs font-semibold text-primary disabled:cursor-not-allowed disabled:opacity-40"
+                  className="rounded border border-border px-4 py-2 text-xs font-semibold text-primary-text disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {messages.listing.previous}
                 </button>
@@ -311,7 +311,7 @@ export default function PropertiesPage({
                   type="button"
                   disabled={page >= data.meta.totalPages}
                   onClick={() => setPage((current) => current + 1)}
-                  className="rounded border border-border px-4 py-2 text-xs font-semibold text-primary disabled:cursor-not-allowed disabled:opacity-40"
+                  className="rounded border border-border px-4 py-2 text-xs font-semibold text-primary-text disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {messages.listing.next}
                 </button>

@@ -85,7 +85,7 @@ export default function AdminPropertiesPage() {
           size="sm"
           disabled={isFetching}
           onClick={() => void refetch()}
-          className="h-9 w-fit border-border text-primary"
+          className="h-9 w-fit border-border text-primary-text"
         >
           <RefreshCw
             aria-hidden="true"
@@ -209,7 +209,7 @@ export default function AdminPropertiesPage() {
         <button
           type="button"
           onClick={clearFilters}
-          className="h-10 w-full rounded-lg border border-border bg-background px-5 text-sm font-medium text-primary transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="h-10 w-full rounded-lg border border-border bg-background px-5 text-sm font-medium text-primary-text transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           Clear filters
         </button>
@@ -285,7 +285,7 @@ export default function AdminPropertiesPage() {
               size="sm"
               disabled={page <= 1}
               onClick={() => setPage((current) => current - 1)}
-              className="border-border text-primary"
+              className="border-border text-primary-text"
             >
               Previous
             </Button>
@@ -298,7 +298,7 @@ export default function AdminPropertiesPage() {
               size="sm"
               disabled={page >= data.meta.totalPages}
               onClick={() => setPage((current) => current + 1)}
-              className="border-border text-primary"
+              className="border-border text-primary-text"
             >
               Next
             </Button>

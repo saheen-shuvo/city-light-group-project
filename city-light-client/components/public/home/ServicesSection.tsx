@@ -43,7 +43,7 @@ export default function ServicesSection({
               <span className="absolute right-7 top-7 text-[10px] tracking-[0.16em] text-muted-foreground">
                 {number}
               </span>
-              <span className="flex size-12 items-center justify-center rounded-full bg-accent text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+              <span className="flex size-12 items-center justify-center rounded-full bg-accent text-primary-text transition-colors group-hover:bg-primary group-hover:text-white">
                 <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
               </span>
               <h3 className="mt-8 font-serif text-[25px] text-foreground">
@@ -55,7 +55,7 @@ export default function ServicesSection({
               <Link
                 href={localizedPath(locale, "/contact")}
                 aria-label={messages.learnMore.replace("{title}", title)}
-                className="absolute bottom-7 right-7 flex size-9 items-center justify-center rounded-full border border-border text-primary transition-all hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                className="absolute bottom-7 right-7 flex size-9 items-center justify-center rounded-full border border-border text-primary-text transition-all hover:border-primary hover:bg-primary hover:text-primary-foreground"
               >
                 <ArrowUpRight size={16} aria-hidden="true" />
               </Link>

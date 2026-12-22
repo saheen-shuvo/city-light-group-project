@@ -58,7 +58,7 @@ export function NewsletterSection() {
     >
       <div className="mx-auto grid max-w-[1320px] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(320px,520px)] lg:items-center lg:gap-14">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-primary-text">
             {text.eyebrow}
           </p>
           <h2

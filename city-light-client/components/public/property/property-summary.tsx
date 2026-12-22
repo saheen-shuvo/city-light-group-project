@@ -29,7 +29,7 @@ export function PropertySummary({ property }: PropertySummaryProps) {
         </Badge>
         <Badge
           variant="outline"
-          className="h-6 rounded-full border-primary/30 bg-primary/5 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary"
+          className="h-6 rounded-full border-primary/30 bg-primary/5 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-text"
         >
           {messages.property.types[property.type]}
         </Badge>
@@ -46,20 +46,20 @@ export function PropertySummary({ property }: PropertySummaryProps) {
 
       <div className="mt-5 flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
         <span className="inline-flex max-w-full min-w-0 items-center gap-2">
-          <MapPin size={16} className="shrink-0 text-primary" aria-hidden="true" />
+          <MapPin size={16} className="shrink-0 text-primary-text" aria-hidden="true" />
           <span className="break-words">
             {location || messages.property.locationNotSpecified}
           </span>
         </span>
         <span className="inline-flex max-w-full min-w-0 items-center gap-2">
-          <Building2 size={16} className="shrink-0 text-primary" aria-hidden="true" />
+          <Building2 size={16} className="shrink-0 text-primary-text" aria-hidden="true" />
           <span className="break-words">{property.category.name}</span>
         </span>
         {listedOn ? (
           <span className="inline-flex max-w-full min-w-0 items-center gap-2">
             <CalendarDays
               size={16}
-              className="shrink-0 text-primary"
+              className="shrink-0 text-primary-text"
               aria-hidden="true"
             />
             {messages.property.listed} {listedOn}

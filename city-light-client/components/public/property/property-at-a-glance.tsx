@@ -90,7 +90,7 @@ export function PropertyAtAGlance({ property }: PropertyAtAGlanceProps) {
     >
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-primary-text">
             {labels.price}
           </p>
           <p className="mt-2 font-serif text-3xl leading-none text-foreground">
@@ -99,7 +99,7 @@ export function PropertyAtAGlance({ property }: PropertyAtAGlanceProps) {
         </div>
         <Badge
           variant="outline"
-          className="h-6 shrink-0 rounded-full border-primary/30 bg-primary/5 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary"
+          className="h-6 shrink-0 rounded-full border-primary/30 bg-primary/5 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-text"
         >
           {messages.property.statuses[property.status]}
         </Badge>
@@ -116,7 +116,7 @@ export function PropertyAtAGlance({ property }: PropertyAtAGlanceProps) {
         {rows.map(({ label, value, icon: Icon }) => (
           <div key={label} className="flex items-start justify-between gap-4 py-3">
             <dt className="inline-flex shrink-0 items-center gap-2 text-sm text-muted-foreground">
-              <Icon size={15} className="text-primary" aria-hidden="true" />
+              <Icon size={15} className="text-primary-text" aria-hidden="true" />
               {label}
             </dt>
             <dd className="min-w-0 max-w-[62%] break-words text-right text-sm font-medium text-foreground">
@@ -127,7 +127,7 @@ export function PropertyAtAGlance({ property }: PropertyAtAGlanceProps) {
       </dl>
 
       {property.isFeatured ? (
-        <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
+        <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-text">
           <Tag size={12} aria-hidden="true" />
           {labels.featuredListing}
         </p>

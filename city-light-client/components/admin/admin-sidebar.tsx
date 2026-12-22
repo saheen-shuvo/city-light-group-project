@@ -92,12 +92,12 @@ export function AdminSidebar({
             src={logo}
             alt=""
             priority
-            className="h-10 w-auto group-data-[collapsible=icon]:hidden"
+            className="theme-logo h-10 w-auto group-data-[collapsible=icon]:hidden"
           />
           <Building2
             size={20}
             aria-hidden="true"
-            className="hidden shrink-0 text-primary group-data-[collapsible=icon]:block"
+            className="hidden shrink-0 text-primary-text group-data-[collapsible=icon]:block"
           />
         </Link>
       </SidebarHeader>

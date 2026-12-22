@@ -161,7 +161,7 @@ export function PropertyInquiryForm({ property }: PropertyInquiryFormProps) {
       className="min-w-0 scroll-mt-28 rounded-[6px] border border-border bg-card p-6 shadow-xl"
     >
       <span className="block h-1 w-12 rounded-full bg-primary" aria-hidden="true" />
-      <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
+      <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.24em] text-primary-text">
         {text.eyebrow}
       </p>
       <h2
@@ -266,7 +266,7 @@ export function PropertyInquiryForm({ property }: PropertyInquiryFormProps) {
               {text.emailInstructions}{" "}
               <a
                 href={`mailto:${recipient}`}
-                className="text-primary underline underline-offset-4"
+                className="text-primary-text underline underline-offset-4"
               >
                 {recipient}
               </a>
@@ -277,7 +277,7 @@ export function PropertyInquiryForm({ property }: PropertyInquiryFormProps) {
               {text.speakFirst}{" "}
               <Link
                 href={`/${locale}/contact`}
-                className="text-primary underline underline-offset-4"
+                className="text-primary-text underline underline-offset-4"
               >
                 {text.contactSection}
               </Link>

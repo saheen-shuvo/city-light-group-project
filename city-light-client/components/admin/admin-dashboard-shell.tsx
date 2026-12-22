@@ -109,7 +109,7 @@ export function AdminDashboardShell({ children }: { children: ReactNode }) {
           <button
             type="button"
             onClick={retrySessionCheck}
-            className="mt-5 text-sm font-semibold text-primary underline underline-offset-4"
+            className="mt-5 text-sm font-semibold text-primary-text underline underline-offset-4"
           >
             Try again
           </button>

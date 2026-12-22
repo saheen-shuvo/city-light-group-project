@@ -55,7 +55,7 @@ export default function AboutSection({
           </ul>
           <Link
             href={localizedPath(locale, "/contact")}
-            className="group mt-8 inline-flex items-center gap-3 rounded-full border border-gold/50 px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-gold transition-colors hover:border-gold hover:bg-gold hover:text-gold-foreground"
+            className="group mt-8 inline-flex items-center gap-3 rounded-full border border-gold/50 px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-gold transition-colors hover:border-gold hover:bg-gold hover:text-white dark:hover:text-gold-foreground"
           >
             {messages.cta}
             <ArrowRight

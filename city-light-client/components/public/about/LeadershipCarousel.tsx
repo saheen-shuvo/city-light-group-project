@@ -356,7 +356,7 @@ export default function LeadershipCarousel({
                               <a
                                 href={`mailto:${profile.email}`}
                                 tabIndex={isActive ? undefined : -1}
-                                className="inline-flex items-center gap-2 text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
+                                className="inline-flex items-center gap-2 text-foreground underline-offset-4 transition-colors hover:text-primary-text hover:underline"
                               >
                                 <Mail size={14} strokeWidth={1.7} aria-hidden="true" />
                                 {profile.email}
@@ -368,7 +368,7 @@ export default function LeadershipCarousel({
                               <a
                                 href={phoneHref}
                                 tabIndex={isActive ? undefined : -1}
-                                className="inline-flex items-center gap-2 text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
+                                className="inline-flex items-center gap-2 text-foreground underline-offset-4 transition-colors hover:text-primary-text hover:underline"
                               >
                                 <Phone size={14} strokeWidth={1.7} aria-hidden="true" />
                                 {profile.phone}
@@ -382,7 +382,7 @@ export default function LeadershipCarousel({
                                 target="_blank"
                                 rel="noreferrer noopener"
                                 tabIndex={isActive ? undefined : -1}
-                                className="inline-flex items-center gap-2 text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                                className="inline-flex items-center gap-2 text-foreground underline-offset-4 transition-colors hover:text-primary-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                               >
                                 <ExternalLink size={14} strokeWidth={1.7} aria-hidden="true" />
                                 {messages.linkedinLabel}

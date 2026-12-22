@@ -18,7 +18,7 @@ export function PropertySectionHeading({
   return (
     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
       <div className="max-w-2xl">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-primary-text">
           {eyebrow}
         </p>
         <h2

@@ -116,7 +116,7 @@ function StatCard({
             </p>
           )}
         </div>
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-primary">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-primary-text">
           <Icon size={18} aria-hidden="true" />
         </span>
       </div>
@@ -191,7 +191,7 @@ export function DashboardOverview() {
           size="sm"
           onClick={retryAll}
           disabled={isLoading}
-          className="h-9 w-fit border-border text-primary"
+          className="h-9 w-fit border-border text-primary-text"
         >
           <RefreshCw
             aria-hidden="true"
@@ -533,7 +533,7 @@ export function DashboardOverview() {
               className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-gold hover:bg-card"
             >
               <div className="flex items-start justify-between gap-4">
-                <span className="flex size-11 items-center justify-center rounded-lg bg-accent text-primary">
+                <span className="flex size-11 items-center justify-center rounded-lg bg-accent text-primary-text">
                   <Icon size={20} aria-hidden="true" />
                 </span>
                 <ArrowUpRight
@@ -554,7 +554,7 @@ export function DashboardOverview() {
       </section>
 
       <section className="flex items-start gap-4 rounded-xl border border-border bg-card p-5">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary-text">
           <ShieldCheck size={19} aria-hidden="true" />
         </span>
         <div>

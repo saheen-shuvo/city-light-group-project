@@ -59,7 +59,7 @@ export default function PropertyCard({
           imageClassName="object-contain transition-transform duration-700 group-hover:scale-[1.04]"
           fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
         />
-        <span className="absolute left-4 top-4 rounded-full bg-background/95 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-primary">
+        <span className="absolute left-4 top-4 rounded-full bg-background/95 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-primary-text">
           {property.isFeatured
             ? messages.propertyCard.featured
             : messages.property.types[property.type]}
@@ -81,7 +81,7 @@ export default function PropertyCard({
             </p>
           </div>
           {property.price !== null && (
-            <p className="shrink-0 pt-1 text-sm font-semibold text-primary">
+            <p className="shrink-0 pt-1 text-sm font-semibold text-primary-text">
               {formatAmount(property.price, locale)}
             </p>
           )}
@@ -112,7 +112,7 @@ export default function PropertyCard({
             )}
           </div>
         )}
-        <span className="mt-5 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary transition-colors group-hover:text-gold">
+        <span className="mt-5 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-text transition-colors group-hover:text-gold">
           {messages.propertyCard.viewDetails}
           <ArrowUpRight
             size={14}

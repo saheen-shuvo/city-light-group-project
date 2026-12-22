@@ -70,7 +70,7 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
           />
 
           <div className="absolute left-4 top-4 z-20 flex flex-wrap gap-2">
-            <span className="rounded-full border border-primary/30 bg-primary/15 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary backdrop-blur">
+            <span className="rounded-full border border-primary/30 bg-primary/15 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-text backdrop-blur">
               {messages.property.statuses[property.status]}
             </span>
             {property.isFeatured ? (

@@ -37,7 +37,7 @@ export default function AdminReviewsPage() {
             size="sm"
             disabled={isFetching}
             onClick={() => void refetch()}
-            className="h-9 border-border text-primary"
+            className="h-9 border-border text-primary-text"
           >
             <RefreshCw
               aria-hidden="true"
@@ -116,7 +116,7 @@ export default function AdminReviewsPage() {
           </p>
           <Link
             href="/dashboard/admin/add-reviews"
-            className="mt-3 inline-block text-sm font-semibold text-primary underline-offset-4 hover:underline"
+            className="mt-3 inline-block text-sm font-semibold text-primary-text underline-offset-4 hover:underline"
           >
             Add the first review
           </Link>
@@ -145,7 +145,7 @@ export default function AdminReviewsPage() {
               size="sm"
               disabled={page <= 1}
               onClick={() => setPage((current) => current - 1)}
-              className="border-border text-primary"
+              className="border-border text-primary-text"
             >
               Previous
             </Button>
@@ -158,7 +158,7 @@ export default function AdminReviewsPage() {
               size="sm"
               disabled={page >= data.meta.totalPages}
               onClick={() => setPage((current) => current + 1)}
-              className="border-border text-primary"
+              className="border-border text-primary-text"
             >
               Next
             </Button>

@@ -25,10 +25,10 @@ const emptyStateClassName =
   "mt-6 flex flex-col items-start gap-4 rounded-[6px] border border-dashed border-border bg-card/60 p-6 sm:flex-row sm:items-center sm:justify-between";
 
 const emptyIconClassName =
-  "flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary";
+  "flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary-text";
 
 const requestLinkClassName =
-  "inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary underline-offset-4 hover:underline";
+  "inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary-text underline-offset-4 hover:underline";
 
 export function PropertyFloorPlans({ property }: PropertyMediaProps) {
   const { messages } = useLocale();
@@ -166,10 +166,10 @@ export function PropertyLocation({ property }: PropertyMediaProps) {
 
       <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
         <div className="rounded-[6px] border border-border bg-card p-6">
-          <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary-text">
             <MapPin size={20} aria-hidden="true" />
           </span>
-          <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.24em] text-primary">
+          <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.24em] text-primary-text">
             {text.address}
           </p>
           <p className="mt-2 text-lg leading-7 text-foreground">
@@ -186,7 +186,7 @@ export function PropertyLocation({ property }: PropertyMediaProps) {
               href={mapLinkUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary underline-offset-4 hover:underline"
+              className="mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary-text underline-offset-4 hover:underline"
             >
               {text.openMaps}
               <ArrowUpRight size={14} aria-hidden="true" />

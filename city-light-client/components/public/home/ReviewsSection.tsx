@@ -20,7 +20,7 @@ import type { PublicReviewsResult } from "@/lib/types/review.types";
 import "@/styles/home/reviews.css";
 
 const controlClassName =
-  "flex size-10 items-center justify-center rounded-full border border-border bg-card text-primary transition-all duration-300 hover:scale-105 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40";
+  "flex size-10 items-center justify-center rounded-full border border-border bg-card text-primary-text transition-all duration-300 hover:scale-105 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40";
 
 function ReviewCardImage({
   src,
@@ -339,7 +339,7 @@ export default function ReviewsSection({
 
         {!isInitialLoading && (isError || reviews.length === 0) && (
           <div className="mx-auto flex max-w-[560px] flex-col items-center rounded-[4px] border border-dashed border-border bg-card px-6 py-14 text-center">
-            <span className="flex size-12 items-center justify-center rounded-full bg-accent text-primary">
+            <span className="flex size-12 items-center justify-center rounded-full bg-accent text-primary-text">
               <Quote size={20} strokeWidth={1.6} aria-hidden="true" />
             </span>
             <p className="mt-4 text-sm leading-7 text-muted-foreground">

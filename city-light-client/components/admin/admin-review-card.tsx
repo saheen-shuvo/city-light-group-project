@@ -113,7 +113,7 @@ export function AdminReviewCard({ review, index }: AdminReviewCardProps) {
               onClick={() => setIsPreviewOpen(true)}
               aria-label="View review image"
               title="View review image"
-              className="flex size-9 items-center justify-center rounded-lg border border-border bg-background text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="flex size-9 items-center justify-center rounded-lg border border-border bg-background text-primary-text transition-colors hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <Eye size={15} aria-hidden="true" />
             </button>

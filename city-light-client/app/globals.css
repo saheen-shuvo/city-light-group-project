@@ -52,6 +52,7 @@ html[lang="bn"] [class*="tracking-"] {
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-text: var(--primary-text);
   --color-primary: var(--primary);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
@@ -75,18 +76,19 @@ html[lang="bn"] [class*="tracking-"] {
   --popover: #ffffff;
   --popover-foreground: #203630;
   --primary: #29443a;
+  --primary-text: #29443a;
   --primary-foreground: #ffffff;
   --secondary: #f1f0e9;
   --secondary-foreground: #203630;
   --muted: #f1f0e9;
-  --muted-foreground: #70766d;
+  --muted-foreground: #5e645b;
   --accent: #e9eee8;
   --accent-foreground: #29443a;
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: #c0362c;
   --border: #e4e3db;
   --input: #e4e3db;
   --ring: #9b8054;
-  --gold: #9b8054;
+  --gold: #7d6338;
   --gold-soft: #d5bb8c;
   --gold-foreground: #203630;
   --brand-panel: #203630;
@@ -119,6 +121,7 @@ html[lang="bn"] [class*="tracking-"] {
   --popover: #252f2b;
   --popover-foreground: #f1efe8;
   --primary: #29443a;
+  --primary-text: #b9d3c5;
   --primary-foreground: #ffffff;
   --secondary: #29332f;
   --secondary-foreground: #f1efe8;
@@ -192,6 +195,13 @@ html[lang="bn"] [class*="tracking-"] {
 
 .dashboard-rise {
   animation: dashboard-fade-up 0.55s ease-out both;
+}
+
+/* Turn the dark logo artwork light when it sits on a dark surface. */
+.logo-on-dark,
+[data-theme="dark"] .theme-logo,
+.dark .theme-logo {
+  filter: invert(1) hue-rotate(180deg);
 }
 
 @media (prefers-reduced-motion: reduce) {

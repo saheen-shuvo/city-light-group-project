@@ -75,7 +75,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
 
               <Link
                 href={`/${locale}/properties`}
-                className="contact-enter group inline-flex h-11 w-fit items-center gap-2 rounded-full border border-border bg-card px-5 text-xs font-semibold uppercase tracking-[0.14em] text-primary transition-colors hover:border-gold/50 hover:bg-muted"
+                className="contact-enter group inline-flex h-11 w-fit items-center gap-2 rounded-full border border-border bg-card px-5 text-xs font-semibold uppercase tracking-[0.14em] text-primary-text transition-colors hover:border-gold/50 hover:bg-muted"
                 style={delay(160)}
               >
                 {text.browseProperties}
