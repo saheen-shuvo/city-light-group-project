@@ -78,7 +78,7 @@ export default function ThemeToggle({ isSolid }: ThemeToggleProps) {
             onValueChange={handlePreferenceChange}
           >
             {themeOptions.map(({ value, label, Icon }) => (
-              <DropdownMenuRadioItem key={value} value={value}>
+              <DropdownMenuRadioItem key={value} value={value} closeOnClick>
                 <Icon size={16} aria-hidden="true" />
                 <span>{label}</span>
               </DropdownMenuRadioItem>

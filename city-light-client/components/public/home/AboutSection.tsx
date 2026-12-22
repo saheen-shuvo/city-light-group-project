@@ -46,7 +46,7 @@ export default function AboutSection({
                 key={commitment}
                 className="flex items-start gap-3 text-sm text-muted-foreground"
               >
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-accent text-primary">
+                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-accent text-gold">
                   <Check size={12} strokeWidth={2.2} aria-hidden="true" />
                 </span>
                 {commitment}
@@ -55,7 +55,7 @@ export default function AboutSection({
           </ul>
           <Link
             href={localizedPath(locale, "/contact")}
-            className="group mt-8 inline-flex items-center gap-3 rounded-full border border-primary/25 px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
+            className="group mt-8 inline-flex items-center gap-3 rounded-full border border-gold/50 px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-gold transition-colors hover:border-gold hover:bg-gold hover:text-gold-foreground"
           >
             {messages.cta}
             <ArrowRight

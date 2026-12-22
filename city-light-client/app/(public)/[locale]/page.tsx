@@ -5,7 +5,6 @@ import FeaturedProperties from "@/components/public/home/FeaturedProperties";
 import FloatingContactButtons from "@/components/public/home/FloatingContactButtons";
 import HeroSection from "@/components/public/home/HeroSection";
 import ReviewsSection from "@/components/public/home/ReviewsSection";
-import WhyChooseUs from "@/components/public/home/WhyChooseUs";
 import Footer from "@/components/public/layout/Footer";
 import Navbar from "@/components/public/layout/Navbar";
 import { isLocale, type Locale } from "@/lib/i18n";
@@ -93,7 +92,6 @@ export default async function HomePage({ params }: HomePageProps) {
         <FeaturedProperties initialData={featuredProperties} />
         <AboutSection messages={messages.home.about} locale={locale} />
         <ReviewsSection initialData={reviews} />
-        <WhyChooseUs messages={messages.home.difference} />
         <CTASection messages={messages.home.cta} locale={locale} />
       </main>
       <Footer

@@ -23,7 +23,7 @@
     "mobileNavigation": "Mobile navigation",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "homeLabel": "City Light Group home",
+    "homeLabel": "City Light Properties Ltd. home",
     "language": "Choose language"
   },
   "languageSwitcher": {
@@ -380,7 +380,7 @@
     "emailOnRequest": "Email details available on request",
     "phoneOnRequest": "Phone details available on request",
     "reachOut": "Reach out to our team",
-    "copyright": "© {year} City Light Group. All rights reserved.",
+    "copyright": "© {year} City Light Properties Ltd. All rights reserved.",
     "tagline": "Thoughtfully finding your next place."
   },
   "contactPage": {

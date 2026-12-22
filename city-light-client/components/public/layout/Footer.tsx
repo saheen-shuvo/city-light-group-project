@@ -1,7 +1,17 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Building2, Globe, UsersRound } from "lucide-react";
+import {
+  ArrowUpRight,
+  Globe,
+  Mail,
+  Phone,
+  UsersRound,
+  type LucideIcon,
+} from "lucide-react";
 import { siteConfig } from "@/lib/site.config";
 import { localizedPath, type Locale, type Messages } from "@/lib/i18n";
+import logo from "../../../public/images/logo/logo.png";
+import "@/styles/layout/footer.css";
 
 export default function Footer({
   locale,
@@ -15,108 +25,104 @@ export default function Footer({
   const footerNavigation = [
     { label: messages.properties, href: localizedPath(locale, "/properties") },
     { label: messages.about, href: localizedPath(locale, "/about") },
-    { label: messages.services, href: localizedPath(locale, "/#services") },
+    { label: messages.services, href: localizedPath(locale, "/about") },
     { label: messages.contact, href: localizedPath(locale, "/contact") },
     { label: messages.adminLogin, href: "/admin-login" },
   ];
-  const socialLinks = [
-    {
-      label: "Instagram",
-      icon: Globe,
-      href: siteConfig.social.instagram || localizedPath(locale, "/contact"),
-    },
-    {
-      label: "LinkedIn",
-      icon: UsersRound,
-      href: siteConfig.social.linkedin || localizedPath(locale, "/contact"),
-    },
-  ];
+
+  const socialLinks: { label: string; icon: LucideIcon; href: string }[] = [
+    { label: "Instagram", icon: Globe, href: siteConfig.social.instagram },
+    { label: "LinkedIn", icon: UsersRound, href: siteConfig.social.linkedin },
+  ].filter((link) => link.href);
 
   return (
     <footer
       id="contact"
-      className="scroll-mt-20 bg-[#172a24] px-5 pb-6 pt-16 text-white sm:px-8 sm:pt-20 lg:px-12"
+      className="scroll-mt-20 border-t border-border bg-secondary px-5 pb-7 pt-14 text-foreground sm:px-8 sm:pt-16 lg:px-12"
     >
       <div className="mx-auto max-w-[1320px]">
-        <div className="grid gap-12 border-b border-white/15 pb-12 md:grid-cols-[1.3fr_0.7fr_0.9fr] md:gap-10">
-          <div className="max-w-[350px]">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_0.7fr_1fr] md:gap-12">
+          <div className="max-w-[340px]">
             <Link
               href={`/${locale}`}
-              className="inline-flex items-center gap-2.5"
               aria-label={homeLabel}
+              className="inline-flex transition-opacity hover:opacity-80"
             >
-              <span className="flex size-10 items-center justify-center rounded-full border border-gold-soft/70 text-gold-soft">
-                <Building2 size={20} strokeWidth={1.5} />
-              </span>
-              <span className="flex flex-col leading-none">
-                <span className="font-serif text-[19px] tracking-wide">
-                  City Light
-                </span>
-                <span className="mt-1 text-[9px] font-medium tracking-[0.32em]">
-                  GROUP
-                </span>
-              </span>
+              <Image src={logo} alt="" className="footer-logo h-10 w-auto" />
             </Link>
-            <p className="mt-5 text-sm leading-6 text-white/60">
+
+            <p className="mt-5 text-sm leading-6 text-muted-foreground">
               {messages.description}
             </p>
-            <div className="mt-5 flex gap-2">
-              {socialLinks.map(({ label, icon: Icon, href }) => (
-                <Link
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="flex size-9 items-center justify-center rounded-full border border-white/20 text-white/70 transition-colors hover:border-gold-soft hover:text-gold-soft"
-                >
-                  <Icon size={16} aria-hidden="true" />
-                </Link>
-              ))}
-            </div>
+
+            {socialLinks.length > 0 ? (
+              <div className="mt-5 flex gap-2">
+                {socialLinks.map(({ label, icon: Icon, href }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={label}
+                    className="flex size-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-gold hover:text-gold"
+                  >
+                    <Icon size={14} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            ) : null}
           </div>
 
-          <div>
-            <h2 className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-soft">
+          <nav aria-label={messages.explore}>
+            <h2 className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
               {messages.explore}
             </h2>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-4 space-y-2.5">
               {footerNavigation.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-sm text-white/65 transition-colors hover:text-white"
+                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           <div>
-            <h2 className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-soft">
+            <h2 className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
               {messages.getInTouch}
             </h2>
-            <div className="mt-5 space-y-3 text-sm text-white/65">
-              <p>
-                {siteConfig.contact.email ? (
-                  <a
-                    href={`mailto:${siteConfig.contact.email}`}
-                    className="transition-colors hover:text-white"
-                  >
-                    {siteConfig.contact.email}
-                  </a>
-                ) : (
-                  messages.emailOnRequest
-                )}
-              </p>
-              <p>
-                {siteConfig.contact.phone
-                  ? siteConfig.contact.phone
-                  : messages.phoneOnRequest}
-              </p>
+            <div className="mt-4 space-y-2.5 text-sm text-muted-foreground">
+              {siteConfig.contact.email ? (
+                <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  className="flex items-center gap-2 transition-colors hover:text-foreground"
+                >
+                  <Mail size={14} aria-hidden="true" className="text-gold" />
+                  <span className="truncate">{siteConfig.contact.email}</span>
+                </a>
+              ) : (
+                <p>{messages.emailOnRequest}</p>
+              )}
+
+              {siteConfig.contact.phone ? (
+                <a
+                  href={`tel:${siteConfig.contact.phone}`}
+                  className="flex items-center gap-2 transition-colors hover:text-foreground"
+                >
+                  <Phone size={14} aria-hidden="true" className="text-gold" />
+                  {siteConfig.contact.phone}
+                </a>
+              ) : (
+                <p>{messages.phoneOnRequest}</p>
+              )}
+
               <Link
                 href={localizedPath(locale, "/contact")}
-                className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-soft transition-colors hover:text-white"
+                className="mt-2 inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold transition-colors hover:text-foreground"
               >
                 {messages.reachOut}
                 <ArrowUpRight size={13} aria-hidden="true" />
@@ -125,7 +131,7 @@ export default function Footer({
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-2 pt-5 text-[10px] text-white/45 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col justify-between gap-2 border-t border-border pt-5 text-[10px] text-muted-foreground/70 sm:flex-row sm:items-center">
           <p>
             {messages.copyright.replace("{year}", String(new Date().getFullYear()))}
           </p>

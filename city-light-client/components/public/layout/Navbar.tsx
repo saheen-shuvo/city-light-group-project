@@ -33,7 +33,7 @@ export default function Navbar() {
     },
     {
       label: messages.navigation.services,
-      href: localizedPath(locale, "/#services"),
+      href: localizedPath(locale, "/about"),
     },
     {
       label: messages.navigation.contact,
