@@ -82,7 +82,7 @@ export function AdminSidebar({
 
   return (
     <Sidebar collapsible="icon" variant="inset">
-      <SidebarHeader className="border-b border-sidebar-border px-4 py-4">
+      <SidebarHeader className="flex h-16 flex-row items-center border-b border-sidebar-border px-4 py-0 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
         <Link
           href="/dashboard/admin"
           aria-label="City Light Group admin dashboard"
@@ -99,9 +99,6 @@ export function AdminSidebar({
             aria-hidden="true"
             className="hidden shrink-0 text-primary group-data-[collapsible=icon]:block"
           />
-          <span className="rounded-full border border-gold/30 bg-accent px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-primary group-data-[collapsible=icon]:hidden">
-            Admin
-          </span>
         </Link>
       </SidebarHeader>
 
