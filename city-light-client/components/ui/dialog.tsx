@@ -39,17 +39,42 @@ function DialogOverlay({
   )
 }
 
+function DialogBackdrop({
+  className,
+  ...props
+}: DialogPrimitive.Backdrop.Props) {
+  return (
+    <DialogPrimitive.Backdrop
+      data-slot="dialog-backdrop"
+      className={className}
+      {...props}
+    />
+  )
+}
+
+function DialogPopup({ className, ...props }: DialogPrimitive.Popup.Props) {
+  return (
+    <DialogPrimitive.Popup
+      data-slot="dialog-popup"
+      className={className}
+      {...props}
+    />
+  )
+}
+
 function DialogContent({
   className,
+  overlayClassName,
   children,
   showCloseButton = true,
   ...props
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean
+  overlayClassName?: string
 }) {
   return (
     <DialogPortal>
-      <DialogOverlay />
+      <DialogOverlay className={overlayClassName} />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(
@@ -148,6 +173,7 @@ function DialogDescription({
 
 export {
   Dialog,
+  DialogBackdrop,
   DialogClose,
   DialogContent,
   DialogDescription,
@@ -155,6 +181,7 @@ export {
   DialogHeader,
   DialogOverlay,
   DialogPortal,
+  DialogPopup,
   DialogTitle,
   DialogTrigger,
 }

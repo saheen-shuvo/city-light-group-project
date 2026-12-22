@@ -1,0 +1,264 @@
+/* Reviews section card hover and image lightbox */
+
+.review-card {
+  transition:
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 350ms ease;
+  will-change: transform;
+}
+
+.review-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow:
+    0 24px 48px -20px rgba(20, 38, 31, 0.3),
+    0 10px 22px -12px rgba(20, 38, 31, 0.18);
+}
+
+.review-card__image {
+  transition:
+    transform 750ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 600ms ease;
+}
+
+.review-card:hover .review-card__image {
+  transform: scale(1.045);
+  filter: saturate(1.05);
+}
+
+.review-card__overlay {
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
+.review-card__media:hover .review-card__overlay,
+.review-card__media:focus-visible .review-card__overlay,
+.review-card:hover .review-card__overlay {
+  opacity: 1;
+}
+
+.review-card__zoom {
+  opacity: 0;
+  transform: translateY(10px) scale(0.88);
+  transition:
+    opacity 380ms ease,
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.review-card__media:hover .review-card__zoom,
+.review-card__media:focus-visible .review-card__zoom,
+.review-card:hover .review-card__zoom {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Lightbox */
+
+.review-lightbox__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--background) 45%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  backdrop-filter: blur(18px) saturate(125%);
+  transition:
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 360ms ease;
+}
+
+.review-lightbox__backdrop[data-starting-style],
+.review-lightbox__backdrop[data-ending-style] {
+  opacity: 0;
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
+}
+
+.review-lightbox__dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 50;
+  width: min(92vw, 1040px);
+  transform: translate(-50%, -50%);
+  outline: none;
+  transition:
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 380ms ease;
+}
+
+.review-lightbox__dialog[data-starting-style] {
+  opacity: 0;
+  transform: translate(-50%, calc(-50% + 28px)) scale(0.94);
+  filter: blur(6px);
+}
+
+.review-lightbox__dialog[data-ending-style] {
+  opacity: 0;
+  transform: translate(-50%, calc(-50% + 12px)) scale(0.97);
+  filter: blur(3px);
+  transition-duration: 220ms;
+}
+
+.review-lightbox__frame {
+  position: relative;
+  width: 100%;
+  max-height: 82vh;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  background: color-mix(in srgb, var(--card) 58%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+  box-shadow:
+    0 34px 80px -30px rgba(20, 38, 31, 0.32),
+    0 12px 28px -16px rgba(20, 38, 31, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.review-lightbox__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.42;
+  max-height: 82vh;
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      color-mix(in srgb, var(--card) 35%, transparent),
+      transparent 65%
+    ),
+    transparent;
+}
+
+.review-lightbox__image {
+  object-fit: contain;
+  animation: review-image-reveal 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes review-image-reveal {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.review-lightbox__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    transparent 28%,
+    transparent 74%,
+    rgba(20, 38, 31, 0.08) 100%
+  );
+}
+
+.review-lightbox__control {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  color: var(--foreground);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 8px 22px -10px rgba(20, 38, 31, 0.28);
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 250ms ease,
+    border-color 250ms ease;
+}
+
+.review-lightbox__control:hover {
+  border-color: color-mix(in srgb, var(--foreground) 26%, transparent);
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  transform: scale(1.06);
+}
+
+.review-lightbox__control:active {
+  transform: scale(0.95);
+}
+
+.review-lightbox__control:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 2px;
+}
+
+.review-lightbox__close {
+  top: 0.85rem;
+  right: 0.85rem;
+}
+
+.review-lightbox__nav {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.review-lightbox__nav:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+
+.review-lightbox__nav:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.review-lightbox__nav--prev {
+  left: 0.85rem;
+}
+
+.review-lightbox__nav--next {
+  right: 0.85rem;
+}
+
+.review-lightbox__counter {
+  position: absolute;
+  left: 50%;
+  bottom: 0.9rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  padding: 0.4rem 0.85rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 8px 22px -10px rgba(20, 38, 31, 0.28);
+}
+
+.review-lightbox__counter-sep {
+  color: color-mix(in srgb, var(--foreground) 40%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-card,
+  .review-card__image,
+  .review-card__overlay,
+  .review-card__zoom,
+  .review-lightbox__backdrop,
+  .review-lightbox__dialog,
+  .review-lightbox__control,
+  .review-lightbox__image {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

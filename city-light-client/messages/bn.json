@@ -155,7 +155,11 @@
       "carouselLabel": "গ্রাহকদের মতামত",
       "previous": "আগের মতামত",
       "next": "পরের মতামত",
-      "goToSlide": "মতামতের স্লাইড {number} দেখুন"
+      "goToSlide": "মতামতের স্লাইড {number} দেখুন",
+      "openImage": "গ্রাহকের মতামতের ছবি {number} দেখুন",
+      "closeImage": "গ্রাহকের মতামতের ছবি বন্ধ করুন",
+      "imageDialogTitle": "গ্রাহকের মতামত {number}",
+      "imageDialogDescription": "গ্রাহকের মতামতের বড় ছবি।"
     },
     "cta": {
       "eyebrow": "ভালো পরবর্তী পদক্ষেপের শুরু এখানেই",

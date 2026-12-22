@@ -1,15 +1,25 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { ChevronLeft, ChevronRight, Quote, X, ZoomIn } from "lucide-react";
+import {
+  Dialog,
+  DialogBackdrop,
+  DialogClose,
+  DialogDescription,
+  DialogPortal,
+  DialogPopup,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import PropertyImage from "@/components/public/shared/PropertyImage";
 import SectionHeading from "@/components/public/shared/SectionHeading";
 import { usePublicReviews } from "@/hooks/use-public-reviews";
 import { useLocale } from "@/lib/providers/locale-provider";
 import type { PublicReviewsResult } from "@/lib/types/review.types";
+import "@/styles/home/reviews.css";
 
 const controlClassName =
-  "flex size-10 items-center justify-center rounded-full border border-border bg-card text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40";
+  "flex size-10 items-center justify-center rounded-full border border-border bg-card text-primary transition-all duration-300 hover:scale-105 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40";
 
 function getScrollStep(track: HTMLDivElement) {
   const first = track.children[0] as HTMLElement | undefined;
@@ -39,8 +49,11 @@ export default function ReviewsSection({
   const trackRef = useRef<HTMLDivElement>(null);
   const [visibleCount, setVisibleCount] = useState(3);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null);
   const maxIndex = Math.max(reviews.length - visibleCount, 0);
   const activeIndex = Math.min(currentIndex, maxIndex);
+  const activeReview =
+    activeImageIndex !== null ? reviews[activeImageIndex] : undefined;
 
   useEffect(() => {
     const updateVisibleCount = () => {
@@ -77,6 +90,33 @@ export default function ReviewsSection({
     return () => window.clearInterval(timer);
   }, [activeIndex, maxIndex]);
 
+  useEffect(() => {
+    if (activeImageIndex === null || reviews.length < 2) {
+      return;
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+        return;
+      }
+
+      event.preventDefault();
+      const direction = event.key === "ArrowRight" ? 1 : -1;
+
+      setActiveImageIndex((current) => {
+        if (current === null) {
+          return current;
+        }
+
+        return (current + direction + reviews.length) % reviews.length;
+      });
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeImageIndex, reviews.length]);
+
   function goToIndex(targetIndex: number) {
     const safeIndex = Math.max(0, Math.min(targetIndex, maxIndex));
     const track = trackRef.current;
@@ -90,6 +130,16 @@ export default function ReviewsSection({
       behavior: "smooth",
     });
     setCurrentIndex(safeIndex);
+  }
+
+  function showReviewImage(offset: number) {
+    setActiveImageIndex((current) => {
+      if (current === null || reviews.length < 2) {
+        return current;
+      }
+
+      return (current + offset + reviews.length) % reviews.length;
+    });
   }
 
   function handleScroll() {
@@ -172,14 +222,22 @@ export default function ReviewsSection({
               aria-roledescription="carousel"
               aria-label={sectionMessages.carouselLabel}
               onScroll={handleScroll}
-              className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-3 pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {reviews.map((review, index) => (
                 <figure
                   key={review.id}
-                  className="group w-full shrink-0 snap-start overflow-hidden rounded-[4px] border border-border bg-card shadow-[0_8px_28px_rgba(26,42,33,0.045)] transition-all duration-300 hover:border-gold hover:shadow-[0_14px_36px_rgba(26,42,33,0.1)] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
+                  className="review-card w-full shrink-0 snap-start overflow-hidden rounded-[4px] border border-border bg-card shadow-[0_8px_28px_rgba(26,42,33,0.045)] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
                 >
-                  <div className="relative aspect-[1.42] w-full overflow-hidden bg-muted">
+                  <button
+                    type="button"
+                    onClick={() => setActiveImageIndex(index)}
+                    aria-label={sectionMessages.openImage.replace(
+                      "{number}",
+                      String(index + 1),
+                    )}
+                    className="review-card__media relative block aspect-[1.42] w-full cursor-zoom-in overflow-hidden bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+                  >
                     <PropertyImage
                       src={review.imageUrl}
                       alt={sectionMessages.imageAlt.replace(
@@ -187,10 +245,20 @@ export default function ReviewsSection({
                         String(index + 1),
                       )}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      imageClassName="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                      imageClassName="review-card__image object-contain"
                       fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
                     />
-                  </div>
+                    <span
+                      aria-hidden="true"
+                      className="review-card__overlay pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-black/5 to-transparent"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="review-card__zoom pointer-events-none absolute bottom-3 right-3 flex size-9 items-center justify-center rounded-full border border-white/25 bg-white/90 text-primary shadow-lg backdrop-blur"
+                    >
+                      <ZoomIn size={16} aria-hidden="true" />
+                    </span>
+                  </button>
                 </figure>
               ))}
             </div>
@@ -207,7 +275,7 @@ export default function ReviewsSection({
                     )}
                     aria-current={activeIndex === index ? "true" : undefined}
                     onClick={() => goToIndex(index)}
-                    className={`h-1.5 rounded-full transition-all ${
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
                       activeIndex === index
                         ? "w-6 bg-gold"
                         : "w-2.5 bg-border hover:bg-muted-foreground/40"
@@ -230,6 +298,94 @@ export default function ReviewsSection({
           </div>
         )}
       </div>
+
+      <Dialog
+        open={activeImageIndex !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setActiveImageIndex(null);
+          }
+        }}
+      >
+        {activeReview && activeImageIndex !== null ? (
+          <DialogPortal>
+            <DialogBackdrop className="review-lightbox__backdrop" />
+            <DialogPopup className="review-lightbox__dialog">
+              <DialogTitle className="sr-only">
+                {sectionMessages.imageDialogTitle.replace(
+                  "{number}",
+                  String(activeImageIndex + 1),
+                )}
+              </DialogTitle>
+              <DialogDescription className="sr-only">
+                {sectionMessages.imageDialogDescription}
+              </DialogDescription>
+
+              <div className="review-lightbox__frame">
+                <div
+                  key={activeReview.id}
+                  className="review-lightbox__media"
+                >
+                  <PropertyImage
+                    src={activeReview.imageUrl}
+                    alt={sectionMessages.imageAlt.replace(
+                      "{number}",
+                      String(activeImageIndex + 1),
+                    )}
+                    sizes="92vw"
+                    imageClassName="review-lightbox__image object-contain"
+                    fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
+                    priority
+                  />
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="review-lightbox__vignette"
+                />
+
+                <DialogClose
+                  render={
+                    <button
+                      type="button"
+                      aria-label={sectionMessages.closeImage}
+                      className="review-lightbox__control review-lightbox__close"
+                    />
+                  }
+                >
+                  <X size={18} aria-hidden="true" />
+                </DialogClose>
+
+                {reviews.length > 1 ? (
+                  <>
+                    <button
+                      type="button"
+                      aria-label={sectionMessages.previous}
+                      onClick={() => showReviewImage(-1)}
+                      className="review-lightbox__control review-lightbox__nav review-lightbox__nav--prev"
+                    >
+                      <ChevronLeft size={22} aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={sectionMessages.next}
+                      onClick={() => showReviewImage(1)}
+                      className="review-lightbox__control review-lightbox__nav review-lightbox__nav--next"
+                    >
+                      <ChevronRight size={22} aria-hidden="true" />
+                    </button>
+                  </>
+                ) : null}
+
+                <p className="review-lightbox__counter" aria-live="polite">
+                  <span>{String(activeImageIndex + 1).padStart(2, "0")}</span>
+                  <span className="review-lightbox__counter-sep">/</span>
+                  <span>{String(reviews.length).padStart(2, "0")}</span>
+                </p>
+              </div>
+            </DialogPopup>
+          </DialogPortal>
+        ) : null}
+      </Dialog>
     </section>
   );
 }

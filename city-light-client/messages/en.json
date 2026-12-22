@@ -155,7 +155,11 @@
       "carouselLabel": "Client reviews",
       "previous": "Previous reviews",
       "next": "Next reviews",
-      "goToSlide": "Show review slide {number}"
+      "goToSlide": "Show review slide {number}",
+      "openImage": "View review image {number}",
+      "closeImage": "Close review image",
+      "imageDialogTitle": "Client review {number}",
+      "imageDialogDescription": "Enlarged client review image."
     },
     "cta": {
       "eyebrow": "A good next step starts here",
