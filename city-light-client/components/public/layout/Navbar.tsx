@@ -79,7 +79,7 @@ export default function Navbar() {
               src={logo}
               alt=""
               priority
-              className={`h-12 w-auto ${isSolid ? "theme-logo" : "logo-on-dark"}`}
+              className="theme-logo h-12 w-auto"
             />
           </Link>
 

@@ -368,6 +368,63 @@
     },
     "loading": "Loading property details…"
   },
+  "faq": {
+    "eyebrow": "Good to know",
+    "title": "Frequently Asked Questions",
+    "description": "Clear answers about our properties, viewings, pricing, and how our team can help.",
+    "cta": "Still have a question? Contact our team",
+    "listLabel": "Frequently asked questions",
+    "items": [
+      {
+        "question": "What does City Light Properties Ltd. do?",
+        "answer": "Established in 2004, City Light Properties Ltd. develops residential apartments and commercial spaces in prime locations across Dhaka. Our team also supports clients with property buying, selling, and investment, guided by our motto, 'Affordable Home Solution.'"
+      },
+      {
+        "question": "Where is your office, and how can I reach your team?",
+        "answer": "Our corporate office is at City Light Square, 108 North Kalshi, DOHS Main Road, Pallabi, Dhaka 1216. You can call us at 01778472676, 01910361320, or 01910361328, email citylightpropertiesltd.bd@gmail.com, or send a message through our Contact page."
+      },
+      {
+        "question": "What types of properties are available on the website?",
+        "answer": "Our published listings cover residential, commercial, and land properties. Each listing shows whether it is upcoming, ongoing, or completed, so you can focus on the stage that suits your plans."
+      },
+      {
+        "question": "How can I find a property that matches my needs?",
+        "answer": "Use the Properties page to search by keyword and filter by category, location, type, and status. You can open any listing to review its photo gallery, specifications, amenities, and location details."
+      },
+      {
+        "question": "How do I arrange a site visit or private viewing?",
+        "answer": "Open the property you are interested in and use the 'Arrange a viewing' enquiry form, or reach us through the Contact page or by phone. Our team will follow up with you to coordinate the viewing."
+      },
+      {
+        "question": "Can I book or purchase a property online?",
+        "answer": "The website does not offer online booking or online payments. To register your interest in a property, send an enquiry or contact our team directly; they will confirm its current availability and guide you through the next steps."
+      },
+      {
+        "question": "How do I find the price of a property?",
+        "answer": "A listing shows the price when one has been provided; otherwise it is marked 'On request'. For the latest price and availability, please contact our team about the specific property."
+      },
+      {
+        "question": "What payment options or installment plans are available?",
+        "answer": "Payment methods and installment plans are not published on the website. Our team can share the options available for a specific property when you get in touch."
+      },
+      {
+        "question": "What details can I see on a property listing?",
+        "answer": "Listings may include a photo gallery, an at-a-glance summary, project and building specifications, apartment details, amenities, floor plans, a video, and location information. Where a floor plan or video is not published, the listing lets you request it from our team."
+      },
+      {
+        "question": "Do you help with selling a property?",
+        "answer": "Yes. Our work includes property buying, selling, and investment. There is no online seller listing form on the website, so please contact our team with your property details and they will explain how we can assist."
+      },
+      {
+        "question": "What documents are required to buy a property?",
+        "answer": "The website does not publish a document checklist or legal terms for individual properties. Please contact our team to discuss the information available for a property, and consult a qualified legal professional for advice on documentation and registration."
+      },
+      {
+        "question": "How quickly will I hear back after contacting you?",
+        "answer": "Our team usually responds within one business day. You can also reach us directly by phone or email using the details on the Contact page."
+      }
+    ]
+  },
   "footer": {
     "description": "A thoughtful, people-first approach to finding a place to call home.",
     "explore": "Explore",

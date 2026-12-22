@@ -197,8 +197,7 @@ html[lang="bn"] [class*="tracking-"] {
   animation: dashboard-fade-up 0.55s ease-out both;
 }
 
-/* Turn the dark logo artwork light when it sits on a dark surface. */
-.logo-on-dark,
+/* Turn the dark logo artwork light on dark-theme surfaces. */
 [data-theme="dark"] .theme-logo,
 .dark .theme-logo {
   filter: invert(1) hue-rotate(180deg);

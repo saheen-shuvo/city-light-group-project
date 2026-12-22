@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/lib/site.config";
 import { localizedPath, type Locale, type Messages } from "@/lib/i18n";
+import FaqSection from "@/components/public/faq/FaqSection";
 import logo from "../../../public/images/logo/logo.png";
 
 export default function Footer({
@@ -35,10 +36,12 @@ export default function Footer({
   ].filter((link) => link.href);
 
   return (
-    <footer
-      id="contact"
-      className="scroll-mt-20 border-t border-border bg-secondary px-5 pb-7 pt-14 text-foreground sm:px-8 sm:pt-16 lg:px-12"
-    >
+    <>
+      <FaqSection />
+      <footer
+        id="contact"
+        className="scroll-mt-20 border-t border-border bg-secondary px-5 pb-7 pt-14 text-foreground sm:px-8 sm:pt-16 lg:px-12"
+      >
       <div className="mx-auto max-w-[1320px]">
         <div className="grid gap-10 md:grid-cols-[1.4fr_0.7fr_1fr] md:gap-12">
           <div className="max-w-[340px]">
@@ -137,6 +140,7 @@ export default function Footer({
           <p>{messages.tagline}</p>
         </div>
       </div>
-    </footer>
+      </footer>
+    </>
   );
 }
