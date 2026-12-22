@@ -161,11 +161,11 @@ export function AdminReviewForm() {
         </div>
 
         {imageUrl ? (
-          <div className="relative aspect-[4/3] w-full max-w-md overflow-hidden rounded-lg border border-border bg-muted">
+          <div className="relative h-[336px] w-full overflow-hidden rounded-lg border border-border bg-muted">
             <PropertyImage
               src={imageUrl}
               alt="Review preview"
-              sizes="(max-width: 640px) 100vw, 448px"
+              sizes="(max-width: 1024px) 100vw, 896px"
               imageClassName="object-contain"
               fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
             />
@@ -180,7 +180,7 @@ export function AdminReviewForm() {
             </button>
           </div>
         ) : (
-          <div className="flex aspect-[4/3] w-full max-w-md flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-muted/40 text-center text-muted-foreground">
+          <div className="flex h-[336px] w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-muted/40 text-center text-muted-foreground">
             <ImagePlus size={28} aria-hidden="true" className="opacity-60" />
             <p className="text-xs">No review image selected yet.</p>
           </div>
