@@ -2,14 +2,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Building2 } from "lucide-react";
 import MobileMenu from "@/components/public/layout/MobileMenu";
 import LanguageSwitcher from "@/components/public/layout/LanguageSwitcher";
 import ThemeToggle from "@/components/public/layout/ThemeToggle";
 import { localizedPath } from "@/lib/i18n";
 import { useLocale } from "@/lib/providers/locale-provider";
+import logo from "../../../public/images/logo/logo.png";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -74,24 +75,12 @@ export default function Navbar() {
             aria-label={messages.navigation.homeLabel}
             className="group flex items-center gap-2.5"
           >
-            <span
-              className={`flex size-10 items-center justify-center rounded-full border transition-colors ${
-                isSolid
-                  ? "border-ring/60 text-foreground"
-                  : "border-primary-foreground/45 text-primary-foreground"
-              }`}
-            >
-              <Building2 size={20} strokeWidth={1.5} />
-            </span>
-
-            <span className="flex flex-col leading-none">
-              <span className="font-serif text-[19px] tracking-wide">
-                City Light
-              </span>
-              <span className="mt-1 text-[9px] font-medium tracking-[0.32em]">
-                Properties Ltd.
-              </span>
-            </span>
+            <Image
+              src={logo}
+              alt=""
+              priority
+              className="h-12 w-auto"
+            />
           </Link>
 
           <div className="flex items-center gap-6 sm:gap-8">
