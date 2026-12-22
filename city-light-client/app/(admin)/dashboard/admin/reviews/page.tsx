@@ -56,25 +56,31 @@ export default function AdminReviewsPage() {
       </header>
 
       {data && (
-        <p className="text-xs text-muted-foreground" aria-live="polite">
+        <p
+          className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs text-muted-foreground shadow-sm"
+          aria-live="polite"
+        >
+          <span className="size-1.5 rounded-full bg-gold" aria-hidden="true" />
           {data.meta.total} {data.meta.total === 1 ? "review" : "reviews"}
           {isFetching ? " · Updating…" : ""}
         </p>
       )}
 
       {isPending && (
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {Array.from({ length: 6 }, (_, index) => (
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {Array.from({ length: 8 }, (_, index) => (
             <div
               key={index}
               aria-hidden="true"
-              className="animate-pulse overflow-hidden rounded-xl border border-border bg-card"
+              className="animate-pulse overflow-hidden rounded-2xl border border-border/80 bg-card"
             >
               <div className="aspect-[4/3] bg-muted" />
-              <div className="space-y-3 p-5">
-                <div className="h-3 w-1/3 rounded bg-muted" />
-                <div className="h-8 w-full rounded bg-muted" />
-                <div className="h-9 w-24 rounded bg-muted" />
+              <div className="flex items-center justify-between gap-3 border-t border-border/70 px-4 py-3.5">
+                <div className="space-y-2">
+                  <div className="h-2.5 w-24 rounded bg-muted" />
+                  <div className="h-3 w-20 rounded bg-muted" />
+                </div>
+                <div className="h-9 w-24 rounded-lg bg-muted" />
               </div>
             </div>
           ))}
@@ -116,9 +122,13 @@ export default function AdminReviewsPage() {
 
       {!isPending && !isError && data && data.reviews.length > 0 && (
         <>
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {data.reviews.map((review) => (
-              <AdminReviewCard key={review.id} review={review} />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {data.reviews.map((review, index) => (
+              <AdminReviewCard
+                key={review.id}
+                review={review}
+                index={(page - 1) * pageSize + index + 1}
+              />
             ))}
           </div>
 

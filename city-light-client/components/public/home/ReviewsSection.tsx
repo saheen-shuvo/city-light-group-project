@@ -47,7 +47,8 @@ export default function ReviewsSection({
   const isInitialLoading = isPending && !data;
 
   const trackRef = useRef<HTMLDivElement>(null);
-  const [visibleCount, setVisibleCount] = useState(3);
+  const thumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const [visibleCount, setVisibleCount] = useState(4);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null);
   const maxIndex = Math.max(reviews.length - visibleCount, 0);
@@ -58,7 +59,7 @@ export default function ReviewsSection({
   useEffect(() => {
     const updateVisibleCount = () => {
       const nextVisible =
-        window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1;
+        window.innerWidth >= 768 ? 4 : window.innerWidth >= 640 ? 2 : 1;
       setVisibleCount(nextVisible);
     };
 
@@ -89,6 +90,18 @@ export default function ReviewsSection({
 
     return () => window.clearInterval(timer);
   }, [activeIndex, maxIndex]);
+
+  useEffect(() => {
+    if (activeImageIndex === null) {
+      return;
+    }
+
+    thumbRefs.current[activeImageIndex]?.scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+      block: "nearest",
+    });
+  }, [activeImageIndex]);
 
   useEffect(() => {
     if (activeImageIndex === null || reviews.length < 2) {
@@ -201,8 +214,8 @@ export default function ReviewsSection({
         </div>
 
         {isInitialLoading && (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 3 }, (_, index) => (
+          <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-4">
+            {Array.from({ length: 4 }, (_, index) => (
               <div
                 key={index}
                 aria-hidden="true"
@@ -227,7 +240,7 @@ export default function ReviewsSection({
               {reviews.map((review, index) => (
                 <figure
                   key={review.id}
-                  className="review-card w-full shrink-0 snap-start overflow-hidden rounded-[4px] border border-border bg-card shadow-[0_8px_28px_rgba(26,42,33,0.045)] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
+                  className="review-card w-full shrink-0 snap-start overflow-hidden rounded-[4px] border border-border bg-card shadow-[0_8px_28px_rgba(26,42,33,0.045)] sm:w-[calc((100%-1.25rem)/2)] md:w-[calc((100%-3.75rem)/4)]"
                 >
                   <button
                     type="button"
@@ -322,65 +335,101 @@ export default function ReviewsSection({
               </DialogDescription>
 
               <div className="review-lightbox__frame">
-                <div
-                  key={activeReview.id}
-                  className="review-lightbox__media"
-                >
-                  <PropertyImage
-                    src={activeReview.imageUrl}
-                    alt={sectionMessages.imageAlt.replace(
-                      "{number}",
-                      String(activeImageIndex + 1),
-                    )}
-                    sizes="92vw"
-                    imageClassName="review-lightbox__image object-contain"
-                    fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
-                    priority
-                  />
-                </div>
-                <span
-                  aria-hidden="true"
-                  className="review-lightbox__vignette"
-                />
-
-                <DialogClose
-                  render={
-                    <button
-                      type="button"
-                      aria-label={sectionMessages.closeImage}
-                      className="review-lightbox__control review-lightbox__close"
+                <div className="review-lightbox__media">
+                  <div
+                    key={activeReview.id}
+                    className="review-lightbox__image-wrap"
+                  >
+                    <PropertyImage
+                      src={activeReview.imageUrl}
+                      alt={sectionMessages.imageAlt.replace(
+                        "{number}",
+                        String(activeImageIndex + 1),
+                      )}
+                      sizes="92vw"
+                      imageClassName="review-lightbox__image object-contain"
+                      fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
+                      priority
                     />
-                  }
-                >
-                  <X size={18} aria-hidden="true" />
-                </DialogClose>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="review-lightbox__vignette"
+                  />
+
+                  <DialogClose
+                    render={
+                      <button
+                        type="button"
+                        aria-label={sectionMessages.closeImage}
+                        className="review-lightbox__control review-lightbox__close"
+                      />
+                    }
+                  >
+                    <X size={18} aria-hidden="true" />
+                  </DialogClose>
+
+                  {reviews.length > 1 ? (
+                    <>
+                      <button
+                        type="button"
+                        aria-label={sectionMessages.previous}
+                        onClick={() => showReviewImage(-1)}
+                        className="review-lightbox__control review-lightbox__nav review-lightbox__nav--prev"
+                      >
+                        <ChevronLeft size={22} aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={sectionMessages.next}
+                        onClick={() => showReviewImage(1)}
+                        className="review-lightbox__control review-lightbox__nav review-lightbox__nav--next"
+                      >
+                        <ChevronRight size={22} aria-hidden="true" />
+                      </button>
+                    </>
+                  ) : null}
+
+                  <p className="review-lightbox__counter" aria-live="polite">
+                    <span>{String(activeImageIndex + 1).padStart(2, "0")}</span>
+                    <span className="review-lightbox__counter-sep">/</span>
+                    <span>{String(reviews.length).padStart(2, "0")}</span>
+                  </p>
+                </div>
 
                 {reviews.length > 1 ? (
-                  <>
-                    <button
-                      type="button"
-                      aria-label={sectionMessages.previous}
-                      onClick={() => showReviewImage(-1)}
-                      className="review-lightbox__control review-lightbox__nav review-lightbox__nav--prev"
-                    >
-                      <ChevronLeft size={22} aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label={sectionMessages.next}
-                      onClick={() => showReviewImage(1)}
-                      className="review-lightbox__control review-lightbox__nav review-lightbox__nav--next"
-                    >
-                      <ChevronRight size={22} aria-hidden="true" />
-                    </button>
-                  </>
+                  <div
+                    className="review-lightbox__queue"
+                    aria-label={sectionMessages.carouselLabel}
+                  >
+                    {reviews.map((review, index) => (
+                      <button
+                        key={review.id}
+                        ref={(node) => {
+                          thumbRefs.current[index] = node;
+                        }}
+                        type="button"
+                        onClick={() => setActiveImageIndex(index)}
+                        aria-label={sectionMessages.goToSlide.replace(
+                          "{number}",
+                          String(index + 1),
+                        )}
+                        aria-current={
+                          activeImageIndex === index ? "true" : undefined
+                        }
+                        className="review-lightbox__thumb"
+                      >
+                        <PropertyImage
+                          src={review.imageUrl}
+                          alt=""
+                          sizes="80px"
+                          imageClassName="object-contain"
+                          fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
+                        />
+                      </button>
+                    ))}
+                  </div>
                 ) : null}
-
-                <p className="review-lightbox__counter" aria-live="polite">
-                  <span>{String(activeImageIndex + 1).padStart(2, "0")}</span>
-                  <span className="review-lightbox__counter-sep">/</span>
-                  <span>{String(reviews.length).padStart(2, "0")}</span>
-                </p>
               </div>
             </DialogPopup>
           </DialogPortal>
