@@ -38,8 +38,6 @@ export interface CreateAdminPropertyPayload {
   bathrooms?: number | null;
   address?: string | null;
 
-  projectAddress?: string | null;
-  landFullLocation?: string | null;
   designConsultant?: string | null;
   completionDate?: string | null;
 
@@ -49,18 +47,14 @@ export interface CreateAdminPropertyPayload {
   totalFloors?: number | null;
   buildingStructure?: string | null;
   basementArea?: number | null;
-  typicalFloorArea?: number | null;
-
-  apartmentSize?: number | null;
-  carpetArea?: number | null;
-  unitsPerFloor?: number | null;
-  totalUnits?: number | null;
 
   parkingCount?: number | null;
   liftCount?: number | null;
   staircaseCount?: number | null;
 
-  thumbnail?: string | null;
+  unitsPerFloor?: number | null;
+  totalUnits?: number | null;
+
   images?: string[];
   isFeatured?: boolean;
   isPublished?: boolean;

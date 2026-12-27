@@ -62,16 +62,12 @@ async function getUsedImageUrls(cookie: string) {
     }
 
     const payload = (await response.json()) as {
-      data?: Array<{ thumbnail?: string | null; images?: string[] }>;
+      data?: Array<{ images?: string[] }>;
       meta?: { totalPages?: number };
     };
     const properties = Array.isArray(payload.data) ? payload.data : [];
 
     properties.forEach((property) => {
-      if (property.thumbnail) {
-        usedUrls.add(property.thumbnail);
-      }
-
       property.images?.forEach((image) => {
         if (image) {
           usedUrls.add(image);

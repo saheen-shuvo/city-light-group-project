@@ -24,16 +24,17 @@ export const propertyInclude = {
   },
 } satisfies Prisma.PropertyInclude;
 
-/** Case-insensitive text search across every human-readable address field. */
+/** Case-insensitive text search across the property's human-readable fields. */
 export const buildPropertySearchWhere = (term: string): Prisma.PropertyWhereInput => ({
   OR: [
     { title: { contains: term, mode: "insensitive" } },
     { slug: { contains: term, mode: "insensitive" } },
     { description: { contains: term, mode: "insensitive" } },
     { address: { contains: term, mode: "insensitive" } },
-    { projectAddress: { contains: term, mode: "insensitive" } },
-    { landFullLocation: { contains: term, mode: "insensitive" } },
     { designConsultant: { contains: term, mode: "insensitive" } },
     { buildingStructure: { contains: term, mode: "insensitive" } },
+    { location: { name: { contains: term, mode: "insensitive" } } },
+    { location: { area: { contains: term, mode: "insensitive" } } },
+    { location: { city: { contains: term, mode: "insensitive" } } },
   ],
 });

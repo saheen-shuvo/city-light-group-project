@@ -4,6 +4,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { Loader2, Send } from "lucide-react";
 import { toast } from "sonner";
+import { getPropertyLocation } from "@/lib/property-format";
 import { siteConfig } from "@/lib/site.config";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -123,7 +124,7 @@ export function PropertyInquiryForm({ property }: PropertyInquiryFormProps) {
     const subject = `${text.emailSubject}: ${property.title}`;
     const body = [
       `${text.propertyLabel}: ${property.title}`,
-      `${text.locationLabel}: ${property.address ?? property.location.name}`,
+      `${text.locationLabel}: ${getPropertyLocation(property) || messages.property.locationNotSpecified}`,
       "",
       `${text.nameLabel}: ${values.name.trim()}`,
       `${text.email}: ${values.email.trim()}`,

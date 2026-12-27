@@ -9,6 +9,7 @@ import {
   useAdminPropertyOptions,
 } from "@/hooks/use-admin-properties";
 import type { AdminPropertyFilters } from "@/lib/admin-property-service";
+import { formatLocationLabel } from "@/lib/property-format";
 import type {
   PropertyStatus,
   PropertyType,
@@ -144,7 +145,7 @@ export default function AdminPropertiesPage() {
             <option value="">All locations</option>
             {locations.map((location) => (
               <option key={location.id} value={location.id}>
-                {location.name}
+                {formatLocationLabel(location)}
               </option>
             ))}
           </select>

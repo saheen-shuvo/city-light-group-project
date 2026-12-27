@@ -10,11 +10,7 @@ import { PropertyAtAGlance } from "@/components/public/property/property-at-a-gl
 import { PropertyDetailsSkeleton } from "@/components/public/property/property-details-skeleton";
 import { PropertyGallery } from "@/components/public/property/property-gallery";
 import { PropertyInquiryForm } from "@/components/public/property/property-inquiry-form";
-import {
-  PropertyFloorPlans,
-  PropertyLocation,
-  PropertyVideo,
-} from "@/components/public/property/property-media-sections";
+import { PropertyLocation } from "@/components/public/property/property-media-sections";
 import {
   PropertyAmenities,
   PropertySpecifications,
@@ -87,8 +83,6 @@ function PropertyDetailsContent({ property }: { property: Property }) {
         <div className="min-w-0 space-y-10 lg:col-start-1 lg:row-start-2">
           <PropertySpecifications property={property} />
           <PropertyAmenities property={property} />
-          <PropertyFloorPlans property={property} />
-          <PropertyVideo property={property} />
           <PropertyLocation property={property} />
         </div>
       </div>

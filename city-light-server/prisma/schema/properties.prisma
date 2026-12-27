@@ -1,54 +1,44 @@
-
 model Property {
   id          String @id @default(uuid())
   title       String
   slug        String @unique
   description String @db.Text
 
-  // Property classification
+  // Classification
   type   PropertyType
   status PropertyStatus @default(UPCOMING)
 
-  // Basic property information
-  price Decimal? @db.Decimal(15, 2)
-  area  Decimal? @db.Decimal(10, 2)
-
+  // Core information
+  price     Decimal? @db.Decimal(15, 2)
+  area      Decimal? @db.Decimal(10, 2)
   bedrooms  Int?
   bathrooms Int?
+  /// Single free-text address. Structured locality lives on the `location` relation.
   address   String?
 
   // Project information
-  projectAddress String?
-  landFullLocation String?
-
   designConsultant String?
   completionDate   DateTime?
 
-  // Land and building specifications
-  landArea     Decimal? @db.Decimal(10, 2)
-  landAreaUnit String? @default("KATHA")
-
+  // Land and building
+  landArea          Decimal? @db.Decimal(10, 2)
+  landAreaUnit      String?  @default("KATHA")
   buildingCount     Int?
   totalFloors       Int?
   buildingStructure String?
+  basementArea      Decimal? @db.Decimal(10, 2)
 
-  basementArea     Decimal? @db.Decimal(10, 2)
-  typicalFloorArea Decimal? @db.Decimal(10, 2)
+  // Building facilities
+  parkingCount   Int?
+  liftCount      Int?
+  staircaseCount Int?
 
-  // Apartment specifications
-  apartmentSize Decimal? @db.Decimal(10, 2)
-  carpetArea    Decimal? @db.Decimal(10, 2)
-
+  // Units
   unitsPerFloor Int?
   totalUnits    Int?
 
-  parkingCount  Int?
-  liftCount     Int?
-  staircaseCount Int?
-
-  // Media
-  thumbnail String?
-  images    String[] @default([])
+  // Media: the first image is the cover photo.
+  images String[] @default([])
 
   // Publishing
   isFeatured  Boolean @default(false)
@@ -61,8 +51,8 @@ model Property {
   category Category @relation(fields: [categoryId], references: [id])
   location Location @relation(fields: [locationId], references: [id])
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
   amenities PropertyAmenity[]
 
   @@index([type])
@@ -70,6 +60,5 @@ model Property {
   @@index([categoryId])
   @@index([locationId])
   @@index([isPublished])
-
   @@map("properties")
 }

@@ -31,8 +31,6 @@ export const publicPropertySelect = {
   bathrooms: true,
   address: true,
 
-  projectAddress: true,
-  landFullLocation: true,
   designConsultant: true,
   completionDate: true,
 
@@ -42,18 +40,14 @@ export const publicPropertySelect = {
   totalFloors: true,
   buildingStructure: true,
   basementArea: true,
-  typicalFloorArea: true,
-
-  apartmentSize: true,
-  carpetArea: true,
-  unitsPerFloor: true,
-  totalUnits: true,
 
   parkingCount: true,
   liftCount: true,
   staircaseCount: true,
 
-  thumbnail: true,
+  unitsPerFloor: true,
+  totalUnits: true,
+
   images: true,
   isFeatured: true,
 

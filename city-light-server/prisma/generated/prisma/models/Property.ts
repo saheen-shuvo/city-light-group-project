@@ -35,14 +35,11 @@ export type PropertyAvgAggregateOutputType = {
   buildingCount: number | null
   totalFloors: number | null
   basementArea: runtime.Decimal | null
-  typicalFloorArea: runtime.Decimal | null
-  apartmentSize: runtime.Decimal | null
-  carpetArea: runtime.Decimal | null
-  unitsPerFloor: number | null
-  totalUnits: number | null
   parkingCount: number | null
   liftCount: number | null
   staircaseCount: number | null
+  unitsPerFloor: number | null
+  totalUnits: number | null
 }
 
 export type PropertySumAggregateOutputType = {
@@ -54,14 +51,11 @@ export type PropertySumAggregateOutputType = {
   buildingCount: number | null
   totalFloors: number | null
   basementArea: runtime.Decimal | null
-  typicalFloorArea: runtime.Decimal | null
-  apartmentSize: runtime.Decimal | null
-  carpetArea: runtime.Decimal | null
-  unitsPerFloor: number | null
-  totalUnits: number | null
   parkingCount: number | null
   liftCount: number | null
   staircaseCount: number | null
+  unitsPerFloor: number | null
+  totalUnits: number | null
 }
 
 export type PropertyMinAggregateOutputType = {
@@ -76,8 +70,6 @@ export type PropertyMinAggregateOutputType = {
   bedrooms: number | null
   bathrooms: number | null
   address: string | null
-  projectAddress: string | null
-  landFullLocation: string | null
   designConsultant: string | null
   completionDate: Date | null
   landArea: runtime.Decimal | null
@@ -86,15 +78,11 @@ export type PropertyMinAggregateOutputType = {
   totalFloors: number | null
   buildingStructure: string | null
   basementArea: runtime.Decimal | null
-  typicalFloorArea: runtime.Decimal | null
-  apartmentSize: runtime.Decimal | null
-  carpetArea: runtime.Decimal | null
-  unitsPerFloor: number | null
-  totalUnits: number | null
   parkingCount: number | null
   liftCount: number | null
   staircaseCount: number | null
-  thumbnail: string | null
+  unitsPerFloor: number | null
+  totalUnits: number | null
   isFeatured: boolean | null
   isPublished: boolean | null
   categoryId: string | null
@@ -115,8 +103,6 @@ export type PropertyMaxAggregateOutputType = {
   bedrooms: number | null
   bathrooms: number | null
   address: string | null
-  projectAddress: string | null
-  landFullLocation: string | null
   designConsultant: string | null
   completionDate: Date | null
   landArea: runtime.Decimal | null
@@ -125,15 +111,11 @@ export type PropertyMaxAggregateOutputType = {
   totalFloors: number | null
   buildingStructure: string | null
   basementArea: runtime.Decimal | null
-  typicalFloorArea: runtime.Decimal | null
-  apartmentSize: runtime.Decimal | null
-  carpetArea: runtime.Decimal | null
-  unitsPerFloor: number | null
-  totalUnits: number | null
   parkingCount: number | null
   liftCount: number | null
   staircaseCount: number | null
-  thumbnail: string | null
+  unitsPerFloor: number | null
+  totalUnits: number | null
   isFeatured: boolean | null
   isPublished: boolean | null
   categoryId: string | null
@@ -154,8 +136,6 @@ export type PropertyCountAggregateOutputType = {
   bedrooms: number
   bathrooms: number
   address: number
-  projectAddress: number
-  landFullLocation: number
   designConsultant: number
   completionDate: number
   landArea: number
@@ -164,15 +144,11 @@ export type PropertyCountAggregateOutputType = {
   totalFloors: number
   buildingStructure: number
   basementArea: number
-  typicalFloorArea: number
-  apartmentSize: number
-  carpetArea: number
-  unitsPerFloor: number
-  totalUnits: number
   parkingCount: number
   liftCount: number
   staircaseCount: number
-  thumbnail: number
+  unitsPerFloor: number
+  totalUnits: number
   images: number
   isFeatured: number
   isPublished: number
@@ -193,14 +169,11 @@ export type PropertyAvgAggregateInputType = {
   buildingCount?: true
   totalFloors?: true
   basementArea?: true
-  typicalFloorArea?: true
-  apartmentSize?: true
-  carpetArea?: true
-  unitsPerFloor?: true
-  totalUnits?: true
   parkingCount?: true
   liftCount?: true
   staircaseCount?: true
+  unitsPerFloor?: true
+  totalUnits?: true
 }
 
 export type PropertySumAggregateInputType = {
@@ -212,14 +185,11 @@ export type PropertySumAggregateInputType = {
   buildingCount?: true
   totalFloors?: true
   basementArea?: true
-  typicalFloorArea?: true
-  apartmentSize?: true
-  carpetArea?: true
-  unitsPerFloor?: true
-  totalUnits?: true
   parkingCount?: true
   liftCount?: true
   staircaseCount?: true
+  unitsPerFloor?: true
+  totalUnits?: true
 }
 
 export type PropertyMinAggregateInputType = {
@@ -234,8 +204,6 @@ export type PropertyMinAggregateInputType = {
   bedrooms?: true
   bathrooms?: true
   address?: true
-  projectAddress?: true
-  landFullLocation?: true
   designConsultant?: true
   completionDate?: true
   landArea?: true
@@ -244,15 +212,11 @@ export type PropertyMinAggregateInputType = {
   totalFloors?: true
   buildingStructure?: true
   basementArea?: true
-  typicalFloorArea?: true
-  apartmentSize?: true
-  carpetArea?: true
-  unitsPerFloor?: true
-  totalUnits?: true
   parkingCount?: true
   liftCount?: true
   staircaseCount?: true
-  thumbnail?: true
+  unitsPerFloor?: true
+  totalUnits?: true
   isFeatured?: true
   isPublished?: true
   categoryId?: true
@@ -273,8 +237,6 @@ export type PropertyMaxAggregateInputType = {
   bedrooms?: true
   bathrooms?: true
   address?: true
-  projectAddress?: true
-  landFullLocation?: true
   designConsultant?: true
   completionDate?: true
   landArea?: true
@@ -283,15 +245,11 @@ export type PropertyMaxAggregateInputType = {
   totalFloors?: true
   buildingStructure?: true
   basementArea?: true
-  typicalFloorArea?: true
-  apartmentSize?: true
-  carpetArea?: true
-  unitsPerFloor?: true
-  totalUnits?: true
   parkingCount?: true
   liftCount?: true
   staircaseCount?: true
-  thumbnail?: true
+  unitsPerFloor?: true
+  totalUnits?: true
   isFeatured?: true
   isPublished?: true
   categoryId?: true
@@ -312,8 +270,6 @@ export type PropertyCountAggregateInputType = {
   bedrooms?: true
   bathrooms?: true
   address?: true
-  projectAddress?: true
-  landFullLocation?: true
   designConsultant?: true
   completionDate?: true
   landArea?: true
@@ -322,15 +278,11 @@ export type PropertyCountAggregateInputType = {
   totalFloors?: true
   buildingStructure?: true
   basementArea?: true
-  typicalFloorArea?: true
-  apartmentSize?: true
-  carpetArea?: true
-  unitsPerFloor?: true
-  totalUnits?: true
   parkingCount?: true
   liftCount?: true
   staircaseCount?: true
-  thumbnail?: true
+  unitsPerFloor?: true
+  totalUnits?: true
   images?: true
   isFeatured?: true
   isPublished?: true
@@ -439,8 +391,6 @@ export type PropertyGroupByOutputType = {
   bedrooms: number | null
   bathrooms: number | null
   address: string | null
-  projectAddress: string | null
-  landFullLocation: string | null
   designConsultant: string | null
   completionDate: Date | null
   landArea: runtime.Decimal | null
@@ -449,15 +399,11 @@ export type PropertyGroupByOutputType = {
   totalFloors: number | null
   buildingStructure: string | null
   basementArea: runtime.Decimal | null
-  typicalFloorArea: runtime.Decimal | null
-  apartmentSize: runtime.Decimal | null
-  carpetArea: runtime.Decimal | null
-  unitsPerFloor: number | null
-  totalUnits: number | null
   parkingCount: number | null
   liftCount: number | null
   staircaseCount: number | null
-  thumbnail: string | null
+  unitsPerFloor: number | null
+  totalUnits: number | null
   images: string[]
   isFeatured: boolean
   isPublished: boolean
@@ -502,8 +448,6 @@ export type PropertyWhereInput = {
   bedrooms?: Prisma.IntNullableFilter<"Property"> | number | null
   bathrooms?: Prisma.IntNullableFilter<"Property"> | number | null
   address?: Prisma.StringNullableFilter<"Property"> | string | null
-  projectAddress?: Prisma.StringNullableFilter<"Property"> | string | null
-  landFullLocation?: Prisma.StringNullableFilter<"Property"> | string | null
   designConsultant?: Prisma.StringNullableFilter<"Property"> | string | null
   completionDate?: Prisma.DateTimeNullableFilter<"Property"> | Date | string | null
   landArea?: Prisma.DecimalNullableFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -512,15 +456,11 @@ export type PropertyWhereInput = {
   totalFloors?: Prisma.IntNullableFilter<"Property"> | number | null
   buildingStructure?: Prisma.StringNullableFilter<"Property"> | string | null
   basementArea?: Prisma.DecimalNullableFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: Prisma.DecimalNullableFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: Prisma.DecimalNullableFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: Prisma.DecimalNullableFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: Prisma.IntNullableFilter<"Property"> | number | null
-  totalUnits?: Prisma.IntNullableFilter<"Property"> | number | null
   parkingCount?: Prisma.IntNullableFilter<"Property"> | number | null
   liftCount?: Prisma.IntNullableFilter<"Property"> | number | null
   staircaseCount?: Prisma.IntNullableFilter<"Property"> | number | null
-  thumbnail?: Prisma.StringNullableFilter<"Property"> | string | null
+  unitsPerFloor?: Prisma.IntNullableFilter<"Property"> | number | null
+  totalUnits?: Prisma.IntNullableFilter<"Property"> | number | null
   images?: Prisma.StringNullableListFilter<"Property">
   isFeatured?: Prisma.BoolFilter<"Property"> | boolean
   isPublished?: Prisma.BoolFilter<"Property"> | boolean
@@ -545,8 +485,6 @@ export type PropertyOrderByWithRelationInput = {
   bedrooms?: Prisma.SortOrderInput | Prisma.SortOrder
   bathrooms?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
-  projectAddress?: Prisma.SortOrderInput | Prisma.SortOrder
-  landFullLocation?: Prisma.SortOrderInput | Prisma.SortOrder
   designConsultant?: Prisma.SortOrderInput | Prisma.SortOrder
   completionDate?: Prisma.SortOrderInput | Prisma.SortOrder
   landArea?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -555,15 +493,11 @@ export type PropertyOrderByWithRelationInput = {
   totalFloors?: Prisma.SortOrderInput | Prisma.SortOrder
   buildingStructure?: Prisma.SortOrderInput | Prisma.SortOrder
   basementArea?: Prisma.SortOrderInput | Prisma.SortOrder
-  typicalFloorArea?: Prisma.SortOrderInput | Prisma.SortOrder
-  apartmentSize?: Prisma.SortOrderInput | Prisma.SortOrder
-  carpetArea?: Prisma.SortOrderInput | Prisma.SortOrder
-  unitsPerFloor?: Prisma.SortOrderInput | Prisma.SortOrder
-  totalUnits?: Prisma.SortOrderInput | Prisma.SortOrder
   parkingCount?: Prisma.SortOrderInput | Prisma.SortOrder
   liftCount?: Prisma.SortOrderInput | Prisma.SortOrder
   staircaseCount?: Prisma.SortOrderInput | Prisma.SortOrder
-  thumbnail?: Prisma.SortOrderInput | Prisma.SortOrder
+  unitsPerFloor?: Prisma.SortOrderInput | Prisma.SortOrder
+  totalUnits?: Prisma.SortOrderInput | Prisma.SortOrder
   images?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
@@ -591,8 +525,6 @@ export type PropertyWhereUniqueInput = Prisma.AtLeast<{
   bedrooms?: Prisma.IntNullableFilter<"Property"> | number | null
   bathrooms?: Prisma.IntNullableFilter<"Property"> | number | null
   address?: Prisma.StringNullableFilter<"Property"> | string | null
-  projectAddress?: Prisma.StringNullableFilter<"Property"> | string | null
-  landFullLocation?: Prisma.StringNullableFilter<"Property"> | string | null
   designConsultant?: Prisma.StringNullableFilter<"Property"> | string | null
   completionDate?: Prisma.DateTimeNullableFilter<"Property"> | Date | string | null
   landArea?: Prisma.DecimalNullableFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -601,15 +533,11 @@ export type PropertyWhereUniqueInput = Prisma.AtLeast<{
   totalFloors?: Prisma.IntNullableFilter<"Property"> | number | null
   buildingStructure?: Prisma.StringNullableFilter<"Property"> | string | null
   basementArea?: Prisma.DecimalNullableFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: Prisma.DecimalNullableFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: Prisma.DecimalNullableFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: Prisma.DecimalNullableFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: Prisma.IntNullableFilter<"Property"> | number | null
-  totalUnits?: Prisma.IntNullableFilter<"Property"> | number | null
   parkingCount?: Prisma.IntNullableFilter<"Property"> | number | null
   liftCount?: Prisma.IntNullableFilter<"Property"> | number | null
   staircaseCount?: Prisma.IntNullableFilter<"Property"> | number | null
-  thumbnail?: Prisma.StringNullableFilter<"Property"> | string | null
+  unitsPerFloor?: Prisma.IntNullableFilter<"Property"> | number | null
+  totalUnits?: Prisma.IntNullableFilter<"Property"> | number | null
   images?: Prisma.StringNullableListFilter<"Property">
   isFeatured?: Prisma.BoolFilter<"Property"> | boolean
   isPublished?: Prisma.BoolFilter<"Property"> | boolean
@@ -634,8 +562,6 @@ export type PropertyOrderByWithAggregationInput = {
   bedrooms?: Prisma.SortOrderInput | Prisma.SortOrder
   bathrooms?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
-  projectAddress?: Prisma.SortOrderInput | Prisma.SortOrder
-  landFullLocation?: Prisma.SortOrderInput | Prisma.SortOrder
   designConsultant?: Prisma.SortOrderInput | Prisma.SortOrder
   completionDate?: Prisma.SortOrderInput | Prisma.SortOrder
   landArea?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -644,15 +570,11 @@ export type PropertyOrderByWithAggregationInput = {
   totalFloors?: Prisma.SortOrderInput | Prisma.SortOrder
   buildingStructure?: Prisma.SortOrderInput | Prisma.SortOrder
   basementArea?: Prisma.SortOrderInput | Prisma.SortOrder
-  typicalFloorArea?: Prisma.SortOrderInput | Prisma.SortOrder
-  apartmentSize?: Prisma.SortOrderInput | Prisma.SortOrder
-  carpetArea?: Prisma.SortOrderInput | Prisma.SortOrder
-  unitsPerFloor?: Prisma.SortOrderInput | Prisma.SortOrder
-  totalUnits?: Prisma.SortOrderInput | Prisma.SortOrder
   parkingCount?: Prisma.SortOrderInput | Prisma.SortOrder
   liftCount?: Prisma.SortOrderInput | Prisma.SortOrder
   staircaseCount?: Prisma.SortOrderInput | Prisma.SortOrder
-  thumbnail?: Prisma.SortOrderInput | Prisma.SortOrder
+  unitsPerFloor?: Prisma.SortOrderInput | Prisma.SortOrder
+  totalUnits?: Prisma.SortOrderInput | Prisma.SortOrder
   images?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
@@ -682,8 +604,6 @@ export type PropertyScalarWhereWithAggregatesInput = {
   bedrooms?: Prisma.IntNullableWithAggregatesFilter<"Property"> | number | null
   bathrooms?: Prisma.IntNullableWithAggregatesFilter<"Property"> | number | null
   address?: Prisma.StringNullableWithAggregatesFilter<"Property"> | string | null
-  projectAddress?: Prisma.StringNullableWithAggregatesFilter<"Property"> | string | null
-  landFullLocation?: Prisma.StringNullableWithAggregatesFilter<"Property"> | string | null
   designConsultant?: Prisma.StringNullableWithAggregatesFilter<"Property"> | string | null
   completionDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Property"> | Date | string | null
   landArea?: Prisma.DecimalNullableWithAggregatesFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -692,15 +612,11 @@ export type PropertyScalarWhereWithAggregatesInput = {
   totalFloors?: Prisma.IntNullableWithAggregatesFilter<"Property"> | number | null
   buildingStructure?: Prisma.StringNullableWithAggregatesFilter<"Property"> | string | null
   basementArea?: Prisma.DecimalNullableWithAggregatesFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: Prisma.DecimalNullableWithAggregatesFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: Prisma.DecimalNullableWithAggregatesFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: Prisma.DecimalNullableWithAggregatesFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: Prisma.IntNullableWithAggregatesFilter<"Property"> | number | null
-  totalUnits?: Prisma.IntNullableWithAggregatesFilter<"Property"> | number | null
   parkingCount?: Prisma.IntNullableWithAggregatesFilter<"Property"> | number | null
   liftCount?: Prisma.IntNullableWithAggregatesFilter<"Property"> | number | null
   staircaseCount?: Prisma.IntNullableWithAggregatesFilter<"Property"> | number | null
-  thumbnail?: Prisma.StringNullableWithAggregatesFilter<"Property"> | string | null
+  unitsPerFloor?: Prisma.IntNullableWithAggregatesFilter<"Property"> | number | null
+  totalUnits?: Prisma.IntNullableWithAggregatesFilter<"Property"> | number | null
   images?: Prisma.StringNullableListFilter<"Property">
   isFeatured?: Prisma.BoolWithAggregatesFilter<"Property"> | boolean
   isPublished?: Prisma.BoolWithAggregatesFilter<"Property"> | boolean
@@ -722,8 +638,6 @@ export type PropertyCreateInput = {
   bedrooms?: number | null
   bathrooms?: number | null
   address?: string | null
-  projectAddress?: string | null
-  landFullLocation?: string | null
   designConsultant?: string | null
   completionDate?: Date | string | null
   landArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -732,15 +646,11 @@ export type PropertyCreateInput = {
   totalFloors?: number | null
   buildingStructure?: string | null
   basementArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: number | null
-  totalUnits?: number | null
   parkingCount?: number | null
   liftCount?: number | null
   staircaseCount?: number | null
-  thumbnail?: string | null
+  unitsPerFloor?: number | null
+  totalUnits?: number | null
   images?: Prisma.PropertyCreateimagesInput | string[]
   isFeatured?: boolean
   isPublished?: boolean
@@ -763,8 +673,6 @@ export type PropertyUncheckedCreateInput = {
   bedrooms?: number | null
   bathrooms?: number | null
   address?: string | null
-  projectAddress?: string | null
-  landFullLocation?: string | null
   designConsultant?: string | null
   completionDate?: Date | string | null
   landArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -773,15 +681,11 @@ export type PropertyUncheckedCreateInput = {
   totalFloors?: number | null
   buildingStructure?: string | null
   basementArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: number | null
-  totalUnits?: number | null
   parkingCount?: number | null
   liftCount?: number | null
   staircaseCount?: number | null
-  thumbnail?: string | null
+  unitsPerFloor?: number | null
+  totalUnits?: number | null
   images?: Prisma.PropertyCreateimagesInput | string[]
   isFeatured?: boolean
   isPublished?: boolean
@@ -804,8 +708,6 @@ export type PropertyUpdateInput = {
   bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  projectAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  landFullLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   designConsultant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   landArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -814,15 +716,11 @@ export type PropertyUpdateInput = {
   totalFloors?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   buildingStructure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   basementArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   parkingCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   liftCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   staircaseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   images?: Prisma.PropertyUpdateimagesInput | string[]
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -845,8 +743,6 @@ export type PropertyUncheckedUpdateInput = {
   bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  projectAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  landFullLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   designConsultant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   landArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -855,15 +751,11 @@ export type PropertyUncheckedUpdateInput = {
   totalFloors?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   buildingStructure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   basementArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   parkingCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   liftCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   staircaseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   images?: Prisma.PropertyUpdateimagesInput | string[]
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -886,8 +778,6 @@ export type PropertyCreateManyInput = {
   bedrooms?: number | null
   bathrooms?: number | null
   address?: string | null
-  projectAddress?: string | null
-  landFullLocation?: string | null
   designConsultant?: string | null
   completionDate?: Date | string | null
   landArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -896,15 +786,11 @@ export type PropertyCreateManyInput = {
   totalFloors?: number | null
   buildingStructure?: string | null
   basementArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: number | null
-  totalUnits?: number | null
   parkingCount?: number | null
   liftCount?: number | null
   staircaseCount?: number | null
-  thumbnail?: string | null
+  unitsPerFloor?: number | null
+  totalUnits?: number | null
   images?: Prisma.PropertyCreateimagesInput | string[]
   isFeatured?: boolean
   isPublished?: boolean
@@ -926,8 +812,6 @@ export type PropertyUpdateManyMutationInput = {
   bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  projectAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  landFullLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   designConsultant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   landArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -936,15 +820,11 @@ export type PropertyUpdateManyMutationInput = {
   totalFloors?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   buildingStructure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   basementArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   parkingCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   liftCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   staircaseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   images?: Prisma.PropertyUpdateimagesInput | string[]
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -964,8 +844,6 @@ export type PropertyUncheckedUpdateManyInput = {
   bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  projectAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  landFullLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   designConsultant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   landArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -974,15 +852,11 @@ export type PropertyUncheckedUpdateManyInput = {
   totalFloors?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   buildingStructure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   basementArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   parkingCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   liftCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   staircaseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   images?: Prisma.PropertyUpdateimagesInput | string[]
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1019,8 +893,6 @@ export type PropertyCountOrderByAggregateInput = {
   bedrooms?: Prisma.SortOrder
   bathrooms?: Prisma.SortOrder
   address?: Prisma.SortOrder
-  projectAddress?: Prisma.SortOrder
-  landFullLocation?: Prisma.SortOrder
   designConsultant?: Prisma.SortOrder
   completionDate?: Prisma.SortOrder
   landArea?: Prisma.SortOrder
@@ -1029,15 +901,11 @@ export type PropertyCountOrderByAggregateInput = {
   totalFloors?: Prisma.SortOrder
   buildingStructure?: Prisma.SortOrder
   basementArea?: Prisma.SortOrder
-  typicalFloorArea?: Prisma.SortOrder
-  apartmentSize?: Prisma.SortOrder
-  carpetArea?: Prisma.SortOrder
-  unitsPerFloor?: Prisma.SortOrder
-  totalUnits?: Prisma.SortOrder
   parkingCount?: Prisma.SortOrder
   liftCount?: Prisma.SortOrder
   staircaseCount?: Prisma.SortOrder
-  thumbnail?: Prisma.SortOrder
+  unitsPerFloor?: Prisma.SortOrder
+  totalUnits?: Prisma.SortOrder
   images?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
@@ -1056,14 +924,11 @@ export type PropertyAvgOrderByAggregateInput = {
   buildingCount?: Prisma.SortOrder
   totalFloors?: Prisma.SortOrder
   basementArea?: Prisma.SortOrder
-  typicalFloorArea?: Prisma.SortOrder
-  apartmentSize?: Prisma.SortOrder
-  carpetArea?: Prisma.SortOrder
-  unitsPerFloor?: Prisma.SortOrder
-  totalUnits?: Prisma.SortOrder
   parkingCount?: Prisma.SortOrder
   liftCount?: Prisma.SortOrder
   staircaseCount?: Prisma.SortOrder
+  unitsPerFloor?: Prisma.SortOrder
+  totalUnits?: Prisma.SortOrder
 }
 
 export type PropertyMaxOrderByAggregateInput = {
@@ -1078,8 +943,6 @@ export type PropertyMaxOrderByAggregateInput = {
   bedrooms?: Prisma.SortOrder
   bathrooms?: Prisma.SortOrder
   address?: Prisma.SortOrder
-  projectAddress?: Prisma.SortOrder
-  landFullLocation?: Prisma.SortOrder
   designConsultant?: Prisma.SortOrder
   completionDate?: Prisma.SortOrder
   landArea?: Prisma.SortOrder
@@ -1088,15 +951,11 @@ export type PropertyMaxOrderByAggregateInput = {
   totalFloors?: Prisma.SortOrder
   buildingStructure?: Prisma.SortOrder
   basementArea?: Prisma.SortOrder
-  typicalFloorArea?: Prisma.SortOrder
-  apartmentSize?: Prisma.SortOrder
-  carpetArea?: Prisma.SortOrder
-  unitsPerFloor?: Prisma.SortOrder
-  totalUnits?: Prisma.SortOrder
   parkingCount?: Prisma.SortOrder
   liftCount?: Prisma.SortOrder
   staircaseCount?: Prisma.SortOrder
-  thumbnail?: Prisma.SortOrder
+  unitsPerFloor?: Prisma.SortOrder
+  totalUnits?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
@@ -1117,8 +976,6 @@ export type PropertyMinOrderByAggregateInput = {
   bedrooms?: Prisma.SortOrder
   bathrooms?: Prisma.SortOrder
   address?: Prisma.SortOrder
-  projectAddress?: Prisma.SortOrder
-  landFullLocation?: Prisma.SortOrder
   designConsultant?: Prisma.SortOrder
   completionDate?: Prisma.SortOrder
   landArea?: Prisma.SortOrder
@@ -1127,15 +984,11 @@ export type PropertyMinOrderByAggregateInput = {
   totalFloors?: Prisma.SortOrder
   buildingStructure?: Prisma.SortOrder
   basementArea?: Prisma.SortOrder
-  typicalFloorArea?: Prisma.SortOrder
-  apartmentSize?: Prisma.SortOrder
-  carpetArea?: Prisma.SortOrder
-  unitsPerFloor?: Prisma.SortOrder
-  totalUnits?: Prisma.SortOrder
   parkingCount?: Prisma.SortOrder
   liftCount?: Prisma.SortOrder
   staircaseCount?: Prisma.SortOrder
-  thumbnail?: Prisma.SortOrder
+  unitsPerFloor?: Prisma.SortOrder
+  totalUnits?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
@@ -1153,14 +1006,11 @@ export type PropertySumOrderByAggregateInput = {
   buildingCount?: Prisma.SortOrder
   totalFloors?: Prisma.SortOrder
   basementArea?: Prisma.SortOrder
-  typicalFloorArea?: Prisma.SortOrder
-  apartmentSize?: Prisma.SortOrder
-  carpetArea?: Prisma.SortOrder
-  unitsPerFloor?: Prisma.SortOrder
-  totalUnits?: Prisma.SortOrder
   parkingCount?: Prisma.SortOrder
   liftCount?: Prisma.SortOrder
   staircaseCount?: Prisma.SortOrder
+  unitsPerFloor?: Prisma.SortOrder
+  totalUnits?: Prisma.SortOrder
 }
 
 export type PropertyCreateNestedOneWithoutAmenitiesInput = {
@@ -1294,8 +1144,6 @@ export type PropertyCreateWithoutAmenitiesInput = {
   bedrooms?: number | null
   bathrooms?: number | null
   address?: string | null
-  projectAddress?: string | null
-  landFullLocation?: string | null
   designConsultant?: string | null
   completionDate?: Date | string | null
   landArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1304,15 +1152,11 @@ export type PropertyCreateWithoutAmenitiesInput = {
   totalFloors?: number | null
   buildingStructure?: string | null
   basementArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: number | null
-  totalUnits?: number | null
   parkingCount?: number | null
   liftCount?: number | null
   staircaseCount?: number | null
-  thumbnail?: string | null
+  unitsPerFloor?: number | null
+  totalUnits?: number | null
   images?: Prisma.PropertyCreateimagesInput | string[]
   isFeatured?: boolean
   isPublished?: boolean
@@ -1334,8 +1178,6 @@ export type PropertyUncheckedCreateWithoutAmenitiesInput = {
   bedrooms?: number | null
   bathrooms?: number | null
   address?: string | null
-  projectAddress?: string | null
-  landFullLocation?: string | null
   designConsultant?: string | null
   completionDate?: Date | string | null
   landArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1344,15 +1186,11 @@ export type PropertyUncheckedCreateWithoutAmenitiesInput = {
   totalFloors?: number | null
   buildingStructure?: string | null
   basementArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: number | null
-  totalUnits?: number | null
   parkingCount?: number | null
   liftCount?: number | null
   staircaseCount?: number | null
-  thumbnail?: string | null
+  unitsPerFloor?: number | null
+  totalUnits?: number | null
   images?: Prisma.PropertyCreateimagesInput | string[]
   isFeatured?: boolean
   isPublished?: boolean
@@ -1390,8 +1228,6 @@ export type PropertyUpdateWithoutAmenitiesInput = {
   bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  projectAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  landFullLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   designConsultant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   landArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1400,15 +1236,11 @@ export type PropertyUpdateWithoutAmenitiesInput = {
   totalFloors?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   buildingStructure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   basementArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   parkingCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   liftCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   staircaseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   images?: Prisma.PropertyUpdateimagesInput | string[]
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1430,8 +1262,6 @@ export type PropertyUncheckedUpdateWithoutAmenitiesInput = {
   bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  projectAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  landFullLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   designConsultant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   landArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1440,15 +1270,11 @@ export type PropertyUncheckedUpdateWithoutAmenitiesInput = {
   totalFloors?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   buildingStructure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   basementArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   parkingCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   liftCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   staircaseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   images?: Prisma.PropertyUpdateimagesInput | string[]
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1470,8 +1296,6 @@ export type PropertyCreateWithoutCategoryInput = {
   bedrooms?: number | null
   bathrooms?: number | null
   address?: string | null
-  projectAddress?: string | null
-  landFullLocation?: string | null
   designConsultant?: string | null
   completionDate?: Date | string | null
   landArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1480,15 +1304,11 @@ export type PropertyCreateWithoutCategoryInput = {
   totalFloors?: number | null
   buildingStructure?: string | null
   basementArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: number | null
-  totalUnits?: number | null
   parkingCount?: number | null
   liftCount?: number | null
   staircaseCount?: number | null
-  thumbnail?: string | null
+  unitsPerFloor?: number | null
+  totalUnits?: number | null
   images?: Prisma.PropertyCreateimagesInput | string[]
   isFeatured?: boolean
   isPublished?: boolean
@@ -1510,8 +1330,6 @@ export type PropertyUncheckedCreateWithoutCategoryInput = {
   bedrooms?: number | null
   bathrooms?: number | null
   address?: string | null
-  projectAddress?: string | null
-  landFullLocation?: string | null
   designConsultant?: string | null
   completionDate?: Date | string | null
   landArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1520,15 +1338,11 @@ export type PropertyUncheckedCreateWithoutCategoryInput = {
   totalFloors?: number | null
   buildingStructure?: string | null
   basementArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: number | null
-  totalUnits?: number | null
   parkingCount?: number | null
   liftCount?: number | null
   staircaseCount?: number | null
-  thumbnail?: string | null
+  unitsPerFloor?: number | null
+  totalUnits?: number | null
   images?: Prisma.PropertyCreateimagesInput | string[]
   isFeatured?: boolean
   isPublished?: boolean
@@ -1579,8 +1393,6 @@ export type PropertyScalarWhereInput = {
   bedrooms?: Prisma.IntNullableFilter<"Property"> | number | null
   bathrooms?: Prisma.IntNullableFilter<"Property"> | number | null
   address?: Prisma.StringNullableFilter<"Property"> | string | null
-  projectAddress?: Prisma.StringNullableFilter<"Property"> | string | null
-  landFullLocation?: Prisma.StringNullableFilter<"Property"> | string | null
   designConsultant?: Prisma.StringNullableFilter<"Property"> | string | null
   completionDate?: Prisma.DateTimeNullableFilter<"Property"> | Date | string | null
   landArea?: Prisma.DecimalNullableFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1589,15 +1401,11 @@ export type PropertyScalarWhereInput = {
   totalFloors?: Prisma.IntNullableFilter<"Property"> | number | null
   buildingStructure?: Prisma.StringNullableFilter<"Property"> | string | null
   basementArea?: Prisma.DecimalNullableFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: Prisma.DecimalNullableFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: Prisma.DecimalNullableFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: Prisma.DecimalNullableFilter<"Property"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: Prisma.IntNullableFilter<"Property"> | number | null
-  totalUnits?: Prisma.IntNullableFilter<"Property"> | number | null
   parkingCount?: Prisma.IntNullableFilter<"Property"> | number | null
   liftCount?: Prisma.IntNullableFilter<"Property"> | number | null
   staircaseCount?: Prisma.IntNullableFilter<"Property"> | number | null
-  thumbnail?: Prisma.StringNullableFilter<"Property"> | string | null
+  unitsPerFloor?: Prisma.IntNullableFilter<"Property"> | number | null
+  totalUnits?: Prisma.IntNullableFilter<"Property"> | number | null
   images?: Prisma.StringNullableListFilter<"Property">
   isFeatured?: Prisma.BoolFilter<"Property"> | boolean
   isPublished?: Prisma.BoolFilter<"Property"> | boolean
@@ -1619,8 +1427,6 @@ export type PropertyCreateWithoutLocationInput = {
   bedrooms?: number | null
   bathrooms?: number | null
   address?: string | null
-  projectAddress?: string | null
-  landFullLocation?: string | null
   designConsultant?: string | null
   completionDate?: Date | string | null
   landArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1629,15 +1435,11 @@ export type PropertyCreateWithoutLocationInput = {
   totalFloors?: number | null
   buildingStructure?: string | null
   basementArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: number | null
-  totalUnits?: number | null
   parkingCount?: number | null
   liftCount?: number | null
   staircaseCount?: number | null
-  thumbnail?: string | null
+  unitsPerFloor?: number | null
+  totalUnits?: number | null
   images?: Prisma.PropertyCreateimagesInput | string[]
   isFeatured?: boolean
   isPublished?: boolean
@@ -1659,8 +1461,6 @@ export type PropertyUncheckedCreateWithoutLocationInput = {
   bedrooms?: number | null
   bathrooms?: number | null
   address?: string | null
-  projectAddress?: string | null
-  landFullLocation?: string | null
   designConsultant?: string | null
   completionDate?: Date | string | null
   landArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1669,15 +1469,11 @@ export type PropertyUncheckedCreateWithoutLocationInput = {
   totalFloors?: number | null
   buildingStructure?: string | null
   basementArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: number | null
-  totalUnits?: number | null
   parkingCount?: number | null
   liftCount?: number | null
   staircaseCount?: number | null
-  thumbnail?: string | null
+  unitsPerFloor?: number | null
+  totalUnits?: number | null
   images?: Prisma.PropertyCreateimagesInput | string[]
   isFeatured?: boolean
   isPublished?: boolean
@@ -1725,8 +1521,6 @@ export type PropertyCreateManyCategoryInput = {
   bedrooms?: number | null
   bathrooms?: number | null
   address?: string | null
-  projectAddress?: string | null
-  landFullLocation?: string | null
   designConsultant?: string | null
   completionDate?: Date | string | null
   landArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1735,15 +1529,11 @@ export type PropertyCreateManyCategoryInput = {
   totalFloors?: number | null
   buildingStructure?: string | null
   basementArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: number | null
-  totalUnits?: number | null
   parkingCount?: number | null
   liftCount?: number | null
   staircaseCount?: number | null
-  thumbnail?: string | null
+  unitsPerFloor?: number | null
+  totalUnits?: number | null
   images?: Prisma.PropertyCreateimagesInput | string[]
   isFeatured?: boolean
   isPublished?: boolean
@@ -1764,8 +1554,6 @@ export type PropertyUpdateWithoutCategoryInput = {
   bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  projectAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  landFullLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   designConsultant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   landArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1774,15 +1562,11 @@ export type PropertyUpdateWithoutCategoryInput = {
   totalFloors?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   buildingStructure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   basementArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   parkingCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   liftCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   staircaseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   images?: Prisma.PropertyUpdateimagesInput | string[]
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1804,8 +1588,6 @@ export type PropertyUncheckedUpdateWithoutCategoryInput = {
   bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  projectAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  landFullLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   designConsultant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   landArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1814,15 +1596,11 @@ export type PropertyUncheckedUpdateWithoutCategoryInput = {
   totalFloors?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   buildingStructure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   basementArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   parkingCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   liftCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   staircaseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   images?: Prisma.PropertyUpdateimagesInput | string[]
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1844,8 +1622,6 @@ export type PropertyUncheckedUpdateManyWithoutCategoryInput = {
   bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  projectAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  landFullLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   designConsultant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   landArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1854,15 +1630,11 @@ export type PropertyUncheckedUpdateManyWithoutCategoryInput = {
   totalFloors?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   buildingStructure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   basementArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   parkingCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   liftCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   staircaseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   images?: Prisma.PropertyUpdateimagesInput | string[]
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1883,8 +1655,6 @@ export type PropertyCreateManyLocationInput = {
   bedrooms?: number | null
   bathrooms?: number | null
   address?: string | null
-  projectAddress?: string | null
-  landFullLocation?: string | null
   designConsultant?: string | null
   completionDate?: Date | string | null
   landArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1893,15 +1663,11 @@ export type PropertyCreateManyLocationInput = {
   totalFloors?: number | null
   buildingStructure?: string | null
   basementArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: number | null
-  totalUnits?: number | null
   parkingCount?: number | null
   liftCount?: number | null
   staircaseCount?: number | null
-  thumbnail?: string | null
+  unitsPerFloor?: number | null
+  totalUnits?: number | null
   images?: Prisma.PropertyCreateimagesInput | string[]
   isFeatured?: boolean
   isPublished?: boolean
@@ -1922,8 +1688,6 @@ export type PropertyUpdateWithoutLocationInput = {
   bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  projectAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  landFullLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   designConsultant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   landArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1932,15 +1696,11 @@ export type PropertyUpdateWithoutLocationInput = {
   totalFloors?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   buildingStructure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   basementArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   parkingCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   liftCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   staircaseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   images?: Prisma.PropertyUpdateimagesInput | string[]
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1962,8 +1722,6 @@ export type PropertyUncheckedUpdateWithoutLocationInput = {
   bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  projectAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  landFullLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   designConsultant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   landArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1972,15 +1730,11 @@ export type PropertyUncheckedUpdateWithoutLocationInput = {
   totalFloors?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   buildingStructure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   basementArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   parkingCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   liftCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   staircaseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   images?: Prisma.PropertyUpdateimagesInput | string[]
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2002,8 +1756,6 @@ export type PropertyUncheckedUpdateManyWithoutLocationInput = {
   bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  projectAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  landFullLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   designConsultant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   landArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2012,15 +1764,11 @@ export type PropertyUncheckedUpdateManyWithoutLocationInput = {
   totalFloors?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   buildingStructure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   basementArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  typicalFloorArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  apartmentSize?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  carpetArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   parkingCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   liftCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   staircaseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  thumbnail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   images?: Prisma.PropertyUpdateimagesInput | string[]
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2072,8 +1820,6 @@ export type PropertySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   bedrooms?: boolean
   bathrooms?: boolean
   address?: boolean
-  projectAddress?: boolean
-  landFullLocation?: boolean
   designConsultant?: boolean
   completionDate?: boolean
   landArea?: boolean
@@ -2082,15 +1828,11 @@ export type PropertySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   totalFloors?: boolean
   buildingStructure?: boolean
   basementArea?: boolean
-  typicalFloorArea?: boolean
-  apartmentSize?: boolean
-  carpetArea?: boolean
-  unitsPerFloor?: boolean
-  totalUnits?: boolean
   parkingCount?: boolean
   liftCount?: boolean
   staircaseCount?: boolean
-  thumbnail?: boolean
+  unitsPerFloor?: boolean
+  totalUnits?: boolean
   images?: boolean
   isFeatured?: boolean
   isPublished?: boolean
@@ -2116,8 +1858,6 @@ export type PropertySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   bedrooms?: boolean
   bathrooms?: boolean
   address?: boolean
-  projectAddress?: boolean
-  landFullLocation?: boolean
   designConsultant?: boolean
   completionDate?: boolean
   landArea?: boolean
@@ -2126,15 +1866,11 @@ export type PropertySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   totalFloors?: boolean
   buildingStructure?: boolean
   basementArea?: boolean
-  typicalFloorArea?: boolean
-  apartmentSize?: boolean
-  carpetArea?: boolean
-  unitsPerFloor?: boolean
-  totalUnits?: boolean
   parkingCount?: boolean
   liftCount?: boolean
   staircaseCount?: boolean
-  thumbnail?: boolean
+  unitsPerFloor?: boolean
+  totalUnits?: boolean
   images?: boolean
   isFeatured?: boolean
   isPublished?: boolean
@@ -2158,8 +1894,6 @@ export type PropertySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   bedrooms?: boolean
   bathrooms?: boolean
   address?: boolean
-  projectAddress?: boolean
-  landFullLocation?: boolean
   designConsultant?: boolean
   completionDate?: boolean
   landArea?: boolean
@@ -2168,15 +1902,11 @@ export type PropertySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   totalFloors?: boolean
   buildingStructure?: boolean
   basementArea?: boolean
-  typicalFloorArea?: boolean
-  apartmentSize?: boolean
-  carpetArea?: boolean
-  unitsPerFloor?: boolean
-  totalUnits?: boolean
   parkingCount?: boolean
   liftCount?: boolean
   staircaseCount?: boolean
-  thumbnail?: boolean
+  unitsPerFloor?: boolean
+  totalUnits?: boolean
   images?: boolean
   isFeatured?: boolean
   isPublished?: boolean
@@ -2200,8 +1930,6 @@ export type PropertySelectScalar = {
   bedrooms?: boolean
   bathrooms?: boolean
   address?: boolean
-  projectAddress?: boolean
-  landFullLocation?: boolean
   designConsultant?: boolean
   completionDate?: boolean
   landArea?: boolean
@@ -2210,15 +1938,11 @@ export type PropertySelectScalar = {
   totalFloors?: boolean
   buildingStructure?: boolean
   basementArea?: boolean
-  typicalFloorArea?: boolean
-  apartmentSize?: boolean
-  carpetArea?: boolean
-  unitsPerFloor?: boolean
-  totalUnits?: boolean
   parkingCount?: boolean
   liftCount?: boolean
   staircaseCount?: boolean
-  thumbnail?: boolean
+  unitsPerFloor?: boolean
+  totalUnits?: boolean
   images?: boolean
   isFeatured?: boolean
   isPublished?: boolean
@@ -2228,7 +1952,7 @@ export type PropertySelectScalar = {
   updatedAt?: boolean
 }
 
-export type PropertyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "description" | "type" | "status" | "price" | "area" | "bedrooms" | "bathrooms" | "address" | "projectAddress" | "landFullLocation" | "designConsultant" | "completionDate" | "landArea" | "landAreaUnit" | "buildingCount" | "totalFloors" | "buildingStructure" | "basementArea" | "typicalFloorArea" | "apartmentSize" | "carpetArea" | "unitsPerFloor" | "totalUnits" | "parkingCount" | "liftCount" | "staircaseCount" | "thumbnail" | "images" | "isFeatured" | "isPublished" | "categoryId" | "locationId" | "createdAt" | "updatedAt", ExtArgs["result"]["property"]>
+export type PropertyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "description" | "type" | "status" | "price" | "area" | "bedrooms" | "bathrooms" | "address" | "designConsultant" | "completionDate" | "landArea" | "landAreaUnit" | "buildingCount" | "totalFloors" | "buildingStructure" | "basementArea" | "parkingCount" | "liftCount" | "staircaseCount" | "unitsPerFloor" | "totalUnits" | "images" | "isFeatured" | "isPublished" | "categoryId" | "locationId" | "createdAt" | "updatedAt", ExtArgs["result"]["property"]>
 export type PropertyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
@@ -2262,9 +1986,10 @@ export type $PropertyPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     area: runtime.Decimal | null
     bedrooms: number | null
     bathrooms: number | null
+    /**
+     * Single free-text address. Structured locality lives on the `location` relation.
+     */
     address: string | null
-    projectAddress: string | null
-    landFullLocation: string | null
     designConsultant: string | null
     completionDate: Date | null
     landArea: runtime.Decimal | null
@@ -2273,15 +1998,11 @@ export type $PropertyPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     totalFloors: number | null
     buildingStructure: string | null
     basementArea: runtime.Decimal | null
-    typicalFloorArea: runtime.Decimal | null
-    apartmentSize: runtime.Decimal | null
-    carpetArea: runtime.Decimal | null
-    unitsPerFloor: number | null
-    totalUnits: number | null
     parkingCount: number | null
     liftCount: number | null
     staircaseCount: number | null
-    thumbnail: string | null
+    unitsPerFloor: number | null
+    totalUnits: number | null
     images: string[]
     isFeatured: boolean
     isPublished: boolean
@@ -2726,8 +2447,6 @@ export interface PropertyFieldRefs {
   readonly bedrooms: Prisma.FieldRef<"Property", 'Int'>
   readonly bathrooms: Prisma.FieldRef<"Property", 'Int'>
   readonly address: Prisma.FieldRef<"Property", 'String'>
-  readonly projectAddress: Prisma.FieldRef<"Property", 'String'>
-  readonly landFullLocation: Prisma.FieldRef<"Property", 'String'>
   readonly designConsultant: Prisma.FieldRef<"Property", 'String'>
   readonly completionDate: Prisma.FieldRef<"Property", 'DateTime'>
   readonly landArea: Prisma.FieldRef<"Property", 'Decimal'>
@@ -2736,15 +2455,11 @@ export interface PropertyFieldRefs {
   readonly totalFloors: Prisma.FieldRef<"Property", 'Int'>
   readonly buildingStructure: Prisma.FieldRef<"Property", 'String'>
   readonly basementArea: Prisma.FieldRef<"Property", 'Decimal'>
-  readonly typicalFloorArea: Prisma.FieldRef<"Property", 'Decimal'>
-  readonly apartmentSize: Prisma.FieldRef<"Property", 'Decimal'>
-  readonly carpetArea: Prisma.FieldRef<"Property", 'Decimal'>
-  readonly unitsPerFloor: Prisma.FieldRef<"Property", 'Int'>
-  readonly totalUnits: Prisma.FieldRef<"Property", 'Int'>
   readonly parkingCount: Prisma.FieldRef<"Property", 'Int'>
   readonly liftCount: Prisma.FieldRef<"Property", 'Int'>
   readonly staircaseCount: Prisma.FieldRef<"Property", 'Int'>
-  readonly thumbnail: Prisma.FieldRef<"Property", 'String'>
+  readonly unitsPerFloor: Prisma.FieldRef<"Property", 'Int'>
+  readonly totalUnits: Prisma.FieldRef<"Property", 'Int'>
   readonly images: Prisma.FieldRef<"Property", 'String[]'>
   readonly isFeatured: Prisma.FieldRef<"Property", 'Boolean'>
   readonly isPublished: Prisma.FieldRef<"Property", 'Boolean'>

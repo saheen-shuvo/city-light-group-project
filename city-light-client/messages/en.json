@@ -252,18 +252,18 @@
     "specifications": {
       "eyebrow": "Project details",
       "title": "Project specifications",
-      "description": "A closer look at the project location, building plan, and apartment layout.",
+      "description": "A closer look at the project team, completion schedule, building plan, and unit counts.",
       "project": {
         "title": "Project information",
-        "description": "Address, design team, and completion schedule."
+        "description": "Design team and completion schedule."
       },
       "building": {
         "title": "Land and building specifications",
-        "description": "Site area, building structure, and shared circulation."
+        "description": "Site area, building structure, facilities, and shared circulation."
       },
-      "apartment": {
-        "title": "Apartment specifications",
-        "description": "Apartment sizes, layout, and unit counts."
+      "units": {
+        "title": "Unit specifications",
+        "description": "Unit counts, bedrooms, and bathrooms."
       },
       "amenities": {
         "eyebrow": "Facilities",
@@ -271,8 +271,6 @@
         "description": "Facilities and services available to residents and visitors."
       },
       "fields": {
-        "projectAddress": "Project address",
-        "landFullLocation": "Land full location",
         "designConsultant": "Design consultant",
         "completionDate": "Completion date",
         "landArea": "Land area",
@@ -280,12 +278,9 @@
         "totalFloors": "Number of levels / stories",
         "buildingStructure": "Building structure",
         "basementArea": "Basement area",
-        "typicalFloorArea": "Typical floor area",
         "parkingCount": "Number of parking spaces",
         "liftCount": "Number of lifts",
         "staircaseCount": "Number of staircases",
-        "apartmentSize": "Apartment size",
-        "carpetArea": "Carpet area",
         "unitsPerFloor": "Units per floor",
         "totalUnits": "Total units",
         "bedrooms": "Bedrooms",
@@ -335,20 +330,6 @@
       "emailBody": "Please contact me about this property."
     },
     "media": {
-      "layout": "Layout",
-      "floorPlans": "Floor plans",
-      "floorPlansDescription": "Room-by-room layouts help you picture how the space comes together.",
-      "open": "Open",
-      "floorPlansAvailable": "Floor plans available on request",
-      "floorPlanRequest": "Ask our team for the detailed layout of this residence.",
-      "requestPlans": "Request plans",
-      "walkthrough": "Walkthrough",
-      "video": "Property video",
-      "videoDescription": "See the light, proportions, and flow of the home before you visit.",
-      "videoUnsupported": "Your browser does not support the video tag.",
-      "privateVideo": "A private video walkthrough is available",
-      "videoRequest": "Our team can share a guided tour of the residence on request.",
-      "requestTour": "Request a tour",
       "setting": "The setting",
       "location": "Location",
       "locationDescription": "A closer look at the neighbourhood and how to find the property.",
@@ -448,8 +429,62 @@
   "constructionStatusPage": {
     "eyebrow": "Project progress",
     "heading": "Construction Status",
-    "subtitle": "Follow the progress of our ongoing development projects.",
-    "content": "Stay informed about construction milestones, development progress, and project updates. Detailed construction updates will be available soon."
+    "subtitle": "Follow the progress of our ongoing and completed development projects.",
+    "projectsEyebrow": "Our projects",
+    "projectsHeading": "Building progress, stage by stage",
+    "projectsSubtitle": "Select a project to see its latest construction milestone and the full 28-stage work checklist.",
+    "notice": "Construction progress is updated periodically by our project team. For the latest site update, please contact us.",
+    "summary": {
+      "totalProjects": "Total projects",
+      "ongoing": "Ongoing",
+      "completed": "Completed"
+    },
+    "phases": {
+      "ongoing": "Ongoing",
+      "completed": "Completed"
+    },
+    "card": {
+      "overallProgress": "Overall progress",
+      "worksCompleted": "{completed} of {total} works completed",
+      "updated": "Updated {date}",
+      "viewDetails": "View details",
+      "viewDetailsFor": "View construction details for {title}"
+    },
+    "stages": {
+      "completed": "Completed",
+      "in-progress": "In progress",
+      "pending": "Pending"
+    },
+    "detail": {
+      "breadcrumb": "All projects",
+      "overallProgress": "Overall progress",
+      "worksCompleted": "{completed} of {total} works completed",
+      "lastUpdated": "Updated {date}",
+      "completion": "Completion",
+      "targetHandover": "Target handover",
+      "floors": "Floors",
+      "units": "Units",
+      "completedWorks": "Completed works",
+      "inProgressWorks": "In progress",
+      "notStartedWorks": "Not started",
+      "stageHeading": "Work stage progress",
+      "stageSubtitle": "All 28 construction stages in sequence, from pile work to rooftop gardening.",
+      "currentStage": "Current stage",
+      "nextStage": "Next stage",
+      "projectCompleteTitle": "Project completed",
+      "projectCompleteNote": "All {total} construction works have been completed.",
+      "workNumber": "Work {number}",
+      "worksLabel": "works",
+      "legendTitle": "Progress guide",
+      "legend": {
+        "completed": "Finished and verified on site.",
+        "in-progress": "Currently underway with partial progress.",
+        "pending": "Not started yet."
+      },
+      "helpTitle": "Have a question?",
+      "helpText": "Speak with our team for the latest site update or to schedule a visit.",
+      "helpCta": "Contact us"
+    }
   },
   "landAcquisitionPage": {
     "eyebrow": "Land Acquisition",

@@ -31,8 +31,6 @@ export interface PropertyFormValues {
   bathrooms: string;
   address: string;
 
-  projectAddress: string;
-  landFullLocation: string;
   designConsultant: string;
   completionDate: string;
 
@@ -42,10 +40,7 @@ export interface PropertyFormValues {
   totalFloors: string;
   buildingStructure: string;
   basementArea: string;
-  typicalFloorArea: string;
 
-  apartmentSize: string;
-  carpetArea: string;
   unitsPerFloor: string;
   totalUnits: string;
 
@@ -53,7 +48,6 @@ export interface PropertyFormValues {
   liftCount: string;
   staircaseCount: string;
 
-  thumbnail: string;
   imagesText: string;
   isFeatured: boolean;
   isPublished: boolean;
@@ -73,8 +67,6 @@ export const EMPTY_PROPERTY_FORM_VALUES: PropertyFormValues = {
   bathrooms: "",
   address: "",
 
-  projectAddress: "",
-  landFullLocation: "",
   designConsultant: "",
   completionDate: "",
 
@@ -84,10 +76,7 @@ export const EMPTY_PROPERTY_FORM_VALUES: PropertyFormValues = {
   totalFloors: "",
   buildingStructure: "",
   basementArea: "",
-  typicalFloorArea: "",
 
-  apartmentSize: "",
-  carpetArea: "",
   unitsPerFloor: "",
   totalUnits: "",
 
@@ -95,7 +84,6 @@ export const EMPTY_PROPERTY_FORM_VALUES: PropertyFormValues = {
   liftCount: "",
   staircaseCount: "",
 
-  thumbnail: "",
   imagesText: "",
   isFeatured: false,
   isPublished: false,
@@ -171,8 +159,6 @@ export function toPropertyFormValues(property: Property): PropertyFormValues {
     bathrooms: property.bathrooms?.toString() ?? "",
     address: property.address ?? "",
 
-    projectAddress: property.projectAddress ?? "",
-    landFullLocation: property.landFullLocation ?? "",
     designConsultant: property.designConsultant ?? "",
     completionDate: toDateInputValue(property.completionDate),
 
@@ -182,10 +168,7 @@ export function toPropertyFormValues(property: Property): PropertyFormValues {
     totalFloors: property.totalFloors?.toString() ?? "",
     buildingStructure: property.buildingStructure ?? "",
     basementArea: property.basementArea ?? "",
-    typicalFloorArea: property.typicalFloorArea ?? "",
 
-    apartmentSize: property.apartmentSize ?? "",
-    carpetArea: property.carpetArea ?? "",
     unitsPerFloor: property.unitsPerFloor?.toString() ?? "",
     totalUnits: property.totalUnits?.toString() ?? "",
 
@@ -193,7 +176,6 @@ export function toPropertyFormValues(property: Property): PropertyFormValues {
     liftCount: property.liftCount?.toString() ?? "",
     staircaseCount: property.staircaseCount?.toString() ?? "",
 
-    thumbnail: property.thumbnail ?? "",
     imagesText: (property.images ?? []).join("\n"),
     isFeatured: property.isFeatured,
     isPublished: property.isPublished,
@@ -217,8 +199,6 @@ export function buildPropertyPayload(
     bathrooms: parseNullableNumber(form.bathrooms, "Bathrooms", true),
     address: form.address.trim() || null,
 
-    projectAddress: form.projectAddress.trim() || null,
-    landFullLocation: form.landFullLocation.trim() || null,
     designConsultant: form.designConsultant.trim() || null,
     completionDate: form.completionDate.trim() || null,
 
@@ -232,15 +212,6 @@ export function buildPropertyPayload(
     ),
     buildingStructure: form.buildingStructure.trim() || null,
     basementArea: parseNullableNumber(form.basementArea, "Basement area"),
-    typicalFloorArea: parseNullableNumber(
-      form.typicalFloorArea,
-      "Typical floor area",
-    ),
-
-    apartmentSize: parseNullableNumber(form.apartmentSize, "Apartment size"),
-    carpetArea: parseNullableNumber(form.carpetArea, "Carpet area"),
-    unitsPerFloor: parseNullableNumber(form.unitsPerFloor, "Units per floor", true),
-    totalUnits: parseNullableNumber(form.totalUnits, "Total units", true),
 
     parkingCount: parseNullableNumber(
       form.parkingCount,
@@ -254,7 +225,9 @@ export function buildPropertyPayload(
       true,
     ),
 
-    thumbnail: form.thumbnail.trim() || null,
+    unitsPerFloor: parseNullableNumber(form.unitsPerFloor, "Units per floor", true),
+    totalUnits: parseNullableNumber(form.totalUnits, "Total units", true),
+
     images: parseImageLines(form.imagesText),
     isFeatured: form.isFeatured,
     isPublished: form.isPublished,

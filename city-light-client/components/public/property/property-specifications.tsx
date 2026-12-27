@@ -99,14 +99,6 @@ export function PropertySpecifications({
 
   const projectRows: SpecificationRow[] = [
     {
-      label: fields.projectAddress,
-      value: formatNullableText(property.projectAddress),
-    },
-    {
-      label: fields.landFullLocation,
-      value: formatNullableText(property.landFullLocation),
-    },
-    {
       label: fields.designConsultant,
       value: formatNullableText(property.designConsultant),
     },
@@ -144,11 +136,6 @@ export function PropertySpecifications({
       value: formatPropertyAmount(property.basementArea, locale) ?? undefined,
     },
     {
-      label: fields.typicalFloorArea,
-      value:
-        formatPropertyAmount(property.typicalFloorArea, locale) ?? undefined,
-    },
-    {
       label: fields.parkingCount,
       value: formatInteger(property.parkingCount, locale),
     },
@@ -164,16 +151,7 @@ export function PropertySpecifications({
     Boolean(row.value),
   );
 
-  const apartmentRows: SpecificationRow[] = [
-    {
-      label: fields.apartmentSize,
-      value:
-        formatPropertyAmount(property.apartmentSize, locale) ?? undefined,
-    },
-    {
-      label: fields.carpetArea,
-      value: formatPropertyAmount(property.carpetArea, locale) ?? undefined,
-    },
+  const unitRows: SpecificationRow[] = [
     {
       label: fields.unitsPerFloor,
       value: formatInteger(property.unitsPerFloor, locale),
@@ -197,7 +175,7 @@ export function PropertySpecifications({
   const hasAnySpecifications =
     projectRows.length > 0 ||
     buildingRows.length > 0 ||
-    apartmentRows.length > 0;
+    unitRows.length > 0;
 
   if (!hasAnySpecifications) {
     return null;
@@ -227,9 +205,9 @@ export function PropertySpecifications({
           rows={buildingRows}
         />
         <SpecificationCard
-          title={text.apartment.title}
-          description={text.apartment.description}
-          rows={apartmentRows}
+          title={text.units.title}
+          description={text.units.description}
+          rows={unitRows}
         />
       </div>
     </section>

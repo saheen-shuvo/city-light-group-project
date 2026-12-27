@@ -52,6 +52,7 @@ export function equivalentLocalePath(
     pathWithoutLocale === "/properties" ||
     /^\/properties\/[^/]+$/.test(pathWithoutLocale) ||
     pathWithoutLocale === "/construction-status" ||
+    /^\/construction-status\/[^/]+$/.test(pathWithoutLocale) ||
     pathWithoutLocale === "/land-acquisition" ||
     pathWithoutLocale === "/contact";
 

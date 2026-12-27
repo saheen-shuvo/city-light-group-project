@@ -14,7 +14,11 @@ import PropertyImage from "@/components/public/shared/PropertyImage";
 import { Button } from "@/components/ui/button";
 import { AdminPropertyDeleteDialog } from "@/components/admin/admin-property-delete-dialog";
 import { AdminPropertyEditDialog } from "@/components/admin/admin-property-edit-dialog";
-import { getPropertyAmenities } from "@/lib/property-format";
+import {
+  getPropertyAmenities,
+  getPropertyCoverImage,
+  getPropertyLocation,
+} from "@/lib/property-format";
 import type { Property } from "@/lib/types/property.types";
 
 interface AdminPropertyCardProps {
@@ -37,23 +41,10 @@ function formatLabel(value: string) {
     .join(" ");
 }
 
-function getLocationLabel(property: Property) {
-  return (
-    [property.location.name, property.location.city, property.location.area]
-      .filter((value): value is string => Boolean(value))
-      .join(", ") ||
-    property.address ||
-    "Location not specified"
-  );
-}
-
 export function AdminPropertyCard({ property }: AdminPropertyCardProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
-  const image =
-    property.thumbnail?.trim() ||
-    property.images.find((source) => source.trim()) ||
-    null;
+  const image = getPropertyCoverImage(property);
   const amenityCount = getPropertyAmenities(property).length;
 
   return (
@@ -82,7 +73,7 @@ export function AdminPropertyCard({ property }: AdminPropertyCardProps) {
         <div className="flex flex-1 flex-col p-5">
           <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <MapPin size={13} aria-hidden="true" />
-            {getLocationLabel(property)}
+            {getPropertyLocation(property) || "Location not specified"}
           </p>
 
           <div className="mt-2 flex items-start justify-between gap-3">

@@ -71,31 +71,25 @@ export const CreatePropertyZodSchema = z.object({
   address: nullableText("Address", 500),
 
   // Project information
-  projectAddress: nullableText("Project address", 1000),
-  landFullLocation: nullableText("Land full location", 1000),
   designConsultant: nullableText("Design consultant", 500),
   completionDate: nullableDate,
 
-  // Land and building specifications
+  // Land and building
   landArea: nullableNumber("Land area"),
   landAreaUnit: nullableText("Land area unit", 32),
   buildingCount: nullableInt("Number of buildings"),
   totalFloors: nullableInt("Number of levels/stories"),
   buildingStructure: nullableText("Building structure", 500),
   basementArea: nullableNumber("Basement area"),
-  typicalFloorArea: nullableNumber("Typical floor area"),
   parkingCount: nullableInt("Number of parking spaces"),
   liftCount: nullableInt("Number of lifts"),
   staircaseCount: nullableInt("Number of staircases"),
 
-  // Apartment specifications
-  apartmentSize: nullableNumber("Apartment size"),
-  carpetArea: nullableNumber("Carpet area"),
+  // Units
   unitsPerFloor: nullableInt("Units per floor"),
   totalUnits: nullableInt("Total units"),
 
-  // Media
-  thumbnail: nullableText("Thumbnail", 2000),
+  // Media: the first image is used as the cover photo.
   images: z.array(z.string().trim().min(1)).optional(),
 
   // Publishing

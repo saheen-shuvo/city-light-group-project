@@ -1,4 +1,8 @@
-import type { Amenity, Property } from "@/lib/types/property.types";
+import type {
+  Amenity,
+  Property,
+  PropertyLocation,
+} from "@/lib/types/property.types";
 import type { Locale } from "@/lib/i18n";
 
 export function formatPropertyAmount(
@@ -45,13 +49,10 @@ export function formatPropertyDate(
       }).format(date);
 }
 
-export function getPropertyLocation(property: Property): string {
-  const parts = [
-    property.address,
-    property.location.area,
-    property.location.name,
-    property.location.city,
-  ]
+function joinUniqueLocationParts(
+  values: Array<string | null | undefined>,
+): string[] {
+  return values
     .flatMap((value) => (value ?? "").split(","))
     .map((value) => value.trim())
     .filter(Boolean)
@@ -61,18 +62,47 @@ export function getPropertyLocation(property: Property): string {
           (candidate) => candidate.toLowerCase() === value.toLowerCase(),
         ) === index,
     );
+}
 
-  return parts.join(", ");
+/** Human-readable label for a `PropertyLocation` relation. */
+export function formatLocationLabel(
+  location: Pick<PropertyLocation, "name" | "area" | "city">,
+): string {
+  return joinUniqueLocationParts([
+    location.name,
+    location.area,
+    location.city,
+  ]).join(", ");
+}
+
+/** Structured relation location (area/name/city), without the free-text address. */
+export function getPropertyStructuredLocation(property: Property): string {
+  return formatLocationLabel(property.location);
+}
+
+/** Full location for a property: free-text address plus the structured relation. */
+export function getPropertyLocation(property: Property): string {
+  return joinUniqueLocationParts([
+    property.address,
+    property.location.name,
+    property.location.area,
+    property.location.city,
+  ]).join(", ");
 }
 
 export function getPropertyGallery(property: Property): string[] {
   return [
     ...new Set(
-      [property.thumbnail, ...(property.images ?? [])]
+      (property.images ?? [])
         .filter((source): source is string => Boolean(source?.trim()))
         .map((source) => source.trim()),
     ),
   ];
+}
+
+/** The first gallery image is the property's cover photo. */
+export function getPropertyCoverImage(property: Property): string | null {
+  return getPropertyGallery(property)[0] ?? null;
 }
 
 export function getPropertyAmenities(property: Property): Amenity[] {
@@ -87,29 +117,6 @@ export function getPropertyAmenities(property: Property): Amenity[] {
   return Array.from(amenities.values()).sort((a, b) =>
     a.name.localeCompare(b.name),
   );
-}
-
-/**
- * The current API stores gallery photos in a single `images` array. If a
- * listing includes media fields later, match `floorPlans` first; otherwise
- * use image URLs that clearly identify a floor plan or layout drawing.
- */
-export function getPropertyFloorPlans(property: Property): string[] {
-  const configured = property.floorPlans
-    ?.filter((source): source is string => Boolean(source?.trim()))
-    .map((source) => source.trim());
-
-  if (configured && configured.length > 0) {
-    return [...new Set(configured)];
-  }
-
-  return [
-    ...new Set(
-      (property.images ?? [])
-        .filter((source) => Boolean(source?.trim()))
-        .filter((source) => /floor[\s_-]?plan|layout|plan[\s_-]?\d/i.test(source)),
-    ),
-  ];
 }
 
 export function getPropertyMapQuery(property: Property): string {

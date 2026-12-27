@@ -3,6 +3,10 @@
 import Link from "next/link";
 import { ArrowUpRight, Bath, BedDouble, Ruler } from "lucide-react";
 import PropertyImage from "@/components/public/shared/PropertyImage";
+import {
+  getPropertyCoverImage,
+  getPropertyLocation,
+} from "@/lib/property-format";
 import { useLocale } from "@/lib/providers/locale-provider";
 import type { Property } from "@/lib/types/property.types";
 
@@ -22,23 +26,12 @@ function formatAmount(value: string, locale: "en" | "bn") {
     : value;
 }
 
-function getLocationLabel(property: Property, fallback: string) {
-  const location = [property.location.name, property.location.city]
-    .filter((value): value is string => Boolean(value))
-    .join(", ");
-
-  return location || property.address || fallback;
-}
-
 export default function PropertyCard({
   property,
   priority = false,
 }: PropertyCardProps) {
   const { locale, messages } = useLocale();
-  const image =
-    property.thumbnail?.trim() ||
-    property.images.find((source) => source.trim()) ||
-    null;
+  const image = getPropertyCoverImage(property);
 
   return (
     <article className="group relative overflow-hidden rounded-[6px] bg-card shadow-[0_8px_28px_rgba(26,42,33,0.045)] transition-shadow duration-300 hover:shadow-[0_18px_48px_rgba(26,42,33,0.12)]">
@@ -68,7 +61,8 @@ export default function PropertyCard({
       <div className="p-5 sm:p-6">
         <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <span className="size-1.5 rounded-full bg-gold" />
-          {getLocationLabel(property, messages.propertyCard.locationNotSpecified)}
+          {getPropertyLocation(property) ||
+            messages.propertyCard.locationNotSpecified}
         </p>
         <div className="mt-2 flex items-start justify-between gap-3">
           <div>

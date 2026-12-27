@@ -49,7 +49,10 @@ export default function Navbar() {
   ];
   const navigationWithActiveState = navigation.map((item) => ({
     ...item,
-    isActive: pathname === item.href,
+    isActive:
+      pathname === item.href ||
+      (item.href.endsWith("/construction-status") &&
+        pathname.startsWith(`${item.href}/`)),
   }));
 
   // Solid navbar on every other page

@@ -43,36 +43,28 @@ export interface Property {
   address: string | null;
 
   // Project information
-  projectAddress: string | null;
-  landFullLocation: string | null;
   designConsultant: string | null;
   completionDate: string | null;
 
-  // Land and building specifications
+  // Land and building
   landArea: string | null;
   landAreaUnit: string | null;
   buildingCount: number | null;
   totalFloors: number | null;
   buildingStructure: string | null;
   basementArea: string | null;
-  typicalFloorArea: string | null;
 
-  // Apartment specifications
-  apartmentSize: string | null;
-  carpetArea: string | null;
-  unitsPerFloor: number | null;
-  totalUnits: number | null;
-
+  // Building facilities
   parkingCount: number | null;
   liftCount: number | null;
   staircaseCount: number | null;
 
-  // Media
-  thumbnail: string | null;
+  // Units
+  unitsPerFloor: number | null;
+  totalUnits: number | null;
+
+  // Media: the first image is the cover photo.
   images: string[];
-  /** Optional media fields for listings that supply richer content. */
-  floorPlans?: string[];
-  videoUrl?: string | null;
 
   // Publishing
   isFeatured: boolean;

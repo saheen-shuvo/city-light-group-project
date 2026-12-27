@@ -8,7 +8,6 @@ import {
   ImagePlus,
   Loader2,
   Plus,
-  Upload,
   X,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -23,7 +22,10 @@ import {
   useUploadAdminPropertyImage,
 } from "@/hooks/use-admin-properties";
 import { ApiError } from "@/lib/api-client";
-import { getPropertyAmenities } from "@/lib/property-format";
+import {
+  formatLocationLabel,
+  getPropertyAmenities,
+} from "@/lib/property-format";
 import {
   EMPTY_PROPERTY_FORM_VALUES,
   PROPERTY_STATUSES,
@@ -123,7 +125,6 @@ export function PropertyForm({
   );
   const [formError, setFormError] = useState("");
   const [uploadError, setUploadError] = useState("");
-  const [isUploadingThumbnail, setIsUploadingThumbnail] = useState(false);
   const [isUploadingGallery, setIsUploadingGallery] = useState(false);
   const [createdProperty, setCreatedProperty] = useState<{
     title: string;
@@ -146,31 +147,6 @@ export function PropertyForm({
         ? current.amenityIds.filter((id) => id !== amenityId)
         : [...current.amenityIds, amenityId],
     }));
-  }
-
-  async function handleThumbnailUpload(file: File | undefined) {
-    if (!file) {
-      return;
-    }
-
-    setUploadError("");
-    setIsUploadingThumbnail(true);
-
-    try {
-      const uploaded = await uploadMutation.mutateAsync(file);
-      updateField("thumbnail", uploaded.url);
-      toast.success("Thumbnail uploaded.");
-    } catch (error) {
-      setUploadError(
-        error instanceof ApiError
-          ? error.message
-          : error instanceof Error
-            ? error.message
-            : "Unable to upload the image. Please try again.",
-      );
-    } finally {
-      setIsUploadingThumbnail(false);
-    }
   }
 
   async function handleGalleryUpload(files: File[]) {
@@ -446,17 +422,11 @@ export function PropertyForm({
                   ? "Loading locations…"
                   : "Select a location"}
               </option>
-              {locations.map((location) => {
-                const details = [location.city, location.area]
-                  .filter(Boolean)
-                  .join(", ");
-
-                return (
-                  <option key={location.id} value={location.id}>
-                    {details ? `${location.name} (${details})` : location.name}
-                  </option>
-                );
-              })}
+              {locations.map((location) => (
+                <option key={location.id} value={location.id}>
+                  {formatLocationLabel(location)}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -487,6 +457,43 @@ export function PropertyForm({
               placeholder="e.g. 1450"
             />
           </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="property-bedrooms">Bedrooms</Label>
+            <Input
+              id="property-bedrooms"
+              type="number"
+              min={0}
+              step={1}
+              value={form.bedrooms}
+              onChange={(event) => updateField("bedrooms", event.target.value)}
+              className={fieldClassName}
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="property-bathrooms">Bathrooms</Label>
+            <Input
+              id="property-bathrooms"
+              type="number"
+              min={0}
+              step={1}
+              value={form.bathrooms}
+              onChange={(event) => updateField("bathrooms", event.target.value)}
+              className={fieldClassName}
+            />
+          </div>
+
+          <div className="space-y-2 sm:col-span-2">
+            <Label htmlFor="property-address">Address</Label>
+            <Input
+              id="property-address"
+              value={form.address}
+              onChange={(event) => updateField("address", event.target.value)}
+              className={fieldClassName}
+              placeholder="Street address / project site address"
+            />
+          </div>
         </div>
 
         {optionsQuery.isError ? (
@@ -506,37 +513,9 @@ export function PropertyForm({
       <section className="space-y-4">
         <SectionHeading
           title="Project information"
-          description="Address, design team, and expected completion details."
+          description="Design team and expected completion details."
         />
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="space-y-2">
-            <Label htmlFor="property-project-address">Project address</Label>
-            <Input
-              id="property-project-address"
-              value={form.projectAddress}
-              onChange={(event) =>
-                updateField("projectAddress", event.target.value)
-              }
-              className={fieldClassName}
-              placeholder="Project site address"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="property-land-full-location">
-              Land full location
-            </Label>
-            <Input
-              id="property-land-full-location"
-              value={form.landFullLocation}
-              onChange={(event) =>
-                updateField("landFullLocation", event.target.value)
-              }
-              className={fieldClassName}
-              placeholder="Full land location / plot details"
-            />
-          </div>
-
           <div className="space-y-2">
             <Label htmlFor="property-design-consultant">Design consultant</Label>
             <Input
@@ -563,23 +542,12 @@ export function PropertyForm({
             />
           </div>
         </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="property-address">Address</Label>
-          <Input
-            id="property-address"
-            value={form.address}
-            onChange={(event) => updateField("address", event.target.value)}
-            className={fieldClassName}
-            placeholder="Street address"
-          />
-        </div>
       </section>
 
       <section className="space-y-4">
         <SectionHeading
-          title="Land and building specifications"
-          description="Site area, building structure, and shared circulation details."
+          title="Land, building and units"
+          description="Site area, building structure, facilities, and unit counts."
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div className="space-y-2">
@@ -671,23 +639,6 @@ export function PropertyForm({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="property-typical-floor-area">
-              Typical floor area
-            </Label>
-            <Input
-              id="property-typical-floor-area"
-              type="number"
-              min={0}
-              step="0.01"
-              value={form.typicalFloorArea}
-              onChange={(event) =>
-                updateField("typicalFloorArea", event.target.value)
-              }
-              className={fieldClassName}
-            />
-          </div>
-
-          <div className="space-y-2">
             <Label htmlFor="property-parking-count">
               Number of parking spaces
             </Label>
@@ -733,42 +684,6 @@ export function PropertyForm({
               className={fieldClassName}
             />
           </div>
-        </div>
-      </section>
-
-      <section className="space-y-4">
-        <SectionHeading
-          title="Apartment specifications"
-          description="Unit sizes and layouts included in this project."
-        />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="space-y-2">
-            <Label htmlFor="property-apartment-size">Apartment size</Label>
-            <Input
-              id="property-apartment-size"
-              type="number"
-              min={0}
-              step="0.01"
-              value={form.apartmentSize}
-              onChange={(event) =>
-                updateField("apartmentSize", event.target.value)
-              }
-              className={fieldClassName}
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="property-carpet-area">Carpet area</Label>
-            <Input
-              id="property-carpet-area"
-              type="number"
-              min={0}
-              step="0.01"
-              value={form.carpetArea}
-              onChange={(event) => updateField("carpetArea", event.target.value)}
-              className={fieldClassName}
-            />
-          </div>
 
           <div className="space-y-2">
             <Label htmlFor="property-units-per-floor">Units per floor</Label>
@@ -794,32 +709,6 @@ export function PropertyForm({
               step={1}
               value={form.totalUnits}
               onChange={(event) => updateField("totalUnits", event.target.value)}
-              className={fieldClassName}
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="property-bedrooms">Bedrooms</Label>
-            <Input
-              id="property-bedrooms"
-              type="number"
-              min={0}
-              step={1}
-              value={form.bedrooms}
-              onChange={(event) => updateField("bedrooms", event.target.value)}
-              className={fieldClassName}
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="property-bathrooms">Bathrooms</Label>
-            <Input
-              id="property-bathrooms"
-              type="number"
-              min={0}
-              step={1}
-              value={form.bathrooms}
-              onChange={(event) => updateField("bathrooms", event.target.value)}
               className={fieldClassName}
             />
           </div>
@@ -880,66 +769,11 @@ export function PropertyForm({
       <section className="space-y-5">
         <SectionHeading
           title="Media"
-          description="Upload or link the thumbnail and gallery images. Gallery order is used on the property page."
+          description="Upload or link the property images. The first image is used as the cover photo, and the order is used on the property page."
         />
 
         <div className="space-y-3">
-          <Label htmlFor="property-thumbnail">Thumbnail</Label>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <label
-              className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-border bg-background px-4 text-sm font-medium text-primary-text transition-colors hover:bg-muted ${
-                isUploadingThumbnail ? "pointer-events-none opacity-60" : ""
-              }`}
-            >
-              {isUploadingThumbnail ? (
-                <Loader2 size={16} aria-hidden="true" className="animate-spin" />
-              ) : (
-                <Upload size={16} aria-hidden="true" />
-              )}
-              {isUploadingThumbnail ? "Uploading…" : "Choose image from device"}
-              <input
-                type="file"
-                accept={uploadInputAccept}
-                className="sr-only"
-                disabled={isUploadingThumbnail}
-                onChange={(event) => {
-                  const file = event.target.files?.[0];
-                  event.target.value = "";
-                  void handleThumbnailUpload(file);
-                }}
-              />
-            </label>
-            <span className="text-xs text-muted-foreground">
-              JPG, PNG, WebP, GIF or AVIF up to 10MB
-            </span>
-          </div>
-
-          <Input
-            id="property-thumbnail"
-            type="text"
-            inputMode="url"
-            value={form.thumbnail}
-            onChange={(event) => updateField("thumbnail", event.target.value)}
-            className={fieldClassName}
-            placeholder="Or paste an image URL: https://example.com/property.jpg"
-          />
-
-          {form.thumbnail.trim() ? (
-            <div className="relative h-44 w-full overflow-hidden rounded-lg border border-border bg-muted sm:max-w-sm">
-              <PropertyImage
-                src={form.thumbnail}
-                alt="Thumbnail preview"
-                sizes="384px"
-                imageClassName="object-contain"
-                fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
-              />
-            </div>
-          ) : null}
-        </div>
-
-        <div className="space-y-3">
-          <Label htmlFor="property-images">Gallery images</Label>
+          <Label htmlFor="property-images">Property images</Label>
 
           <div className="flex flex-wrap items-center gap-3">
             <label
@@ -971,7 +805,7 @@ export function PropertyForm({
               />
             </label>
             <span className="text-xs text-muted-foreground">
-              Select one or more images. Uploads are saved to
+              JPG, PNG, WebP, GIF or AVIF up to 10MB. Uploads are saved to
               public/images/property.
             </span>
           </div>
@@ -1000,8 +834,8 @@ export function PropertyForm({
                     imageClassName="object-contain"
                     fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
                   />
-                  <span className="absolute left-1.5 top-1.5 flex size-5 items-center justify-center rounded-full bg-background/90 text-[10px] font-semibold text-foreground shadow-sm">
-                    {index + 1}
+                  <span className="absolute left-1.5 top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-background/90 px-1.5 text-[10px] font-semibold text-foreground shadow-sm">
+                    {index === 0 ? "Cover" : index + 1}
                   </span>
                   <div className="absolute right-1.5 top-1.5 flex gap-1">
                     <button

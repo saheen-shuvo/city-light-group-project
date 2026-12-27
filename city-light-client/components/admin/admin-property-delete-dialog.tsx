@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { useDeleteAdminProperty } from "@/hooks/use-admin-properties";
 import { ApiError } from "@/lib/api-client";
+import { getPropertyGallery } from "@/lib/property-format";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -32,15 +33,10 @@ export function AdminPropertyDeleteDialog({
     setDeleteError("");
 
     try {
-      const imageUrls = Array.from(
-        new Set(
-          [property.thumbnail, ...property.images].filter(
-            (url): url is string => Boolean(url?.trim()),
-          ),
-        ),
-      );
-
-      await deleteMutation.mutateAsync({ slug: property.slug, imageUrls });
+      await deleteMutation.mutateAsync({
+        slug: property.slug,
+        imageUrls: getPropertyGallery(property),
+      });
       toast.success("Property deleted successfully.");
       onOpenChange(false);
     } catch (error) {

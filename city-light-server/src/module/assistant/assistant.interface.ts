@@ -30,8 +30,6 @@ export type AssistantPropertyItem = {
   bedrooms: number | null;
   bathrooms: number | null;
   address: string | null;
-  projectAddress: string | null;
-  landFullLocation: string | null;
   designConsultant: string | null;
   completionDate: Date | null;
   landArea: string | null;
@@ -40,15 +38,11 @@ export type AssistantPropertyItem = {
   totalFloors: number | null;
   buildingStructure: string | null;
   basementArea: string | null;
-  typicalFloorArea: string | null;
-  apartmentSize: string | null;
-  carpetArea: string | null;
-  unitsPerFloor: number | null;
-  totalUnits: number | null;
   parkingCount: number | null;
   liftCount: number | null;
   staircaseCount: number | null;
-  thumbnail: string | null;
+  unitsPerFloor: number | null;
+  totalUnits: number | null;
   images: string[];
   isFeatured: boolean;
   category: { name: string; slug: string };

@@ -15,6 +15,7 @@ import type {
   PropertyType,
   PublicPropertiesResult,
 } from "@/lib/types/property.types";
+import { formatLocationLabel } from "@/lib/property-format";
 import { useLocale } from "@/lib/providers/locale-provider";
 
 const pageSize = 9;
@@ -172,7 +173,7 @@ export default function PropertiesPage({
                 <option value="">{messages.listing.allLocations}</option>
                 {locations.map((location) => (
                   <option key={location.id} value={location.slug}>
-                    {location.name}
+                    {formatLocationLabel(location)}
                   </option>
                 ))}
               </select>
