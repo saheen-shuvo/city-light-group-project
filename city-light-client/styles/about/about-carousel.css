@@ -2,40 +2,46 @@
  * Leadership carousel.
  *
  * Slides share one CSS grid cell so the stage is always as tall as the tallest
- * card. Inactive slides are hidden after the crossfade, and the active slide
- * enters from the direction of travel. Reduced motion swaps slides instantly.
+ * card. The outgoing slide moves in the direction of travel while the active
+ * slide enters from the opposite edge. Reduced motion swaps slides instantly.
  */
 
 .leadership-carousel__stage {
   display: grid;
+  overflow: hidden;
 }
 
 .leadership-carousel__slide {
   grid-area: 1 / 1;
   min-width: 0;
-  opacity: 0;
+  opacity: 1;
   visibility: hidden;
   pointer-events: none;
-  transform: translateX(28px);
+  transform: translateX(100%);
   transition:
-    opacity 0.4s ease,
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0s linear 0.5s;
+    transform 0.55s linear,
+    visibility 0s linear 0.55s;
   z-index: 0;
 }
 
 .leadership-carousel__slide[data-direction="prev"] {
-  transform: translateX(-28px);
+  transform: translateX(-100%);
+}
+
+.leadership-carousel__slide.is-leaving[data-direction="next"] {
+  transform: translateX(-100%);
+}
+
+.leadership-carousel__slide.is-leaving[data-direction="prev"] {
+  transform: translateX(100%);
 }
 
 .leadership-carousel__slide.is-active {
-  opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translateX(0);
   transition:
-    opacity 0.45s ease,
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s linear,
     visibility 0s linear 0s;
   z-index: 1;
 }

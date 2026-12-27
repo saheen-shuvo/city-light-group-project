@@ -56,16 +56,20 @@ export type Employee = {
   employeeId: string | null;
   /** Job title, stored as the backend would return it (not translated). */
   designation: string | null;
-  department: DepartmentId;
+  category: EmployeeCategoryId;
   /** Published office line only. `null` hides the row entirely. */
   phone: string | null;
   image: PersonImage;
 };
 
-export type DepartmentId = "finance" | "accounts" | "it" | "staff";
+export type EmployeeCategoryId =
+  | "management"
+  | "engineering"
+  | "finance"
+  | "support";
 
-export type EmployeeDepartment = {
-  id: DepartmentId;
+export type EmployeeCategory = {
+  id: EmployeeCategoryId;
   employees: Employee[];
 };
 
@@ -116,46 +120,47 @@ export const leadershipProfiles: LeadershipProfile[] = [
  *
  * Names, positions, and employee IDs come from the supplied company records.
  * A missing employee ID remains null until the company supplies it.
- * Department assignments are provisional: the source data does not provide a
- * department mapping, so the existing directory order is grouped into the
- * requested quotas until the company confirms the mapping.
+ * Functional categories follow the company's requested employee grouping.
  */
 export const employees: Employee[] = [
-  { id: "abduk-hasim", name: "Abdul Hasim", employeeId: "CLPL0225", designation: "Driver", department: "staff", phone: null, image: "/images/about/employees/abduk-hasim.webp" },
-  { id: "abdul-mannan", name: "Abdul Mannan Howlader", employeeId: "CLPL1024113", designation: "Land Assistant", department: "finance", phone: null, image: "/images/about/employees/abdul-mannan.webp" },
-  { id: "bishnu", name: "Bishnu Podo Mondol", employeeId: "CLPL0118104", designation: "Accountant", department: "finance", phone: null, image: "/images/about/employees/bishnu.webp" },
-  { id: "engr-sajal", name: "Engr. Sajel Ahmed", employeeId: "CLPL1125116", designation: "Project Engineer", department: "finance", phone: null, image: "/images/about/employees/engr-sajal.webp" },
-  { id: "faysal", name: "Md. Fayez Uddin (Faysal)", employeeId: "CLPL1024114", designation: "Project Engineer", department: "finance", phone: null, image: "/images/about/employees/faysal.webp" },
-  { id: "ferdous", name: "Ferdous Ankkon", employeeId: "CLPL0524112", designation: "Office Assistant", department: "finance", phone: null, image: "/images/about/employees/ferdous.webp" },
-  { id: "hasan-ali", name: "Hasan Ali", employeeId: "CLPL0326", designation: "Security guard", department: "staff", phone: null, image: "/images/about/employees/hasan-ali.webp" },
-  { id: "md-habib", name: "Md. Habibur Rahman", employeeId: "CLPL0324111", designation: "Asst. IT", department: "accounts", phone: null, image: "/images/about/employees/md-habib.webp" },
-  { id: "md-abed-ali", name: "Md. Abed Ali", employeeId: "CLPL0819106", designation: "Project Engineer", department: "accounts", phone: null, image: "/images/about/employees/md-abed-ali.webp" },
-  { id: "md-amzad", name: "Md. Amzad Hossain", employeeId: "CLPL0923110", designation: "Manager", department: "accounts", phone: null, image: "/images/about/employees/md-amzad.webp" },
-  { id: "md-idris-ali", name: "Md. Idris Ali", employeeId: "CLPL0325115", designation: "Asst. Accountant", department: "accounts", phone: null, image: "/images/about/employees/md-idris-ali.webp" },
-  { id: "md-jabed-ali", name: "Md. Jabed Ali Biswas", employeeId: "CLPL0323109", designation: "Public Relationship Officer", department: "it", phone: null, image: "/images/about/employees/md-jabed-ali.webp" },
-  { id: "md-kamal-hossain", name: "Md. Kamal Hossain", employeeId: "CLPL0325", designation: "Security guard", department: "staff", phone: null, image: "/images/about/employees/md-kamal-hossain.webp" },
-  { id: "md-khabir", name: "Md. Khabir Shardar", employeeId: "CLPL1222", designation: "Security guard", department: "staff", phone: null, image: "/images/about/employees/md-khabir.webp" },
-  { id: "md-mannan", name: "Md Mannan kha", employeeId: "CLPL0118201", designation: "Peon", department: "staff", phone: null, image: "/images/about/employees/md-mannan.webp" },
-  { id: "md-mozaffar", name: "MD. Mozaffar Hossain", employeeId: "CLPL1224", designation: "Security guard", department: "staff", phone: null, image: "/images/about/employees/md-mozaffar.webp" },
-  { id: "md-nasir-mizhi", name: "Md. Nasir Mizhi", employeeId: "CLPL0824", designation: "Security guard", department: "staff", phone: null, image: "/images/about/employees/md-nasir-mizhi.webp" },
-  { id: "md-raonak", name: "Md. Raonak Alam", employeeId: "CLPL1122107", designation: "Asst. Supervisor", department: "staff", phone: null, image: "/images/about/employees/md-raonak.webp" },
-  { id: "mohammad", name: "MOHAMMAD ALI", employeeId: "CLPL0125", designation: "Driver", department: "staff", phone: null, image: "/images/about/employees/mohammad.webp" },
-  { id: "qaa", name: "Md. Azizul Islam", employeeId: "CLPL0223108", designation: "Project Engineer", department: "staff", phone: null, image: "/images/about/employees/qaa.webp" },
-  { id: "sheikh-shamim", name: "Sheikh Shamim", employeeId: "CLPL0619105", designation: "Supervisor", department: "staff", phone: null, image: "/images/about/employees/sheikh-shamim.webp" },
-  { id: "mesbah-ul-haq", name: "Mesbah-Ul-Haq", employeeId: null, designation: "Engineer", department: "staff", phone: null, image: null },
-  { id: "sk-kabir-hossain", name: "SK. KABIR HOSSAIN", employeeId: "CLPL0825", designation: "Sit Supervision", department: "staff", phone: null, image: null },
+  { id: "md-amzad", name: "Md. Amzad Hossain", employeeId: "CLPL0923110", designation: "Manager", category: "management", phone: null, image: "/images/about/employees/md-amzad.webp" },
+  { id: "md-jabed-ali", name: "Md. Jabed Ali Biswas", employeeId: "CLPL0323109", designation: "Public Relationship Officer", category: "management", phone: null, image: "/images/about/employees/md-jabed-ali.webp" },
+  { id: "abdul-mannan", name: "Abdul Mannan Howlader", employeeId: "CLPL1024113", designation: "Land Assistant", category: "management", phone: null, image: "/images/about/employees/abdul-mannan.webp" },
+  { id: "ferdous", name: "Ferdous Ankkon", employeeId: "CLPL0524112", designation: "Office Assistant", category: "management", phone: null, image: "/images/about/employees/ferdous.webp" },
+
+  { id: "mesbah-ul-haq", name: "Mesbah-Ul-Haq", employeeId: null, designation: "Engineer", category: "engineering", phone: null, image: null },
+  { id: "engr-sajal", name: "Engr. Sajel Ahmed", employeeId: "CLPL1125116", designation: "Project Engineer", category: "engineering", phone: null, image: "/images/about/employees/engr-sajal.webp" },
+  { id: "md-abed-ali", name: "Md. Abed Ali", employeeId: "CLPL0819106", designation: "Project Engineer", category: "engineering", phone: null, image: "/images/about/employees/md-abed-ali.webp" },
+  { id: "qaa", name: "Md. Azizul Islam", employeeId: "CLPL0223108", designation: "Project Engineer", category: "engineering", phone: null, image: "/images/about/employees/qaa.webp" },
+  { id: "faysal", name: "Md. Fayez Uddin (Faysal)", employeeId: "CLPL1024114", designation: "Project Engineer", category: "engineering", phone: null, image: "/images/about/employees/faysal.webp" },
+  { id: "sheikh-shamim", name: "Sheikh Shamim", employeeId: "CLPL0619105", designation: "Supervisor", category: "engineering", phone: null, image: "/images/about/employees/sheikh-shamim.webp" },
+  { id: "sk-kabir-hossain", name: "SK. KABIR HOSSAIN", employeeId: "CLPL0825", designation: "Site Supervision", category: "engineering", phone: null, image: null },
+  { id: "md-raonak", name: "Md. Raonak Alam", employeeId: "CLPL1122107", designation: "Asst. Supervisor", category: "engineering", phone: null, image: "/images/about/employees/md-raonak.webp" },
+
+  { id: "bishnu", name: "Bishnu Podo Mondol", employeeId: "CLPL0118104", designation: "Accountant", category: "finance", phone: null, image: "/images/about/employees/bishnu.webp" },
+  { id: "md-idris-ali", name: "Md. Idris Ali", employeeId: "CLPL0325115", designation: "Asst. Accountant", category: "finance", phone: null, image: "/images/about/employees/md-idris-ali.webp" },
+  { id: "md-habib", name: "Md. Habibur Rahman", employeeId: "CLPL0324111", designation: "Asst. IT", category: "finance", phone: null, image: "/images/about/employees/md-habib.webp" },
+
+  { id: "abduk-hasim", name: "Abdul Hasim", employeeId: "CLPL0225", designation: "Driver", category: "support", phone: null, image: "/images/about/employees/abduk-hasim.webp" },
+  { id: "mohammad", name: "MOHAMMAD ALI", employeeId: "CLPL0125", designation: "Driver", category: "support", phone: null, image: "/images/about/employees/mohammad.webp" },
+  { id: "md-mannan", name: "Md Mannan kha", employeeId: "CLPL0118201", designation: "Peon", category: "support", phone: null, image: "/images/about/employees/md-mannan.webp" },
+  { id: "hasan-ali", name: "Hasan Ali", employeeId: "CLPL0326", designation: "Security guard", category: "support", phone: null, image: "/images/about/employees/hasan-ali.webp" },
+  { id: "md-kamal-hossain", name: "Md. Kamal Hossain", employeeId: "CLPL0325", designation: "Security guard", category: "support", phone: null, image: "/images/about/employees/md-kamal-hossain.webp" },
+  { id: "md-khabir", name: "Md. Khabir Shardar", employeeId: "CLPL1222", designation: "Security guard", category: "support", phone: null, image: "/images/about/employees/md-khabir.webp" },
+  { id: "md-mozaffar", name: "MD. Mozaffar Hossain", employeeId: "CLPL1224", designation: "Security guard", category: "support", phone: null, image: "/images/about/employees/md-mozaffar.webp" },
+  { id: "md-nasir-mizhi", name: "Md. Nasir Mizhi", employeeId: "CLPL0824", designation: "Security guard", category: "support", phone: null, image: "/images/about/employees/md-nasir-mizhi.webp" },
 ];
 
-const departmentIds: DepartmentId[] = [
+const employeeCategoryIds: EmployeeCategoryId[] = [
+  "management",
+  "engineering",
   "finance",
-  "accounts",
-  "it",
-  "staff",
+  "support",
 ];
 
-export const employeeDepartments: EmployeeDepartment[] = departmentIds.map(
-  (department) => ({
-  id: department,
-  employees: employees.filter((employee) => employee.department === department),
+export const employeeCategories: EmployeeCategory[] = employeeCategoryIds.map(
+  (category) => ({
+    id: category,
+    employees: employees.filter((employee) => employee.category === category),
   }),
 );

@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -47,6 +48,7 @@ export default function LeadershipCarousel({
   const total = profiles.length;
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
+  const [leavingIndex, setLeavingIndex] = useState<number | null>(null);
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const pointerStart = useRef<{
@@ -57,6 +59,18 @@ export default function LeadershipCarousel({
   const dragDelta = useRef(0);
   const dragging = useRef(false);
   const suppressClick = useRef(false);
+
+  useEffect(() => {
+    if (leavingIndex === null) {
+      return;
+    }
+
+    const timeout = window.setTimeout(() => {
+      setLeavingIndex(null);
+    }, 550);
+
+    return () => window.clearTimeout(timeout);
+  }, [leavingIndex]);
 
   const activeProfile = profiles[activeIndex];
   const activeDesignation = messages.roles[activeProfile.role];
@@ -73,6 +87,7 @@ export default function LeadershipCarousel({
     }
 
     setDirection(nextDirection);
+    setLeavingIndex(activeIndex);
     setActiveIndex(nextIndex);
   }
 
@@ -243,7 +258,7 @@ export default function LeadershipCarousel({
                 data-direction={direction === 1 ? "next" : "prev"}
                 className={`leadership-carousel__slide ${
                   isActive ? "is-active" : ""
-                }`}
+                } ${index === leavingIndex ? "is-leaving" : ""}`}
               >
                 <div className="relative grid h-full overflow-hidden rounded-[3px] border border-border bg-card shadow-[0_26px_70px_-38px_rgba(13,31,24,0.55)] md:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
                   {/* Portrait */}
