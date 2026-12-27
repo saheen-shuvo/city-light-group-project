@@ -22,6 +22,12 @@ enum PropertyStatus {
   COMPLETED
 }
 
+enum LandInquiryStatus {
+  NEW
+  CONTACTED
+  CLOSED
+}
+
 /// Chairman, the leadership team, and the employee directory share one table.
 enum PersonKind {
   CHAIRMAN

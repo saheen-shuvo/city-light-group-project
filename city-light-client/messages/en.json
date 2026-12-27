@@ -495,6 +495,14 @@
       "emailLabel": "Email",
       "emailPlaceholder": "Enter your email address",
       "submit": "Submit Inquiry",
+      "feedback": {
+        "loading": "Submitting...",
+        "success": "Thank you! Your inquiry has been submitted successfully. Our team will contact you soon.",
+        "errorValidation": "Please check your information and try again.",
+        "errorNetwork": "Unable to connect. Please check your connection and try again.",
+        "errorServer": "Your inquiry could not be submitted. Please try again.",
+        "errorRateLimited": "Too many submissions. Please wait a moment and try again."
+      },
       "errors": {
         "fullName": "Please enter your full name.",
         "propertyCategory": "Please select a property category.",

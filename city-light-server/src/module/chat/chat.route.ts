@@ -1,8 +1,8 @@
 import { Router } from "express";
 import config from "../../config";
+import { createRateLimiter, rateLimitMiddleware } from "../../middleware/rateLimit";
 import { validateRequest } from "../../middleware/validateRequest";
 import { createChatController } from "./chat.controller";
-import { createRateLimiter, rateLimitMiddleware } from "./chat.rateLimit";
 import { type ChatService, chatService } from "./chat.service";
 import { ChatValidation } from "./chat.validation";
 

@@ -2,12 +2,16 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 import express, { type Application, type Request, type Response } from "express";
 import config from "./config";
-import { notFound } from "./middleware/notFound";
 import { globalErrorHandler } from "./middleware/globalErrorHandler";
+import { notFound } from "./middleware/notFound";
 import { adminRoutes } from "./module/admin/admin.route";
 import { AssistantRoutes } from "./module/assistant/assistant.route";
-import { ChatRoutes } from "./module/chat/chat.route";
 import { AuthRoutes } from "./module/auth/auth.route";
+import { ChatRoutes } from "./module/chat/chat.route";
+import {
+  AdminLandInquiryRoutes,
+  LandInquiryRoutes,
+} from "./module/land-inquiry/land-inquiry.route";
 import { PropertyRoutes } from "./module/property/property.route";
 import { ReviewRoutes } from "./module/review/review.route";
 
@@ -45,6 +49,8 @@ app.use(
 app.use("/api/auth", AuthRoutes);
 app.use("/api/properties", PropertyRoutes);
 app.use("/api/reviews", ReviewRoutes);
+app.use("/api/land-inquiries", LandInquiryRoutes);
+app.use("/api/admin/land-inquiries", AdminLandInquiryRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/assistant", AssistantRoutes);
 app.use("/api/chat", ChatRoutes);

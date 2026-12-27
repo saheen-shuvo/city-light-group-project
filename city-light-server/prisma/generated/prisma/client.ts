@@ -77,6 +77,11 @@ export type Category = Prisma.CategoryModel
  */
 export type CompanyProfile = Prisma.CompanyProfileModel
 /**
+ * Model LandInquiry
+ * 
+ */
+export type LandInquiry = Prisma.LandInquiryModel
+/**
  * Model Location
  * 
  */

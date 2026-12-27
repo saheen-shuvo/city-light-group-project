@@ -402,6 +402,7 @@ export const ModelName = {
   PropertyAmenity: 'PropertyAmenity',
   Category: 'Category',
   CompanyProfile: 'CompanyProfile',
+  LandInquiry: 'LandInquiry',
   Location: 'Location',
   Person: 'Person',
   Property: 'Property',
@@ -422,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "admin" | "amenity" | "propertyAmenity" | "category" | "companyProfile" | "location" | "person" | "property" | "review" | "user"
+    modelProps: "admin" | "amenity" | "propertyAmenity" | "category" | "companyProfile" | "landInquiry" | "location" | "person" | "property" | "review" | "user"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -793,6 +794,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.CompanyProfileCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.CompanyProfileCountAggregateOutputType> | number
+        }
+      }
+    }
+    LandInquiry: {
+      payload: Prisma.$LandInquiryPayload<ExtArgs>
+      fields: Prisma.LandInquiryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LandInquiryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandInquiryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LandInquiryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandInquiryPayload>
+        }
+        findFirst: {
+          args: Prisma.LandInquiryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandInquiryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LandInquiryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandInquiryPayload>
+        }
+        findMany: {
+          args: Prisma.LandInquiryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandInquiryPayload>[]
+        }
+        create: {
+          args: Prisma.LandInquiryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandInquiryPayload>
+        }
+        createMany: {
+          args: Prisma.LandInquiryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LandInquiryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandInquiryPayload>[]
+        }
+        delete: {
+          args: Prisma.LandInquiryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandInquiryPayload>
+        }
+        update: {
+          args: Prisma.LandInquiryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandInquiryPayload>
+        }
+        deleteMany: {
+          args: Prisma.LandInquiryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LandInquiryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LandInquiryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandInquiryPayload>[]
+        }
+        upsert: {
+          args: Prisma.LandInquiryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandInquiryPayload>
+        }
+        aggregate: {
+          args: Prisma.LandInquiryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLandInquiry>
+        }
+        groupBy: {
+          args: Prisma.LandInquiryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LandInquiryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LandInquiryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LandInquiryCountAggregateOutputType> | number
         }
       }
     }
@@ -1278,6 +1353,23 @@ export const CompanyProfileScalarFieldEnum = {
 export type CompanyProfileScalarFieldEnum = (typeof CompanyProfileScalarFieldEnum)[keyof typeof CompanyProfileScalarFieldEnum]
 
 
+export const LandInquiryScalarFieldEnum = {
+  id: 'id',
+  fullName: 'fullName',
+  propertyCategory: 'propertyCategory',
+  landAddress: 'landAddress',
+  location: 'location',
+  phone: 'phone',
+  landSizeKatha: 'landSizeKatha',
+  email: 'email',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LandInquiryScalarFieldEnum = (typeof LandInquiryScalarFieldEnum)[keyof typeof LandInquiryScalarFieldEnum]
+
+
 export const LocationScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -1489,6 +1581,34 @@ export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
+ * Reference to a field of type 'Decimal'
+ */
+export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal[]'
+ */
+export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+/**
+ * Reference to a field of type 'LandInquiryStatus'
+ */
+export type EnumLandInquiryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LandInquiryStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'LandInquiryStatus[]'
+ */
+export type ListEnumLandInquiryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LandInquiryStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'PersonKind'
  */
 export type EnumPersonKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PersonKind'>
@@ -1541,20 +1661,6 @@ export type EnumPropertyStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$P
  * Reference to a field of type 'PropertyStatus[]'
  */
 export type ListEnumPropertyStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PropertyStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'Decimal'
- */
-export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
-    
-
-
-/**
- * Reference to a field of type 'Decimal[]'
- */
-export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
     
 
 
@@ -1727,6 +1833,7 @@ export type GlobalOmitConfig = {
   propertyAmenity?: Prisma.PropertyAmenityOmit
   category?: Prisma.CategoryOmit
   companyProfile?: Prisma.CompanyProfileOmit
+  landInquiry?: Prisma.LandInquiryOmit
   location?: Prisma.LocationOmit
   person?: Prisma.PersonOmit
   property?: Prisma.PropertyOmit

@@ -1,9 +1,13 @@
 "use client";
 
 import { useState, type FormEvent, type ReactNode } from "react";
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useLandInquiry } from "@/hooks/use-land-inquiry";
+import { ApiError } from "@/lib/api-client";
+import type { LandInquiryPayload } from "@/lib/land-inquiry-service";
 import { useLocale } from "@/lib/providers/locale-provider";
 
 type InquiryValues = {
@@ -17,6 +21,10 @@ type InquiryValues = {
 };
 
 type InquiryErrors = Partial<Record<keyof InquiryValues, string>>;
+
+type SubmissionFeedback =
+  | { type: "success"; message: string }
+  | { type: "error"; message: string };
 
 const inputClassName =
   "h-11 rounded-[6px] border-input bg-background/60 px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/40";
@@ -57,6 +65,7 @@ function InquiryField({
 export default function LandAcquisitionInquiryForm() {
   const { messages } = useLocale();
   const text = messages.landAcquisitionPage.form;
+  const submitInquiry = useLandInquiry();
   const [values, setValues] = useState<InquiryValues>({
     fullName: "",
     propertyCategory: "",
@@ -67,6 +76,7 @@ export default function LandAcquisitionInquiryForm() {
     email: "",
   });
   const [errors, setErrors] = useState<InquiryErrors>({});
+  const [feedback, setFeedback] = useState<SubmissionFeedback | null>(null);
 
   function updateField<Key extends keyof InquiryValues>(
     key: Key,
@@ -74,6 +84,7 @@ export default function LandAcquisitionInquiryForm() {
   ) {
     setValues((current) => ({ ...current, [key]: value }));
     setErrors((current) => ({ ...current, [key]: undefined }));
+    setFeedback(null);
   }
 
   function validate(): InquiryErrors {
@@ -106,15 +117,78 @@ export default function LandAcquisitionInquiryForm() {
     return nextErrors;
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function getSubmissionError(error: unknown) {
+    if (error instanceof ApiError) {
+      if (error.status === 429) {
+        return text.feedback.errorRateLimited;
+      }
+      if (error.status === 400) {
+        return text.feedback.errorValidation;
+      }
+      if (error.status === undefined) {
+        return text.feedback.errorNetwork;
+      }
+    }
+
+    return text.feedback.errorServer;
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (submitInquiry.isPending) {
+      return;
+    }
+
     const nextErrors = validate();
     setErrors(nextErrors);
+    setFeedback(null);
 
     if (Object.keys(nextErrors).length > 0) {
       event.currentTarget
         .querySelector<HTMLElement>('[aria-invalid="true"]')
         ?.focus();
+      return;
+    }
+
+    const payload: LandInquiryPayload = {
+      fullName: values.fullName.trim(),
+      propertyCategory: "residential",
+      phone: values.phone.trim(),
+      ...(values.landAddress.trim()
+        ? { landAddress: values.landAddress.trim() }
+        : {}),
+      ...(values.location
+        ? {
+            location: values.location as LandInquiryPayload["location"],
+          }
+        : {}),
+      ...(values.landSize.trim()
+        ? { landSizeKatha: Number(values.landSize.trim()) }
+        : {}),
+      ...(values.email.trim()
+        ? { email: values.email.trim() }
+        : {}),
+    };
+
+    try {
+      await submitInquiry.mutateAsync(payload);
+      setValues({
+        fullName: "",
+        propertyCategory: "",
+        landAddress: "",
+        location: "",
+        phone: "",
+        landSize: "",
+        email: "",
+      });
+      setErrors({});
+      setFeedback({ type: "success", message: text.feedback.success });
+    } catch (error) {
+      setFeedback({
+        type: "error",
+        message: getSubmissionError(error),
+      });
     }
   }
 
@@ -122,7 +196,12 @@ export default function LandAcquisitionInquiryForm() {
     "h-11 w-full rounded-[6px] border border-input bg-background/60 px-3.5 text-sm text-foreground outline-none transition-colors focus:border-ring focus:ring-3 focus:ring-ring/40 aria-invalid:border-destructive";
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="mt-7">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      aria-busy={submitInquiry.isPending}
+      className="mt-7"
+    >
       <div className="grid gap-5 sm:grid-cols-2">
         <InquiryField
           id="land-full-name"
@@ -287,10 +366,36 @@ export default function LandAcquisitionInquiryForm() {
 
       <Button
         type="submit"
+        disabled={submitInquiry.isPending}
         className="mt-7 h-11 px-6 text-sm font-semibold"
       >
-        {text.submit}
+        {submitInquiry.isPending ? (
+          <>
+            <Loader2
+              size={16}
+              aria-hidden="true"
+              className="animate-spin"
+            />
+            {text.feedback.loading}
+          </>
+        ) : (
+          text.submit
+        )}
       </Button>
+
+      {feedback ? (
+        <p
+          role={feedback.type === "error" ? "alert" : "status"}
+          aria-live={feedback.type === "error" ? "assertive" : "polite"}
+          className={`mt-4 text-sm leading-6 ${
+            feedback.type === "error"
+              ? "text-destructive"
+              : "text-primary-text"
+          }`}
+        >
+          {feedback.message}
+        </p>
+      ) : null}
     </form>
   );
 }

@@ -4,7 +4,10 @@ import type { NextConfig } from "next";
 // Proxying keeps them same-origin so the backend's httpOnly auth cookies are
 // stored and sent reliably (cross-site Lax cookies are not sent on fetch).
 const apiProxyTarget = (
-  process.env.API_PROXY_TARGET || "https://city-light-server.vercel.app"
+  process.env.NODE_ENV === "development"
+    ? process.env.DEVELOPMENT_API_PROXY_TARGET ||
+      "http://127.0.0.1:5001"
+    : process.env.API_PROXY_TARGET || "https://city-light-server.vercel.app"
 ).replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {

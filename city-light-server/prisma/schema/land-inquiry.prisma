@@ -1,0 +1,20 @@
+model LandInquiry {
+  id String @id @default(uuid())
+
+  fullName         String   @db.VarChar(120)
+  propertyCategory String   @db.VarChar(32)
+  landAddress      String?  @db.VarChar(500)
+  location         String?  @db.VarChar(64)
+  phone            String   @db.VarChar(32)
+  landSizeKatha    Decimal? @db.Decimal(10, 2)
+  email            String?  @db.VarChar(254)
+
+  status LandInquiryStatus @default(NEW)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+  @@map("land_inquiries")
+}

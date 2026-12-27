@@ -45,6 +45,15 @@ export const PropertyStatus = {
 export type PropertyStatus = (typeof PropertyStatus)[keyof typeof PropertyStatus]
 
 
+export const LandInquiryStatus = {
+  NEW: 'NEW',
+  CONTACTED: 'CONTACTED',
+  CLOSED: 'CLOSED'
+} as const
+
+export type LandInquiryStatus = (typeof LandInquiryStatus)[keyof typeof LandInquiryStatus]
+
+
 export const PersonKind = {
   CHAIRMAN: 'CHAIRMAN',
   DIRECTOR: 'DIRECTOR',

@@ -9,6 +9,7 @@ import {
   ExternalLink,
   ImagePlus,
   Images,
+  Inbox,
   LayoutDashboard,
   LogOut,
   PlusCircle,
@@ -65,6 +66,11 @@ const navigation: {
     label: "View reviews",
     href: "/dashboard/admin/reviews",
     icon: Images,
+  },
+  {
+    label: "Land inquiries",
+    href: "/dashboard/admin/land-inquiries",
+    icon: Inbox,
   },
   {
     label: "Public website",

@@ -39,5 +39,7 @@ export default {
   chat_cache_max_entries: Number(process.env.CHAT_CACHE_MAX_ENTRIES) || 200,
   // Shown when the assistant has no answer. Public company line only.
   chat_fallback_phone: process.env.CHAT_FALLBACK_PHONE ?? "01778472676",
+  land_inquiry_rate_limit: Number(process.env.LAND_INQUIRY_RATE_LIMIT) || 5,
+  land_inquiry_rate_window_ms: Number(process.env.LAND_INQUIRY_RATE_WINDOW_MS) || 60_000,
   app_name: process.env.APP_NAME ?? "City Light Properties",
 };

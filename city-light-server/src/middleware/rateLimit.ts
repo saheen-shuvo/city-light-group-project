@@ -1,19 +1,10 @@
 import type { NextFunction, Request, Response } from "express";
 import httpStatus from "http-status";
 
-/**
- * In-memory sliding-window limiter, keyed by client IP.
- *
- * Good enough for a single server instance. When the API runs on several
- * instances (or serverless), move the same interface onto Redis — the
- * middleware only calls `limiter.check(key)`.
- */
-
 export type RateLimitResult = {
   allowed: boolean;
   limit: number;
   remaining: number;
-  /** Seconds until the client may retry (only set when blocked). */
   retryAfterSeconds: number;
 };
 
@@ -25,7 +16,6 @@ export type RateLimiter = {
 export type RateLimiterOptions = {
   limit: number;
   windowMs: number;
-  /** Injectable clock so tests do not need to wait. */
   now?: () => number;
 };
 
@@ -89,8 +79,7 @@ export const createRateLimiter = ({
   };
 };
 
-const clientKey = (req: Request) =>
-  req.ip ?? req.socket.remoteAddress ?? "unknown";
+const clientKey = (req: Request) => req.ip ?? req.socket.remoteAddress ?? "unknown";
 
 export const rateLimitMiddleware =
   (limiter: RateLimiter) => (req: Request, res: Response, next: NextFunction) => {

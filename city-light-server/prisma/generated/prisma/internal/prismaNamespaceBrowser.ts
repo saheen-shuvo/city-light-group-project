@@ -56,6 +56,7 @@ export const ModelName = {
   PropertyAmenity: 'PropertyAmenity',
   Category: 'Category',
   CompanyProfile: 'CompanyProfile',
+  LandInquiry: 'LandInquiry',
   Location: 'Location',
   Person: 'Person',
   Property: 'Property',
@@ -150,6 +151,23 @@ export const CompanyProfileScalarFieldEnum = {
 } as const
 
 export type CompanyProfileScalarFieldEnum = (typeof CompanyProfileScalarFieldEnum)[keyof typeof CompanyProfileScalarFieldEnum]
+
+
+export const LandInquiryScalarFieldEnum = {
+  id: 'id',
+  fullName: 'fullName',
+  propertyCategory: 'propertyCategory',
+  landAddress: 'landAddress',
+  location: 'location',
+  phone: 'phone',
+  landSizeKatha: 'landSizeKatha',
+  email: 'email',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LandInquiryScalarFieldEnum = (typeof LandInquiryScalarFieldEnum)[keyof typeof LandInquiryScalarFieldEnum]
 
 
 export const LocationScalarFieldEnum = {
