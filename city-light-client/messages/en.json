@@ -452,11 +452,57 @@
     "content": "Stay informed about construction milestones, development progress, and project updates. Detailed construction updates will be available soon."
   },
   "landAcquisitionPage": {
-    "eyebrow": "Land partnerships",
-    "heading": "Land Acquisition",
+    "eyebrow": "Land Acquisition",
+    "heading": "Your Land. Our Expertise.",
     "subtitle": "Building opportunities through land partnerships.",
-    "content": "We welcome inquiries from landowners interested in exploring property development opportunities with City Light Properties Ltd. Contact our team to discuss potential collaboration.",
-    "contactUs": "Contact Us"
+    "imageAlt": "City Light Properties residential development",
+    "benefits": {
+      "heading": "Why Partner With City Light Properties Ltd.?",
+      "items": [
+        { "title": "Maximum Return on Investment" },
+        { "title": "In-House Legal and Design Team" },
+        { "title": "RAJUK Approved, BNBC Code Compliant" },
+        { "title": "Safe and Quality Construction" },
+        { "title": "On-Time Handover" },
+        { "title": "After-Handover Service" }
+      ]
+    },
+    "quality": {
+      "content": "City Light Properties Ltd. follows RAJUK rules, BNBC requirements and applicable codes, with emphasis on earthquake and fire safety, green spaces, community facilities and accessible design."
+    },
+    "form": {
+      "heading": "Start Your Joint Venture Today",
+      "subtitle": "A Better Tomorrow Starts with City Light Properties Ltd.",
+      "fullNameLabel": "Name",
+      "fullNamePlaceholder": "Enter your full name",
+      "propertyCategoryLabel": "Category",
+      "propertyCategoryPlaceholder": "Select a property category",
+      "residentialOption": "Residential",
+      "landAddressLabel": "Address",
+      "landAddressPlaceholder": "Enter the land address",
+      "locationLabel": "Location",
+      "locationPlaceholder": "Select a location",
+      "locations": {
+        "mirpur12": "Mirpur 12",
+        "pallabi": "Pallabi",
+        "saguftaHousing": "Sagufta Housing, Mirpur, Pallabi",
+        "uttaraSector17": "Uttara Sector 17"
+      },
+      "phoneLabel": "Phone",
+      "phonePlaceholder": "Enter your phone number",
+      "landSizeLabel": "Size (Katha)",
+      "landSizePlaceholder": "Enter land size",
+      "emailLabel": "Email",
+      "emailPlaceholder": "Enter your email address",
+      "submit": "Submit Inquiry",
+      "errors": {
+        "fullName": "Please enter your full name.",
+        "propertyCategory": "Please select a property category.",
+        "phone": "Please enter your phone number.",
+        "email": "Please enter a valid email address.",
+        "landSize": "Please enter a positive land size."
+      }
+    }
   },
   "contactPage": {
     "eyebrow": "Get in touch",
