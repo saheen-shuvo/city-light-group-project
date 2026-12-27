@@ -39,7 +39,7 @@ function EmployeeCard({
         )}
       </div>
 
-      <div className="mt-4 min-w-0">
+      <div className="mt-3 min-w-0">
         <h3 className="font-serif text-[16px] leading-snug text-foreground sm:text-[17px]">
           {employee.name}
         </h3>
@@ -47,12 +47,6 @@ function EmployeeCard({
           {employee.id === "sk-kabir-hossain"
             ? messages.designationTranslations["sk-kabir-hossain"]
             : (employee.designation ?? messages.positionPending)}
-        </p>
-        <p className="mt-2 text-[10px] leading-4 text-muted-foreground">
-          {messages.employeeIdLabel}:{" "}
-          <span className="font-medium text-foreground/70">
-            {employee.employeeId ?? messages.employeeIdPending}
-          </span>
         </p>
       </div>
     </article>

@@ -627,8 +627,6 @@
       "title": "The People Behind Our Progress",
       "description": "Behind every successful project is a dedicated team of professionals. Our engineers, architects, marketing specialists, and supporting teams work together to turn our vision into reality.",
       "portraitAlt": "{name} employee profile photograph",
-      "employeeIdLabel": "Employee ID",
-      "employeeIdPending": "Pending confirmation",
       "positionPending": "Position pending confirmation",
       "designationTranslations": {
         "sk-kabir-hossain": "Site Supervision"
