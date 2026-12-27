@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 type NavigationItem = {
   label: string;
   href: string;
+  isActive: boolean;
 };
 
 interface MobileMenuProps {
@@ -110,7 +111,10 @@ export default function MobileMenu({
                 <a
                   href={item.href}
                   onClick={onClose}
-                  className="group flex items-center gap-3 py-3.5 text-[17px] text-white/85 transition-colors hover:text-gold-soft"
+                  aria-current={item.isActive ? "page" : undefined}
+                  className={`group flex items-center gap-3 py-3.5 text-[17px] transition-colors hover:text-gold-soft ${
+                    item.isActive ? "text-gold-soft" : "text-white/85"
+                  }`}
                 >
                   <ChevronRight
                     size={16}

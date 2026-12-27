@@ -41,6 +41,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/", lastModified: new Date() },
     { path: "/about", lastModified: new Date() },
     { path: "/properties", lastModified: new Date() },
+    { path: "/construction-status", lastModified: new Date() },
+    { path: "/land-acquisition", lastModified: new Date() },
     { path: "/contact", lastModified: new Date() },
     ...[...propertiesBySlug.values()].map((property) => ({
       path: `/properties/${encodeURIComponent(property.slug)}`,

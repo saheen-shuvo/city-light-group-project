@@ -6,6 +6,10 @@
     "homeDescription": "Discover considered homes and thoughtful property guidance with City Light Group.",
     "propertiesTitle": "Properties",
     "propertiesDescription": "Explore published properties and refine the results by keyword, type, or status.",
+    "constructionStatusTitle": "Construction Status",
+    "constructionStatusDescription": "Follow the progress of our ongoing development projects.",
+    "landAcquisitionTitle": "Land Acquisition",
+    "landAcquisitionDescription": "Building opportunities through land partnerships.",
     "contactTitle": "Contact",
     "contactDescription": "Get in touch with City Light Group for thoughtful property guidance.",
     "propertyUnavailable": "Property unavailable",
@@ -16,7 +20,8 @@
     "home": "Home",
     "about": "About us",
     "properties": "Properties",
-    "services": "Services",
+    "constructionStatus": "Construction Status",
+    "landAcquisition": "Land Acquisition",
     "contact": "Contact us",
     "menu": "Menu",
     "siteMenu": "Site menu",
@@ -439,6 +444,19 @@
     "reachOut": "Reach out to our team",
     "copyright": "© {year} City Light Properties Ltd. All rights reserved.",
     "tagline": "Thoughtfully finding your next place."
+  },
+  "constructionStatusPage": {
+    "eyebrow": "Project progress",
+    "heading": "Construction Status",
+    "subtitle": "Follow the progress of our ongoing development projects.",
+    "content": "Stay informed about construction milestones, development progress, and project updates. Detailed construction updates will be available soon."
+  },
+  "landAcquisitionPage": {
+    "eyebrow": "Land partnerships",
+    "heading": "Land Acquisition",
+    "subtitle": "Building opportunities through land partnerships.",
+    "content": "We welcome inquiries from landowners interested in exploring property development opportunities with City Light Properties Ltd. Contact our team to discuss potential collaboration.",
+    "contactUs": "Contact Us"
   },
   "contactPage": {
     "eyebrow": "Get in touch",

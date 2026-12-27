@@ -22,7 +22,10 @@ export default function Navbar() {
   // Only homepage starts with a transparent navbar
   const isHomePage = pathname === `/${locale}`;
   const navigation = [
-    { label: messages.navigation.home, href: localizedPath(locale, "/") },
+    {
+      label: messages.navigation.home,
+      href: localizedPath(locale, "/"),
+    },
     {
       label: messages.navigation.about,
       href: localizedPath(locale, "/about"),
@@ -32,14 +35,22 @@ export default function Navbar() {
       href: localizedPath(locale, "/properties"),
     },
     {
-      label: messages.navigation.services,
-      href: localizedPath(locale, "/about"),
+      label: messages.navigation.constructionStatus,
+      href: localizedPath(locale, "/construction-status"),
+    },
+    {
+      label: messages.navigation.landAcquisition,
+      href: localizedPath(locale, "/land-acquisition"),
     },
     {
       label: messages.navigation.contact,
       href: localizedPath(locale, "/contact"),
     },
   ];
+  const navigationWithActiveState = navigation.map((item) => ({
+    ...item,
+    isActive: pathname === item.href,
+  }));
 
   // Solid navbar on every other page
   const isSolid = !isHomePage || isScrolled;
@@ -120,7 +131,7 @@ export default function Navbar() {
       <MobileMenu
         isOpen={isMenuOpen}
         onClose={() => setIsMenuOpen(false)}
-        navigation={navigation}
+        navigation={navigationWithActiveState}
         languageSwitcher={<LanguageSwitcher />}
       />
     </>
