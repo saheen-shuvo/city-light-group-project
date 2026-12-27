@@ -38,10 +38,43 @@ export type PropertyAmenity = Prisma.PropertyAmenityModel
  */
 export type Category = Prisma.CategoryModel
 /**
+ * Model CompanyProfile
+ * *
+ *  * Company-level facts that are currently hardcoded in the frontend
+ *  * (`city-light-client/messages/{locale}.json` -> aboutPage / contactPage) and
+ *  * in `lib/site.config.ts`.
+ *  *
+ *  * This is a single-row "profile" table: the seed creates exactly one row and
+ *  * upserts it by name, so there is no need for a status or version column.
+ *  *
+ *  * Public-safety rules:
+ *  *  - `phones` and `email` must be published company contacts only.
+ *  *  - `isPublic: false` keeps the whole profile out of public API answers.
+ */
+export type CompanyProfile = Prisma.CompanyProfileModel
+/**
  * Model Location
  * 
  */
 export type Location = Prisma.LocationModel
+/**
+ * Model Person
+ * *
+ *  * People shown on the About page and used as chatbot knowledge:
+ *  * the Chairman, the leadership team (directors) and the employee directory.
+ *  *
+ *  * One table covers all three kinds (`kind`), because they share the same
+ *  * fields and the public site already treats them as one directory.
+ *  *
+ *  * Public-safety rules (enforced by the API layer, documented here):
+ *  *  - `phone` and `email` may only hold a published office/company contact.
+ *  *    A null value hides the row in the UI. Never store personal numbers.
+ *  *  - `isPublic` defaults to false, so a row is invisible until it is
+ *  *    deliberately published.
+ *  *  - `slug` matches the ids already used in `city-light-client/lib/people.ts`
+ *  *    and the speech keys in `messages/{locale}.json`, so no data is relabelled.
+ */
+export type Person = Prisma.PersonModel
 /**
  * Model Property
  * 

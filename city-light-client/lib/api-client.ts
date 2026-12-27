@@ -52,3 +52,12 @@ export async function apiGet<T>(
   const response = await apiClient.get<T>(url, config);
   return response.data;
 }
+
+export async function apiPost<T>(
+  url: string,
+  body?: unknown,
+  config?: AxiosRequestConfig,
+): Promise<T> {
+  const response = await apiClient.post<T>(url, body, config);
+  return response.data;
+}

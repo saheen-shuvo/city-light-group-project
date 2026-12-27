@@ -36,4 +36,7 @@ export const endpoints = {
   reviews: {
     root: "/reviews",
   },
+  chat: {
+    ask: "/chat",
+  },
 } as const;

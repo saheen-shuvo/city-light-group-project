@@ -1,0 +1,46 @@
+/**
+ * Company-level facts that are currently hardcoded in the frontend
+ * (`city-light-client/messages/{locale}.json` -> aboutPage / contactPage) and
+ * in `lib/site.config.ts`.
+ *
+ * This is a single-row "profile" table: the seed creates exactly one row and
+ * upserts it by name, so there is no need for a status or version column.
+ *
+ * Public-safety rules:
+ *  - `phones` and `email` must be published company contacts only.
+ *  - `isPublic: false` keeps the whole profile out of public API answers.
+ */
+model CompanyProfile {
+  id String @id @default(uuid())
+
+  /// Stable key for the single row ("city-light-properties"). Used for upserts.
+  slug String @unique
+
+  name      String
+  legalName String?
+
+  /// The company motto, e.g. "Affordable Home Solution".
+  motto  String?
+  vision String?
+
+  establishedYear Int?
+
+  /// Long-form company introduction.
+  about String? @db.Text
+
+  /// Corporate office address.
+  address String?
+  email   String?
+  phones  String[] @default([])
+  mapUrl  String?
+
+  instagramUrl String?
+  linkedinUrl  String?
+
+  isPublic Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("company_profile")
+}

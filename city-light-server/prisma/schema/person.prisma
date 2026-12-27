@@ -1,0 +1,64 @@
+/**
+ * People shown on the About page and used as chatbot knowledge:
+ * the Chairman, the leadership team (directors) and the employee directory.
+ *
+ * One table covers all three kinds (`kind`), because they share the same
+ * fields and the public site already treats them as one directory.
+ *
+ * Public-safety rules (enforced by the API layer, documented here):
+ *  - `phone` and `email` may only hold a published office/company contact.
+ *    A null value hides the row in the UI. Never store personal numbers.
+ *  - `isPublic` defaults to false, so a row is invisible until it is
+ *    deliberately published.
+ *  - `slug` matches the ids already used in `city-light-client/lib/people.ts`
+ *    and the speech keys in `messages/{locale}.json`, so no data is relabelled.
+ */
+model Person {
+  id   String @id @default(uuid())
+  slug String @unique
+
+  kind PersonKind
+
+  name String
+
+  /// Job title as supplied by the company (e.g. "Project Engineer",
+  /// "Managing Director"). Not translated on purpose.
+  position String?
+
+  /// Only meaningful for EMPLOYEE rows. The mapping is still provisional
+  /// pending company confirmation, so treat it as unconfirmed data.
+  department DepartmentName?
+
+  /// Company-supplied employee ID (e.g. "CLPL0225"). Null until supplied.
+  employeeId String?
+
+  /// Short profile / biography. Placeholder text is marked as such in the seed.
+  bio String? @db.Text
+
+  /// Full speech for the Chairman and directors. Localized speeches still live
+  /// in `messages/{locale}.json`; this column holds the canonical copy.
+  speech String? @db.Text
+
+  image          String?
+  signatureImage String?
+
+  /// Published office line only — never a personal address or number.
+  email String?
+  phone String?
+
+  linkedin String?
+
+  /// Manual ordering inside a kind. Lower comes first.
+  displayOrder Int @default(0)
+
+  /// Row is only exposed publicly (and to the chatbot) when true.
+  isPublic Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([kind])
+  @@index([isPublic])
+  @@index([kind, displayOrder])
+  @@map("people")
+}

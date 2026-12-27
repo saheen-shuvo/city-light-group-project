@@ -459,7 +459,11 @@
       "emailLabel": "Email",
       "email": "citylightpropertiesltd.bd@gmail.com",
       "phoneLabel": "Phone",
-      "phones": ["01778472676", "01910361320", "01910361328"],
+      "phones": [
+        "01778472676",
+        "01910361320",
+        "01910361328"
+      ],
       "callLabel": "Call",
       "emailAction": "Send email",
       "directionsLabel": "Get directions"
@@ -629,5 +633,25 @@
         }
       }
     }
+  },
+  "chatWidget": {
+    "buttonLabel": "Chat with our assistant",
+    "title": "City Light AI",
+    "subtitle": "City Light Properties assistant",
+    "greeting": "Hi! I am City Light AI. Ask me about our projects, our team or how to reach us.",
+    "placeholder": "Ask about properties or our team",
+    "send": "Send message",
+    "close": "Close chat",
+    "thinking": "Finding an answer...",
+    "errorGeneric": "Something went wrong. Please try again.",
+    "errorRateLimited": "Too many messages right now. Please wait a moment and try again.",
+    "errorSlow": "The assistant took too long to answer. Please try again.",
+    "retry": "Try again",
+    "suggestions": [
+      "Which projects are ongoing?",
+      "Who is the chairman?",
+      "What is your office address?"
+    ],
+    "disclaimer": "Answers come from our database. Please call our office to confirm."
   }
 }

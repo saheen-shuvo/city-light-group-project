@@ -21,3 +21,18 @@ enum PropertyStatus {
   ONGOING
   COMPLETED
 }
+
+/// Chairman, the leadership team, and the employee directory share one table.
+enum PersonKind {
+  CHAIRMAN
+  DIRECTOR
+  EMPLOYEE
+}
+
+/// Matches the department ids already used in `city-light-client/lib/people.ts`.
+enum DepartmentName {
+  FINANCE
+  ACCOUNTS
+  IT
+  STAFF
+}

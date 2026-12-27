@@ -19,11 +19,16 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import ChatWidget from "@/components/public/chat/ChatWidget";
 import { siteConfig } from "@/lib/site.config";
 import { localizedPath } from "@/lib/i18n";
 import { useLocale } from "@/lib/providers/locale-provider";
 
 const WHATSAPP_MESSAGE = "Hi, I would like to know about...";
+
+// The AI assistant calls our own /api/chat endpoint. It stays off until the
+// backend migration, OpenRouter key and seed data are in place.
+const RAG_ENABLED = process.env.NEXT_PUBLIC_RAG_ENABLED === "true";
 
 function formatWhatsAppNumber(number: string) {
   const digits = number.replace(/\D/g, "");
@@ -182,6 +187,9 @@ export default function FloatingContactButtons() {
         </button>
       </div>
 
+      {RAG_ENABLED ? (
+        <ChatWidget open={isChatOpen} onOpenChange={setIsChatOpen} />
+      ) : (
       <Dialog open={isChatOpen} onOpenChange={setIsChatOpen}>
         <DialogContent
           showCloseButton={false}
@@ -248,6 +256,7 @@ export default function FloatingContactButtons() {
           </div>
         </DialogContent>
       </Dialog>
+      )}
     </>
   );
 }

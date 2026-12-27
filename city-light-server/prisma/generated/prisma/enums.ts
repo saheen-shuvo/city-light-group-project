@@ -43,3 +43,22 @@ export const PropertyStatus = {
 } as const
 
 export type PropertyStatus = (typeof PropertyStatus)[keyof typeof PropertyStatus]
+
+
+export const PersonKind = {
+  CHAIRMAN: 'CHAIRMAN',
+  DIRECTOR: 'DIRECTOR',
+  EMPLOYEE: 'EMPLOYEE'
+} as const
+
+export type PersonKind = (typeof PersonKind)[keyof typeof PersonKind]
+
+
+export const DepartmentName = {
+  FINANCE: 'FINANCE',
+  ACCOUNTS: 'ACCOUNTS',
+  IT: 'IT',
+  STAFF: 'STAFF'
+} as const
+
+export type DepartmentName = (typeof DepartmentName)[keyof typeof DepartmentName]

@@ -55,7 +55,9 @@ export const ModelName = {
   Amenity: 'Amenity',
   PropertyAmenity: 'PropertyAmenity',
   Category: 'Category',
+  CompanyProfile: 'CompanyProfile',
   Location: 'Location',
+  Person: 'Person',
   Property: 'Property',
   Review: 'Review',
   User: 'User'
@@ -127,6 +129,29 @@ export const CategoryScalarFieldEnum = {
 export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
 
 
+export const CompanyProfileScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  name: 'name',
+  legalName: 'legalName',
+  motto: 'motto',
+  vision: 'vision',
+  establishedYear: 'establishedYear',
+  about: 'about',
+  address: 'address',
+  email: 'email',
+  phones: 'phones',
+  mapUrl: 'mapUrl',
+  instagramUrl: 'instagramUrl',
+  linkedinUrl: 'linkedinUrl',
+  isPublic: 'isPublic',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CompanyProfileScalarFieldEnum = (typeof CompanyProfileScalarFieldEnum)[keyof typeof CompanyProfileScalarFieldEnum]
+
+
 export const LocationScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -138,6 +163,30 @@ export const LocationScalarFieldEnum = {
 } as const
 
 export type LocationScalarFieldEnum = (typeof LocationScalarFieldEnum)[keyof typeof LocationScalarFieldEnum]
+
+
+export const PersonScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  kind: 'kind',
+  name: 'name',
+  position: 'position',
+  department: 'department',
+  employeeId: 'employeeId',
+  bio: 'bio',
+  speech: 'speech',
+  image: 'image',
+  signatureImage: 'signatureImage',
+  email: 'email',
+  phone: 'phone',
+  linkedin: 'linkedin',
+  displayOrder: 'displayOrder',
+  isPublic: 'isPublic',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PersonScalarFieldEnum = (typeof PersonScalarFieldEnum)[keyof typeof PersonScalarFieldEnum]
 
 
 export const PropertyScalarFieldEnum = {
