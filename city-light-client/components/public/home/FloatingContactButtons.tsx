@@ -26,9 +26,9 @@ import { useLocale } from "@/lib/providers/locale-provider";
 
 const WHATSAPP_MESSAGE = "Hi, I would like to know about...";
 
-// The AI assistant calls our own /api/chat endpoint. It stays off until the
-// backend migration, OpenRouter key and seed data are in place.
-const RAG_ENABLED = process.env.NEXT_PUBLIC_RAG_ENABLED === "true";
+// The AI assistant calls our own /api/chat endpoint. Keep the explicit
+// NEXT_PUBLIC_RAG_ENABLED=false opt-out for deployments that cannot use it.
+const RAG_ENABLED = process.env.NEXT_PUBLIC_RAG_ENABLED !== "false";
 
 function formatWhatsAppNumber(number: string) {
   const digits = number.replace(/\D/g, "");
