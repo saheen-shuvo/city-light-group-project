@@ -47,7 +47,11 @@ export function useCreateAdminReview() {
 export function useDeleteAdminReview() {
   const queryClient = useQueryClient();
 
-  return useMutation<void, Error, DeleteAdminReviewVariables>({
+  return useMutation<
+    { imageRemoved: boolean },
+    Error,
+    DeleteAdminReviewVariables
+  >({
     mutationFn: ({ id, imageUrl }) => deleteAdminReview(id, imageUrl),
     onSuccess: async () => {
       await Promise.all([

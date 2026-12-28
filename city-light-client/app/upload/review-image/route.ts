@@ -15,8 +15,12 @@ const allowedMimeExtensions: Record<string, string> = {
   "image/avif": ".avif",
 };
 
+// Must be the same API that next.config.ts proxies to. Otherwise a review is
+// deleted on one server while this route checks another.
 const apiProxyTarget = (
-  process.env.API_PROXY_TARGET || "https://city-light-server.vercel.app"
+  process.env.NODE_ENV === "development"
+    ? process.env.DEVELOPMENT_API_PROXY_TARGET || "http://127.0.0.1:5001"
+    : process.env.API_PROXY_TARGET || "https://city-light-server.vercel.app"
 ).replace(/\/+$/, "");
 
 async function isAuthenticatedAdmin(request: Request) {

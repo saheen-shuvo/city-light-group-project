@@ -118,18 +118,20 @@ export async function cleanupReviewImages(imageUrls: string[]): Promise<void> {
 export async function deleteAdminReview(
   id: string,
   imageUrl?: string | null,
-): Promise<void> {
+): Promise<{ imageRemoved: boolean }> {
   await apiClient.delete(endpoints.admin.reviews.byId(id));
 
   if (!imageUrl) {
-    return;
+    return { imageRemoved: true };
   }
 
   try {
     await cleanupReviewImages([imageUrl]);
+    return { imageRemoved: true };
   } catch (error) {
-    // The review record is already deleted; report cleanup issues without
-    // blocking the delete flow.
+    // The review record is already deleted, so report this without failing
+    // the delete.
     console.error("Failed to clean up the review image:", error);
+    return { imageRemoved: false };
   }
 }

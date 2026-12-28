@@ -32,11 +32,17 @@ export function AdminReviewDeleteDialog({
     setDeleteError("");
 
     try {
-      await deleteMutation.mutateAsync({
+      const { imageRemoved } = await deleteMutation.mutateAsync({
         id: review.id,
         imageUrl: review.imageUrl,
       });
-      toast.success("Review deleted successfully.");
+      if (imageRemoved) {
+        toast.success("Review deleted successfully.");
+      } else {
+        toast.warning(
+          "Review deleted, but its image file could not be removed.",
+        );
+      }
       onOpenChange(false);
     } catch (error) {
       setDeleteError(
