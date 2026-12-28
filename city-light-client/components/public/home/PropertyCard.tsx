@@ -32,6 +32,7 @@ export default function PropertyCard({
 }: PropertyCardProps) {
   const { locale, messages } = useLocale();
   const image = getPropertyCoverImage(property);
+  const location = getPropertyLocation(property);
 
   return (
     <article className="group relative overflow-hidden rounded-[6px] bg-card shadow-[0_8px_28px_rgba(26,42,33,0.045)] transition-shadow duration-300 hover:shadow-[0_18px_48px_rgba(26,42,33,0.12)]">
@@ -59,12 +60,15 @@ export default function PropertyCard({
         </span>
       </div>
       <div className="p-5 sm:p-6">
-        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <span className="size-1.5 rounded-full bg-gold" />
-          {getPropertyLocation(property) ||
-            messages.propertyCard.locationNotSpecified}
-        </p>
-        <div className="mt-2 flex items-start justify-between gap-3">
+        {location ? (
+          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <span className="size-1.5 rounded-full bg-gold" />
+            {location}
+          </p>
+        ) : null}
+        <div
+          className={`${location ? "mt-2" : ""} flex items-start justify-between gap-3`}
+        >
           <div>
             <h3 className="font-serif text-[23px] leading-tight text-foreground">
               {property.title}

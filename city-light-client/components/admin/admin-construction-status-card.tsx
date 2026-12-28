@@ -33,7 +33,7 @@ import {
   formatConstructionPercent,
   padConstructionStageNumber,
 } from "@/lib/construction-format";
-import { formatLocationLabel } from "@/lib/property-format";
+import { getPropertyLocation } from "@/lib/property-format";
 import type {
   AdminConstructionStatusListItem,
   ConstructionStageStatus,
@@ -81,10 +81,7 @@ export function AdminConstructionStatusCard({
   const deleteMutation = useDeleteAdminConstructionStatus();
   const detail = detailQuery.data;
 
-  const location =
-    [item.property.address?.trim(), formatLocationLabel(item.property.location)]
-      .filter(Boolean)
-      .join(", ") || formatLocationLabel(item.property.location);
+  const location = getPropertyLocation(item.property);
 
   async function handleDelete() {
     setDeleteError("");
@@ -141,15 +138,19 @@ export function AdminConstructionStatusCard({
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <p className="flex items-start gap-1.5 text-xs leading-5 text-muted-foreground">
-          <MapPin
-            size={13}
-            aria-hidden="true"
-            className="mt-0.5 shrink-0 text-gold"
-          />
-          <span>{location || "—"}</span>
-        </p>
-        <h2 className="mt-1.5 font-serif text-xl leading-snug text-foreground">
+        {location ? (
+          <p className="flex items-start gap-1.5 text-xs leading-5 text-muted-foreground">
+            <MapPin
+              size={13}
+              aria-hidden="true"
+              className="mt-0.5 shrink-0 text-gold"
+            />
+            <span>{location}</span>
+          </p>
+        ) : null}
+        <h2
+          className={`${location ? "mt-1.5" : ""} font-serif text-xl leading-snug text-foreground`}
+        >
           {item.property.title}
         </h2>
 

@@ -45,12 +45,12 @@ export function PropertySummary({ property }: PropertySummaryProps) {
       </h1>
 
       <div className="mt-5 flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
-        <span className="inline-flex max-w-full min-w-0 items-center gap-2">
-          <MapPin size={16} className="shrink-0 text-primary-text" aria-hidden="true" />
-          <span className="break-words">
-            {location || messages.property.locationNotSpecified}
+        {location ? (
+          <span className="inline-flex max-w-full min-w-0 items-center gap-2">
+            <MapPin size={16} className="shrink-0 text-primary-text" aria-hidden="true" />
+            <span className="break-words">{location}</span>
           </span>
-        </span>
+        ) : null}
         <span className="inline-flex max-w-full min-w-0 items-center gap-2">
           <Building2 size={16} className="shrink-0 text-primary-text" aria-hidden="true" />
           <span className="break-words">{property.category.name}</span>

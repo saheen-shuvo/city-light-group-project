@@ -27,7 +27,6 @@ import type {
 import type { Property } from "@/lib/types/property.types";
 import type { Locale, Messages } from "@/lib/i18n";
 import {
-  formatLocationLabel,
   getPropertyCoverImage,
   getPropertyLocation,
 } from "@/lib/property-format";
@@ -95,11 +94,7 @@ export default function ConstructionStatusDetail({
 }: ConstructionStatusDetailProps) {
   const text = messages.constructionStatusPage;
   const detail = text.detail;
-  const structuredLocation = formatLocationLabel(property.location);
-  const location =
-    [property.address?.trim(), structuredLocation]
-      .filter(Boolean)
-      .join(", ") || getPropertyLocation(property);
+  const location = getPropertyLocation(property);
   const coverImage = getPropertyCoverImage(property);
   const isCompleted = constructionStatus?.phase === "COMPLETED";
   const phaseLabel = constructionStatus
@@ -193,14 +188,16 @@ export default function ConstructionStatusDetail({
                 >
                   {property.title}
                 </h1>
-                <p className="mt-4 flex max-w-lg items-start gap-2 text-sm leading-6 text-muted-foreground">
-                  <MapPin
-                    size={16}
-                    aria-hidden="true"
-                    className="mt-1 shrink-0 text-gold"
-                  />
-                  <span>{location}</span>
-                </p>
+                {location ? (
+                  <p className="mt-4 flex max-w-lg items-start gap-2 text-sm leading-6 text-muted-foreground">
+                    <MapPin
+                      size={16}
+                      aria-hidden="true"
+                      className="mt-1 shrink-0 text-gold"
+                    />
+                    <span>{location}</span>
+                  </p>
+                ) : null}
 
                 {constructionStatus?.summary ? (
                   <div className="mt-7 border-l-2 border-gold/60 pl-4">

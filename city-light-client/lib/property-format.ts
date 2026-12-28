@@ -80,13 +80,22 @@ export function getPropertyStructuredLocation(property: Property): string {
   return formatLocationLabel(property.location);
 }
 
-/** Full location for a property: free-text address plus the structured relation. */
-export function getPropertyLocation(property: Property): string {
+/** Display location: address when present, otherwise deduped location area and city. */
+export function getPropertyLocation(property: {
+  address?: string | null;
+  location?: {
+    area?: string | null;
+    city?: string | null;
+  } | null;
+}): string {
+  const address = property.address?.trim();
+  if (address) {
+    return address;
+  }
+
   return joinUniqueLocationParts([
-    property.address,
-    property.location.name,
-    property.location.area,
-    property.location.city,
+    property.location?.area,
+    property.location?.city,
   ]).join(", ");
 }
 

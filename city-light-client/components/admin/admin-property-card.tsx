@@ -46,6 +46,7 @@ export function AdminPropertyCard({ property }: AdminPropertyCardProps) {
   const [isDeleting, setIsDeleting] = useState(false);
   const image = getPropertyCoverImage(property);
   const amenityCount = getPropertyAmenities(property).length;
+  const location = getPropertyLocation(property);
 
   return (
     <>
@@ -71,12 +72,16 @@ export function AdminPropertyCard({ property }: AdminPropertyCardProps) {
         </div>
 
         <div className="flex flex-1 flex-col p-5">
-          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <MapPin size={13} aria-hidden="true" />
-            {getPropertyLocation(property) || "Location not specified"}
-          </p>
+          {location ? (
+            <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <MapPin size={13} aria-hidden="true" />
+              {location}
+            </p>
+          ) : null}
 
-          <div className="mt-2 flex items-start justify-between gap-3">
+          <div
+            className={`${location ? "mt-2" : ""} flex items-start justify-between gap-3`}
+          >
             <div className="min-w-0">
               <h2 className="font-serif text-xl leading-tight text-foreground">
                 {property.title}

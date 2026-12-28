@@ -13,6 +13,7 @@ import {
   useUpdateAdminConstructionStatus,
 } from "@/hooks/use-admin-construction-status";
 import { ApiError } from "@/lib/api-client";
+import { getPropertyLocation } from "@/lib/property-format";
 import type {
   AdminConstructionStatusDetail,
   ConstructionPhase,
@@ -88,6 +89,9 @@ export function ConstructionStatusForm({
   );
 
   const [propertyId, setPropertyId] = useState("");
+  const editingPropertyLocation = constructionStatus
+    ? getPropertyLocation(constructionStatus.property)
+    : "";
   const [phase, setPhase] = useState<ConstructionPhase>(
     constructionStatus?.phase ?? "ONGOING",
   );
@@ -255,13 +259,11 @@ export function ConstructionStatusForm({
             <p className="text-sm font-medium text-foreground">
               {constructionStatus.property.title}
             </p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {[constructionStatus.property.location.name,
-                constructionStatus.property.location.area,
-                constructionStatus.property.location.city]
-                .filter(Boolean)
-                .join(", ")}
-            </p>
+            {editingPropertyLocation ? (
+              <p className="mt-1 text-xs text-muted-foreground">
+                {editingPropertyLocation}
+              </p>
+            ) : null}
           </div>
         ) : optionsQuery.isPending ? (
           <div className="h-10 w-full animate-pulse rounded-lg bg-muted" />

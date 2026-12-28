@@ -90,6 +90,7 @@ function validateInquiry(
 export function PropertyInquiryForm({ property }: PropertyInquiryFormProps) {
   const { locale, messages } = useLocale();
   const text = messages.property.inquiry;
+  const location = getPropertyLocation(property);
   const recipient = siteConfig.contact.email.trim();
   const [values, setValues] = useState<InquiryValues>({
     name: "",
@@ -124,7 +125,7 @@ export function PropertyInquiryForm({ property }: PropertyInquiryFormProps) {
     const subject = `${text.emailSubject}: ${property.title}`;
     const body = [
       `${text.propertyLabel}: ${property.title}`,
-      `${text.locationLabel}: ${getPropertyLocation(property) || messages.property.locationNotSpecified}`,
+      location ? `${text.locationLabel}: ${location}` : "",
       "",
       `${text.nameLabel}: ${values.name.trim()}`,
       `${text.email}: ${values.email.trim()}`,

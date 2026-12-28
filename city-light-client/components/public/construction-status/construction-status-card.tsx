@@ -14,7 +14,6 @@ import {
   formatConstructionPercent,
 } from "@/lib/construction-format";
 import {
-  formatLocationLabel,
   getPropertyCoverImage,
   getPropertyLocation,
 } from "@/lib/property-format";
@@ -40,11 +39,7 @@ export default function ConstructionStatusCard({
   priority = false,
 }: ConstructionStatusCardProps) {
   const coverImage = getPropertyCoverImage(property);
-  const structuredLocation = formatLocationLabel(property.location);
-  const location =
-    [property.address?.trim(), structuredLocation]
-      .filter(Boolean)
-      .join(", ") || getPropertyLocation(property);
+  const location = getPropertyLocation(property);
   const isCompleted = constructionStatus?.phase === "COMPLETED";
   const phaseLabel = constructionStatus
     ? text.phases[phaseMessageKey[constructionStatus.phase]]
@@ -90,15 +85,19 @@ export default function ConstructionStatusCard({
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <p className="flex items-start gap-2 text-xs leading-5 text-muted-foreground">
-          <MapPin
-            size={14}
-            aria-hidden="true"
-            className="mt-0.5 shrink-0 text-gold"
-          />
-          <span>{location}</span>
-        </p>
-        <h2 className="mt-2 font-serif text-[clamp(1.3rem,2vw,1.55rem)] leading-tight tracking-[-0.02em] text-foreground transition-colors group-hover:text-primary-text">
+        {location ? (
+          <p className="flex items-start gap-2 text-xs leading-5 text-muted-foreground">
+            <MapPin
+              size={14}
+              aria-hidden="true"
+              className="mt-0.5 shrink-0 text-gold"
+            />
+            <span>{location}</span>
+          </p>
+        ) : null}
+        <h2
+          className={`${location ? "mt-2" : ""} font-serif text-[clamp(1.3rem,2vw,1.55rem)] leading-tight tracking-[-0.02em] text-foreground transition-colors group-hover:text-primary-text`}
+        >
           {property.title}
         </h2>
 
