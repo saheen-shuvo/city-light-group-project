@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Footer from "@/components/public/layout/Footer";
 import Navbar from "@/components/public/layout/Navbar";
+import ScrollReveal from "@/components/public/shared/ScrollReveal";
 import FloatingContactButtons from "@/components/public/home/FloatingContactButtons";
 import PageHero from "@/components/public/shared/PageHero";
 import CompanyIntroduction from "@/components/public/about/CompanyIntroduction";
@@ -39,6 +40,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
   return (
     <>
       <Navbar />
+      <ScrollReveal />
       <main className="min-h-screen bg-background">
         <PageHero
           image="/images/banner/building-4.jpg"

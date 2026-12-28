@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import Footer from "@/components/public/layout/Footer";
 import Navbar from "@/components/public/layout/Navbar";
+import ScrollReveal from "@/components/public/shared/ScrollReveal";
 import PageHero from "@/components/public/shared/PageHero";
 import FloatingContactButtons from "@/components/public/home/FloatingContactButtons";
 import CustomerQuote from "@/components/public/testimonials/CustomerQuote";
@@ -12,7 +13,6 @@ import { isLocale, localizedPath, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
 import { localizedMetadata } from "@/lib/seo";
 import { customerReviews } from "@/lib/testimonials";
-import "@/styles/about/about-reveal.css";
 
 type TestimonialsPageProps = {
   params: Promise<{ locale: string }>;
@@ -48,6 +48,7 @@ export default async function TestimonialsPage({
   return (
     <>
       <Navbar />
+      <ScrollReveal />
       <main className="min-h-screen bg-background">
         <PageHero
           image="/images/banner/building-1.jpg"
