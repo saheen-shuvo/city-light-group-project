@@ -52,7 +52,7 @@ export default function PropertyCard({
           imageClassName="object-contain transition-transform duration-700 group-hover:scale-[1.04]"
           fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
         />
-        <span className="absolute left-4 top-4 rounded-full bg-background/95 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-primary-text">
+        <span className="absolute left-4 top-4 rounded-full border border-white/90 bg-transparent px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-[2px] [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]">
           {property.isFeatured
             ? messages.propertyCard.featured
             : messages.property.types[property.type]}
