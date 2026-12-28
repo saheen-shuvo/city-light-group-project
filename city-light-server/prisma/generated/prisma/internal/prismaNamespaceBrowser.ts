@@ -62,7 +62,9 @@ export const ModelName = {
   Location: 'Location',
   Person: 'Person',
   Property: 'Property',
+  PropertyInquiry: 'PropertyInquiry',
   Review: 'Review',
+  Subscriber: 'Subscriber',
   User: 'User'
 } as const
 
@@ -244,7 +246,10 @@ export const PropertyScalarFieldEnum = {
   bedrooms: 'bedrooms',
   bathrooms: 'bathrooms',
   address: 'address',
+  latitude: 'latitude',
+  longitude: 'longitude',
   designConsultant: 'designConsultant',
+  launchDate: 'launchDate',
   completionDate: 'completionDate',
   landArea: 'landArea',
   landAreaUnit: 'landAreaUnit',
@@ -258,6 +263,9 @@ export const PropertyScalarFieldEnum = {
   unitsPerFloor: 'unitsPerFloor',
   totalUnits: 'totalUnits',
   images: 'images',
+  floorPlans: 'floorPlans',
+  brochureUrl: 'brochureUrl',
+  videoUrl: 'videoUrl',
   isFeatured: 'isFeatured',
   isPublished: 'isPublished',
   categoryId: 'categoryId',
@@ -269,6 +277,23 @@ export const PropertyScalarFieldEnum = {
 export type PropertyScalarFieldEnum = (typeof PropertyScalarFieldEnum)[keyof typeof PropertyScalarFieldEnum]
 
 
+export const PropertyInquiryScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  fullName: 'fullName',
+  email: 'email',
+  phone: 'phone',
+  message: 'message',
+  preferredDate: 'preferredDate',
+  status: 'status',
+  propertyId: 'propertyId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PropertyInquiryScalarFieldEnum = (typeof PropertyInquiryScalarFieldEnum)[keyof typeof PropertyInquiryScalarFieldEnum]
+
+
 export const ReviewScalarFieldEnum = {
   id: 'id',
   imageUrl: 'imageUrl',
@@ -277,6 +302,15 @@ export const ReviewScalarFieldEnum = {
 } as const
 
 export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum]
+
+
+export const SubscriberScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  createdAt: 'createdAt'
+} as const
+
+export type SubscriberScalarFieldEnum = (typeof SubscriberScalarFieldEnum)[keyof typeof SubscriberScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {

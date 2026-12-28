@@ -96,10 +96,21 @@ export type Person = Prisma.PersonModel
  */
 export type Property = Prisma.PropertyModel
 /**
+ * Model PropertyInquiry
+ * Visitor inquiry, optionally about one property. The inquiry is kept
+ * (with no property) when that property is deleted.
+ */
+export type PropertyInquiry = Prisma.PropertyInquiryModel
+/**
  * Model Review
  * 
  */
 export type Review = Prisma.ReviewModel
+/**
+ * Model Subscriber
+ * 
+ */
+export type Subscriber = Prisma.SubscriberModel
 /**
  * Model User
  * 

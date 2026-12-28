@@ -33,6 +33,5 @@ model ConstructionStatusStage {
   progress Int @default(0)
 
   @@unique([constructionStatusId, stageId])
-  @@index([constructionStatusId])
   @@map("construction_status_stages")
 }

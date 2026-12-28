@@ -1,0 +1,8 @@
+model Subscriber {
+  id    String @id @default(uuid())
+  email String @unique @db.VarChar(254)
+
+  createdAt DateTime @default(now())
+
+  @@map("subscribers")
+}

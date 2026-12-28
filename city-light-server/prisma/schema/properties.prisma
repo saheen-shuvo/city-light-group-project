@@ -15,9 +15,12 @@ model Property {
   bathrooms Int?
   /// Single free-text address. Structured locality lives on the `location` relation.
   address   String?
+  latitude  Decimal? @db.Decimal(9, 6)
+  longitude Decimal? @db.Decimal(9, 6)
 
   // Project information
   designConsultant String?
+  launchDate       DateTime?
   completionDate   DateTime?
 
   // Land and building
@@ -38,7 +41,10 @@ model Property {
   totalUnits    Int?
 
   // Media: the first image is the cover photo.
-  images String[] @default([])
+  images      String[] @default([])
+  floorPlans  String[] @default([])
+  brochureUrl String?
+  videoUrl    String?
 
   // Publishing
   isFeatured  Boolean @default(false)
@@ -55,6 +61,7 @@ model Property {
   updatedAt DateTime          @updatedAt
   amenities PropertyAmenity[]
   constructionStatus ConstructionStatus?
+  inquiries PropertyInquiry[]
 
   @@index([type])
   @@index([status])

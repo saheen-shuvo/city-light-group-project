@@ -22,5 +22,6 @@ model PropertyAmenity {
   amenity Amenity @relation( fields: [amenityId], references: [id],onDelete: Cascade)
 
   @@unique([propertyId, amenityId])
+  @@index([amenityId])
   @@map("property_amenities")
 }

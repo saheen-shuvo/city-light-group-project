@@ -408,7 +408,9 @@ export const ModelName = {
   Location: 'Location',
   Person: 'Person',
   Property: 'Property',
+  PropertyInquiry: 'PropertyInquiry',
   Review: 'Review',
+  Subscriber: 'Subscriber',
   User: 'User'
 } as const
 
@@ -425,7 +427,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "admin" | "amenity" | "propertyAmenity" | "category" | "companyProfile" | "constructionStatus" | "constructionStatusStage" | "landInquiry" | "location" | "person" | "property" | "review" | "user"
+    modelProps: "admin" | "amenity" | "propertyAmenity" | "category" | "companyProfile" | "constructionStatus" | "constructionStatusStage" | "landInquiry" | "location" | "person" | "property" | "propertyInquiry" | "review" | "subscriber" | "user"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1243,6 +1245,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PropertyInquiry: {
+      payload: Prisma.$PropertyInquiryPayload<ExtArgs>
+      fields: Prisma.PropertyInquiryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PropertyInquiryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyInquiryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PropertyInquiryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyInquiryPayload>
+        }
+        findFirst: {
+          args: Prisma.PropertyInquiryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyInquiryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PropertyInquiryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyInquiryPayload>
+        }
+        findMany: {
+          args: Prisma.PropertyInquiryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyInquiryPayload>[]
+        }
+        create: {
+          args: Prisma.PropertyInquiryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyInquiryPayload>
+        }
+        createMany: {
+          args: Prisma.PropertyInquiryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PropertyInquiryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyInquiryPayload>[]
+        }
+        delete: {
+          args: Prisma.PropertyInquiryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyInquiryPayload>
+        }
+        update: {
+          args: Prisma.PropertyInquiryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyInquiryPayload>
+        }
+        deleteMany: {
+          args: Prisma.PropertyInquiryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PropertyInquiryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PropertyInquiryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyInquiryPayload>[]
+        }
+        upsert: {
+          args: Prisma.PropertyInquiryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyInquiryPayload>
+        }
+        aggregate: {
+          args: Prisma.PropertyInquiryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePropertyInquiry>
+        }
+        groupBy: {
+          args: Prisma.PropertyInquiryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PropertyInquiryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PropertyInquiryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PropertyInquiryCountAggregateOutputType> | number
+        }
+      }
+    }
     Review: {
       payload: Prisma.$ReviewPayload<ExtArgs>
       fields: Prisma.ReviewFieldRefs
@@ -1314,6 +1390,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ReviewCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ReviewCountAggregateOutputType> | number
+        }
+      }
+    }
+    Subscriber: {
+      payload: Prisma.$SubscriberPayload<ExtArgs>
+      fields: Prisma.SubscriberFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SubscriberFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SubscriberFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload>
+        }
+        findFirst: {
+          args: Prisma.SubscriberFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SubscriberFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload>
+        }
+        findMany: {
+          args: Prisma.SubscriberFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload>[]
+        }
+        create: {
+          args: Prisma.SubscriberCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload>
+        }
+        createMany: {
+          args: Prisma.SubscriberCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SubscriberCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload>[]
+        }
+        delete: {
+          args: Prisma.SubscriberDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload>
+        }
+        update: {
+          args: Prisma.SubscriberUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload>
+        }
+        deleteMany: {
+          args: Prisma.SubscriberDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SubscriberUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SubscriberUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload>[]
+        }
+        upsert: {
+          args: Prisma.SubscriberUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SubscriberPayload>
+        }
+        aggregate: {
+          args: Prisma.SubscriberAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSubscriber>
+        }
+        groupBy: {
+          args: Prisma.SubscriberGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SubscriberGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SubscriberCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SubscriberCountAggregateOutputType> | number
         }
       }
     }
@@ -1592,7 +1742,10 @@ export const PropertyScalarFieldEnum = {
   bedrooms: 'bedrooms',
   bathrooms: 'bathrooms',
   address: 'address',
+  latitude: 'latitude',
+  longitude: 'longitude',
   designConsultant: 'designConsultant',
+  launchDate: 'launchDate',
   completionDate: 'completionDate',
   landArea: 'landArea',
   landAreaUnit: 'landAreaUnit',
@@ -1606,6 +1759,9 @@ export const PropertyScalarFieldEnum = {
   unitsPerFloor: 'unitsPerFloor',
   totalUnits: 'totalUnits',
   images: 'images',
+  floorPlans: 'floorPlans',
+  brochureUrl: 'brochureUrl',
+  videoUrl: 'videoUrl',
   isFeatured: 'isFeatured',
   isPublished: 'isPublished',
   categoryId: 'categoryId',
@@ -1617,6 +1773,23 @@ export const PropertyScalarFieldEnum = {
 export type PropertyScalarFieldEnum = (typeof PropertyScalarFieldEnum)[keyof typeof PropertyScalarFieldEnum]
 
 
+export const PropertyInquiryScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  fullName: 'fullName',
+  email: 'email',
+  phone: 'phone',
+  message: 'message',
+  preferredDate: 'preferredDate',
+  status: 'status',
+  propertyId: 'propertyId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PropertyInquiryScalarFieldEnum = (typeof PropertyInquiryScalarFieldEnum)[keyof typeof PropertyInquiryScalarFieldEnum]
+
+
 export const ReviewScalarFieldEnum = {
   id: 'id',
   imageUrl: 'imageUrl',
@@ -1625,6 +1798,15 @@ export const ReviewScalarFieldEnum = {
 } as const
 
 export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum]
+
+
+export const SubscriberScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  createdAt: 'createdAt'
+} as const
+
+export type SubscriberScalarFieldEnum = (typeof SubscriberScalarFieldEnum)[keyof typeof SubscriberScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {
@@ -1846,6 +2028,34 @@ export type ListEnumPropertyStatusFieldRefInput<$PrismaModel> = FieldRefInputTyp
 
 
 /**
+ * Reference to a field of type 'InquiryType'
+ */
+export type EnumInquiryTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InquiryType'>
+    
+
+
+/**
+ * Reference to a field of type 'InquiryType[]'
+ */
+export type ListEnumInquiryTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InquiryType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'InquiryStatus'
+ */
+export type EnumInquiryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InquiryStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'InquiryStatus[]'
+ */
+export type ListEnumInquiryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InquiryStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -2020,7 +2230,9 @@ export type GlobalOmitConfig = {
   location?: Prisma.LocationOmit
   person?: Prisma.PersonOmit
   property?: Prisma.PropertyOmit
+  propertyInquiry?: Prisma.PropertyInquiryOmit
   review?: Prisma.ReviewOmit
+  subscriber?: Prisma.SubscriberOmit
   user?: Prisma.UserOmit
 }
 

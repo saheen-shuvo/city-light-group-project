@@ -1,0 +1,25 @@
+/// Visitor inquiry, optionally about one property. The inquiry is kept
+/// (with no property) when that property is deleted.
+model PropertyInquiry {
+  id String @id @default(uuid())
+
+  type InquiryType @default(INTEREST)
+
+  fullName      String    @db.VarChar(120)
+  email         String    @db.VarChar(254)
+  phone         String    @db.VarChar(32)
+  message       String?   @db.Text
+  preferredDate DateTime?
+
+  status InquiryStatus @default(NEW)
+
+  propertyId String?
+  property   Property? @relation(fields: [propertyId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([propertyId])
+  @@index([status, createdAt])
+  @@map("property_inquiries")
+}
