@@ -1,0 +1,70 @@
+/*
+ * About page motion that builds on `about-reveal.css`: image reveals, the
+ * years counter and the project timeline.
+ *
+ * Everything is driven by `animation-timeline: view()`, so there is no
+ * JavaScript. Without support, or with reduced motion, the final state shows.
+ */
+
+@property --about-count {
+  syntax: "<integer>";
+  inherits: true; /* read by the ::after below */
+  initial-value: 0;
+}
+
+.about-count::after {
+  counter-reset: about-count var(--about-count);
+  content: counter(about-count);
+}
+
+html[lang="bn"] .about-count::after {
+  content: counter(about-count, bengali);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .image-reveal {
+      animation: about-image-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 80%;
+    }
+
+    .about-count {
+      animation: about-count-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    .timeline-stage {
+      animation: about-stage-in linear both;
+      animation-timeline: view();
+      animation-range: entry calc(5% + var(--stage) * 12%)
+        entry calc(65% + var(--stage) * 12%);
+    }
+  }
+}
+
+@keyframes about-image-reveal {
+  from {
+    clip-path: inset(0 0 22% 0);
+    transform: translateY(24px);
+  }
+
+  to {
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+
+@keyframes about-count-up {
+  from {
+    --about-count: 0;
+  }
+}
+
+@keyframes about-stage-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}

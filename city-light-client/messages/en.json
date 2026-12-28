@@ -641,6 +641,50 @@
     "title": "About City Light Properties Ltd.",
     "established": "Established in 2004",
     "heroImageAlt": "Residential apartment development by City Light Properties Ltd.",
+    "hero": {
+      "description": "Turning desires into reality through quality residential apartments and commercial spaces across Dhaka."
+    },
+    "intro": {
+      "title": "Building homes in Dhaka since 2004.",
+      "secondaryImageAlt": "White City Light Properties apartment building with yellow balcony panels"
+    },
+    "journey": {
+      "eyebrow": "Our Journey",
+      "title": "From a founding vision in 2004 to the homes we build today.",
+      "yearsLabel": "Years since our founding",
+      "processTitle": "How a project comes to life",
+      "stages": [
+        "Initial Planning",
+        "Architectural Design",
+        "Construction",
+        "Project Handover"
+      ]
+    },
+    "purpose": {
+      "eyebrow": "What Guides Us",
+      "title": "Our mission, vision and values",
+      "missionLabel": "Our Mission",
+      "valuesLabel": "Our Values",
+      "imageAlt": "City Light Properties apartment building surrounded by greenery",
+      "values": [
+        {
+          "title": "Quality",
+          "description": "Sound construction and attention to detail in every development."
+        },
+        {
+          "title": "Efficiency",
+          "description": "Careful planning and coordination from design to handover."
+        },
+        {
+          "title": "Integrity",
+          "description": "Transparent communication with clients, landowners and partners."
+        },
+        {
+          "title": "Professionalism",
+          "description": "Responsible decisions and dependable service at every stage."
+        }
+      ]
+    },
     "overview": [
       "Established in 2004, City Light Properties Ltd. is a real estate development company based in Dhaka, Bangladesh. We specialize in developing residential apartments and commercial spaces, with a focus on quality construction, modern architectural design and affordable housing solutions.",
       "Guided by our motto, 'Affordable Home Solution,' we aim to create well-planned residential and commercial developments that meet the evolving needs of homeowners, businesses and property investors. Our approach emphasizes functionality, comfort, construction quality and long-term value.",
@@ -674,6 +718,8 @@
       "slideLabel": "Slide {index} of {total}",
       "previousSlide": "Previous leadership profile",
       "nextSlide": "Next leadership profile",
+      "pauseAutoplay": "Pause automatic sliding",
+      "playAutoplay": "Play automatic sliding",
       "goToSlide": "View leadership profile {index}",
       "paginationLabel": "Select a leadership profile",
       "portraitAlt": "{name}, {designation} at City Light Properties Ltd.",

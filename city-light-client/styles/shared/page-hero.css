@@ -1,0 +1,21 @@
+/* One-off entrance for the inner-page hero text. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-hero__content > * {
+    animation: page-hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .page-hero__content > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .page-hero__content > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+}
+
+@keyframes page-hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}

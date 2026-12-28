@@ -2,24 +2,31 @@
 
 import {
   useEffect,
+  useEffectEvent,
   useRef,
   useState,
   type CSSProperties,
+  type FocusEvent,
   type KeyboardEvent,
   type PointerEvent as ReactPointerEvent,
+  type ReactNode,
 } from "react";
+import { flushSync } from "react-dom";
 import Image from "next/image";
 import {
-  ChevronLeft,
-  ChevronRight,
+  ArrowLeft,
+  ArrowRight,
   ExternalLink,
   Mail,
+  Pause,
   Phone,
+  Play,
   UserRound,
 } from "lucide-react";
 import type { LeadershipProfile } from "@/lib/people";
 import type { Messages } from "@/lib/i18n";
 import "@/styles/about/about-carousel.css";
+import "@/styles/about/about-reveal.css";
 import "@/styles/about/portrait-placeholder.css";
 
 type LeadershipMessages = Messages["aboutPage"]["leadership"];
@@ -27,9 +34,14 @@ type LeadershipMessages = Messages["aboutPage"]["leadership"];
 interface LeadershipCarouselProps {
   profiles: LeadershipProfile[];
   messages: LeadershipMessages;
+  /** Section heading, shown beside the controls on wider screens. */
+  heading: ReactNode;
 }
 
 const DRAG_THRESHOLD = 60;
+const AUTOPLAY_INTERVAL_MS = 2000;
+/** Keep in sync with the transition in `about-carousel.css`. */
+const TRANSITION_MS = 550;
 
 function fillTemplate(template: string, values: Record<string, string>) {
   return Object.entries(values).reduce(
@@ -38,12 +50,34 @@ function fillTemplate(template: string, values: Record<string, string>) {
   );
 }
 
+/**
+ * Places the incoming slide on the side it should enter from, so the loop and
+ * changes of direction always move the right way. Call the returned function
+ * once the slide is active to let the CSS transition bring it in.
+ */
+function parkSlide(slide: Element | undefined, direction: 1 | -1) {
+  if (!(slide instanceof HTMLElement)) {
+    return () => {};
+  }
+
+  slide.style.transition = "none";
+  slide.style.transform = `translateX(${direction * 100}%)`;
+  // Commit the starting position before the class change.
+  void slide.offsetWidth;
+
+  return () => {
+    slide.style.transition = "";
+    slide.style.transform = "";
+  };
+}
+
 const arrowClassName =
-  "absolute top-1/2 z-30 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center text-gold drop-shadow-[0_1px_3px_rgba(0,0,0,0.35)] transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:size-11";
+  "flex size-11 cursor-pointer items-center justify-center rounded-full border border-gold/50 text-gold transition-colors duration-200 hover:border-gold hover:bg-gold hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold dark:hover:text-gold-foreground";
 
 export default function LeadershipCarousel({
   profiles,
   messages,
+  heading,
 }: LeadershipCarouselProps) {
   const total = profiles.length;
   const [activeIndex, setActiveIndex] = useState(0);
@@ -58,7 +92,24 @@ export default function LeadershipCarousel({
   } | null>(null);
   const dragDelta = useRef(0);
   const dragging = useRef(false);
-  const suppressClick = useRef(false);
+  const regionRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  // Autoplay: what the visitor asked for, and the reasons to hold it.
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  /** A touch on the carousel holds it until the visitor touches elsewhere. */
+  const [isTouchHeld, setIsTouchHeld] = useState(false);
+  const [canAutoplay, setCanAutoplay] = useState(false);
+  const showsPlaying = isPlaying && !isTouchHeld;
+  const isRunning =
+    total > 1 &&
+    canAutoplay &&
+    showsPlaying &&
+    !isHovered &&
+    !isFocused &&
+    !isDragging;
 
   useEffect(() => {
     if (leavingIndex === null) {
@@ -67,10 +118,58 @@ export default function LeadershipCarousel({
 
     const timeout = window.setTimeout(() => {
       setLeavingIndex(null);
-    }, 550);
+    }, TRANSITION_MS);
 
     return () => window.clearTimeout(timeout);
   }, [leavingIndex]);
+
+  // Only run on screen, in the active tab and without reduced motion.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) {
+      return;
+    }
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let isInView = false;
+    const update = () =>
+      setCanAutoplay(
+        isInView && !document.hidden && !reducedMotion.matches,
+      );
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isInView = entry.isIntersecting;
+        update();
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(stage);
+    document.addEventListener("visibilitychange", update);
+    reducedMotion.addEventListener("change", update);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+      reducedMotion.removeEventListener("change", update);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isTouchHeld) {
+      return;
+    }
+
+    const release = (event: PointerEvent) => {
+      if (!regionRef.current?.contains(event.target as Node)) {
+        setIsTouchHeld(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", release);
+    return () => document.removeEventListener("pointerdown", release);
+  }, [isTouchHeld]);
 
   const activeProfile = profiles[activeIndex];
   const activeDesignation = messages.roles[activeProfile.role];
@@ -86,9 +185,52 @@ export default function LeadershipCarousel({
       return;
     }
 
-    setDirection(nextDirection);
-    setLeavingIndex(activeIndex);
-    setActiveIndex(nextIndex);
+    const release = parkSlide(
+      stageRef.current?.children[nextIndex],
+      nextDirection,
+    );
+
+    flushSync(() => {
+      setDirection(nextDirection);
+      setLeavingIndex(activeIndex);
+      setActiveIndex(nextIndex);
+    });
+
+    release();
+  }
+
+  function toggleAutoplay() {
+    if (showsPlaying) {
+      setIsPlaying(false);
+      return;
+    }
+
+    // An explicit "play" wins over the pointer or focus resting on the button.
+    setIsPlaying(true);
+    setIsTouchHeld(false);
+    setIsHovered(false);
+    setIsFocused(false);
+  }
+
+  function handleFocus(event: FocusEvent<HTMLDivElement>) {
+    // A mouse click also focuses the button; only keyboard focus should hold.
+    setIsFocused(event.target.matches(":focus-visible"));
+  }
+
+  function handleBlur(event: FocusEvent<HTMLDivElement>) {
+    if (!event.currentTarget.contains(event.relatedTarget)) {
+      setIsFocused(false);
+    }
+  }
+
+  function handleRegionPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
+    const isToggle = (event.target as HTMLElement).closest(
+      "[data-autoplay-toggle]",
+    );
+
+    if (event.pointerType !== "mouse" && !isToggle) {
+      setIsTouchHeld(true);
+    }
   }
 
   function goPrev() {
@@ -98,6 +240,17 @@ export default function LeadershipCarousel({
   function goNext() {
     goTo(activeIndex + 1, 1);
   }
+
+  const advance = useEffectEvent(() => goNext());
+
+  useEffect(() => {
+    if (!isRunning) {
+      return;
+    }
+
+    const timeout = window.setTimeout(advance, AUTOPLAY_INTERVAL_MS);
+    return () => window.clearTimeout(timeout);
+  }, [isRunning, activeIndex]);
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === "ArrowLeft") {
@@ -188,11 +341,6 @@ export default function LeadershipCarousel({
       return;
     }
 
-    suppressClick.current = true;
-    window.setTimeout(() => {
-      suppressClick.current = false;
-    }, 80);
-
     if (cancelled) {
       return;
     }
@@ -208,13 +356,94 @@ export default function LeadershipCarousel({
 
   return (
     <div
+      ref={regionRef}
       role="region"
       aria-roledescription="carousel"
       aria-label={messages.carouselLabel}
       onKeyDown={handleKeyDown}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
+      onPointerDown={handleRegionPointerDown}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") setIsHovered(true);
+      }}
+      onPointerLeave={() => setIsHovered(false)}
     >
+      {/* Controls come first so they stay within reach on small screens, where
+          the portrait and the full message stack into a taller card. */}
+      <div className="reveal mb-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-10">
+        {heading}
+        {total > 1 ? (
+          <div className="flex shrink-0 items-center justify-between gap-6">
+            <div
+              role="group"
+              aria-label={messages.paginationLabel}
+              className="-ml-1.5 flex items-center"
+            >
+              {profiles.map((profile, index) => {
+                const isActive = index === activeIndex;
+
+                return (
+                  <button
+                    key={profile.id}
+                    type="button"
+                    aria-label={messages.goToSlide.replace(
+                      "{index}",
+                      String(index + 1),
+                    )}
+                    aria-current={isActive ? "true" : undefined}
+                    onClick={() => goTo(index, index > activeIndex ? 1 : -1)}
+                    className="group flex h-8 cursor-pointer items-center px-1.5 focus-visible:outline-2 focus-visible:outline-gold"
+                  >
+                    <span
+                      className={`h-0.5 w-8 transition-colors duration-300 ${
+                        isActive ? "bg-gold" : "bg-border group-hover:bg-gold/50"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex shrink-0 gap-3">
+              <button
+                type="button"
+                data-autoplay-toggle
+                aria-label={
+                  showsPlaying ? messages.pauseAutoplay : messages.playAutoplay
+                }
+                onClick={toggleAutoplay}
+                className={`${arrowClassName} motion-reduce:hidden`}
+              >
+                {showsPlaying ? (
+                  <Pause size={15} strokeWidth={1.7} aria-hidden="true" />
+                ) : (
+                  <Play size={15} strokeWidth={1.7} aria-hidden="true" />
+                )}
+              </button>
+              <button
+                type="button"
+                aria-label={messages.previousSlide}
+                onClick={goPrev}
+                className={arrowClassName}
+              >
+                <ArrowLeft size={17} strokeWidth={1.7} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label={messages.nextSlide}
+                onClick={goNext}
+                className={arrowClassName}
+              >
+                <ArrowRight size={17} strokeWidth={1.7} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        ) : null}
+      </div>
+
       <div
-        className={`relative cursor-grab select-none active:cursor-grabbing ${
+        className={`reveal relative cursor-grab select-none active:cursor-grabbing ${
           isDragging ? "cursor-grabbing" : ""
         }`}
         style={{ touchAction: "pan-y" }}
@@ -224,9 +453,10 @@ export default function LeadershipCarousel({
         onPointerCancel={(event) => finishPointerDrag(event, true)}
       >
         <div
+          ref={stageRef}
           className={`leadership-carousel__stage ${
             isDragging ? "is-dragging" : ""
-          } md:h-[80vh]`}
+          }`}
           style={
             {
               "--carousel-drag": `${dragOffset}px`,
@@ -260,9 +490,9 @@ export default function LeadershipCarousel({
                   isActive ? "is-active" : ""
                 } ${index === leavingIndex ? "is-leaving" : ""}`}
               >
-                <div className="relative grid h-full overflow-hidden rounded-[3px] border border-border bg-card shadow-[0_26px_70px_-38px_rgba(13,31,24,0.55)] md:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
+                <div className="relative grid h-full overflow-hidden grid-rows-[auto_1fr] rounded-[3px] border border-border bg-background md:grid-cols-[minmax(0,0.68fr)_minmax(0,1.32fr)] md:grid-rows-1">
                   {/* Portrait */}
-                  <div className="relative aspect-[16/11] w-full overflow-hidden bg-muted md:aspect-auto md:min-h-[26rem]">
+                  <div className="relative aspect-square w-full overflow-hidden bg-muted sm:aspect-[3/2] md:aspect-auto md:min-h-[25rem]">
                     {profile.image ? (
                       <Image
                         src={profile.image}
@@ -271,7 +501,7 @@ export default function LeadershipCarousel({
                           designation,
                         })}
                         fill
-                        sizes="(max-width: 767px) 100vw, 42vw"
+                        sizes="(min-width: 1280px) 400px, (min-width: 768px) 34vw, 100vw"
                         draggable={false}
                         className="pointer-events-none object-cover object-top"
                       />
@@ -283,71 +513,37 @@ export default function LeadershipCarousel({
                         </span>
                       </div>
                     )}
-
-                    {/* Clicking the left/right half of the image navigates. */}
-                    <div
-                      aria-hidden="true"
-                      onClick={(event) => {
-                        event.stopPropagation();
-
-                        if (suppressClick.current) {
-                          return;
-                        }
-
-                        goPrev();
-                      }}
-                      className="absolute inset-y-0 left-0 z-10 w-1/2 cursor-w-resize"
-                    />
-                    <div
-                      aria-hidden="true"
-                      onClick={(event) => {
-                        event.stopPropagation();
-
-                        if (suppressClick.current) {
-                          return;
-                        }
-
-                        goNext();
-                      }}
-                      className="absolute inset-y-0 right-0 z-10 w-1/2 cursor-e-resize"
-                    />
                   </div>
 
                   {/* Details */}
-                  <div className="flex min-w-0 flex-col p-8 sm:p-10 lg:p-12">
-                    <div className="my-auto flex min-w-0 flex-col gap-6">
+                  <div className="flex min-w-0 flex-col p-6 sm:p-8 lg:px-14 lg:py-9">
+                    <div className="flex min-w-0 flex-col gap-5 md:my-auto">
                       <div className="min-w-0">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-gold">
-                          {designation}
-                        </p>
                         <h3
                           id={`leader-${profile.id}-name`}
-                          className="mt-2.5 font-serif text-[clamp(1.5rem,2.1vw,2rem)] leading-tight tracking-[-0.02em] text-foreground"
+                          className="break-words font-serif text-[clamp(1.6rem,2.8vw,2.4rem)] leading-tight tracking-[-0.02em] text-foreground"
                         >
                           {displayName}
                         </h3>
+                        <p className="mt-1.5 text-[15px] font-medium leading-6 text-gold">
+                          {designation}
+                        </p>
                       </div>
 
                       {speech.length > 0 ? (
-                        <blockquote className="min-w-0 space-y-4">
-                          {speech.map((paragraph, paragraphIndex) => {
-                            const isAdvice =
-                              speech.length > 1 &&
-                              paragraphIndex === speech.length - 1;
-
-                            return (
-                              <p
-                                key={paragraph}
-                                className={
-                                  isAdvice
-                                    ? "border-l-2 border-gold/50 pl-3 font-serif text-xs italic leading-6 text-muted-foreground"
-                                    : "font-serif text-[14px] leading-[1.8] text-muted-foreground"
-                                }
-                              >
-                                {paragraph}
-                              </p>
-                            );
-                          })}
+                        <blockquote className="min-w-0 max-w-[66ch] space-y-4 border-t border-gold/35 pt-5">
+                          {speech.map((paragraph, paragraphIndex) => (
+                            <p
+                              key={paragraph}
+                              className={
+                                paragraphIndex === 0
+                                  ? "font-serif text-[clamp(1.05rem,1.4vw,1.2rem)] leading-[1.7] text-foreground/90"
+                                  : "text-[15px] leading-7 text-muted-foreground"
+                              }
+                            >
+                              {paragraph}
+                            </p>
+                          ))}
                         </blockquote>
                       ) : (
                         <div className="flex min-w-0 items-center gap-4 rounded-[2px] border border-dashed border-border bg-muted/40 px-5 py-6">
@@ -413,61 +609,15 @@ export default function LeadershipCarousel({
             );
           })}
         </div>
-
-        <button
-          type="button"
-          aria-label={messages.previousSlide}
-          onClick={(event) => {
-            event.stopPropagation();
-            goPrev();
-          }}
-          className={`${arrowClassName} left-3 sm:left-4`}
-        >
-          <ChevronLeft size={20} strokeWidth={2} aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          aria-label={messages.nextSlide}
-          onClick={(event) => {
-            event.stopPropagation();
-            goNext();
-          }}
-          className={`${arrowClassName} right-3 sm:right-4`}
-        >
-          <ChevronRight size={20} strokeWidth={2} aria-hidden="true" />
-        </button>
       </div>
 
-      <p className="sr-only" aria-live="polite" aria-atomic="true">
+      <p className="sr-only" aria-live={isRunning ? "off" : "polite"} aria-atomic="true">
         {messages.slideLabel
           .replace("{index}", String(activeIndex + 1))
           .replace("{total}", String(total))}
         {": "}
         {activeDesignation}
       </p>
-
-      <div
-        role="group"
-        aria-label={messages.paginationLabel}
-        className="mt-6 flex items-center justify-center gap-2.5"
-      >
-        {profiles.map((profile, index) => {
-          const isActive = index === activeIndex;
-
-          return (
-            <button
-              key={profile.id}
-              type="button"
-              aria-label={messages.goToSlide.replace("{index}", String(index + 1))}
-              aria-current={isActive ? "true" : undefined}
-              onClick={() => goTo(index, index > activeIndex ? 1 : -1)}
-              className={`h-2 cursor-pointer rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold ${
-                isActive ? "w-7 bg-gold" : "w-2 bg-border hover:bg-gold/50"
-              }`}
-            />
-          );
-        })}
-      </div>
     </div>
   );
 }

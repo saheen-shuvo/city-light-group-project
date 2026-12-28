@@ -3,7 +3,9 @@
  *
  * Slides share one CSS grid cell so the stage is always as tall as the tallest
  * card. The outgoing slide moves in the direction of travel while the active
- * slide enters from the opposite edge. Reduced motion swaps slides instantly.
+ * slide enters from the opposite edge; the component parks the incoming slide
+ * on the correct side first, so looping from the last leader to the first looks
+ * like any other step. Reduced motion swaps slides instantly.
  */
 
 .leadership-carousel__stage {
@@ -14,18 +16,22 @@
 .leadership-carousel__slide {
   grid-area: 1 / 1;
   min-width: 0;
-  opacity: 1;
   visibility: hidden;
   pointer-events: none;
   transform: translateX(100%);
-  transition:
-    transform 0.55s linear,
-    visibility 0s linear 0.55s;
   z-index: 0;
 }
 
-.leadership-carousel__slide[data-direction="prev"] {
-  transform: translateX(-100%);
+.leadership-carousel__slide.is-active,
+.leadership-carousel__slide.is-leaving {
+  visibility: visible;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.leadership-carousel__slide.is-active {
+  pointer-events: auto;
+  transform: translateX(0);
+  z-index: 1;
 }
 
 .leadership-carousel__slide.is-leaving[data-direction="next"] {
@@ -36,16 +42,6 @@
   transform: translateX(100%);
 }
 
-.leadership-carousel__slide.is-active {
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateX(0);
-  transition:
-    transform 0.55s linear,
-    visibility 0s linear 0s;
-  z-index: 1;
-}
-
 /* While dragging with pointer/touch, the active card follows the finger. */
 .leadership-carousel__stage.is-dragging .leadership-carousel__slide.is-active {
   transition: none;
@@ -53,9 +49,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .leadership-carousel__slide,
   .leadership-carousel__slide.is-active {
-    transform: none;
+    transition: none;
+  }
+
+  .leadership-carousel__slide.is-leaving {
+    visibility: hidden;
     transition: none;
   }
 }
