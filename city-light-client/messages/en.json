@@ -1,35 +1,35 @@
 {
   "metadata": {
-    "siteTitle": "City Light Group | Thoughtful Real Estate",
-    "siteDescription": "Discover considered homes and thoughtful property guidance with City Light Group.",
-    "homeTitle": "Thoughtful Real Estate",
-    "homeDescription": "Discover considered homes and thoughtful property guidance with City Light Group.",
-    "propertiesTitle": "Properties",
-    "propertiesDescription": "Explore published properties and refine the results by keyword, type, or status.",
-    "constructionStatusTitle": "Construction Status",
-    "constructionStatusDescription": "Follow the progress of our ongoing development projects.",
-    "landAcquisitionTitle": "Land Acquisition",
-    "landAcquisitionDescription": "Building opportunities through land partnerships.",
-    "contactTitle": "Contact",
-    "contactDescription": "Get in touch with City Light Group for thoughtful property guidance.",
-    "propertyUnavailable": "Property unavailable",
-    "propertyTitleFallback": "Property details",
-    "propertyDescriptionFallback": "Explore this property with City Light Group."
+    "siteTitle": "City Light Properties | Real Estate & Property Development",
+    "siteDescription": "Explore residential properties, ongoing real estate projects, and land development opportunities with City Light Properties in Bangladesh.",
+    "homeTitle": "Real Estate & Property Development",
+    "homeDescription": "Discover quality residential developments, explore our property portfolio, and find your next home with City Light Properties.",
+    "propertiesTitle": "Our Properties",
+    "propertiesDescription": "Explore our portfolio of residential properties, including project details, amenities, locations, and availability.",
+    "constructionStatusTitle": "Construction Progress",
+    "constructionStatusDescription": "Stay informed about the latest construction progress and development milestones of our ongoing projects.",
+    "landAcquisitionTitle": "Land Acquisition & Joint Ventures",
+    "landAcquisitionDescription": "Partner with City Light Properties for real estate development through mutually beneficial land development and joint venture opportunities.",
+    "contactTitle": "Contact Us",
+    "contactDescription": "Contact City Light Properties for property inquiries, project information, sales assistance, and land development partnerships.",
+    "propertyUnavailable": "Property Not Available",
+    "propertyTitleFallback": "Property Details",
+    "propertyDescriptionFallback": "Explore property specifications, features, amenities, and availability with City Light Properties."
   },
   "navigation": {
     "home": "Home",
-    "about": "About us",
-    "properties": "Properties",
-    "constructionStatus": "Construction Status",
+    "about": "About Us",
+    "properties": "Our Projects",
+    "constructionStatus": "Construction Progress",
     "landAcquisition": "Land Acquisition",
-    "contact": "Contact us",
+    "contact": "Contact Us",
     "menu": "Menu",
-    "siteMenu": "Site menu",
-    "mobileNavigation": "Mobile navigation",
+    "siteMenu": "Main Menu",
+    "mobileNavigation": "Mobile Navigation",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "homeLabel": "City Light Properties Ltd. home",
-    "language": "Choose language"
+    "homeLabel": "City Light Properties Ltd. homepage",
+    "language": "Select language"
   },
   "languageSwitcher": {
     "english": "English",
@@ -38,181 +38,181 @@
   },
   "contactActions": {
     "label": "Quick contact options",
-    "call": "Call",
-    "reachUs": "Reach us",
+    "call": "Call Us",
+    "reachUs": "Contact Us",
     "whatsapp": "WhatsApp",
-    "chat": "Chat with us",
-    "chatTitle": "City Light support",
-    "chatDescription": "We usually reply within a few minutes.",
-    "chatGreeting": "Hi! How can we help you today?",
-    "chatPlaceholder": "Type your message...",
+    "chat": "Chat with Us",
+    "chatTitle": "City Light Properties",
+    "chatDescription": "We're here to assist with your property inquiries.",
+    "chatGreeting": "Welcome to City Light Properties! How may we assist you?",
+    "chatPlaceholder": "Write your message...",
     "closeChat": "Close chat",
     "backToTop": "Back to top",
     "send": "Send message",
     "quickOptions": [
-      "I want to know about available properties",
-      "Tell me about your current projects",
-      "I would like to book a site visit"
+      "I'd like to explore available properties.",
+      "I'd like to know more about your ongoing projects.",
+      "I'd like to schedule a site visit."
     ]
   },
   "theme": {
-    "colorTheme": "Color theme",
-    "chooseTheme": "Choose theme",
-    "chooseColorTheme": "Choose color theme",
+    "colorTheme": "Color Theme",
+    "chooseTheme": "Select theme",
+    "chooseColorTheme": "Select color theme",
     "appearance": "Appearance",
     "light": "Light",
     "dark": "Dark",
     "system": "System",
-    "saveError": "The theme preference could not be saved."
+    "saveError": "Unable to save your theme preference."
   },
   "home": {
     "hero": {
-      "eyebrow": "A better place to begin",
-      "titleLine1": "Find your place",
-      "titleLine2": "in the light.",
-      "description": "Considered spaces. Thoughtful guidance. A more personal way to find where life happens.",
-      "homes": "Homes, thoughtfully found",
-      "scroll": "Scroll to discover"
+      "eyebrow": "Building for a Better Tomorrow",
+      "titleLine1": "Building Homes.",
+      "titleLine2": "Creating Legacies.",
+      "description": "Discover exceptional residential developments designed for modern living, lasting comfort and long-term value.",
+      "homes": "Designed for Modern Living",
+      "scroll": "Scroll to Explore"
     },
     "search": {
-      "status": "Status",
-      "allStatuses": "All statuses",
+      "status": "Project Status",
+      "allStatuses": "All Projects",
       "upcoming": "Upcoming",
       "ongoing": "Ongoing",
       "completed": "Completed",
-      "preferredLocation": "Preferred location",
-      "allLocations": "All locations",
-      "searchHomes": "Search homes",
-      "advancedSearch": "Advanced search",
-      "goodPlaceToStart": "Find properties by status or location."
+      "preferredLocation": "Preferred Location",
+      "allLocations": "All Locations",
+      "searchHomes": "Find Properties",
+      "advancedSearch": "Advanced Search",
+      "goodPlaceToStart": "Find your ideal property by project status or location."
     },
     "featured": {
-      "eyebrow": "A few places to inspire",
-      "title": "Homes with a point of view.",
-      "description": "Discover considered homes chosen for their character, quality and potential to feel like yours.",
-      "viewAll": "View all properties",
-      "loadError": "Could not load properties:",
-      "tryAgain": "Try again",
-      "empty": "No featured properties are available right now."
+      "eyebrow": "Our Portfolio",
+      "title": "Featured Projects",
+      "description": "Explore our selection of residential developments, combining contemporary architecture, functional design and modern lifestyle amenities.",
+      "viewAll": "Explore All Projects",
+      "loadError": "Unable to load projects:",
+      "tryAgain": "Try Again",
+      "empty": "No featured projects are currently available."
     },
     "about": {
-      "eyebrow": "A more personal approach",
-      "title": "A home is more than an address.",
-      "description": "At City Light Group, we believe finding the right property should feel as considered as the place itself. We bring a thoughtful, people-first approach to every conversation.",
+      "eyebrow": "About City Light Properties",
+      "title": "Building Beyond Expectations.",
+      "description": "City Light Properties Ltd. is committed to developing quality residential spaces that complement modern lifestyles. With a focus on architectural excellence, functional design and customer satisfaction, we strive to create homes that deliver lasting value for generations.",
       "commitments": [
-        "Guidance shaped around your priorities",
-        "A thoughtful eye for lasting value",
-        "Clear communication, from first visit onward"
+        "Commitment to quality and excellence",
+        "Modern architecture and functional design",
+        "Transparency and customer-focused service"
       ],
-      "place": "A place",
-      "placeCaption": "to feel at home",
-      "cta": "Get to know us"
+      "place": "Built for Today",
+      "placeCaption": "Designed for Tomorrow",
+      "cta": "Discover Our Story"
     },
     "services": {
-      "eyebrow": "Here for every next step",
-      "title": "Property, made more personal.",
-      "description": "Whether you're just beginning or ready to make a move, we'll meet you where you are.",
+      "eyebrow": "Our Expertise",
+      "title": "Comprehensive Real Estate Solutions",
+      "description": "From residential development to landowner partnerships, we deliver real estate solutions focused on quality, functionality and long-term value.",
       "items": [
         {
-          "title": "Find a home",
-          "description": "A clear, considered search for a property that fits your life today and where you want to go next."
+          "title": "Residential Development",
+          "description": "Developing contemporary residential projects that combine modern architecture, efficient layouts and comfortable living."
         },
         {
-          "title": "Make your move",
-          "description": "Practical, personal guidance to help you navigate decisions with confidence and care."
+          "title": "Property Sales & Consultation",
+          "description": "Providing professional assistance throughout your property selection, purchase and booking process."
         },
         {
-          "title": "Explore what's next",
-          "description": "Thoughtful property advice for new opportunities, changing needs and future plans."
+          "title": "Land Development & Partnerships",
+          "description": "Collaborating with landowners through strategic joint ventures to create mutually beneficial development opportunities."
         }
       ],
       "learnMore": "Learn more about {title}"
     },
     "difference": {
-      "eyebrow": "The City Light difference",
-      "title": "Good guidance changes everything.",
-      "description": "Property is personal. The experience of finding it should be, too.",
+      "eyebrow": "Why Choose Us",
+      "title": "Built on Quality. Driven by Commitment.",
+      "description": "Our approach to real estate development is guided by quality, integrity, innovation and a commitment to our customers.",
       "reasons": [
         {
-          "title": "People come first",
-          "description": "We begin by listening, so the advice you receive reflects what matters to you."
+          "title": "Quality Construction",
+          "description": "A commitment to quality materials, sound engineering practices and attention to detail throughout the development process."
         },
         {
-          "title": "A clear way forward",
-          "description": "Thoughtful guidance at every step helps make complex decisions feel simpler."
+          "title": "Modern Architecture",
+          "description": "Contemporary designs and functional layouts that complement the evolving needs of modern lifestyles."
         },
         {
-          "title": "Care in every detail",
-          "description": "From the first conversation to the final details, we stay attentive and present."
+          "title": "Transparency & Integrity",
+          "description": "Clear communication, professional service and transparency throughout your property purchase journey."
         },
         {
-          "title": "Built for the long view",
-          "description": "We look beyond today to help you consider the lasting value of a place."
+          "title": "Long-Term Value",
+          "description": "Carefully planned developments focused on everyday comfort, functionality and enduring property value."
         }
       ]
     },
     "reviews": {
-      "eyebrow": "Kind words, shared",
-      "title": "A good experience stays with you.",
-      "description": "Real messages from clients who found their place with City Light Group.",
-      "imageAlt": "Client review {number}",
-      "empty": "Client reviews will appear here soon.",
-      "carouselLabel": "Client reviews",
-      "previous": "Previous reviews",
-      "next": "Next reviews",
-      "goToSlide": "Show review slide {number}",
-      "openImage": "View review image {number}",
-      "closeImage": "Close review image",
-      "imageDialogTitle": "Client review {number}",
-      "imageDialogDescription": "Enlarged client review image."
+      "eyebrow": "Client Testimonials",
+      "title": "What Our Clients Say",
+      "description": "Discover the experiences and feedback shared by our valued clients at City Light Properties.",
+      "imageAlt": "Client testimonial {number}",
+      "empty": "Client testimonials will be available soon.",
+      "carouselLabel": "Client testimonials",
+      "previous": "Previous testimonials",
+      "next": "Next testimonials",
+      "goToSlide": "Show testimonial slide {number}",
+      "openImage": "View testimonial image {number}",
+      "closeImage": "Close testimonial image",
+      "imageDialogTitle": "Client testimonial {number}",
+      "imageDialogDescription": "Enlarged client testimonial image."
     },
     "cta": {
-      "eyebrow": "A good next step starts here",
-      "title": "Let's find a place that feels like yours.",
-      "description": "Tell us what you're looking for. We'd love to help you find your next place.",
-      "button": "Start a conversation"
+      "eyebrow": "Your Next Chapter Starts Here",
+      "title": "Discover Your Future Home.",
+      "description": "Explore our residential projects, schedule a site visit or connect with our team to discuss your property requirements.",
+      "button": "Contact Our Team"
     }
   },
   "listing": {
-    "eyebrow": "City Light Group",
-    "title": "Properties",
-    "description": "Explore published properties and refine the results by keyword, category, location, type, or status.",
-    "searchLabel": "Search",
-    "searchPlaceholder": "Title, description, or address",
+    "eyebrow": "Our Portfolio",
+    "title": "Explore Our Projects",
+    "description": "Discover our portfolio of residential, commercial and land development projects. Find the right property based on your preferred location, property type and project status.",
+    "searchLabel": "Search Properties",
+    "searchPlaceholder": "Project name, location or keyword",
     "category": "Category",
-    "allCategories": "All categories",
+    "allCategories": "All Categories",
     "location": "Location",
-    "allLocations": "All locations",
-    "type": "Type",
-    "allTypes": "All types",
+    "allLocations": "All Locations",
+    "type": "Property Type",
+    "allTypes": "All Types",
     "residential": "Residential",
     "commercial": "Commercial",
     "land": "Land",
-    "status": "Status",
-    "allStatuses": "All statuses",
+    "status": "Project Status",
+    "allStatuses": "All Statuses",
     "upcoming": "Upcoming",
     "ongoing": "Ongoing",
     "completed": "Completed",
     "search": "Search",
-    "clear": "Clear",
+    "clear": "Reset Filters",
     "propertySingular": "property",
     "propertyPlural": "properties",
-    "loadError": "Could not load properties:",
-    "tryAgain": "Try again",
-    "empty": "No properties match those filters.",
-    "paginationLabel": "Property result pages",
+    "loadError": "Unable to load properties:",
+    "tryAgain": "Try Again",
+    "empty": "No properties match your search criteria. Try adjusting your filters.",
+    "paginationLabel": "Property listing pagination",
     "previous": "Previous",
     "next": "Next",
     "page": "Page",
     "of": "of"
   },
   "propertyCard": {
-    "featured": "Featured",
+    "featured": "Featured Project",
     "locationNotSpecified": "Location not specified",
-    "beds": "beds",
-    "baths": "baths",
-    "viewDetails": "View details",
-    "viewDetailsFor": "View details for {title}"
+    "beds": "Bedrooms",
+    "baths": "Bathrooms",
+    "viewDetails": "View Property Details",
+    "viewDetailsFor": "Explore property details for {title}"
   },
   "property": {
     "types": {
@@ -225,457 +225,462 @@
       "ONGOING": "Ongoing",
       "COMPLETED": "Completed"
     },
-    "breadcrumb": "All properties",
-    "unavailableEyebrow": "Property unavailable",
-    "notFoundTitle": "Property not found",
-    "notFoundDescription": "This property may no longer be available. Browse the current collection to find another place worth seeing.",
-    "browseProperties": "Browse properties",
-    "errorEyebrow": "Something went wrong",
-    "loadErrorTitle": "Unable to load this property",
-    "tryAgain": "Try again",
-    "pleaseTryAgain": "Please try again.",
+    "breadcrumb": "All Properties",
+    "unavailableEyebrow": "Property Unavailable",
+    "notFoundTitle": "Property Not Found",
+    "notFoundDescription": "This property may no longer be available. Explore other residential and commercial properties from City Light Properties.",
+    "browseProperties": "Explore All Properties",
+    "errorEyebrow": "Unable to Load Property",
+    "loadErrorTitle": "Property details could not be loaded",
+    "tryAgain": "Try Again",
+    "pleaseTryAgain": "Please try again in a moment.",
     "locationNotSpecified": "Location not specified",
-    "listed": "Listed",
+    "listed": "Listing Date",
     "labels": {
-      "price": "Price",
-      "onRequest": "On request",
-      "atAGlance": "At a glance",
-      "type": "Type",
-      "category": "Category",
+      "price": "Property Price",
+      "onRequest": "Price on Request",
+      "atAGlance": "Property Overview",
+      "type": "Property Type",
+      "category": "Property Category",
       "bedrooms": "Bedrooms",
       "bathrooms": "Bathrooms",
-      "area": "Area",
-      "location": "Location",
-      "listed": "Listed",
-      "featuredListing": "Featured listing"
+      "area": "Property Size",
+      "location": "Project Location",
+      "listed": "Listing Date",
+      "featuredListing": "Featured Project"
     },
     "specifications": {
-      "eyebrow": "Project details",
-      "title": "Project specifications",
-      "description": "A closer look at the project team, completion schedule, building plan, and unit counts.",
+      "eyebrow": "Development Overview",
+      "title": "Project Specifications",
+      "description": "Explore detailed project specifications, architectural design, building features, unit configurations and completion schedule.",
       "project": {
-        "title": "Project information",
-        "description": "Design team and completion schedule."
+        "title": "Project Information",
+        "description": "Architectural design consultant and project completion details."
       },
       "building": {
-        "title": "Land and building specifications",
-        "description": "Site area, building structure, facilities, and shared circulation."
+        "title": "Land & Building Specifications",
+        "description": "Detailed information on land area, building structure, floor levels, parking facilities and vertical circulation."
       },
       "units": {
-        "title": "Unit specifications",
-        "description": "Unit counts, bedrooms, and bathrooms."
+        "title": "Property Unit Specifications",
+        "description": "Explore unit configurations, floor distribution, bedrooms and bathrooms."
       },
       "amenities": {
-        "eyebrow": "Facilities",
-        "title": "Amenities and facilities",
-        "description": "Facilities and services available to residents and visitors."
+        "eyebrow": "Lifestyle & Convenience",
+        "title": "Property Amenities & Facilities",
+        "description": "Discover the amenities, building facilities and services available within the development."
       },
       "fields": {
-        "designConsultant": "Design consultant",
-        "completionDate": "Completion date",
-        "landArea": "Land area",
-        "buildingCount": "Number of buildings",
-        "totalFloors": "Number of levels / stories",
-        "buildingStructure": "Building structure",
-        "basementArea": "Basement area",
-        "parkingCount": "Number of parking spaces",
-        "liftCount": "Number of lifts",
-        "staircaseCount": "Number of staircases",
-        "unitsPerFloor": "Units per floor",
-        "totalUnits": "Total units",
+        "designConsultant": "Design Consultant",
+        "completionDate": "Project Completion Date",
+        "landArea": "Total Land Area",
+        "buildingCount": "Number of Buildings",
+        "totalFloors": "Total Floors",
+        "buildingStructure": "Building Structure",
+        "basementArea": "Basement Area",
+        "parkingCount": "Car Parking Spaces",
+        "liftCount": "Number of Lifts",
+        "staircaseCount": "Number of Staircases",
+        "unitsPerFloor": "Units per Floor",
+        "totalUnits": "Total Property Units",
         "bedrooms": "Bedrooms",
         "bathrooms": "Bathrooms"
       }
     },
     "gallery": {
-      "comingSoon": "Photography coming soon",
-      "contactForViewing": "Contact the team to arrange a private viewing of this property.",
-      "photoGallery": "{title} photo gallery",
-      "photo": "{title} – photo {number}",
-      "openFullScreen": "Open full-screen photo gallery",
-      "viewAllPhotos": "View all photos",
-      "previousPhoto": "Previous photo",
-      "nextPhoto": "Next photo",
-      "viewPhoto": "View photo {number}",
-      "galleryDescription": "Full-screen property photo gallery. Use the arrow keys to move between photos."
+      "comingSoon": "Project Images Coming Soon",
+      "contactForViewing": "Contact our team to schedule a site visit and explore this property in person.",
+      "photoGallery": "{title} – Property Image Gallery",
+      "photo": "{title} – Property Image {number}",
+      "openFullScreen": "Open full-screen property gallery",
+      "viewAllPhotos": "View All Images",
+      "previousPhoto": "Previous image",
+      "nextPhoto": "Next image",
+      "viewPhoto": "View property image {number}",
+      "galleryDescription": "Full-screen property image gallery. Use the arrow keys to navigate between images."
     },
     "inquiry": {
-      "eyebrow": "Private enquiry",
-      "title": "Arrange a viewing",
-      "description": "Share your details and our team will follow up about this property.",
-      "fullName": "Full name",
-      "yourName": "Your name",
-      "email": "Email",
+      "eyebrow": "Property Inquiry",
+      "title": "Request Property Information",
+      "description": "Interested in this property? Contact our sales team for pricing, availability, booking information or to schedule a site visit.",
+      "fullName": "Full Name",
+      "yourName": "Enter your full name",
+      "email": "Email Address",
       "emailPlaceholder": "you@example.com",
-      "phone": "Phone (optional)",
+      "phone": "Phone Number (Optional)",
       "message": "Message",
-      "messagePlaceholder": "Tell us what you would like to know about {title}.",
-      "send": "Send enquiry",
-      "preparing": "Preparing enquiry…",
+      "messagePlaceholder": "Let us know your questions about {title}, including pricing, availability or site visits.",
+      "send": "Send Property Inquiry",
+      "preparing": "Preparing inquiry…",
       "nameError": "Please enter your full name.",
       "emailError": "Please enter a valid email address.",
       "phoneError": "Please enter a valid phone number.",
-      "messageError": "Please share a little more detail (at least 10 characters).",
-      "checkFields": "Please check the highlighted fields.",
-      "emailUnavailable": "Email enquiries are not available right now. Please use the contact section.",
-      "emailOpening": "Your email app is opening with the enquiry details.",
-      "emailInstructions": "This opens your email app with the enquiry ready to send. You can also email",
-      "speakFirst": "Prefer to speak with us first? Reach our team through the",
-      "contactSection": "contact section",
-      "emailSubject": "Property enquiry",
+      "messageError": "Please enter a message of at least 10 characters.",
+      "checkFields": "Please review the highlighted fields.",
+      "emailUnavailable": "Email inquiries are currently unavailable. Please contact our sales team directly.",
+      "emailOpening": "Your email application is opening with your property inquiry.",
+      "emailInstructions": "Your email application will open with your inquiry ready to send. Alternatively, email us at",
+      "speakFirst": "Prefer to speak with our sales team directly? Visit our",
+      "contactSection": "Contact Us page",
+      "emailSubject": "Property Sales Inquiry",
       "propertyLabel": "Property",
-      "locationLabel": "Location",
-      "nameLabel": "Name",
-      "phoneLabel": "Phone",
-      "emailBody": "Please contact me about this property."
+      "locationLabel": "Project Location",
+      "nameLabel": "Full Name",
+      "phoneLabel": "Phone Number",
+      "emailBody": "I am interested in this property and would like to receive further information about pricing, availability and booking options."
     },
     "media": {
-      "setting": "The setting",
-      "location": "Location",
-      "locationDescription": "A closer look at the neighbourhood and how to find the property.",
-      "address": "Address",
-      "openMaps": "Open in Google Maps",
-      "mapUnavailable": "Map details are not available yet."
+      "setting": "Location & Connectivity",
+      "location": "Project Location",
+      "locationDescription": "Explore the project location, surrounding neighbourhood and accessibility to nearby destinations.",
+      "address": "Project Address",
+      "openMaps": "View on Google Maps",
+      "mapUnavailable": "Project location map is currently unavailable."
     },
     "newsletter": {
-      "eyebrow": "Stay in the know",
-      "title": "New listings, quietly delivered.",
-      "description": "A considered note when a property worth seeing joins the collection. No noise, no daily inbox clutter.",
-      "email": "Email address",
-      "placeholder": "Your email address",
-      "subscribe": "Subscribe",
-      "emailSubject": "Newsletter subscription",
-      "emailBody": "Please add {email} to the City Light Group newsletter list.",
-      "subscribing": "Subscribing…",
-      "emailError": "Enter a valid email address to subscribe.",
-      "unavailable": "Newsletter subscriptions are not available right now.",
-      "opening": "Your email app is opening to confirm your subscription.",
-      "body": "We respect your inbox. Unsubscribe at any time."
+      "eyebrow": "Stay Updated",
+      "title": "Latest Property & Project Updates",
+      "description": "Subscribe to receive updates on new property listings, upcoming real estate projects and development announcements from City Light Properties.",
+      "email": "Email Address",
+      "placeholder": "Enter your email address",
+      "subscribe": "Subscribe Now",
+      "emailSubject": "Newsletter Subscription",
+      "emailBody": "Please add {email} to the City Light Properties newsletter mailing list.",
+      "subscribing": "Preparing subscription…",
+      "emailError": "Please enter a valid email address.",
+      "unavailable": "Newsletter subscriptions are currently unavailable.",
+      "opening": "Your email application is opening with your subscription request.",
+      "body": "Receive property and project updates. Unsubscribe at any time."
     },
     "loading": "Loading property details…"
   },
   "faq": {
-    "eyebrow": "Good to know",
+    "eyebrow": "Your Questions, Answered",
     "title": "Frequently Asked Questions",
-    "description": "Clear answers about our properties, viewings, pricing, and how our team can help.",
-    "cta": "Still have a question? Contact our team",
+    "description": "Find answers to common questions about buying flats in Dhaka, residential and commercial properties, property prices, payment options, booking and site visits at City Light Properties Ltd.",
+    "cta": "Have more questions? Contact our sales team",
     "listLabel": "Frequently asked questions",
     "items": [
       {
-        "question": "What does City Light Properties Ltd. do?",
-        "answer": "Established in 2004, City Light Properties Ltd. develops residential apartments and commercial spaces in prime locations across Dhaka. Our team also supports clients with property buying, selling, and investment, guided by our motto, 'Affordable Home Solution.'"
+        "question": "Who is City Light Properties Ltd.?",
+        "answer": "Established in 2004, City Light Properties Ltd. is a real estate development company in Dhaka, Bangladesh, specializing in residential apartments and commercial spaces. Guided by our motto, 'Affordable Home Solution,' we focus on quality construction, modern living and accessible property ownership. We also assist clients with property buying, selling and investment opportunities."
       },
       {
-        "question": "Where is your office, and how can I reach your team?",
-        "answer": "Our corporate office is at City Light Square, 108 North Kalshi, DOHS Main Road, Pallabi, Dhaka 1216. You can call us at 01778472676, 01910361320, or 01910361328, email citylightpropertiesltd.bd@gmail.com, or send a message through our Contact page."
+        "question": "Where is the City Light Properties corporate office located?",
+        "answer": "Our corporate office is located at City Light Square, 108 North Kalshi, DOHS Main Road, Pallabi, Dhaka 1216, Bangladesh. For property sales, project information and general inquiries, call 01778472676, 01910361320 or 01910361328, email citylightpropertiesltd.bd@gmail.com, or visit our Contact Us page."
       },
       {
-        "question": "What types of properties are available on the website?",
-        "answer": "Our published listings cover residential, commercial, and land properties. Each listing shows whether it is upcoming, ongoing, or completed, so you can focus on the stage that suits your plans."
+        "question": "What types of real estate projects does City Light Properties offer?",
+        "answer": "Our property portfolio includes residential apartments, commercial spaces and land properties. Explore our upcoming, ongoing and completed projects to find properties that suit your lifestyle, business requirements, budget and investment goals."
       },
       {
-        "question": "How can I find a property that matches my needs?",
-        "answer": "Use the Properties page to search by keyword and filter by category, location, type, and status. You can open any listing to review its photo gallery, specifications, amenities, and location details."
+        "question": "How can I find flats and properties for sale in Dhaka?",
+        "answer": "Visit our Properties page to explore residential apartments, commercial spaces and other property listings. Filter projects by preferred location, property category, type and construction status. Individual property pages provide detailed information about project specifications, apartment sizes, amenities, images and location."
       },
       {
-        "question": "How do I arrange a site visit or private viewing?",
-        "answer": "Open the property you are interested in and use the 'Arrange a viewing' enquiry form, or reach us through the Contact page or by phone. Our team will follow up with you to coordinate the viewing."
+        "question": "How can I schedule a property site visit?",
+        "answer": "To schedule a site visit, select your preferred property and complete the property inquiry form. You can also contact our sales team directly by phone or through our Contact Us page to arrange a visit and discuss your property requirements."
       },
       {
-        "question": "Can I book or purchase a property online?",
-        "answer": "The website does not offer online booking or online payments. To register your interest in a property, send an enquiry or contact our team directly; they will confirm its current availability and guide you through the next steps."
+        "question": "How can I book or purchase an apartment from City Light Properties?",
+        "answer": "Contact our sales team or submit a property inquiry to confirm apartment availability, pricing and booking requirements. Our team will guide you through the property selection, booking and purchase process. Online booking and payment facilities are not currently available on our website."
       },
       {
-        "question": "How do I find the price of a property?",
-        "answer": "A listing shows the price when one has been provided; otherwise it is marked 'On request'. For the latest price and availability, please contact our team about the specific property."
+        "question": "How can I find apartment prices and property availability?",
+        "answer": "Property prices are displayed on individual property pages when available. Properties without published prices are marked 'Price on Request.' Contact our sales team for the latest apartment prices, unit availability and property-specific sales information."
       },
       {
-        "question": "What payment options or installment plans are available?",
-        "answer": "Payment methods and installment plans are not published on the website. Our team can share the options available for a specific property when you get in touch."
+        "question": "Does City Light Properties offer installment payment plans?",
+        "answer": "Payment options and installment arrangements may vary depending on the project and property. Contact our sales team for information about applicable booking amounts, payment schedules and available installment plans."
       },
       {
-        "question": "What details can I see on a property listing?",
-        "answer": "Listings may include a photo gallery, an at-a-glance summary, project and building specifications, apartment details, amenities, floor plans, a video, and location information. Where a floor plan or video is not published, the listing lets you request it from our team."
+        "question": "What information is available on individual property pages?",
+        "answer": "Property pages may include project specifications, apartment sizes, bedroom and bathroom configurations, building features, amenities, floor plans, project images, videos, construction status and location details. Contact our team to request additional information that is not available online."
       },
       {
-        "question": "Do you help with selling a property?",
-        "answer": "Yes. Our work includes property buying, selling, and investment. There is no online seller listing form on the website, so please contact our team with your property details and they will explain how we can assist."
+        "question": "Does City Light Properties provide property selling and investment assistance?",
+        "answer": "Yes. City Light Properties assists clients with property buying, selling and real estate investment opportunities. Contact our team with your property details or investment requirements to discuss the available services."
       },
       {
-        "question": "What documents are required to buy a property?",
-        "answer": "The website does not publish a document checklist or legal terms for individual properties. Please contact our team to discuss the information available for a property, and consult a qualified legal professional for advice on documentation and registration."
+        "question": "What documents should I review before buying a flat in Bangladesh?",
+        "answer": "Before purchasing an apartment, buyers should review relevant property ownership documents, approved building plans, applicable development approvals, sale agreements and registration requirements. Documentation may vary by project. Contact our team for project-specific information and consult a qualified legal professional before completing a property purchase."
       },
       {
-        "question": "How quickly will I hear back after contacting you?",
-        "answer": "Our team usually responds within one business day. You can also reach us directly by phone or email using the details on the Contact page."
+        "question": "How can I contact the City Light Properties sales team?",
+        "answer": "You can contact our sales team by calling 01778472676, 01910361320 or 01910361328, sending an email to citylightpropertiesltd.bd@gmail.com, or visiting our corporate office in Pallabi, Dhaka. You may also submit a property inquiry through our website."
       }
     ]
   },
   "footer": {
-    "description": "A thoughtful, people-first approach to finding a place to call home.",
-    "explore": "Explore",
-    "properties": "Properties",
-    "about": "About us",
-    "services": "Services",
-    "contact": "Contact",
-    "adminLogin": "Admin login",
-    "getInTouch": "Get in touch",
-    "emailOnRequest": "Email details available on request",
-    "phoneOnRequest": "Phone details available on request",
-    "reachOut": "Reach out to our team",
+    "description": "Established in 2004, City Light Properties Ltd. is a real estate development company in Dhaka, Bangladesh, specializing in residential apartments, commercial spaces and affordable housing solutions.",
+    "explore": "Quick Links",
+    "properties": "Our Projects",
+    "about": "About Us",
+    "services": "Our Services",
+    "contact": "Contact Us",
+    "adminLogin": "Admin Login",
+    "getInTouch": "Contact Information",
+    "emailOnRequest": "Email address currently unavailable",
+    "phoneOnRequest": "Phone number currently unavailable",
+    "reachOut": "Contact Our Sales Team",
     "copyright": "© {year} City Light Properties Ltd. All rights reserved.",
-    "tagline": "Thoughtfully finding your next place."
+    "tagline": "Affordable Home Solution"
   },
   "constructionStatusPage": {
-    "eyebrow": "Project progress",
-    "heading": "Construction Status",
-    "subtitle": "Follow the progress of our ongoing and completed development projects.",
-    "projectsEyebrow": "Our projects",
-    "projectsHeading": "Building progress, stage by stage",
-    "projectsSubtitle": "Select a project to see its latest construction milestone and the full 28-stage work checklist.",
-    "notice": "Construction progress is updated periodically by our project team. For the latest site update, please contact us.",
+    "eyebrow": "Project Development Updates",
+    "heading": "Construction Progress",
+    "subtitle": "Explore the latest construction progress, development milestones and completion updates of City Light Properties Ltd. projects in Dhaka.",
+    "projectsEyebrow": "Our Development Portfolio",
+    "projectsHeading": "Project Construction Updates",
+    "projectsSubtitle": "Track the construction progress of our ongoing and completed real estate projects, including detailed updates across 28 construction stages.",
+    "notice": "Construction progress is updated periodically by our project team. Contact us for the latest construction updates, project information or site visits.",
     "summary": {
-      "totalProjects": "Total projects",
-      "ongoing": "Ongoing",
-      "completed": "Completed"
+      "totalProjects": "Total Projects",
+      "ongoing": "Ongoing Projects",
+      "completed": "Completed Projects"
     },
     "phases": {
       "ongoing": "Ongoing",
       "completed": "Completed"
     },
     "card": {
-      "overallProgress": "Overall progress",
-      "worksCompleted": "{completed} of {total} works completed",
-      "updated": "Updated {date}",
-      "viewDetails": "View details",
-      "viewProject": "View project",
-      "viewDetailsFor": "View construction details for {title}",
-      "awaitingUpdate": "Awaiting update",
-      "noUpdateYet": "Construction progress for this property has not been published yet."
+      "overallProgress": "Overall Construction Progress",
+      "worksCompleted": "{completed} of {total} construction stages completed",
+      "updated": "Last updated: {date}",
+      "viewDetails": "View Construction Progress",
+      "viewProject": "View Project Details",
+      "viewDetailsFor": "View construction progress and development updates for {title}",
+      "awaitingUpdate": "Awaiting Update",
+      "noUpdateYet": "Construction progress updates for this project have not been published yet."
     },
     "empty": {
-      "heading": "No properties available yet",
-      "note": "Published properties will appear here with their construction progress."
+      "heading": "No Construction Updates Available",
+      "note": "Published real estate projects and their construction progress will appear here."
     },
     "stages": {
       "completed": "Completed",
-      "in-progress": "In progress",
-      "pending": "Pending"
+      "in-progress": "In Progress",
+      "pending": "Not Started"
     },
     "detail": {
-      "breadcrumb": "All projects",
-      "noteTitle": "Project note",
-      "statusUnavailableTitle": "Construction status coming soon",
-      "statusUnavailableNote": "Stage-by-stage construction progress for this property has not been published yet. Please check back soon or contact our team for the latest update.",
+      "breadcrumb": "All Construction Updates",
+      "noteTitle": "Project Update",
+      "statusUnavailableTitle": "Construction Updates Coming Soon",
+      "statusUnavailableNote": "Detailed construction progress for this project has not been published yet. Check back for future updates or contact our team for the latest project information.",
       "notStartedNote": "Construction work for this project has not started yet.",
-      "overallProgress": "Overall progress",
-      "worksCompleted": "{completed} of {total} works completed",
-      "lastUpdated": "Updated {date}",
-      "completion": "Completion",
-      "targetHandover": "Target handover",
-      "floors": "Floors",
-      "units": "Units",
-      "completedWorks": "Completed works",
-      "inProgressWorks": "In progress",
-      "notStartedWorks": "Not started",
-      "stageHeading": "Work stage progress",
-      "stageSubtitle": "All 28 construction stages in sequence, from pile work to rooftop gardening.",
-      "currentStage": "Current stage",
-      "nextStage": "Next stage",
-      "projectCompleteTitle": "Project completed",
-      "projectCompleteNote": "All {total} construction works have been completed.",
-      "workNumber": "Work {number}",
-      "worksLabel": "works",
-      "legendTitle": "Progress guide",
+      "overallProgress": "Overall Construction Progress",
+      "worksCompleted": "{completed} of {total} construction stages completed",
+      "lastUpdated": "Last updated: {date}",
+      "completion": "Completion Date",
+      "targetHandover": "Expected Handover",
+      "floors": "Total Floors",
+      "units": "Total Units",
+      "completedWorks": "Completed Stages",
+      "inProgressWorks": "In Progress",
+      "notStartedWorks": "Not Started",
+      "stageHeading": "Detailed Construction Progress",
+      "stageSubtitle": "Track all 28 construction stages, from piling and foundation work to building finishing and rooftop landscaping.",
+      "currentStage": "Current Construction Stage",
+      "nextStage": "Upcoming Construction Stage",
+      "projectCompleteTitle": "Construction Completed",
+      "projectCompleteNote": "All {total} construction stages have been completed.",
+      "workNumber": "Stage {number}",
+      "worksLabel": "stages",
+      "legendTitle": "Construction Status Guide",
       "legend": {
-        "completed": "Finished and verified on site.",
-        "in-progress": "Currently underway with partial progress.",
-        "pending": "Not started yet."
+        "completed": "Construction work has been completed.",
+        "in-progress": "Construction work is currently underway.",
+        "pending": "Construction work has not started yet."
       },
-      "helpTitle": "Have a question?",
-      "helpText": "Speak with our team for the latest site update or to schedule a visit.",
-      "helpCta": "Contact us"
+      "helpTitle": "Need More Project Information?",
+      "helpText": "Contact our team for construction updates, project specifications, expected handover information or to schedule a site visit.",
+      "helpCta": "Contact Our Team"
     }
   },
   "landAcquisitionPage": {
-    "eyebrow": "Land Acquisition",
-    "heading": "Your Land. Our Expertise.",
-    "subtitle": "Building opportunities through land partnerships.",
-    "imageAlt": "City Light Properties residential development",
+    "eyebrow": "Land Development & Joint Ventures",
+    "heading": "Your Land. Our Development Expertise.",
+    "subtitle": "Partner with City Light Properties Ltd. for residential real estate development in Dhaka. Established in 2004, we work with landowners to create mutually beneficial development opportunities through joint venture partnerships.",
+    "imageAlt": "Residential real estate development by City Light Properties Ltd. in Dhaka",
     "benefits": {
       "heading": "Why Partner With City Light Properties Ltd.?",
       "items": [
-        { "title": "Maximum Return on Investment" },
-        { "title": "In-House Legal and Design Team" },
-        { "title": "RAJUK Approved, BNBC Code Compliant" },
-        { "title": "Safe and Quality Construction" },
-        { "title": "On-Time Handover" },
-        { "title": "After-Handover Service" }
+        {
+          "title": "Long-Term Land Value & Competitive Returns"
+        },
+        {
+          "title": "In-House Legal & Architectural Design Team"
+        },
+        {
+          "title": "RAJUK Approval & BNBC Compliance"
+        },
+        {
+          "title": "Quality Construction & Structural Safety"
+        },
+        {
+          "title": "Commitment to Timely Project Handover"
+        },
+        {
+          "title": "Dedicated After-Handover Support"
+        }
       ]
     },
     "quality": {
-      "content": "City Light Properties Ltd. follows RAJUK rules, BNBC requirements and applicable codes, with emphasis on earthquake and fire safety, green spaces, community facilities and accessible design."
+      "content": "City Light Properties Ltd. prioritizes compliance with RAJUK regulations, the Bangladesh National Building Code (BNBC) and applicable building standards throughout the development process. Our approach emphasizes structural integrity, earthquake resistance, fire safety, green spaces, community facilities and accessible architectural design to create functional and sustainable residential developments."
     },
     "form": {
-      "heading": "Start Your Joint Venture Today",
-      "subtitle": "A Better Tomorrow Starts with City Light Properties Ltd.",
-      "fullNameLabel": "Name",
+      "heading": "Submit Your Land Development Proposal",
+      "subtitle": "Own land in Mirpur, Pallabi, Sagufta Housing or Uttara? Share your land details with our development team to explore potential real estate joint venture opportunities.",
+      "fullNameLabel": "Full Name",
       "fullNamePlaceholder": "Enter your full name",
-      "propertyCategoryLabel": "Category",
-      "propertyCategoryPlaceholder": "Select a property category",
+      "propertyCategoryLabel": "Development Category",
+      "propertyCategoryPlaceholder": "Select a development category",
       "residentialOption": "Residential",
-      "landAddressLabel": "Address",
-      "landAddressPlaceholder": "Enter the land address",
-      "locationLabel": "Location",
-      "locationPlaceholder": "Select a location",
+      "landAddressLabel": "Land Address",
+      "landAddressPlaceholder": "Enter the complete land address",
+      "locationLabel": "Land Location",
+      "locationPlaceholder": "Select the land location",
       "locations": {
         "mirpur12": "Mirpur 12",
         "pallabi": "Pallabi",
         "saguftaHousing": "Sagufta Housing, Mirpur, Pallabi",
         "uttaraSector17": "Uttara Sector 17"
       },
-      "phoneLabel": "Phone",
+      "phoneLabel": "Contact Number",
       "phonePlaceholder": "Enter your phone number",
-      "landSizeLabel": "Size (Katha)",
-      "landSizePlaceholder": "Enter land size",
-      "emailLabel": "Email",
+      "landSizeLabel": "Land Size (Katha)",
+      "landSizePlaceholder": "Enter land size in Katha",
+      "emailLabel": "Email Address",
       "emailPlaceholder": "Enter your email address",
-      "submit": "Submit Inquiry",
+      "submit": "Submit Land Development Inquiry",
       "feedback": {
-        "loading": "Submitting...",
-        "success": "Thank you! Your inquiry has been submitted successfully. Our team will contact you soon.",
-        "errorValidation": "Please check your information and try again.",
-        "errorNetwork": "Unable to connect. Please check your connection and try again.",
-        "errorServer": "Your inquiry could not be submitted. Please try again.",
-        "errorRateLimited": "Too many submissions. Please wait a moment and try again."
+        "loading": "Submitting your inquiry...",
+        "success": "Thank you for your interest in partnering with City Light Properties Ltd. Your land development inquiry has been submitted successfully. Our team will contact you to discuss the next steps.",
+        "errorValidation": "Please review your information and try again.",
+        "errorNetwork": "Unable to connect. Please check your internet connection and try again.",
+        "errorServer": "Unable to submit your inquiry. Please try again later.",
+        "errorRateLimited": "Too many submission attempts. Please wait a moment and try again."
       },
       "errors": {
         "fullName": "Please enter your full name.",
-        "propertyCategory": "Please select a property category.",
-        "phone": "Please enter your phone number.",
+        "propertyCategory": "Please select a development category.",
+        "phone": "Please enter your contact number.",
         "email": "Please enter a valid email address.",
-        "landSize": "Please enter a positive land size."
+        "landSize": "Please enter a land size greater than zero."
       }
     }
   },
   "contactPage": {
-    "eyebrow": "Get in touch",
-    "title": "Let's talk about your next move.",
-    "description": "Our team is here to help you find the right property and answer your questions.",
-    "email": "Email",
-    "phone": "Phone",
-    "emailOnRequest": "Email details available on request",
-    "phoneOnRequest": "Phone details available on request",
-    "browseProperties": "Browse properties",
-    "heroBadge": "We usually respond within one business day",
+    "eyebrow": "Property Sales & Development Inquiries",
+    "title": "Contact City Light Properties Ltd.",
+    "description": "Connect with our team for residential apartments, commercial properties, project information, property pricing, site visits and land development partnerships in Dhaka, Bangladesh.",
+    "email": "Email Us",
+    "phone": "Call Us",
+    "emailOnRequest": "Email address currently unavailable",
+    "phoneOnRequest": "Phone number currently unavailable",
+    "browseProperties": "Explore Our Projects",
+    "heroBadge": "Serving Customers Since 2004",
     "info": {
-      "cardLabel": "Contact info",
+      "cardLabel": "Contact Information",
       "officeLabel": "Corporate Office",
-      "officeName": "City Light Properties Limited",
-      "addressLabel": "Address",
-      "address": "City Light Square, City Light Properties Limited, 108, North Kalshi, DOHS Main Road, Pallabi, Dhaka 1216",
-      "emailLabel": "Email",
+      "officeName": "City Light Properties Ltd.",
+      "addressLabel": "Office Address",
+      "address": "City Light Square, 108 North Kalshi, DOHS Main Road, Pallabi, Dhaka 1216, Bangladesh",
+      "emailLabel": "Email Address",
       "email": "citylightpropertiesltd.bd@gmail.com",
-      "phoneLabel": "Phone",
-      "phones": [
-        "01778472676",
-        "01910361320",
-        "01910361328"
-      ],
-      "callLabel": "Call",
-      "emailAction": "Send email",
-      "directionsLabel": "Get directions"
+      "phoneLabel": "Contact Numbers",
+      "phones": ["01778472676", "01910361320", "01910361328"],
+      "callLabel": "Call Now",
+      "emailAction": "Send Email",
+      "directionsLabel": "Get Directions"
     },
     "form": {
-      "eyebrow": "Send a message",
-      "title": "We would love to hear from you",
-      "description": "Share a few details and our team will get back to you shortly.",
-      "nameLabel": "Full name",
-      "namePlaceholder": "Your full name",
-      "emailLabel": "Email address",
+      "eyebrow": "Property & Business Inquiries",
+      "title": "How Can We Help You?",
+      "description": "Interested in buying an apartment, exploring commercial properties or partnering with us for land development? Share your requirements with our team.",
+      "nameLabel": "Full Name",
+      "namePlaceholder": "Enter your full name",
+      "emailLabel": "Email Address",
       "emailPlaceholder": "you@example.com",
-      "subjectLabel": "Subject",
-      "subjectPlaceholder": "How can we help?",
+      "subjectLabel": "Inquiry Subject",
+      "subjectPlaceholder": "e.g. Apartment purchase or land development",
       "locationLabel": "Location",
-      "locationPlaceholder": "Area, city (e.g. Gulshan, Dhaka)",
+      "locationPlaceholder": "e.g. Mirpur, Pallabi or Uttara, Dhaka",
       "messageLabel": "Message",
-      "messagePlaceholder": "Tell us about the property or service you need...",
-      "submit": "Send message",
-      "sending": "Opening email...",
-      "mailHint": "This opens your email app with your message pre-filled.",
-      "success": "Your email app is opening with your message ready to send.",
-      "unavailable": "Email is not configured right now. Please call our office instead.",
-      "emailSubjectPrefix": "Website enquiry",
+      "messagePlaceholder": "Tell us about your property requirements, preferred location, budget or development proposal...",
+      "submit": "Send Inquiry",
+      "sending": "Preparing your inquiry...",
+      "mailHint": "Your email application will open with your inquiry ready to send.",
+      "success": "Your email application is opening with your inquiry. Please send the email to complete your request.",
+      "unavailable": "Email inquiries are currently unavailable. Please contact our corporate office by phone.",
+      "emailSubjectPrefix": "Website Inquiry",
       "errors": {
         "name": "Please enter your full name.",
         "email": "Please enter a valid email address.",
-        "subject": "Please enter a subject.",
+        "subject": "Please enter an inquiry subject.",
         "location": "Please enter your location.",
-        "message": "Please write at least 10 characters.",
-        "checkFields": "Please check the highlighted fields."
+        "message": "Please enter a message of at least 10 characters.",
+        "checkFields": "Please review the highlighted fields."
       }
     },
     "map": {
-      "eyebrow": "Find us",
-      "title": "Visit our corporate office",
-      "description": "We are located at City Light Square in Pallabi, Dhaka. Drop by or use the map for directions.",
-      "iframeTitle": "City Light Properties Limited location on Google Maps"
+      "eyebrow": "Office Location & Directions",
+      "title": "Visit Our Corporate Office in Pallabi, Dhaka",
+      "description": "Our corporate office is located at City Light Square, North Kalshi, DOHS Main Road, Pallabi, Dhaka. Visit our office to discuss property purchases, residential and commercial projects, or land development opportunities. Use Google Maps for directions.",
+      "iframeTitle": "City Light Properties Ltd. corporate office in Pallabi, Dhaka on Google Maps"
     }
   },
   "common": {
-    "notFound": "404 - Page not found",
+    "notFound": "404 – Page Not Found",
     "loading": "Loading...",
-    "somethingWentWrong": "Something went wrong",
-    "tryAgain": "Try again"
+    "somethingWentWrong": "Something went wrong. Please try again.",
+    "tryAgain": "Try Again"
   },
   "aboutPage": {
-    "eyebrow": "About City Light",
-    "title": "About City Light Properties Ltd",
+    "eyebrow": "Our Company",
+    "title": "About City Light Properties Ltd.",
     "established": "Established in 2004",
-    "heroImageAlt": "A City Light residential building",
+    "heroImageAlt": "Residential apartment development by City Light Properties Ltd.",
     "overview": [
-      "Welcome to City Light Properties Ltd, your premier destination for all your real estate needs. At City Light Properties Ltd, we're more than just a real estate company; we're your trusted partner in navigating the exciting journey of property investment, buying, and selling.",
-      "With a commitment to excellence, integrity, and innovation, we strive to redefine the real estate experience for our clients. Founded on the principles of professionalism, transparency, and customer satisfaction, City Light Properties Ltd has quickly risen to prominence in the industry.",
-      "Our dedicated team of real estate experts brings together a wealth of experience, market insights, and unparalleled expertise to deliver exceptional results for our clients.",
-      "Thank you for choosing City Light Properties Ltd. Let's embark on this journey together and turn your real estate dreams into reality."
+      "Established in 2004, City Light Properties Ltd. is a real estate development company based in Dhaka, Bangladesh. We specialize in developing residential apartments and commercial spaces, with a focus on quality construction, modern architectural design and affordable housing solutions.",
+      "Guided by our motto, 'Affordable Home Solution,' we aim to create well-planned residential and commercial developments that meet the evolving needs of homeowners, businesses and property investors. Our approach emphasizes functionality, comfort, construction quality and long-term value.",
+      "Our multidisciplinary team of engineers, architects, management professionals, marketing specialists and project operations personnel works together to support every stage of real estate development, from initial planning and architectural design to construction and project handover.",
+      "At City Light Properties Ltd., we believe sustainable business relationships are built on transparency, professionalism and customer confidence. Through property development, sales assistance and landowner partnerships, we strive to contribute to the continued development of Dhaka's urban landscape."
     ],
     "chairman": {
       "eyebrow": "Message from the Chairman",
       "roleLabel": "Chairman",
-      "namePlaceholder": "Name to be confirmed",
-      "portraitAlt": "Portrait of the Chairman of City Light Properties Ltd",
+      "namePlaceholder": "Chairman",
+      "portraitAlt": "Chairman of City Light Properties Ltd.",
       "speech": [
-        "Dear Patrons,",
-        "As-Salamu-Alaikum-Wa-Rahmatullah,",
-        "City Light Properties Limited had been established in 2004 with a view to 'Desires into Reality' for the construction of 'Luxurious & Quality' residential apartments as well as commercial spaces in different prime locations of Dhaka City.",
-        "Nowadays, a lot of companies have been engaging themselves in the real estate sector to address housing accommodation needs. City Light Properties Limited has a plan to introduce an innovative idea to represent buildings comprising modern facilities for the comfort of clients.",
-        "Our team of Engineers, Architects, Marketing and other supporting professional staff were chosen on the basis of their excellent management and entrepreneurial skills. We are a company committed to quality, efficiency and professionalism.",
-        "We hope that you will continue to be with us in all our future endeavors. With your inputs, our performance can improve even further. We want you to share your views for the successful building of our country in the real estate sector.",
-        "Our motto actually means, 'Affordable Home Solution'."
+        "Dear Valued Clients and Stakeholders,",
+        "Assalamu Alaikum Wa Rahmatullah,",
+        "City Light Properties Ltd. was established in 2004 with the vision of turning desires into reality through the development of quality residential apartments and commercial spaces in prime locations across Dhaka.",
+        "As Bangladesh's real estate sector continues to evolve, we recognize the growing demand for thoughtfully planned housing, modern building facilities and comfortable urban living. Our objective is to respond to these needs through responsible development, innovative architectural planning and a commitment to construction quality.",
+        "Our team of engineers, architects, management professionals, marketing specialists and supporting personnel works collectively to uphold our principles of quality, efficiency, integrity and professionalism throughout the development process.",
+        "We sincerely appreciate the confidence and support of our clients, landowners, business partners and stakeholders. Your continued trust and valuable feedback inspire us to improve our services and contribute responsibly to the development of Bangladesh's real estate sector.",
+        "Our commitment remains guided by our motto: 'Affordable Home Solution.'"
       ],
-      "highlights": [
-        "Desires into Reality",
-        "Affordable Home Solution"
-      ],
+      "highlights": ["Desires into Reality", "Affordable Home Solution"],
       "signatureCaption": "Chairman",
       "salutationCount": 2
     },
     "leadership": {
-      "eyebrow": "Leadership",
-      "title": "The people who carry the vision",
-      "description": "After the Chairman, our leadership team carries the work forward. Each card holds the position and its message.",
-      "stackHint": "Swipe or use the arrows to meet the leadership",
-      "carouselLabel": "Leadership team carousel",
+      "eyebrow": "Corporate Leadership",
+      "title": "Our Leadership Team",
+      "description": "Meet the leadership team guiding the strategic direction, corporate operations and real estate development activities of City Light Properties Ltd.",
+      "stackHint": "Swipe or use the arrows to explore our leadership team",
+      "carouselLabel": "Corporate leadership team",
       "slideLabel": "Slide {index} of {total}",
-      "previousSlide": "Previous leadership member",
-      "nextSlide": "Next leadership member",
-      "goToSlide": "Go to slide {index}",
-      "paginationLabel": "Choose a leadership slide",
-      "portraitAlt": "{name}, {designation}",
-      "photoPending": "Portrait to be added",
-      "profilePending": "A detailed profile for this position will be published here.",
-      "emailLabel": "Email",
-      "linkedinLabel": "LinkedIn profile",
+      "previousSlide": "Previous leadership profile",
+      "nextSlide": "Next leadership profile",
+      "goToSlide": "View leadership profile {index}",
+      "paginationLabel": "Select a leadership profile",
+      "portraitAlt": "{name}, {designation} at City Light Properties Ltd.",
+      "photoPending": "Profile photograph unavailable",
+      "profilePending": "Detailed profile information is currently unavailable.",
+      "emailLabel": "Email Address",
+      "linkedinLabel": "LinkedIn Profile",
       "roles": {
         "managingDirector": "Managing Director",
         "seniorDirector": "Senior Director",
@@ -683,26 +688,26 @@
       },
       "speeches": {
         "managingDirector": [
-          "At City Light Properties Ltd, our mission has always been simple: turn our clients' dreams into secure, comfortable, and lasting homes. Every project we take on is guided by quality craftsmanship, honest dealing, and a deep respect for the trust our clients place in us, and I am proud of the team that works tirelessly to deliver that promise every single day.",
-          "My advice: take your time, ask questions, and choose a home built for the life your family wants to live."
+          "At City Light Properties Ltd., our objective is to develop residential and commercial properties that reflect the needs of modern urban living. Through strategic planning, professional project management and a commitment to construction quality, we aim to deliver functional developments that create lasting value for our clients.",
+          "Our priorities are responsible business growth, operational excellence, transparent customer relationships and the continued development of quality real estate projects in Dhaka."
         ],
         "seniorDirector": [
-          "Over the years, I have learned that a successful property is not measured only by its size or location, but by the peace of mind it gives the people who live and work there. At City Light Properties Ltd, we plan carefully, build responsibly, and stand behind every project long after the keys are handed over.",
-          "My advice: look beyond the brochure — check the construction quality, the surrounding community, and the reputation of the people building it."
+          "Successful real estate development requires a balanced approach to architectural planning, engineering, construction quality and customer expectations. At City Light Properties Ltd., we emphasize careful project coordination and responsible decision-making throughout the development process.",
+          "Our focus is on strengthening project execution, maintaining professional standards and creating developments that serve the long-term needs of homeowners, businesses and landowners."
         ],
         "director": [
-          "Every home we build carries a promise of comfort, safety, and a better tomorrow. At City Light Properties Ltd, we listen closely to our clients, pay attention to the smallest details, and work with honesty at every stage of the journey, because your confidence in us is something we never take for granted.",
-          "My advice: write down what matters most to your family, and let those priorities — not pressure — guide your decision."
+          "Every development represents a responsibility to our clients, business partners and the communities we serve. We believe that attention to detail, transparent communication and customer-focused service are essential to building lasting relationships.",
+          "At City Light Properties Ltd., we remain committed to improving the property ownership experience through thoughtful development, professional service and continuous improvement."
         ]
       }
     },
     "highlights": {
-      "eyebrow": "The company at a glance",
-      "title": "Established. Focused. Accountable.",
-      "mottoLabel": "Our motto",
+      "eyebrow": "Corporate Profile",
+      "title": "City Light Properties at a Glance",
+      "mottoLabel": "Our Motto",
       "motto": "Affordable Home Solution",
-      "visionLabel": "Vision",
-      "visionValue": "Turning desires into reality",
+      "visionLabel": "Our Vision",
+      "visionValue": "Turning Desires into Reality",
       "items": [
         {
           "label": "Established",
@@ -710,65 +715,65 @@
         },
         {
           "label": "Industry",
-          "value": "Real Estate"
+          "value": "Real Estate & Property Development"
         },
         {
-          "label": "Primary focus",
-          "value": "Residential apartments and commercial spaces"
+          "label": "Core Business",
+          "value": "Residential Apartments & Commercial Spaces"
         },
         {
-          "label": "Geographic focus",
-          "value": "Prime locations in Dhaka City"
+          "label": "Primary Market",
+          "value": "Dhaka, Bangladesh"
         }
       ]
     },
     "people": {
-      "eyebrow": "Our people",
-      "title": "The People Behind Our Progress",
-      "description": "Behind every successful project is a dedicated team of professionals. Our engineers, architects, marketing specialists, and supporting teams work together to turn our vision into reality.",
-      "portraitAlt": "{name} employee profile photograph",
-      "positionPending": "Position pending confirmation",
+      "eyebrow": "Our Professional Team",
+      "title": "Meet the Team Behind Our Developments",
+      "description": "Our multidisciplinary team brings together professionals from engineering, architecture, management, finance, marketing and project operations. Working collaboratively, they support the planning, development, construction and management of our real estate projects.",
+      "portraitAlt": "{name}, team member at City Light Properties Ltd.",
+      "positionPending": "Designation unavailable",
       "designationTranslations": {
         "sk-kabir-hossain": "Site Supervision"
       },
       "categories": {
         "management": {
           "title": "Management & Administration",
-          "description": "Leadership, administration, and public relations coordinating the company's operations."
+          "description": "Corporate management, administrative operations, business coordination and public relations."
         },
         "engineering": {
           "title": "Engineering & Project Operations",
-          "description": "Engineering, project execution, supervision, and site operations."
+          "description": "Engineering, construction management, project execution, technical supervision and site operations."
         },
         "finance": {
           "title": "Finance, Accounts & IT",
-          "description": "Financial records, accounting, and technology support for the company."
+          "description": "Financial management, accounting, corporate records and information technology support."
         },
         "support": {
-          "title": "Support & Security",
-          "description": "Operational support, transportation, and site security services."
+          "title": "Operational Support & Security",
+          "description": "Operational assistance, transportation, site security and supporting services."
         }
       }
     }
   },
   "chatWidget": {
-    "buttonLabel": "Chat with our assistant",
+    "buttonLabel": "Chat with City Light AI",
     "title": "City Light AI",
-    "subtitle": "City Light Properties assistant",
-    "greeting": "Hi! I am City Light AI. Ask me about our projects, our team or how to reach us.",
-    "placeholder": "Ask about properties or our team",
-    "send": "Send message",
-    "close": "Close chat",
-    "thinking": "Finding an answer...",
-    "errorGeneric": "Something went wrong. Please try again.",
-    "errorRateLimited": "Too many messages right now. Please wait a moment and try again.",
-    "errorSlow": "The assistant took too long to answer. Please try again.",
-    "retry": "Try again",
+    "subtitle": "Your Real Estate Assistant",
+    "greeting": "Welcome to City Light Properties Ltd.! I'm your AI-powered real estate assistant. Ask me about our residential and commercial projects, property information, construction updates or contact details. How may I assist you today?",
+    "placeholder": "Ask about our properties, projects or services...",
+    "send": "Send Message",
+    "close": "Close Chat",
+    "thinking": "Finding relevant information...",
+    "errorGeneric": "Unable to process your request. Please try again.",
+    "errorRateLimited": "Too many requests. Please wait a moment and try again.",
+    "errorSlow": "The response is taking longer than expected. Please try again.",
+    "retry": "Try Again",
     "suggestions": [
-      "Which projects are ongoing?",
-      "Who is the chairman?",
-      "What is your office address?"
+      "Which residential projects are ongoing?",
+      "How can I find property prices and availability?",
+      "How can I schedule a site visit?"
     ],
-    "disclaimer": "Answers come from our database. Please call our office to confirm."
+    "disclaimer": "AI-generated responses are based on available company information and may not reflect the latest updates. Please contact our team to confirm property prices, availability and other important details."
   }
 }

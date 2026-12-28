@@ -21,23 +21,6 @@ export default function HeroSection({
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,28,25,0.43)_0%,rgba(15,28,25,0.20)_42%,rgba(15,28,25,0.55)_100%)]" />
       <div className="absolute inset-0 bg-[#15251f]/15" />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1080px] px-5 pb-52 pt-28 text-center sm:px-8 sm:pb-56">
-        <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.34em] text-white/85 sm:text-xs">
-          {messages.eyebrow}
-        </p>
-        <h1
-          id="hero-title"
-          className="mx-auto max-w-[900px] font-serif text-[clamp(3rem,8vw,6.8rem)] leading-[0.99] tracking-[-0.045em] text-white"
-        >
-          {messages.titleLine1}
-          <br />
-          <span className="italic text-gold-soft">{messages.titleLine2}</span>
-        </h1>
-        <p className="mx-auto mt-6 max-w-[470px] text-sm leading-7 text-white/85 sm:text-base">
-          {messages.description}
-        </p>
-      </div>
-
       <div className="absolute inset-x-0 bottom-8 z-20 px-5 sm:bottom-10 sm:px-8">
         <HeroSearch messages={searchMessages} locations={locations} />
       </div>

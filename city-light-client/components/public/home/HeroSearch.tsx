@@ -120,9 +120,9 @@ export default function HeroSearch({
         </button>
       </form>
 
-      <p className="mt-3 px-2 text-center text-xs text-white/85 sm:text-left">
+      {/* <p className="mt-3 px-2 text-center text-xs text-white/85 sm:text-left">
         {messages.goodPlaceToStart}
-      </p>
+      </p> */}
     </div>
   );
 }
