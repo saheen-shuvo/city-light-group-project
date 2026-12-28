@@ -26,7 +26,6 @@ export default function Footer({
     { label: messages.about, href: localizedPath(locale, "/about") },
     { label: messages.services, href: localizedPath(locale, "/about") },
     { label: messages.contact, href: localizedPath(locale, "/contact") },
-    { label: messages.adminLogin, href: "/admin-login" },
   ];
 
   const socialLinks: { label: string; icon: LucideIcon; href: string }[] = [
