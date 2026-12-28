@@ -1,28 +1,37 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ConstructionStatusDetail from "@/components/public/construction-status/construction-status-detail";
 import FloatingContactButtons from "@/components/public/home/FloatingContactButtons";
 import Footer from "@/components/public/layout/Footer";
 import Navbar from "@/components/public/layout/Navbar";
-import {
-  constructionProjects,
-  getConstructionProject,
-} from "@/data/construction-status";
-import { isLocale, locales, type Locale } from "@/lib/i18n";
+import { isLocale, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
 import { localizedMetadata } from "@/lib/seo";
+import {
+  getPublicConstructionStatusForPage,
+  PublicConstructionStatusApiError,
+} from "@/lib/server-construction-status-service";
 
 type ConstructionStatusDetailPageProps = {
   params: Promise<{ locale: string; slug: string }>;
 };
 
-export function generateStaticParams() {
-  return locales.flatMap((locale) =>
-    constructionProjects.map((project) => ({
-      locale,
-      slug: project.slug,
-    })),
-  );
+const getCachedConstructionStatus = cache(getPublicConstructionStatusForPage);
+
+async function loadConstructionStatus(slug: string) {
+  try {
+    return await getCachedConstructionStatus(slug);
+  } catch (error) {
+    if (
+      error instanceof PublicConstructionStatusApiError &&
+      error.status === 404
+    ) {
+      notFound();
+    }
+
+    throw error;
+  }
 }
 
 export async function generateMetadata({
@@ -31,14 +40,17 @@ export async function generateMetadata({
   const { locale: localeParam, slug } = await params;
   const locale: Locale = isLocale(localeParam) ? localeParam : "en";
   const messages = await getMessages(locale);
-  const project = getConstructionProject(slug);
   const text = messages.constructionStatusPage;
+  const item = await getCachedConstructionStatus(slug).catch(() => null);
+  const property = item?.property;
 
   return localizedMetadata({
     locale,
-    pathname: `/construction-status/${encodeURIComponent(project?.slug ?? slug)}`,
-    title: `${project?.title ?? text.heading} | City Light Group`,
-    description: `${project?.title ?? text.heading} — ${text.subtitle}`,
+    pathname: `/construction-status/${encodeURIComponent(property?.slug ?? slug)}`,
+    title: `${property?.title ?? text.heading} | City Light Group`,
+    description: property
+      ? `${property.title} — ${text.subtitle}`
+      : text.subtitle,
   });
 }
 
@@ -52,19 +64,16 @@ export default async function ConstructionStatusDetailPage({
   }
 
   const locale = localeParam;
-  const project = getConstructionProject(slug);
-
-  if (!project) {
-    notFound();
-  }
-
+  const { property, constructionStatus } =
+    await loadConstructionStatus(slug);
   const messages = await getMessages(locale);
 
   return (
     <>
       <Navbar />
       <ConstructionStatusDetail
-        project={project}
+        property={property}
+        constructionStatus={constructionStatus}
         locale={locale}
         messages={messages}
       />

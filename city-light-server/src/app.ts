@@ -9,6 +9,10 @@ import { AssistantRoutes } from "./module/assistant/assistant.route";
 import { AuthRoutes } from "./module/auth/auth.route";
 import { ChatRoutes } from "./module/chat/chat.route";
 import {
+  AdminConstructionStatusRoutes,
+  ConstructionStatusRoutes,
+} from "./module/construction-status/construction-status.route";
+import {
   AdminLandInquiryRoutes,
   LandInquiryRoutes,
 } from "./module/land-inquiry/land-inquiry.route";
@@ -49,7 +53,9 @@ app.use(
 app.use("/api/auth", AuthRoutes);
 app.use("/api/properties", PropertyRoutes);
 app.use("/api/reviews", ReviewRoutes);
+app.use("/api/construction-status", ConstructionStatusRoutes);
 app.use("/api/land-inquiries", LandInquiryRoutes);
+app.use("/api/admin/construction-status", AdminConstructionStatusRoutes);
 app.use("/api/admin/land-inquiries", AdminLandInquiryRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/assistant", AssistantRoutes);

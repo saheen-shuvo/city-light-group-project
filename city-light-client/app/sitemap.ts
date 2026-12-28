@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { constructionProjects } from "@/data/construction-status";
 import { getPublicPropertiesForPage } from "@/lib/server-property-service";
 import { siteUrl } from "@/lib/site-url";
 import { locales } from "@/lib/i18n";
@@ -45,14 +44,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/construction-status", lastModified: new Date() },
     { path: "/land-acquisition", lastModified: new Date() },
     { path: "/contact", lastModified: new Date() },
-    ...[...propertiesBySlug.values()].map((property) => ({
-      path: `/properties/${encodeURIComponent(property.slug)}`,
-      lastModified: new Date(property.updatedAt),
-    })),
-    ...constructionProjects.map((project) => ({
-      path: `/construction-status/${encodeURIComponent(project.slug)}`,
-      lastModified: new Date(project.updatedAt),
-    })),
+    ...[...propertiesBySlug.values()].flatMap((property) => [
+      {
+        path: `/properties/${encodeURIComponent(property.slug)}`,
+        lastModified: new Date(property.updatedAt),
+      },
+      {
+        path: `/construction-status/${encodeURIComponent(property.slug)}`,
+        lastModified: new Date(property.updatedAt),
+      },
+    ]),
   ];
 
   const entries = publicPaths.flatMap(({ path, lastModified }) =>

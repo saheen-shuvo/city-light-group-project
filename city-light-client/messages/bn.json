@@ -448,7 +448,14 @@
       "worksCompleted": "{total}টির মধ্যে {completed}টি কাজ সম্পন্ন",
       "updated": "হালনাগাদ {date}",
       "viewDetails": "বিস্তারিত দেখুন",
-      "viewDetailsFor": "{title}-এর নির্মাণের বিবরণ দেখুন"
+      "viewProject": "প্রকল্প দেখুন",
+      "viewDetailsFor": "{title}-এর নির্মাণের বিবরণ দেখুন",
+      "awaitingUpdate": "হালনাগাদের অপেক্ষায়",
+      "noUpdateYet": "এই প্রকল্পের নির্মাণ অগ্রগতি এখনো প্রকাশ করা হয়নি।"
+    },
+    "empty": {
+      "heading": "এখনো কোনো প্রকল্প নেই",
+      "note": "প্রকাশিত প্রকল্পগুলো তাদের নির্মাণ অগ্রগতিসহ এখানে দেখা যাবে।"
     },
     "stages": {
       "completed": "সম্পন্ন",
@@ -457,6 +464,10 @@
     },
     "detail": {
       "breadcrumb": "সব প্রকল্প",
+      "noteTitle": "প্রকল্পের নোট",
+      "statusUnavailableTitle": "নির্মাণ অবস্থা শিগগিরই আসছে",
+      "statusUnavailableNote": "এই প্রকল্পের ধাপভিত্তিক নির্মাণ অগ্রগতি এখনো প্রকাশ করা হয়নি। অনুগ্রহ করে পরে আবার দেখুন অথবা সর্বশেষ তথ্যের জন্য আমাদের দলের সাথে যোগাযোগ করুন।",
+      "notStartedNote": "এই প্রকল্পের নির্মাণ কাজ এখনো শুরু হয়নি।",
       "overallProgress": "সামগ্রিক অগ্রগতি",
       "worksCompleted": "{total}টির মধ্যে {completed}টি কাজ সম্পন্ন",
       "lastUpdated": "হালনাগাদ {date}",

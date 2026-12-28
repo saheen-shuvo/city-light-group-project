@@ -11,6 +11,7 @@ import {
   Images,
   Inbox,
   LayoutDashboard,
+  ListChecks,
   LogOut,
   PlusCircle,
   type LucideIcon,
@@ -56,6 +57,16 @@ const navigation: {
     label: "View properties",
     href: "/dashboard/admin/properties",
     icon: Building2,
+  },
+  {
+    label: "Add construction status",
+    href: "/dashboard/admin/add-construction-status",
+    icon: PlusCircle,
+  },
+  {
+    label: "View construction status",
+    href: "/dashboard/admin/construction-status",
+    icon: ListChecks,
   },
   {
     label: "Add reviews",

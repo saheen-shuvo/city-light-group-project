@@ -448,7 +448,14 @@
       "worksCompleted": "{completed} of {total} works completed",
       "updated": "Updated {date}",
       "viewDetails": "View details",
-      "viewDetailsFor": "View construction details for {title}"
+      "viewProject": "View project",
+      "viewDetailsFor": "View construction details for {title}",
+      "awaitingUpdate": "Awaiting update",
+      "noUpdateYet": "Construction progress for this property has not been published yet."
+    },
+    "empty": {
+      "heading": "No properties available yet",
+      "note": "Published properties will appear here with their construction progress."
     },
     "stages": {
       "completed": "Completed",
@@ -457,6 +464,10 @@
     },
     "detail": {
       "breadcrumb": "All projects",
+      "noteTitle": "Project note",
+      "statusUnavailableTitle": "Construction status coming soon",
+      "statusUnavailableNote": "Stage-by-stage construction progress for this property has not been published yet. Please check back soon or contact our team for the latest update.",
+      "notStartedNote": "Construction work for this project has not started yet.",
       "overallProgress": "Overall progress",
       "worksCompleted": "{completed} of {total} works completed",
       "lastUpdated": "Updated {date}",

@@ -53,6 +53,16 @@ export type Category = Prisma.CategoryModel
  */
 export type CompanyProfile = Prisma.CompanyProfileModel
 /**
+ * Model ConstructionStatus
+ * Public construction progress for a property. One status record per property.
+ */
+export type ConstructionStatus = Prisma.ConstructionStatusModel
+/**
+ * Model ConstructionStatusStage
+ * Progress percentage (0-100) for one of the fixed construction stages.
+ */
+export type ConstructionStatusStage = Prisma.ConstructionStatusStageModel
+/**
  * Model LandInquiry
  * 
  */

@@ -10,6 +10,7 @@ import {
   Eye,
   Globe2,
   Images,
+  ListChecks,
   PlusCircle,
   RefreshCw,
   ShieldCheck,
@@ -45,6 +46,20 @@ const quickLinks = [
     description: "Review, update, or remove property listings from the dashboard.",
     href: "/dashboard/admin/properties",
     icon: Building2,
+  },
+  {
+    title: "Add construction status",
+    description:
+      "Publish stage-by-stage construction progress for a property.",
+    href: "/dashboard/admin/add-construction-status",
+    icon: PlusCircle,
+  },
+  {
+    title: "View construction status",
+    description:
+      "Review, update, or remove construction progress entries from the dashboard.",
+    href: "/dashboard/admin/construction-status",
+    icon: ListChecks,
   },
   {
     title: "Manage reviews",
@@ -521,7 +536,7 @@ export function DashboardOverview() {
 
       <section
         aria-label="Dashboard quick links"
-        className="grid gap-4 md:grid-cols-2 xl:grid-cols-4"
+        className="grid gap-4 md:grid-cols-2 xl:grid-cols-3"
       >
         {quickLinks.map((item) => {
           const Icon = item.icon;

@@ -23,6 +23,12 @@ export const endpoints = {
       root: "/admin/reviews",
       byId: (id: string) => `/admin/reviews/${encodeURIComponent(id)}`,
     },
+    constructionStatus: {
+      root: "/admin/construction-status",
+      options: "/admin/construction-status/options",
+      byId: (id: string) =>
+        `/admin/construction-status/${encodeURIComponent(id)}`,
+    },
     landInquiries: {
       root: "/admin/land-inquiries",
       byId: (id: string) =>
@@ -39,6 +45,11 @@ export const endpoints = {
     root: "/properties",
     filters: "/properties/filters",
     bySlug: (slug: string) => `/properties/${slug}`,
+  },
+  constructionStatus: {
+    root: "/construction-status",
+    bySlug: (slug: string) =>
+      `/construction-status/${encodeURIComponent(slug)}`,
   },
   reviews: {
     root: "/reviews",

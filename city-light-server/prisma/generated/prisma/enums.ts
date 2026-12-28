@@ -9,6 +9,14 @@
 * 🟢 You can import this file directly.
 */
 
+export const ConstructionPhase = {
+  ONGOING: 'ONGOING',
+  COMPLETED: 'COMPLETED'
+} as const
+
+export type ConstructionPhase = (typeof ConstructionPhase)[keyof typeof ConstructionPhase]
+
+
 export const Role = {
   USER: 'USER',
   ADMIN: 'ADMIN',

@@ -54,6 +54,7 @@ model Property {
   createdAt DateTime          @default(now())
   updatedAt DateTime          @updatedAt
   amenities PropertyAmenity[]
+  constructionStatus ConstructionStatus?
 
   @@index([type])
   @@index([status])

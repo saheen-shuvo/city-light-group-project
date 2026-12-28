@@ -1,0 +1,38 @@
+enum ConstructionPhase {
+  ONGOING
+  COMPLETED
+}
+
+/// Public construction progress for a property. One status record per property.
+model ConstructionStatus {
+  id          String   @id @default(uuid())
+  propertyId  String   @unique
+  property    Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  phase       ConstructionPhase @default(ONGOING)
+  summary     String?           @db.Text
+  isPublished Boolean           @default(true)
+
+  stages ConstructionStatusStage[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isPublished])
+  @@index([phase])
+  @@map("construction_statuses")
+}
+
+/// Progress percentage (0-100) for one of the fixed construction stages.
+model ConstructionStatusStage {
+  id                   String             @id @default(uuid())
+  constructionStatusId String
+  constructionStatus    ConstructionStatus @relation(fields: [constructionStatusId], references: [id], onDelete: Cascade)
+
+  stageId  Int
+  progress Int @default(0)
+
+  @@unique([constructionStatusId, stageId])
+  @@index([constructionStatusId])
+  @@map("construction_status_stages")
+}
