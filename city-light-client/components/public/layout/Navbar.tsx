@@ -43,6 +43,10 @@ export default function Navbar() {
       href: localizedPath(locale, "/land-acquisition"),
     },
     {
+      label: messages.navigation.testimonials,
+      href: localizedPath(locale, "/testimonials"),
+    },
+    {
       label: messages.navigation.contact,
       href: localizedPath(locale, "/contact"),
     },

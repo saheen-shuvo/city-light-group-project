@@ -22,6 +22,7 @@
     "properties": "Our Projects",
     "constructionStatus": "Construction Progress",
     "landAcquisition": "Land Acquisition",
+    "testimonials": "Testimonials",
     "contact": "Contact Us",
     "menu": "Menu",
     "siteMenu": "Main Menu",
@@ -753,6 +754,31 @@
           "description": "Operational assistance, transportation, site security and supporting services."
         }
       }
+    }
+  },
+  "testimonialsPage": {
+    "metaTitle": "Testimonials",
+    "title": "Trusted by Our Clients",
+    "subtitle": "Families across Dhaka share what it is like to build a home with City Light Properties Ltd.",
+    "moreTitle": "What Our Clients Say About Us",
+    "ratingLabel": "Rated {rating} out of 5",
+    "cta": {
+      "title": "Your Dream Property Starts Here.",
+      "button": "Explore Properties"
+    },
+    "featured": {
+      "eyebrow": "Featured Story",
+      "title": "In Their Own Words",
+      "description": "A home is one of the biggest decisions a family makes. Here is how one of ours describes it."
+    },
+    "why": {
+      "eyebrow": "Our Promise",
+      "title": "Why Choose City Light",
+      "imageAlt": "A City Light residential building"
+    },
+    "experience": {
+      "eyebrow": "Life After Handover",
+      "title": "The Customer Experience"
     }
   },
   "chatWidget": {

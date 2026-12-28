@@ -1,0 +1,79 @@
+/*
+ * Review row. The track holds two identical groups and slides between -50%
+ * and 0, so the end of the loop matches the start exactly.
+ */
+
+.marquee {
+  overflow: hidden;
+  /* Room for the hover lift and shadow. */
+  padding-block: 0.75rem;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  /* Left to right. */
+  animation: marquee-slide 80s linear infinite;
+}
+
+.marquee:hover .marquee__track,
+.marquee:focus-within .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__group {
+  display: flex;
+  min-width: 100vw;
+  justify-content: space-around;
+  gap: 1.5rem;
+  /* Matches the gap so both halves are exactly the same width. */
+  padding-right: 1.5rem;
+}
+
+@keyframes marquee-slide {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* No motion: one copy, scrolled by hand. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+  }
+
+  .marquee__track {
+    animation: none;
+  }
+
+  .marquee__group--copy {
+    display: none;
+  }
+}
+
+/* Hero entrance. */
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    animation: fade-in 900ms ease-out both;
+  }
+
+  .fade-in-late {
+    animation-delay: 180ms;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
