@@ -40,8 +40,8 @@ export async function generateMetadata({
   return localizedMetadata({
     locale,
     pathname: "/",
-    title: `${messages.metadata.homeTitle} | City Light Group`,
-    description: messages.metadata.homeDescription,
+    title: `${messages.metadata.siteTitle}`,
+    description: messages.metadata.siteDescription,
   });
 }
 
