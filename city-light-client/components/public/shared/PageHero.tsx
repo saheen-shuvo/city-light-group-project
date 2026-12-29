@@ -13,6 +13,11 @@ interface PageHeroProps {
   description?: string;
   /** Extra shade behind the text, for photographs that are bright in the middle. */
   textScrim?: boolean;
+  /**
+   * Keep a title of up to about 50 characters on one line from tablets up.
+   * Phones still wrap it, because one line would be too small to read.
+   */
+  singleLineTitle?: boolean;
 }
 
 /** Full-width banner for internal pages. Renders the page's only H1. */
@@ -24,6 +29,7 @@ export default function PageHero({
   title,
   description,
   textScrim = false,
+  singleLineTitle = false,
 }: PageHeroProps) {
   return (
     <section
@@ -51,7 +57,11 @@ export default function PageHero({
         />
       ) : null}
 
-      <div className="page-hero__content min-w-0 max-w-[900px]">
+      <div
+        className={`page-hero__content min-w-0 ${
+          singleLineTitle ? "max-w-[1320px]" : "max-w-[900px]"
+        }`}
+      >
         {eyebrow ? (
           <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-soft">
             {eyebrow}
@@ -59,7 +69,11 @@ export default function PageHero({
         ) : null}
         <h1
           id="page-hero-title"
-          className="text-balance font-serif text-[clamp(2.4rem,6vw,4.75rem)] leading-[1.06] tracking-[-0.035em]"
+          className={`text-balance font-serif text-[clamp(2.4rem,6vw,4.75rem)] leading-[1.06] tracking-[-0.035em] ${
+            singleLineTitle
+              ? "md:whitespace-nowrap md:text-[min(4.3vw,4rem)]"
+              : ""
+          }`}
         >
           {title}
         </h1>

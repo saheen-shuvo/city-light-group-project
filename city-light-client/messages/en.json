@@ -10,6 +10,8 @@
     "constructionStatusDescription": "Stay informed about the latest construction progress and development milestones of our ongoing projects.",
     "landAcquisitionTitle": "Land Acquisition & Joint Ventures in Dhaka",
     "landAcquisitionDescription": "Submit your land development proposal to City Light Properties Ltd. and explore joint venture opportunities for real estate development in Dhaka.",
+    "careersTitle": "Careers & Job Vacancies",
+    "careersDescription": "View current job vacancies at City Light Properties Ltd. in Dhaka and apply by email.",
     "contactTitle": "Contact Us",
     "contactDescription": "Contact City Light Properties for property inquiries, project information, sales assistance, and land development partnerships.",
     "propertyUnavailable": "Property Not Available",
@@ -23,6 +25,7 @@
     "constructionStatus": "Construction Progress",
     "landAcquisition": "Land Acquisition",
     "testimonials": "Testimonials",
+    "careers": "Careers",
     "contact": "Contact Us",
     "menu": "Menu",
     "siteMenu": "Main Menu",
@@ -419,6 +422,7 @@
     "properties": "Our Projects",
     "about": "About Us",
     "services": "Our Services",
+    "careers": "Careers",
     "contact": "Contact Us",
     "getInTouch": "Contact Information",
     "emailOnRequest": "Email address currently unavailable",
@@ -579,6 +583,29 @@
       "optional": "Optional"
     },
     "quality": "City Light Properties Ltd. prioritizes responsible development in accordance with RAJUK regulations, the Bangladesh National Building Code (BNBC), and applicable building standards. Our approach emphasizes structural integrity, earthquake resistance, fire safety, green spaces, and accessible architectural design."
+  },
+  "careersPage": {
+    "title": "Build Your Career With City Light Properties Ltd.",
+    "description": "Join the team developing homes and commercial spaces in Dhaka.",
+    "listTitle": "Open Positions",
+    "openings": "Openings",
+    "deadline": "Apply by",
+    "viewDetails": "View details",
+    "hideDetails": "Hide details",
+    "aboutJob": "About the Job",
+    "responsibilities": "Responsibilities",
+    "requirements": "Requirements",
+    "apply": "Apply by Email",
+    "applyHint": "Please attach your CV to the email.",
+    "emailSubject": "Job Application: {title}",
+    "emptyTitle": "No Open Positions Right Now",
+    "emptyDescription": "We have no vacancies at the moment. Please check this page again later.",
+    "jobTypes": {
+      "FULL_TIME": "Full-time",
+      "PART_TIME": "Part-time",
+      "CONTRACT": "Contract",
+      "INTERNSHIP": "Internship"
+    }
   },
   "contactPage": {
     "eyebrow": "Property Sales & Development Inquiries",
