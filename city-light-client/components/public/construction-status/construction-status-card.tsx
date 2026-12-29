@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, MapPin } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import PropertyImage from "@/components/public/shared/PropertyImage";
 import type {
   ConstructionPhase,
@@ -40,7 +40,6 @@ export default function ConstructionStatusCard({
 }: ConstructionStatusCardProps) {
   const coverImage = getPropertyCoverImage(property);
   const location = getPropertyLocation(property);
-  const isCompleted = constructionStatus?.phase === "COMPLETED";
   const phaseLabel = constructionStatus
     ? text.phases[phaseMessageKey[constructionStatus.phase]]
     : text.card.awaitingUpdate;
@@ -51,63 +50,47 @@ export default function ConstructionStatusCard({
   });
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors duration-300 hover:border-gold/60 focus-within:ring-2 focus-within:ring-gold/40">
+    <article className="group relative flex flex-col overflow-hidden rounded-[6px] bg-card shadow-(--property-card-shadow) transition-shadow duration-300 hover:shadow-(--property-card-shadow-hover)">
       <Link
         href={href}
         aria-label={fillConstructionTemplate(text.card.viewDetailsFor, {
           title: property.title,
         })}
-        className="absolute inset-0 z-10 rounded-xl focus-visible:outline-none"
+        className="absolute inset-0 z-10 rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
       />
 
-      <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+      <div className="relative aspect-[1.42] overflow-hidden bg-muted">
         <PropertyImage
           src={coverImage}
           alt={property.title}
-          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           priority={priority}
-          imageClassName="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transform-none"
+          imageClassName="object-contain transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transform-none"
           fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
         />
-        <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-foreground backdrop-blur">
-          <span
-            aria-hidden="true"
-            className={`size-1.5 rounded-full ${
-              constructionStatus
-                ? isCompleted
-                  ? "bg-emerald-500"
-                  : "bg-gold"
-                : "bg-muted-foreground/50"
-            }`}
-          />
+        <span className="absolute left-4 top-4 rounded-full border border-(--on-image-border) px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-(--on-image) backdrop-blur-[2px] [text-shadow:0_1px_2px_var(--on-image-shadow)]">
           {phaseLabel}
         </span>
       </div>
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         {location ? (
-          <p className="flex items-start gap-2 text-xs leading-5 text-muted-foreground">
-            <MapPin
-              size={14}
-              aria-hidden="true"
-              className="mt-0.5 shrink-0 text-gold"
-            />
-            <span>{location}</span>
+          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <span className="size-1.5 shrink-0 rounded-full bg-gold" />
+            {location}
           </p>
         ) : null}
-        <h2
-          className={`${location ? "mt-2" : ""} font-serif text-[clamp(1.3rem,2vw,1.55rem)] leading-tight tracking-[-0.02em] text-foreground transition-colors group-hover:text-primary-text`}
+        <h3
+          className={`${location ? "mt-2" : ""} font-serif text-[23px] leading-tight text-foreground`}
         >
           {property.title}
-        </h2>
+        </h3>
 
         {constructionStatus ? (
-          <div className="mt-5 flex-1">
-            <div className="flex items-center justify-between gap-4">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                {text.card.overallProgress}
-              </span>
-              <span className="font-serif text-2xl leading-none text-foreground">
+          <div className="mt-5 border-t border-border pt-4">
+            <div className="flex items-center justify-between gap-4 text-[11px] text-muted-foreground">
+              <span>{text.card.overallProgress}</span>
+              <span className="text-sm font-semibold text-primary-text">
                 {formatConstructionPercent(
                   constructionStatus.progress,
                   locale,
@@ -120,14 +103,14 @@ export default function ConstructionStatusCard({
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={constructionStatus.progress}
-              className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted"
+              className="mt-2.5 h-1 overflow-hidden rounded-full bg-muted"
             >
               <div
                 className="h-full rounded-full bg-primary-text"
                 style={{ width: `${constructionStatus.progress}%` }}
               />
             </div>
-            <p className="mt-2 text-xs text-muted-foreground">
+            <p className="mt-2 text-[11px] text-muted-foreground">
               {fillConstructionTemplate(text.card.worksCompleted, {
                 completed: formatConstructionNumber(
                   constructionStatus.completed,
@@ -141,27 +124,23 @@ export default function ConstructionStatusCard({
             </p>
           </div>
         ) : (
-          <div className="mt-5 flex-1 rounded-lg border border-dashed border-border bg-background/50 p-4">
-            <p className="text-xs leading-5 text-muted-foreground">
-              {text.card.noUpdateYet}
-            </p>
-          </div>
+          <p className="mt-5 border-t border-border pt-4 text-[11px] leading-5 text-muted-foreground">
+            {text.card.noUpdateYet}
+          </p>
         )}
 
-        <div className="mt-5 flex items-center justify-between gap-4 border-t border-border pt-4">
-          <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
-            <CalendarDays
-              size={13}
-              aria-hidden="true"
-              className="shrink-0 text-gold"
-            />
-            {updatedLabel}
-          </span>
-          <span className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-primary-text transition-colors group-hover:text-gold">
+        <p className="mt-1 text-[11px] text-muted-foreground">{updatedLabel}</p>
+
+        <div className="mt-auto pt-5">
+          <span className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-text transition-colors group-hover:text-gold">
             {constructionStatus
               ? text.card.viewDetails
               : text.card.viewProject}
-            <ArrowUpRight size={14} aria-hidden="true" />
+            <ArrowUpRight
+              size={14}
+              aria-hidden="true"
+              className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
           </span>
         </div>
       </div>

@@ -5,7 +5,6 @@ import FloatingContactButtons from "@/components/public/home/FloatingContactButt
 import Footer from "@/components/public/layout/Footer";
 import Navbar from "@/components/public/layout/Navbar";
 import PageHero from "@/components/public/shared/PageHero";
-import { formatConstructionNumber } from "@/lib/construction-format";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
 import { localizedMetadata } from "@/lib/seo";
@@ -38,27 +37,6 @@ export default async function ConstructionStatusPage({
   const messages = await getMessages(locale);
   const text = messages.constructionStatusPage;
   const items = await getPublicConstructionStatusesForPage();
-  const ongoingCount = items.filter(
-    ({ constructionStatus }) => constructionStatus?.phase === "ONGOING",
-  ).length;
-  const completedCount = items.filter(
-    ({ constructionStatus }) => constructionStatus?.phase === "COMPLETED",
-  ).length;
-  const overviewStats = [
-    {
-      label: text.summary.totalProjects,
-      value: items.length,
-    },
-    {
-      label: text.summary.ongoing,
-      value: ongoingCount,
-    },
-    {
-      label: text.summary.completed,
-      value: completedCount,
-    },
-  ];
-
   return (
     <>
       <Navbar />
@@ -71,27 +49,7 @@ export default async function ConstructionStatusPage({
         />
 
         <div className="mx-auto max-w-[1248px] px-5 pb-24 pt-12 sm:px-8 sm:pb-28 sm:pt-16 lg:px-12">
-          <dl className="grid grid-cols-3 divide-x divide-border border-b border-border pb-12 text-center sm:pb-16">
-            {overviewStats.map((stat) => (
-              // The number is shown first; the label stays first for screen readers.
-              <div
-                key={stat.label}
-                className="flex flex-col-reverse justify-end gap-4 px-2 sm:px-6"
-              >
-                <dt className="text-balance text-[10px] font-semibold uppercase leading-4 tracking-[0.18em] text-muted-foreground">
-                  {stat.label}
-                </dt>
-                <dd className="font-serif lining-nums text-[clamp(3rem,7vw,5rem)] font-light leading-none tracking-[-0.03em] text-foreground">
-                  {formatConstructionNumber(stat.value, locale)}
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          <section
-            aria-labelledby="construction-projects-title"
-            className="mt-16 sm:mt-20"
-          >
+          <section aria-labelledby="construction-projects-title">
             <div className="max-w-[700px]">
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
                 {text.projectsEyebrow}
