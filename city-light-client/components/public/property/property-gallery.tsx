@@ -1,12 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { ChevronLeft, ChevronRight, ImageOff, Images } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ImageOff, Images } from "lucide-react";
 import PropertyImage from "@/components/public/shared/PropertyImage";
 import { PropertyLightbox } from "@/components/public/property/property-lightbox";
-import {
-  getPropertyGallery,
-} from "@/lib/property-format";
+import { getPropertyGallery } from "@/lib/property-format";
 import type { Property } from "@/lib/types/property.types";
 import { useLocale } from "@/lib/providers/locale-provider";
 
@@ -15,7 +13,7 @@ interface PropertyGalleryProps {
 }
 
 const arrowClassName =
-  "absolute top-1/2 z-20 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background/85 text-foreground opacity-100 backdrop-blur transition-all hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100";
+  "absolute top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-md transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 export function PropertyGallery({ property }: PropertyGalleryProps) {
   const { messages } = useLocale();
@@ -25,17 +23,29 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
-  function showPrevious() {
-    setActiveIndex((current) => (current - 1 + total) % total);
-  }
+  // From the sm breakpoint four thumbnails fit, so fewer need no arrows.
+  const stripArrowClassName = `${arrowClassName} ${total < 4 ? "sm:hidden" : ""}`;
+  const stripRef = useRef<HTMLDivElement>(null);
 
-  function showNext() {
-    setActiveIndex((current) => (current + 1) % total);
+  /** Shows an image and centres its thumbnail in the strip. */
+  function showImage(index: number) {
+    const strip = stripRef.current;
+    const thumbnail = strip?.children[index];
+    setActiveIndex(index);
+
+    if (strip && thumbnail instanceof HTMLElement) {
+      // Scroll only the strip: scrollIntoView would also move the page.
+      strip.scrollTo({
+        left:
+          thumbnail.offsetLeft -
+          (strip.clientWidth - thumbnail.offsetWidth) / 2,
+      });
+    }
   }
 
   if (total === 0) {
     return (
-      <div className="flex min-h-[320px] flex-col items-center justify-center gap-3 rounded-[6px] border border-border bg-card px-6 text-center">
+      <div className="flex min-h-[320px] flex-col items-center justify-center gap-3 rounded-xl border border-border bg-card px-6 text-center">
         <ImageOff size={28} className="text-muted-foreground" aria-hidden="true" />
         <p className="text-sm font-medium text-foreground">
           {text.comingSoon}
@@ -49,8 +59,8 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
 
   return (
     <section aria-label={text.photoGallery.replace("{title}", property.title)}>
-      <div className="group relative overflow-hidden rounded-[6px] bg-muted">
-        <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/9]">
+      <div className="relative overflow-hidden rounded-xl bg-muted">
+        <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[2.4/1]">
           <PropertyImage
             src={images[activeIndex]}
             alt={text.photo
@@ -78,55 +88,54 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
             <span className="hidden sm:inline">{text.viewAllPhotos}</span>
             <span className="tabular-nums">{total}</span>
           </button>
-
-          {total > 1 ? (
-            <>
-              <button
-                type="button"
-                aria-label={text.previousPhoto}
-                onClick={showPrevious}
-                className={`${arrowClassName} left-3 sm:left-5`}
-              >
-                <ChevronLeft size={22} aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                aria-label={text.nextPhoto}
-                onClick={showNext}
-                className={`${arrowClassName} right-3 sm:right-5`}
-              >
-                <ChevronRight size={22} aria-hidden="true" />
-              </button>
-            </>
-          ) : null}
-
         </div>
       </div>
 
       {total > 1 ? (
-        <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
-          {images.map((source, index) => (
-            <button
-              key={source}
-              type="button"
-              aria-label={text.viewPhoto.replace("{number}", String(index + 1))}
-              aria-current={index === activeIndex ? "true" : undefined}
-              onClick={() => setActiveIndex(index)}
-              className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-[6px] border bg-muted transition-opacity sm:h-20 sm:w-28 ${
-                index === activeIndex
-                  ? "border-primary opacity-100"
-                  : "border-border opacity-55 hover:opacity-100"
-              }`}
-            >
-              <PropertyImage
-                src={source}
-                alt=""
-                sizes="112px"
-                imageClassName="object-contain"
-                fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
-              />
-            </button>
-          ))}
+        <div className="relative mt-4 sm:mt-6">
+          <div
+            ref={stripRef}
+            className="relative flex snap-x gap-3 overflow-x-auto scroll-smooth [scrollbar-width:none] motion-reduce:scroll-auto sm:gap-6"
+          >
+            {images.map((source, index) => (
+              <button
+                key={source}
+                type="button"
+                aria-label={text.viewPhoto.replace("{number}", String(index + 1))}
+                aria-current={index === activeIndex ? "true" : undefined}
+                onClick={() => showImage(index)}
+                className={`relative aspect-[2/1] w-[calc((100%-0.75rem)/2)] shrink-0 snap-start overflow-hidden rounded-xl bg-muted transition-opacity focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-ring sm:w-[calc((100%-4.5rem)/4)] ${
+                  index === activeIndex ? "opacity-40" : "hover:opacity-80"
+                }`}
+              >
+                <PropertyImage
+                  src={source}
+                  alt=""
+                  sizes="(max-width: 640px) 50vw, 320px"
+                  imageClassName="object-cover"
+                  fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
+                  optimize
+                />
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            aria-label={text.previousPhoto}
+            onClick={() => showImage((activeIndex - 1 + total) % total)}
+            className={`${stripArrowClassName} -left-3 sm:-left-5`}
+          >
+            <ArrowLeft size={20} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label={text.nextPhoto}
+            onClick={() => showImage((activeIndex + 1) % total)}
+            className={`${stripArrowClassName} -right-3 sm:-right-5`}
+          >
+            <ArrowRight size={20} aria-hidden="true" />
+          </button>
         </div>
       ) : null}
 
@@ -136,7 +145,7 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
         title={property.title}
         images={images}
         activeIndex={activeIndex}
-        onActiveIndexChange={setActiveIndex}
+        onActiveIndexChange={showImage}
       />
     </section>
   );

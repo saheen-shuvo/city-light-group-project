@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Expand, Play } from "lucide-react";
+import { ArrowUpRight, Expand, MapPin, Play } from "lucide-react";
 import PropertyImage from "@/components/public/shared/PropertyImage";
 import { PropertyLightbox } from "@/components/public/property/property-lightbox";
 import {
@@ -9,7 +9,9 @@ import {
   sectionActionClassName,
 } from "@/components/public/property/property-section-heading";
 import {
+  getPropertyCoverImage,
   getPropertyFloorPlans,
+  getPropertyLocation,
   getPropertyMapQuery,
   getYouTubeVideoId,
 } from "@/lib/property-format";
@@ -24,6 +26,8 @@ export function PropertyLocation({ property }: PropertyMediaProps) {
   const { messages } = useLocale();
   const text = messages.property.media;
   const mapQuery = getPropertyMapQuery(property);
+  const address = getPropertyLocation(property);
+  const coverImage = getPropertyCoverImage(property);
 
   if (!mapQuery) {
     return null;
@@ -33,7 +37,7 @@ export function PropertyLocation({ property }: PropertyMediaProps) {
   const mapLinkUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
 
   return (
-    <section aria-labelledby="location-title" className="reveal border-t border-border pt-10">
+    <section aria-labelledby="location-title" className="reveal">
       <PropertySectionHeading
         id="location-title"
         title={text.location}
@@ -50,15 +54,43 @@ export function PropertyLocation({ property }: PropertyMediaProps) {
         }
       />
 
-      <div className="relative mt-6 aspect-[4/3] overflow-hidden rounded-[6px] bg-muted sm:aspect-[16/8]">
-        <iframe
-          title={`${text.location}: ${property.title}`}
-          src={mapEmbedUrl}
-          loading="lazy"
-          allowFullScreen
-          referrerPolicy="no-referrer-when-downgrade"
-          className="absolute inset-0 h-full w-full border-0"
-        />
+      <div className="mt-6 overflow-hidden rounded-xl border border-border bg-card">
+        <div className="relative aspect-[4/3] bg-muted sm:aspect-[2/1]">
+          <iframe
+            title={`${text.location}: ${property.title}`}
+            src={mapEmbedUrl}
+            loading="lazy"
+            allowFullScreen
+            referrerPolicy="no-referrer-when-downgrade"
+            className="absolute inset-0 h-full w-full border-0"
+          />
+        </div>
+
+        {address ? (
+          <div className="flex items-center gap-4 border-t border-border p-4">
+            {coverImage ? (
+              <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-muted">
+                <PropertyImage
+                  src={coverImage}
+                  alt=""
+                  sizes="64px"
+                  imageClassName="object-cover"
+                  fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
+                  optimize
+                />
+              </div>
+            ) : null}
+            <div className="min-w-0">
+              <p className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                <MapPin size={15} className="text-gold" aria-hidden="true" />
+                {messages.property.labels.address}
+              </p>
+              <p className="mt-1 break-words text-sm leading-6 text-muted-foreground">
+                {address}
+              </p>
+            </div>
+          </div>
+        ) : null}
       </div>
     </section>
   );
@@ -78,14 +110,14 @@ export function PropertyFloorPlans({ property }: PropertyMediaProps) {
   return (
     <section
       aria-labelledby="floor-plans-title"
-      className="reveal border-t border-border pt-10"
+      className="reveal"
     >
       <PropertySectionHeading
         id="floor-plans-title"
         title={text.title}
       />
 
-      <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+      <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {plans.map((source, index) => (
           <li key={source}>
             <button
@@ -95,7 +127,7 @@ export function PropertyFloorPlans({ property }: PropertyMediaProps) {
                 setActiveIndex(index);
                 setIsOpen(true);
               }}
-              className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-[6px] border border-border bg-card transition-colors hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="group relative block aspect-[9/10] w-full cursor-zoom-in overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <PropertyImage
                 src={source}
@@ -139,14 +171,14 @@ export function PropertyVideo({ property }: PropertyMediaProps) {
   return (
     <section
       aria-labelledby="property-video-title"
-      className="reveal border-t border-border pt-10"
+      className="reveal"
     >
       <PropertySectionHeading
         id="property-video-title"
         title={text.title}
       />
 
-      <div className="relative mt-6 aspect-video overflow-hidden rounded-[6px] bg-muted">
+      <div className="relative mt-6 aspect-video overflow-hidden rounded-xl bg-muted">
         {isPlaying ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`}

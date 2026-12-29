@@ -1,11 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import {
-  PropertySectionHeading,
-  sectionActionClassName,
-} from "@/components/public/property/property-section-heading";
+import { PropertySectionHeading } from "@/components/public/property/property-section-heading";
 import {
   fillConstructionTemplate,
   formatConstructionNumber,
@@ -34,20 +29,11 @@ export function PropertyConstructionProgress({
   return (
     <section
       aria-labelledby="construction-progress-title"
-      className="reveal border-t border-border pt-10"
+      className="reveal"
     >
       <PropertySectionHeading
         id="construction-progress-title"
         title={text.heading}
-        action={
-          <Link
-            href={`/${locale}/construction-status/${encodeURIComponent(property.slug)}`}
-            className={sectionActionClassName}
-          >
-            {text.card.viewDetails}
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
-        }
       />
 
       <div className="mt-6 flex items-center gap-5">

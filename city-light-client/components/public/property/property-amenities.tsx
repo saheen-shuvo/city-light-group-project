@@ -17,7 +17,7 @@ export function PropertyAmenities({ property }: { property: Property }) {
   return (
     <section
       aria-labelledby="property-amenities-title"
-      className="reveal border-t border-border pt-10"
+      className="reveal"
     >
       <PropertySectionHeading
         id="property-amenities-title"

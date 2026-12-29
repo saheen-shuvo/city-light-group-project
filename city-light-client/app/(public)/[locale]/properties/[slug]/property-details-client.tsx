@@ -17,6 +17,7 @@ import {
   PropertyVideo,
 } from "@/components/public/property/property-media-sections";
 import { PropertySummary } from "@/components/public/property/property-summary";
+import { PropertyVisit } from "@/components/public/property/property-visit-dialog";
 import ScrollReveal from "@/components/public/shared/ScrollReveal";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { usePublicProperty } from "@/hooks/use-public-properties";
@@ -71,27 +72,30 @@ function PropertyDetailsContent({
         <PropertyGallery key={property.id} property={property} />
       </div>
 
-      <div className="mt-10 grid min-w-0 gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[auto_1fr] xl:gap-x-16">
-        <div className="min-w-0 space-y-10 lg:col-start-1 lg:row-start-1">
+      {/* On small screens the sidebar follows the summary, before the media. */}
+      <div className="mt-12 grid min-w-0 gap-x-10 gap-y-12 lg:mt-16 lg:grid-cols-[minmax(0,17fr)_minmax(0,12fr)] lg:grid-rows-[auto_1fr]">
+        <div className="min-w-0 lg:col-start-1 lg:row-start-1">
           <PropertySummary property={property} />
-          <PropertyAtAGlance property={property} />
         </div>
 
-        <aside className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <div className="min-w-0 lg:sticky lg:top-24">
-            <PropertyInquiryForm property={property} />
-          </div>
+        <aside className="min-w-0 space-y-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <PropertyVisit property={property} />
+          <PropertyAtAGlance
+            property={property}
+            hasConstructionStatus={constructionStatus !== null}
+          />
+          <PropertyInquiryForm property={property} />
         </aside>
 
-        <div className="min-w-0 space-y-10 lg:col-start-1 lg:row-start-2">
+        <div className="min-w-0 space-y-12 lg:col-start-1 lg:row-start-2">
           <PropertyAmenities property={property} />
           <PropertyFloorPlans property={property} />
+          <PropertyLocation property={property} />
           <PropertyVideo property={property} />
           <PropertyConstructionProgress
             property={property}
             status={constructionStatus}
           />
-          <PropertyLocation property={property} />
         </div>
       </div>
     </>

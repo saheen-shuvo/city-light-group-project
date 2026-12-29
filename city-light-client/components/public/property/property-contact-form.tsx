@@ -37,10 +37,10 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_VISIT_DAYS_AHEAD = 364;
 
 const fieldClassName =
-  "h-11 rounded-[6px] border-input bg-background/50 px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/40";
+  "h-12 rounded-full border-input bg-background/50 px-5 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/40";
 
 const textareaClassName =
-  "min-h-28 w-full resize-y rounded-[6px] border border-input bg-background/50 px-3.5 py-3 text-sm leading-6 text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-3 focus:ring-ring/40 aria-invalid:border-destructive";
+  "min-h-28 w-full resize-y rounded-2xl border border-input bg-background/50 px-5 py-3 text-sm leading-6 text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-3 focus:ring-ring/40 aria-invalid:border-destructive";
 
 /** Calendar date in Dhaka, where visits take place, as YYYY-MM-DD. */
 function getDhakaDate(daysAhead = 0) {
@@ -219,7 +219,7 @@ export function PropertyContactForm({
             type="button"
             variant="outline"
             onClick={() => submitInquiry.reset()}
-            className="mt-5 h-10 px-4"
+            className="mt-5 h-11 rounded-full px-5"
           >
             {text.sendAnother}
           </Button>
@@ -305,7 +305,7 @@ export function PropertyContactForm({
       <Button
         type="submit"
         disabled={submitInquiry.isPending}
-        className="h-11 w-full text-sm font-semibold"
+        className="h-12 w-full rounded-full text-sm font-semibold"
       >
         {submitInquiry.isPending ? (
           <Loader2 className="animate-spin" aria-hidden="true" />
