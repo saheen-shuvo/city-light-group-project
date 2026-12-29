@@ -1,23 +1,11 @@
 import Link from "next/link";
-import {
-  ArrowLeft,
-  Building2,
-  CalendarDays,
-  CheckCircle2,
-  Circle,
-  Clock,
-  Layers,
-  ListChecks,
-  MapPin,
-  Phone,
-} from "lucide-react";
+import { ArrowLeft, Phone } from "lucide-react";
 import PropertyImage from "@/components/public/shared/PropertyImage";
 import {
   fillConstructionTemplate,
   formatConstructionDate,
   formatConstructionNumber,
   formatConstructionPercent,
-  padConstructionStageNumber,
 } from "@/lib/construction-format";
 import type {
   ConstructionPhase,
@@ -45,37 +33,27 @@ const phaseMessageKey: Record<ConstructionPhase, "ongoing" | "completed"> = {
 
 const stageStyles: Record<
   ConstructionStageStatus,
-  { row: string; number: string; bar: string; status: string }
+  { dot: string; bar: string; status: string }
 > = {
-  completed: {
-    row: "border-border bg-card",
-    number:
-      "bg-emerald-600 text-white dark:bg-emerald-400 dark:text-emerald-950",
-    bar: "bg-emerald-600 dark:bg-emerald-400",
-    status: "text-emerald-700 dark:text-emerald-300",
-  },
-  "in-progress": {
-    row: "border-gold/60 bg-card",
-    number: "bg-gold text-white dark:bg-gold-soft dark:text-brand-panel",
-    bar: "bg-gold",
-    status: "text-gold",
-  },
+  completed: { dot: "bg-success", bar: "bg-success", status: "text-success" },
+  "in-progress": { dot: "bg-gold", bar: "bg-gold", status: "text-gold" },
   pending: {
-    row: "border-border bg-card/60",
-    number: "border border-border bg-muted text-muted-foreground",
+    dot: "bg-muted-foreground/40",
     bar: "bg-transparent",
     status: "text-muted-foreground",
   },
 };
 
-const legendItems: {
-  key: ConstructionStageStatus;
-  dotClassName: string;
-}[] = [
-  { key: "completed", dotClassName: "bg-emerald-500" },
-  { key: "in-progress", dotClassName: "bg-gold" },
-  { key: "pending", dotClassName: "border border-border bg-muted" },
+const legendKeys: ConstructionStageStatus[] = [
+  "completed",
+  "in-progress",
+  "pending",
 ];
+
+const cardClassName =
+  "rounded-[6px] bg-card shadow-(--property-card-shadow)";
+const labelClassName =
+  "text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground";
 
 function formatOptionalNumber(
   value: number | null | undefined,
@@ -110,32 +88,32 @@ export default function ConstructionStatusDetail({
     : fillConstructionTemplate(detail.lastUpdated, {
         date: formatConstructionDate(property.updatedAt, locale),
       });
-  const summaryRows = constructionStatus
+  const summaryRows: {
+    key: ConstructionStageStatus;
+    label: string;
+    value: number;
+  }[] = constructionStatus
     ? [
         {
           key: "completed",
           label: detail.completedWorks,
           value: constructionStatus.completed,
-          icon: CheckCircle2,
-          iconClassName:
-            "bg-emerald-600/10 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300",
         },
         {
           key: "in-progress",
           label: detail.inProgressWorks,
           value: constructionStatus.inProgress,
-          icon: Clock,
-          iconClassName: "bg-gold/10 text-gold",
         },
         {
           key: "pending",
           label: detail.notStartedWorks,
           value: constructionStatus.pending,
-          icon: Circle,
-          iconClassName: "bg-muted text-muted-foreground",
         },
       ]
     : [];
+  const allStagesCompleted =
+    constructionStatus?.stages.every((stage) => stage.status === "completed") ??
+    false;
 
   return (
     <main className="min-h-screen bg-background px-5 pb-24 pt-28 sm:px-8 sm:pt-32 lg:px-12">
@@ -150,28 +128,40 @@ export default function ConstructionStatusDetail({
 
         <section
           aria-labelledby="construction-project-title"
-          className="mt-5 overflow-hidden rounded-2xl border border-border bg-card"
+          className={`mt-5 overflow-hidden ${cardClassName}`}
         >
-          <div className="grid gap-0 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-            <div className="flex flex-col justify-between p-6 sm:p-9 lg:p-10">
+          <div className="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+            <div className="flex flex-col justify-between p-6 sm:p-8">
               <div>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold">
+                  {text.eyebrow}
+                </p>
+                <h1
+                  id="construction-project-title"
+                  className="mt-3 font-serif text-[clamp(2rem,3.6vw,3rem)] font-light leading-[1.08] tracking-[-0.03em] text-foreground"
+                >
+                  {property.title}
+                </h1>
+                {location ? (
+                  <p className="mt-3 flex items-center gap-2 text-sm leading-6 text-muted-foreground">
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 shrink-0 rounded-full bg-gold"
+                    />
+                    {location}
+                  </p>
+                ) : null}
+
+                <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
                   <span
-                    className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${
+                    className={`rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${
                       constructionStatus
                         ? isCompleted
-                          ? "border-emerald-600/25 bg-emerald-600/10 text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-300"
-                          : "border-gold/40 bg-gold/10 text-gold"
-                        : "border-border bg-muted text-muted-foreground"
+                          ? "border-success/30 text-success"
+                          : "border-gold/40 text-gold"
+                        : "border-border text-muted-foreground"
                     }`}
                   >
-                    {constructionStatus ? (
-                      isCompleted ? (
-                        <CheckCircle2 size={13} aria-hidden="true" />
-                      ) : (
-                        <Clock size={13} aria-hidden="true" />
-                      )
-                    ) : null}
                     {phaseLabel}
                   </span>
                   <span className="text-xs text-muted-foreground">
@@ -179,82 +169,44 @@ export default function ConstructionStatusDetail({
                   </span>
                 </div>
 
-                <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.24em] text-gold">
-                  {text.eyebrow}
-                </p>
-                <h1
-                  id="construction-project-title"
-                  className="mt-2.5 font-serif text-[clamp(2.2rem,4.5vw,3.8rem)] font-light leading-[1.05] tracking-[-0.03em] text-foreground"
-                >
-                  {property.title}
-                </h1>
-                {location ? (
-                  <p className="mt-4 flex max-w-lg items-start gap-2 text-sm leading-6 text-muted-foreground">
-                    <MapPin
-                      size={16}
-                      aria-hidden="true"
-                      className="mt-1 shrink-0 text-gold"
-                    />
-                    <span>{location}</span>
-                  </p>
-                ) : null}
-
                 {constructionStatus?.summary ? (
-                  <div className="mt-7 border-l-2 border-gold/60 pl-4">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                      {detail.noteTitle}
-                    </p>
-                    <p className="mt-1.5 text-sm leading-7 text-foreground/80">
+                  <div className="mt-6 border-l border-gold pl-4">
+                    <p className={labelClassName}>{detail.noteTitle}</p>
+                    <p className="mt-1.5 text-sm leading-7 text-foreground">
                       {constructionStatus.summary}
                     </p>
                   </div>
                 ) : null}
               </div>
 
-              <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-border pt-6 sm:grid-cols-3">
-                <div>
-                  <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                    {isCompleted ? detail.completion : detail.targetHandover}
-                  </dt>
-                  <dd className="mt-1.5 flex items-center gap-2 text-sm font-medium text-foreground">
-                    <CalendarDays
-                      size={14}
-                      aria-hidden="true"
-                      className="text-gold"
-                    />
-                    {completionDate ?? "—"}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                    {detail.floors}
-                  </dt>
-                  <dd className="mt-1.5 flex items-center gap-2 text-sm font-medium text-foreground">
-                    <Layers
-                      size={14}
-                      aria-hidden="true"
-                      className="text-gold"
-                    />
-                    {formatOptionalNumber(property.totalFloors, locale)}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                    {detail.units}
-                  </dt>
-                  <dd className="mt-1.5 flex items-center gap-2 text-sm font-medium text-foreground">
-                    <Building2
-                      size={14}
-                      aria-hidden="true"
-                      className="text-gold"
-                    />
-                    {formatOptionalNumber(property.totalUnits, locale)}
-                  </dd>
-                </div>
+              <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-5 sm:grid-cols-3">
+                {[
+                  {
+                    label: isCompleted
+                      ? detail.completion
+                      : detail.targetHandover,
+                    value: completionDate ?? "—",
+                  },
+                  {
+                    label: detail.floors,
+                    value: formatOptionalNumber(property.totalFloors, locale),
+                  },
+                  {
+                    label: detail.units,
+                    value: formatOptionalNumber(property.totalUnits, locale),
+                  },
+                ].map((fact) => (
+                  <div key={fact.label}>
+                    <dt className={labelClassName}>{fact.label}</dt>
+                    <dd className="mt-1.5 text-sm font-medium text-foreground">
+                      {fact.value}
+                    </dd>
+                  </div>
+                ))}
               </dl>
             </div>
 
-            <div className="relative min-h-[260px] border-t border-border lg:min-h-[520px] lg:border-l lg:border-t-0">
+            <div className="relative order-first aspect-[1.42] bg-muted lg:order-none lg:aspect-auto lg:min-h-[400px]">
               <PropertyImage
                 src={coverImage}
                 alt={property.title}
@@ -267,20 +219,32 @@ export default function ConstructionStatusDetail({
           </div>
 
           {constructionStatus ? (
-            <div className="border-t border-border p-6 sm:p-8 lg:px-10">
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                    {detail.overallProgress}
-                  </p>
-                  <p className="mt-2 font-serif text-4xl leading-none text-foreground sm:text-5xl">
-                    {formatConstructionPercent(
-                      constructionStatus.progress,
-                      locale,
-                    )}
-                  </p>
-                </div>
-                <p className="text-xs leading-6 text-muted-foreground">
+            <div className="border-t border-border p-6 sm:px-8">
+              <div className="flex items-end justify-between gap-4">
+                <p className={labelClassName}>{detail.overallProgress}</p>
+                <p className="font-serif text-3xl leading-none lining-nums text-foreground">
+                  {formatConstructionPercent(
+                    constructionStatus.progress,
+                    locale,
+                  )}
+                </p>
+              </div>
+              <div
+                role="progressbar"
+                aria-label={`${property.title} — ${detail.overallProgress}`}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={constructionStatus.progress}
+                className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted"
+              >
+                <div
+                  className="h-full rounded-full bg-primary-text"
+                  style={{ width: `${constructionStatus.progress}%` }}
+                />
+              </div>
+
+              <div className="mt-4 flex flex-col justify-between gap-3 text-xs text-muted-foreground md:flex-row md:items-center">
+                <p>
                   {fillConstructionTemplate(detail.worksCompleted, {
                     completed: formatConstructionNumber(
                       constructionStatus.completed,
@@ -292,33 +256,28 @@ export default function ConstructionStatusDetail({
                     ),
                   })}
                 </p>
-              </div>
-              <div
-                role="progressbar"
-                aria-label={`${property.title} — ${detail.overallProgress}`}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={constructionStatus.progress}
-                className="mt-4 h-2 overflow-hidden rounded-full bg-muted"
-              >
-                <div
-                  className="h-full rounded-full bg-[linear-gradient(90deg,var(--primary-text),var(--gold))]"
-                  style={{ width: `${constructionStatus.progress}%` }}
-                />
+                <dl className="flex flex-wrap gap-x-5 gap-y-2">
+                  {summaryRows.map(({ key, label, value }) => (
+                    <div key={key} className="flex items-center gap-2">
+                      <span
+                        aria-hidden="true"
+                        className={`size-1.5 rounded-full ${stageStyles[key].dot}`}
+                      />
+                      <dt>{label}</dt>
+                      <dd className="font-semibold tabular-nums text-foreground">
+                        {formatConstructionNumber(value, locale)}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             </div>
           ) : null}
         </section>
 
         {!constructionStatus ? (
-          <section className="mt-6 rounded-2xl border border-dashed border-border bg-card p-8 text-center sm:p-12">
-            <span
-              aria-hidden="true"
-              className="mx-auto flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground"
-            >
-              <Clock size={21} />
-            </span>
-            <h2 className="mt-5 font-serif text-2xl text-foreground sm:text-3xl">
+          <section className="mt-6 rounded-[6px] border border-dashed border-border bg-card p-8 text-center sm:p-12">
+            <h2 className="font-serif text-2xl text-foreground sm:text-3xl">
               {detail.statusUnavailableTitle}
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-muted-foreground">
@@ -327,7 +286,7 @@ export default function ConstructionStatusDetail({
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
                 href={`/${locale}/properties/${encodeURIComponent(property.slug)}`}
-                className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-primary-hover"
+                className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-5 text-xs font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary-hover"
               >
                 {text.card.viewProject}
               </Link>
@@ -341,278 +300,175 @@ export default function ConstructionStatusDetail({
             </div>
           </section>
         ) : (
-          <>
-            <section
-              aria-label={detail.overallProgress}
-              className="mt-6 grid gap-4 sm:grid-cols-3"
-            >
-              {summaryRows.map(({ key, label, value, icon: Icon, iconClassName }) => (
-                <div
-                  key={key}
-                  className="flex items-center gap-4 rounded-xl border border-border bg-card p-5"
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`flex size-10 shrink-0 items-center justify-center rounded-full ${iconClassName}`}
+          <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
+            <section aria-labelledby="work-stage-progress-title">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+                <div className="max-w-[620px]">
+                  <h2
+                    id="work-stage-progress-title"
+                    className="font-serif text-[clamp(1.7rem,2.6vw,2.2rem)] font-light leading-[1.1] tracking-[-0.025em] text-foreground"
                   >
-                    <Icon size={18} />
-                  </span>
-                  <div>
-                    <p className="text-[10px] font-semibold uppercase leading-4 tracking-[0.14em] text-muted-foreground">
-                      {label}
-                    </p>
-                    <p className="mt-1.5 flex items-baseline gap-1.5">
-                      <span className="font-serif text-3xl leading-none text-foreground">
-                        {formatConstructionNumber(value, locale)}
-                      </span>
-                      <span className="text-xs text-muted-foreground">
-                        / {formatConstructionNumber(constructionStatus.total, locale)}
-                      </span>
-                    </p>
-                  </div>
+                    {detail.stageHeading}
+                  </h2>
+                  <p className="mt-2 text-sm leading-7 text-muted-foreground">
+                    {detail.stageSubtitle}
+                  </p>
                 </div>
-              ))}
+                <p className={`shrink-0 ${labelClassName}`}>
+                  {formatConstructionNumber(constructionStatus.total, locale)}{" "}
+                  {detail.worksLabel}
+                </p>
+              </div>
+
+              <ol className="mt-6 grid gap-4 md:grid-cols-2">
+                {constructionStatus.stages.map((stage) => {
+                  const styles = stageStyles[stage.status];
+
+                  return (
+                    <li
+                      key={stage.stageId}
+                      className={`flex flex-col p-5 transition-[box-shadow,translate] duration-300 hover:-translate-y-0.5 hover:shadow-(--property-card-shadow-hover) motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${cardClassName}`}
+                    >
+                      <div className="flex items-start justify-between gap-4">
+                        <h3 className="text-sm font-medium leading-5 text-foreground">
+                          {stage.name[locale]}
+                        </h3>
+                        <span className="shrink-0 text-sm font-semibold leading-5 tabular-nums text-foreground">
+                          {formatConstructionPercent(stage.progress, locale)}
+                        </span>
+                      </div>
+                      <div className="mt-auto pt-4">
+                        <div
+                          aria-hidden="true"
+                          className="h-1 overflow-hidden rounded-full bg-muted"
+                        >
+                          <div
+                            className={`h-full rounded-full ${styles.bar}`}
+                            style={{ width: `${stage.progress}%` }}
+                          />
+                        </div>
+                        <p
+                          className={`mt-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] ${styles.status}`}
+                        >
+                          {text.stages[stage.status]}
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
             </section>
 
-            <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
-              <section aria-labelledby="work-stage-progress-title">
-                <div className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
-                  <div className="max-w-[620px]">
-                    <h2
-                      id="work-stage-progress-title"
-                      className="font-serif text-[clamp(1.8rem,3vw,2.4rem)] font-light leading-[1.1] tracking-[-0.025em] text-foreground"
-                    >
-                      {detail.stageHeading}
-                    </h2>
-                    <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                      {detail.stageSubtitle}
-                    </p>
-                  </div>
-                  <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-border bg-card px-3.5 py-2 text-[11px] font-medium text-muted-foreground">
-                    <ListChecks
-                      size={14}
+            <aside className="grid gap-4 sm:grid-cols-2 lg:sticky lg:top-24 lg:grid-cols-1 lg:self-start">
+              <section
+                aria-labelledby="current-stage-title"
+                className={`p-5 ${cardClassName}`}
+              >
+                <h2 id="current-stage-title" className={labelClassName}>
+                  {detail.currentStage}
+                </h2>
+
+                {constructionStatus.activeStage ? (
+                  <>
+                    <h3 className="mt-3 font-serif text-xl leading-snug text-foreground">
+                      {constructionStatus.activeStage.name[locale]}
+                    </h3>
+                    <div className="mt-4 flex items-center justify-between text-[11px]">
+                      <span className="font-medium text-gold">
+                        {text.stages["in-progress"]}
+                      </span>
+                      <span className="font-semibold tabular-nums text-foreground">
+                        {formatConstructionPercent(
+                          constructionStatus.activeStage.progress,
+                          locale,
+                        )}
+                      </span>
+                    </div>
+                    <div
                       aria-hidden="true"
-                      className="text-gold"
-                    />
-                    {formatConstructionNumber(constructionStatus.total, locale)}{" "}
-                    {detail.worksLabel}
-                  </span>
-                </div>
-
-                <ol className="mt-6 grid gap-3 md:grid-cols-2">
-                  {constructionStatus.stages.map((stage) => {
-                    const styles = stageStyles[stage.status];
-
-                    return (
-                      <li
-                        key={stage.stageId}
-                        className={`rounded-xl border p-4 sm:p-5 ${styles.row}`}
-                      >
-                        <div className="flex items-start gap-3.5">
-                          <span
-                            aria-hidden="true"
-                            className={`flex size-9 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums ${styles.number}`}
-                          >
-                            {padConstructionStageNumber(stage.stageId, locale)}
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-start justify-between gap-3">
-                              <h3
-                                className={`text-sm font-medium leading-5 ${
-                                  stage.status === "pending"
-                                    ? "text-muted-foreground"
-                                    : "text-foreground"
-                                }`}
-                              >
-                                {stage.name[locale]}
-                              </h3>
-                              {stage.status === "in-progress" ? (
-                                <span className="shrink-0 text-[11px] font-semibold tabular-nums text-gold">
-                                  {formatConstructionPercent(
-                                    stage.progress,
-                                    locale,
-                                  )}
-                                </span>
-                              ) : null}
-                            </div>
-                            <div className="mt-3 flex items-center gap-3">
-                              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
-                                <div
-                                  className={`h-full rounded-full ${styles.bar}`}
-                                  style={{ width: `${stage.progress}%` }}
-                                />
-                              </div>
-                              <span
-                                className={`shrink-0 text-right text-[10px] font-semibold uppercase tracking-[0.08em] ${styles.status}`}
-                              >
-                                {text.stages[stage.status]}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ol>
+                      className="mt-2 h-1 overflow-hidden rounded-full bg-muted"
+                    >
+                      <div
+                        className="h-full rounded-full bg-gold"
+                        style={{
+                          width: `${constructionStatus.activeStage.progress}%`,
+                        }}
+                      />
+                    </div>
+                    {constructionStatus.nextStage ? (
+                      <div className="mt-5 border-t border-border pt-4">
+                        <p className={labelClassName}>{detail.nextStage}</p>
+                        <p className="mt-1.5 text-sm leading-6 text-foreground">
+                          {constructionStatus.nextStage.name[locale]}
+                        </p>
+                      </div>
+                    ) : null}
+                  </>
+                ) : (
+                  <>
+                    <h3 className="mt-3 font-serif text-xl leading-snug text-foreground">
+                      {allStagesCompleted
+                        ? detail.projectCompleteTitle
+                        : detail.notStartedWorks}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                      {allStagesCompleted
+                        ? fillConstructionTemplate(detail.projectCompleteNote, {
+                            total: formatConstructionNumber(
+                              constructionStatus.total,
+                              locale,
+                            ),
+                          })
+                        : detail.notStartedNote}
+                    </p>
+                  </>
+                )}
               </section>
 
-              <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
-                <section
-                  aria-labelledby="current-stage-title"
-                  className="rounded-xl border border-border bg-card p-5"
-                >
-                  <div className="flex items-center gap-2">
-                    <span
-                      aria-hidden="true"
-                      className="size-1.5 rounded-full bg-gold"
-                    />
-                    <h2
-                      id="current-stage-title"
-                      className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground"
-                    >
-                      {detail.currentStage}
-                    </h2>
-                  </div>
-
-                  {constructionStatus.activeStage ? (
-                    <div className="mt-4">
-                      <div className="flex items-start gap-3">
-                        <span
-                          aria-hidden="true"
-                          className="flex size-9 shrink-0 items-center justify-center rounded-full bg-gold/10 text-gold"
-                        >
-                          <Clock size={16} />
-                        </span>
-                        <div>
-                          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                            {fillConstructionTemplate(detail.workNumber, {
-                              number: padConstructionStageNumber(
-                                constructionStatus.activeStage.stageId,
-                                locale,
-                              ),
-                            })}
-                          </p>
-                          <h3 className="mt-1 font-serif text-xl leading-snug text-foreground">
-                            {
-                              constructionStatus.activeStage.name[
-                                locale
-                              ]
-                            }
-                          </h3>
-                        </div>
-                      </div>
-                      <div className="mt-5 flex items-center justify-between text-[11px]">
-                        <span className="font-medium text-gold">
-                          {text.stages["in-progress"]}
-                        </span>
-                        <span className="font-semibold tabular-nums text-foreground">
-                          {formatConstructionPercent(
-                            constructionStatus.activeStage.progress,
-                            locale,
-                          )}
-                        </span>
-                      </div>
-                      <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-muted">
-                        <div
-                          className="h-full rounded-full bg-gold"
-                          style={{
-                            width: `${constructionStatus.activeStage.progress}%`,
-                          }}
-                        />
-                      </div>
-                      {constructionStatus.nextStage ? (
-                        <div className="mt-5 border-t border-border pt-4">
-                          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                            {detail.nextStage}
-                          </p>
-                          <p className="mt-1.5 text-sm leading-6 text-foreground">
-                            {constructionStatus.nextStage.name[locale]}
-                          </p>
-                        </div>
-                      ) : null}
-                    </div>
-                  ) : (
-                    <div className="mt-4">
+              <section
+                aria-labelledby="progress-guide-title"
+                className={`p-5 ${cardClassName}`}
+              >
+                <h2 id="progress-guide-title" className={labelClassName}>
+                  {detail.legendTitle}
+                </h2>
+                <ul className="mt-4 space-y-3">
+                  {legendKeys.map((key) => (
+                    <li key={key} className="flex items-start gap-3">
                       <span
                         aria-hidden="true"
-                        className="flex size-10 items-center justify-center rounded-full bg-emerald-600/10 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300"
-                      >
-                        <CheckCircle2 size={19} />
-                      </span>
-                      <h3 className="mt-4 font-serif text-xl leading-snug text-foreground">
-                        {constructionStatus.stages.every(
-                          (stage) => stage.status === "completed",
-                        )
-                          ? detail.projectCompleteTitle
-                          : detail.notStartedWorks}
-                      </h3>
-                      <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                        {constructionStatus.stages.every(
-                          (stage) => stage.status === "completed",
-                        )
-                          ? fillConstructionTemplate(
-                              detail.projectCompleteNote,
-                              {
-                                total: formatConstructionNumber(
-                                  constructionStatus.total,
-                                  locale,
-                                ),
-                              },
-                            )
-                          : detail.notStartedNote}
-                      </p>
-                    </div>
-                  )}
-                </section>
+                        className={`mt-1.5 size-1.5 shrink-0 rounded-full ${stageStyles[key].dot}`}
+                      />
+                      <div>
+                        <p className="text-xs font-medium text-foreground">
+                          {text.stages[key]}
+                        </p>
+                        <p className="mt-0.5 text-[11px] leading-5 text-muted-foreground">
+                          {detail.legend[key]}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
 
-                <section
-                  aria-labelledby="progress-guide-title"
-                  className="rounded-xl border border-border bg-card p-5"
+              <section className="rounded-[6px] bg-brand-panel p-5 text-primary-foreground sm:col-span-2 lg:col-span-1">
+                <h2 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-soft">
+                  {detail.helpTitle}
+                </h2>
+                <p className="mt-3 text-sm leading-6 text-primary-foreground/75">
+                  {detail.helpText}
+                </p>
+                <Link
+                  href={`/${locale}/contact`}
+                  className="mt-5 inline-flex items-center gap-2 rounded-lg bg-primary-foreground px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-panel transition-colors hover:bg-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-soft"
                 >
-                  <h2
-                    id="progress-guide-title"
-                    className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground"
-                  >
-                    {detail.legendTitle}
-                  </h2>
-                  <ul className="mt-4 space-y-3">
-                    {legendItems.map(({ key, dotClassName }) => (
-                      <li key={key} className="flex items-start gap-3">
-                        <span
-                          aria-hidden="true"
-                          className={`mt-1.5 size-2 shrink-0 rounded-full ${dotClassName}`}
-                        />
-                        <div>
-                          <p className="text-xs font-medium text-foreground">
-                            {text.stages[key]}
-                          </p>
-                          <p className="mt-0.5 text-[11px] leading-5 text-muted-foreground">
-                            {detail.legend[key]}
-                          </p>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-
-                <section className="rounded-xl bg-brand-panel p-5 text-white">
-                  <h2 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-soft">
-                    {detail.helpTitle}
-                  </h2>
-                  <p className="mt-3 text-sm leading-6 text-white/75">
-                    {detail.helpText}
-                  </p>
-                  <Link
-                    href={`/${locale}/contact`}
-                    className="mt-5 inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-panel transition-colors hover:bg-gold-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-soft"
-                  >
-                    <Phone size={13} aria-hidden="true" />
-                    {detail.helpCta}
-                  </Link>
-                </section>
-              </aside>
-            </div>
-          </>
+                  <Phone size={13} aria-hidden="true" />
+                  {detail.helpCta}
+                </Link>
+              </section>
+            </aside>
+          </div>
         )}
       </div>
     </main>

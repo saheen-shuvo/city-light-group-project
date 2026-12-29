@@ -37,6 +37,7 @@ html[lang="bn"] [class*="tracking-"] {
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
+  --color-success: var(--success);
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
   --color-gold-foreground: var(--gold-foreground);
@@ -90,6 +91,7 @@ html[lang="bn"] [class*="tracking-"] {
   --border: #e4e3db;
   --input: #e4e3db;
   --ring: #9b8054;
+  --success: #047857;
   --gold: #7d6338;
   --gold-soft: #d5bb8c;
   --gold-foreground: #203630;
@@ -140,6 +142,7 @@ html[lang="bn"] [class*="tracking-"] {
   --border: #3a4540;
   --input: #46524c;
   --ring: #d5bb8c;
+  --success: #6ee7b7;
   --gold: #d5bb8c;
   --gold-soft: #e2d2ad;
   --gold-foreground: #203630;

@@ -42,7 +42,7 @@ export default async function ConstructionStatusPage({
       <Navbar />
       <main className="min-h-screen bg-background">
         <PageHero
-          image="/images/banner/building-5.jpg"
+          image="/images/construction-status/construction%20progress%20page%20bg.webp"
           eyebrow={text.eyebrow}
           title={text.heading}
           description={text.subtitle}
