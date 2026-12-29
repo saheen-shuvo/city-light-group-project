@@ -99,14 +99,35 @@ export function getPropertyLocation(property: {
   ]).join(", ");
 }
 
-export function getPropertyGallery(property: Property): string[] {
+function getUniqueSources(sources: string[] | null | undefined): string[] {
   return [
     ...new Set(
-      (property.images ?? [])
+      (sources ?? [])
         .filter((source): source is string => Boolean(source?.trim()))
         .map((source) => source.trim()),
     ),
   ];
+}
+
+export function getPropertyGallery(property: Property): string[] {
+  return getUniqueSources(property.images);
+}
+
+export function getPropertyFloorPlans(property: Property): string[] {
+  return getUniqueSources(property.floorPlans);
+}
+
+/** Video id from any common YouTube link, or null when it is not one. */
+export function getYouTubeVideoId(
+  url: string | null | undefined,
+): string | null {
+  const match = url
+    ?.trim()
+    .match(
+      /^https?:\/\/(?:(?:www\.|m\.)?youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#\s]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})(?:[?&#/]|$)/i,
+    );
+
+  return match?.[1] ?? null;
 }
 
 /** The first gallery image is the property's cover photo. */
@@ -128,6 +149,11 @@ export function getPropertyAmenities(property: Property): Amenity[] {
   );
 }
 
+/** Exact pin when coordinates are saved, otherwise an address search. */
 export function getPropertyMapQuery(property: Property): string {
+  if (property.latitude && property.longitude) {
+    return `${Number(property.latitude)},${Number(property.longitude)}`;
+  }
+
   return getPropertyLocation(property);
 }

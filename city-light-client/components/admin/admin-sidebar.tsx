@@ -13,6 +13,7 @@ import {
   LayoutDashboard,
   ListChecks,
   LogOut,
+  MessageSquareText,
   PlusCircle,
   type LucideIcon,
 } from "lucide-react";
@@ -77,6 +78,11 @@ const navigation: {
     label: "View reviews",
     href: "/dashboard/admin/reviews",
     icon: Images,
+  },
+  {
+    label: "Property inquiries",
+    href: "/dashboard/admin/property-inquiries",
+    icon: MessageSquareText,
   },
   {
     label: "Land inquiries",

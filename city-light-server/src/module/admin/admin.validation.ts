@@ -36,19 +36,43 @@ const nullableInt = (label: string) =>
       .optional(),
   );
 
-const nullableDate = z.preprocess(
-  emptyStringToNull,
-  z
-    .string({ message: "Completion date must be a valid date" })
-    .trim()
-    .refine((value) => !Number.isNaN(Date.parse(value)), {
-      message: "Completion date must be a valid date",
-    })
-    .nullable()
-    .optional(),
-);
+const nullableDate = (label: string) =>
+  z.preprocess(
+    emptyStringToNull,
+    z
+      .string({ message: `${label} must be a valid date` })
+      .trim()
+      .refine((value) => !Number.isNaN(Date.parse(value)), {
+        message: `${label} must be a valid date`,
+      })
+      .nullable()
+      .optional(),
+  );
 
-export const CreatePropertyZodSchema = z.object({
+const nullableCoordinate = (label: string, limit: number) =>
+  z.preprocess(
+    emptyStringToNull,
+    z
+      .number({ message: `${label} must be a number` })
+      .min(-limit, `${label} must be between -${limit} and ${limit}`)
+      .max(limit, `${label} must be between -${limit} and ${limit}`)
+      .nullable()
+      .optional(),
+  );
+
+const YOUTUBE_URL_PATTERN =
+  /^https?:\/\/(?:(?:www\.|m\.)?youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#\s]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)[\w-]{11}(?:[?&#/]\S*)?$/i;
+
+const BROCHURE_URL_PATTERN =
+  /^(?:\/brochures\/property\/[A-Za-z0-9][A-Za-z0-9._-]*\.pdf|https?:\/\/\S+)$/i;
+
+const nullableUrl = (pattern: RegExp, message: string) =>
+  z.preprocess(
+    emptyStringToNull,
+    z.string({ message }).trim().max(2048, message).regex(pattern, message).nullable().optional(),
+  );
+
+const PropertyFieldsZodSchema = z.object({
   title: z
     .string({ message: "Title is required" })
     .trim()
@@ -69,10 +93,13 @@ export const CreatePropertyZodSchema = z.object({
   bedrooms: nullableInt("Bedrooms"),
   bathrooms: nullableInt("Bathrooms"),
   address: nullableText("Address", 500),
+  latitude: nullableCoordinate("Latitude", 90),
+  longitude: nullableCoordinate("Longitude", 180),
 
   // Project information
   designConsultant: nullableText("Design consultant", 500),
-  completionDate: nullableDate,
+  launchDate: nullableDate("Launch date"),
+  completionDate: nullableDate("Completion date"),
 
   // Land and building
   landArea: nullableNumber("Land area"),
@@ -91,6 +118,15 @@ export const CreatePropertyZodSchema = z.object({
 
   // Media: the first image is used as the cover photo.
   images: z.array(z.string().trim().min(1)).optional(),
+  floorPlans: z
+    .array(z.string().trim().min(1).max(2048))
+    .max(50, "At most 50 floor plans can be added")
+    .optional(),
+  videoUrl: nullableUrl(YOUTUBE_URL_PATTERN, "Video must be a valid YouTube link"),
+  brochureUrl: nullableUrl(
+    BROCHURE_URL_PATTERN,
+    "Brochure must be an uploaded PDF or a link starting with http:// or https://",
+  ),
 
   // Publishing
   isFeatured: z.boolean().optional(),
@@ -105,10 +141,27 @@ export const CreatePropertyZodSchema = z.object({
     .optional(),
 });
 
-export const UpdatePropertyZodSchema = CreatePropertyZodSchema.partial().refine(
-  (data) => Object.keys(data).length > 0,
-  { message: "At least one field is required to update" },
+/** A map pin needs both values, so they must be sent (or cleared) together. */
+const hasCompleteCoordinates = (data: {
+  latitude?: number | null | undefined;
+  longitude?: number | null | undefined;
+}) => (data.latitude ?? null) === null === ((data.longitude ?? null) === null);
+
+const coordinatesIssue = {
+  message: "Latitude and longitude must be provided together",
+  path: ["latitude"],
+};
+
+export const CreatePropertyZodSchema = PropertyFieldsZodSchema.refine(
+  hasCompleteCoordinates,
+  coordinatesIssue,
 );
+
+export const UpdatePropertyZodSchema = PropertyFieldsZodSchema.partial()
+  .refine((data) => Object.keys(data).length > 0, {
+    message: "At least one field is required to update",
+  })
+  .refine(hasCompleteCoordinates, coordinatesIssue);
 
 export type TCreatePropertyPayload = z.infer<typeof CreatePropertyZodSchema>;
 export type TUpdatePropertyPayload = z.infer<typeof UpdatePropertyZodSchema>;

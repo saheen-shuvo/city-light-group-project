@@ -8,6 +8,7 @@ import {
   getAdminProperties,
   getAdminPropertyOptions,
   updateAdminProperty,
+  uploadAdminPropertyBrochure,
   uploadAdminPropertyImage,
   type AdminPropertyFilters,
   type CreateAdminPropertyPayload,
@@ -22,7 +23,7 @@ interface UpdateAdminPropertyVariables {
 
 interface DeleteAdminPropertyVariables {
   slug: string;
-  imageUrls?: string[];
+  fileUrls?: string[];
 }
 
 export function useAdminProperties(filters: AdminPropertyFilters = {}) {
@@ -52,6 +53,12 @@ export function useAdminPropertyOptions() {
 export function useUploadAdminPropertyImage() {
   return useMutation({
     mutationFn: uploadAdminPropertyImage,
+  });
+}
+
+export function useUploadAdminPropertyBrochure() {
+  return useMutation({
+    mutationFn: uploadAdminPropertyBrochure,
   });
 }
 
@@ -90,7 +97,7 @@ export function useDeleteAdminProperty() {
   const queryClient = useQueryClient();
 
   return useMutation<void, Error, DeleteAdminPropertyVariables>({
-    mutationFn: ({ slug, imageUrls }) => deleteAdminProperty(slug, imageUrls),
+    mutationFn: ({ slug, fileUrls }) => deleteAdminProperty(slug, fileUrls),
     onSuccess: async () => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["admin-properties"] }),

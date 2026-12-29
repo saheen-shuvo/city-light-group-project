@@ -41,9 +41,12 @@ export interface Property {
   bedrooms: number | null;
   bathrooms: number | null;
   address: string | null;
+  latitude: string | null;
+  longitude: string | null;
 
   // Project information
   designConsultant: string | null;
+  launchDate: string | null;
   completionDate: string | null;
 
   // Land and building
@@ -65,6 +68,9 @@ export interface Property {
 
   // Media: the first image is the cover photo.
   images: string[];
+  floorPlans: string[];
+  videoUrl: string | null;
+  brochureUrl: string | null;
 
   // Publishing
   isFeatured: boolean;

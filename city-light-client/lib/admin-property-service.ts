@@ -37,8 +37,11 @@ export interface CreateAdminPropertyPayload {
   bedrooms?: number | null;
   bathrooms?: number | null;
   address?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
 
   designConsultant?: string | null;
+  launchDate?: string | null;
   completionDate?: string | null;
 
   landArea?: number | null;
@@ -56,6 +59,9 @@ export interface CreateAdminPropertyPayload {
   totalUnits?: number | null;
 
   images?: string[];
+  floorPlans?: string[];
+  videoUrl?: string | null;
+  brochureUrl?: string | null;
   isFeatured?: boolean;
   isPublished?: boolean;
   categoryId: string;
@@ -63,7 +69,7 @@ export interface CreateAdminPropertyPayload {
   amenityIds?: string[];
 }
 
-export interface UploadedPropertyImage {
+export interface UploadedPropertyFile {
   url: string;
   filename: string;
   size: number;
@@ -88,28 +94,30 @@ interface AdminPropertyListResponse extends ApiEnvelope<Property[]> {
   meta: PropertyPagination;
 }
 
-type UploadImageResponse = ApiEnvelope<UploadedPropertyImage>;
+type UploadFileResponse = ApiEnvelope<UploadedPropertyFile>;
 
-export async function uploadAdminPropertyImage(
+async function uploadPropertyFile(
+  endpoint: string,
+  field: string,
   file: File,
-): Promise<UploadedPropertyImage> {
+): Promise<UploadedPropertyFile> {
   const formData = new FormData();
-  formData.append("image", file);
+  formData.append(field, file);
 
-  const response = await fetch(endpoints.admin.uploads.propertyImage, {
+  const response = await fetch(endpoint, {
     method: "POST",
     body: formData,
     credentials: "include",
   });
 
   const payload = (await response.json().catch(() => null)) as
-    | UploadImageResponse
+    | UploadFileResponse
     | { message?: string }
     | null;
 
   if (!response.ok) {
     throw new ApiError(
-      payload?.message ?? "Unable to upload the image. Please try again.",
+      payload?.message ?? "Unable to upload the file. Please try again.",
       response.status,
     );
   }
@@ -119,6 +127,22 @@ export async function uploadAdminPropertyImage(
   }
 
   return payload.data;
+}
+
+export function uploadAdminPropertyImage(file: File) {
+  return uploadPropertyFile(
+    endpoints.admin.uploads.propertyImage,
+    "image",
+    file,
+  );
+}
+
+export function uploadAdminPropertyBrochure(file: File) {
+  return uploadPropertyFile(
+    endpoints.admin.uploads.propertyBrochure,
+    "brochure",
+    file,
+  );
 }
 
 export async function getAdminPropertyOptions(): Promise<AdminPropertyOptions> {
@@ -224,9 +248,11 @@ export async function updateAdminProperty(
   return response.data.data;
 }
 
-async function cleanupPropertyImages(imageUrls: string[]): Promise<void> {
-  const localUrls = imageUrls.filter((url) =>
-    url.startsWith("/images/property/"),
+async function cleanupPropertyFiles(fileUrls: string[]): Promise<void> {
+  const localUrls = fileUrls.filter(
+    (url) =>
+      url.startsWith("/images/property/") ||
+      url.startsWith("/brochures/property/"),
   );
 
   if (localUrls.length === 0) {
@@ -245,7 +271,7 @@ async function cleanupPropertyImages(imageUrls: string[]): Promise<void> {
       message?: string;
     } | null;
     throw new ApiError(
-      payload?.message ?? "Unable to delete property images.",
+      payload?.message ?? "Unable to delete property files.",
       response.status,
     );
   }
@@ -253,15 +279,15 @@ async function cleanupPropertyImages(imageUrls: string[]): Promise<void> {
 
 export async function deleteAdminProperty(
   slug: string,
-  imageUrls: string[] = [],
+  fileUrls: string[] = [],
 ): Promise<void> {
   await apiClient.delete(endpoints.admin.properties.bySlug(slug));
 
   try {
-    await cleanupPropertyImages(imageUrls);
+    await cleanupPropertyFiles(fileUrls);
   } catch (error) {
     // The property itself is already deleted; report cleanup issues without
     // blocking the delete flow.
-    console.error("Failed to clean up property images:", error);
+    console.error("Failed to clean up property files:", error);
   }
 }

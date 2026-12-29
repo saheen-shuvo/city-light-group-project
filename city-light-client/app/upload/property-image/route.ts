@@ -1,7 +1,12 @@
-import crypto from "node:crypto";
-import { mkdir, unlink, writeFile } from "node:fs/promises";
+import { unlink } from "node:fs/promises";
 import path from "node:path";
 import { NextResponse } from "next/server";
+import { apiOrigin } from "@/lib/api-origin";
+import {
+  isAuthenticatedAdmin,
+  resolveUploadedFile,
+  savePropertyUpload,
+} from "@/lib/server-property-uploads";
 
 export const runtime = "nodejs";
 
@@ -15,42 +20,14 @@ const allowedMimeExtensions: Record<string, string> = {
   "image/avif": ".avif",
 };
 
-const apiProxyTarget = (
-  process.env.API_PROXY_TARGET || "https://city-light-server.vercel.app"
-).replace(/\/+$/, "");
-
-async function isAuthenticatedAdmin(request: Request) {
-  const cookie = request.headers.get("cookie");
-
-  if (!cookie) {
-    return false;
-  }
-
-  try {
-    const response = await fetch(`${apiProxyTarget}/api/auth/me`, {
-      headers: { cookie },
-      cache: "no-store",
-    });
-
-    return response.ok;
-  } catch {
-    return false;
-  }
-}
-
-const PROPERTY_IMAGE_URL_PREFIX = "/images/property/";
-
-const getUploadDir = () =>
-  path.join(process.cwd(), "public", "images", "property");
-
-async function getUsedImageUrls(cookie: string) {
+async function getUsedFileUrls(cookie: string) {
   const usedUrls = new Set<string>();
   const limit = 100;
   let page = 1;
 
   while (true) {
     const response = await fetch(
-      `${apiProxyTarget}/api/admin/properties?page=${page}&limit=${limit}`,
+      `${apiOrigin}/api/admin/properties?page=${page}&limit=${limit}`,
       {
         headers: { cookie },
         cache: "no-store",
@@ -62,15 +39,23 @@ async function getUsedImageUrls(cookie: string) {
     }
 
     const payload = (await response.json()) as {
-      data?: Array<{ images?: string[] }>;
+      data?: Array<{
+        images?: string[];
+        floorPlans?: string[];
+        brochureUrl?: string | null;
+      }>;
       meta?: { totalPages?: number };
     };
     const properties = Array.isArray(payload.data) ? payload.data : [];
 
     properties.forEach((property) => {
-      property.images?.forEach((image) => {
-        if (image) {
-          usedUrls.add(image);
+      [
+        ...(property.images ?? []),
+        ...(property.floorPlans ?? []),
+        property.brochureUrl,
+      ].forEach((url) => {
+        if (url) {
+          usedUrls.add(url);
         }
       });
     });
@@ -87,6 +72,7 @@ async function getUsedImageUrls(cookie: string) {
   return usedUrls;
 }
 
+/** Removes uploaded property images, floor plans and brochures nobody uses. */
 export async function DELETE(request: Request) {
   const cookie = request.headers.get("cookie");
 
@@ -123,7 +109,7 @@ export async function DELETE(request: Request) {
   let usedUrls: Set<string>;
 
   try {
-    usedUrls = await getUsedImageUrls(cookie);
+    usedUrls = await getUsedFileUrls(cookie);
   } catch (error) {
     return NextResponse.json(
       {
@@ -138,23 +124,18 @@ export async function DELETE(request: Request) {
     );
   }
 
-  const uploadDir = getUploadDir();
   const deletedFiles: string[] = [];
 
   for (const url of new Set(body.urls)) {
-    if (!url.startsWith(PROPERTY_IMAGE_URL_PREFIX) || usedUrls.has(url)) {
-      continue;
-    }
+    const filePath = usedUrls.has(url) ? null : resolveUploadedFile(url);
 
-    const filename = path.posix.basename(url.slice(PROPERTY_IMAGE_URL_PREFIX.length));
-
-    if (!filename || filename === "." || filename === "..") {
+    if (!filePath) {
       continue;
     }
 
     try {
-      await unlink(path.join(uploadDir, filename));
-      deletedFiles.push(filename);
+      await unlink(filePath);
+      deletedFiles.push(path.basename(filePath));
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
         return NextResponse.json(
@@ -175,7 +156,7 @@ export async function DELETE(request: Request) {
   return NextResponse.json({
     success: true,
     statusCode: 200,
-    message: "Property images cleaned up successfully",
+    message: "Property files cleaned up successfully",
     data: { deleted: deletedFiles },
   });
 }
@@ -246,38 +227,5 @@ export async function POST(request: Request) {
     );
   }
 
-  const uploadDir = getUploadDir();
-  const filename = `${Date.now()}-${crypto.randomBytes(8).toString("hex")}${extension}`;
-
-  try {
-    await mkdir(uploadDir, { recursive: true });
-    const buffer = Buffer.from(await file.arrayBuffer());
-    await writeFile(path.join(uploadDir, filename), buffer);
-  } catch (error) {
-    return NextResponse.json(
-      {
-        success: false,
-        statusCode: 500,
-        message:
-          error instanceof Error
-            ? `Unable to save the uploaded image: ${error.message}`
-            : "Unable to save the uploaded image.",
-      },
-      { status: 500 },
-    );
-  }
-
-  return NextResponse.json(
-    {
-      success: true,
-      statusCode: 201,
-      message: "Image uploaded successfully",
-      data: {
-        url: `/images/property/${filename}`,
-        filename,
-        size: file.size,
-      },
-    },
-    { status: 201 },
-  );
+  return savePropertyUpload("image", file, extension);
 }

@@ -4,8 +4,11 @@ import {
   Bath,
   BedDouble,
   Building2,
+  CalendarCheck,
   CalendarDays,
+  LandPlot,
   Layers,
+  Layers3,
   MapPin,
   Ruler,
   Tag,
@@ -32,6 +35,12 @@ export function PropertyAtAGlance({ property }: PropertyAtAGlanceProps) {
   const location = getPropertyLocation(property);
   const listedOn = formatPropertyDate(property.createdAt, locale);
 
+  const fields = messages.property.specifications.fields;
+  const formatCount = (value: number | null) =>
+    value === null
+      ? undefined
+      : new Intl.NumberFormat(locale === "bn" ? "bn-BD" : "en-BD").format(value);
+  const landArea = formatPropertyAmount(property.landArea, locale);
   const rows = [
     {
       label: labels.type,
@@ -45,22 +54,12 @@ export function PropertyAtAGlance({ property }: PropertyAtAGlanceProps) {
     },
     {
       label: labels.bedrooms,
-      value:
-        property.bedrooms !== null
-          ? new Intl.NumberFormat(locale === "bn" ? "bn-BD" : "en-BD").format(
-              property.bedrooms,
-            )
-          : undefined,
+      value: formatCount(property.bedrooms),
       icon: BedDouble,
     },
     {
       label: labels.bathrooms,
-      value:
-        property.bathrooms !== null
-          ? new Intl.NumberFormat(locale === "bn" ? "bn-BD" : "en-BD").format(
-              property.bathrooms,
-            )
-          : undefined,
+      value: formatCount(property.bathrooms),
       icon: Bath,
     },
     {
@@ -69,9 +68,31 @@ export function PropertyAtAGlance({ property }: PropertyAtAGlanceProps) {
       icon: Ruler,
     },
     {
+      label: fields.landArea,
+      value: landArea
+        ? [landArea, property.landAreaUnit?.trim()].filter(Boolean).join(" ")
+        : undefined,
+      icon: LandPlot,
+    },
+    {
+      label: fields.totalFloors,
+      value: formatCount(property.totalFloors),
+      icon: Layers3,
+    },
+    {
       label: labels.location,
       value: location || undefined,
       icon: MapPin,
+    },
+    {
+      label: labels.launchDate,
+      value: formatPropertyDate(property.launchDate, locale) ?? undefined,
+      icon: CalendarDays,
+    },
+    {
+      label: fields.completionDate,
+      value: formatPropertyDate(property.completionDate, locale) ?? undefined,
+      icon: CalendarCheck,
     },
     {
       label: labels.listed,

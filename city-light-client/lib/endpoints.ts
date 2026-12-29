@@ -36,8 +36,14 @@ export const endpoints = {
       status: (id: string) =>
         `/admin/land-inquiries/${encodeURIComponent(id)}/status`,
     },
+    propertyInquiries: {
+      root: "/admin/property-inquiries",
+      status: (id: string) =>
+        `/admin/property-inquiries/${encodeURIComponent(id)}/status`,
+    },
     uploads: {
       propertyImage: "/upload/property-image",
+      propertyBrochure: "/upload/property-brochure",
       reviewImage: "/upload/review-image",
     },
   },
@@ -56,6 +62,9 @@ export const endpoints = {
   },
   landInquiries: {
     root: "/land-inquiries",
+  },
+  propertyInquiries: {
+    root: "/property-inquiries",
   },
   chat: {
     ask: "/chat",

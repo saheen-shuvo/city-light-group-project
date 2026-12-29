@@ -88,7 +88,7 @@ const ensureAmenitiesExist = async (amenityIds: string[]) => {
   }
 };
 
-const parseCompletionDate = (value: string | null | undefined) => {
+const parseDate = (value: string | null | undefined, label: string) => {
   if (value === undefined) {
     return undefined;
   }
@@ -100,7 +100,7 @@ const parseCompletionDate = (value: string | null | undefined) => {
   const date = new Date(value);
 
   if (Number.isNaN(date.getTime())) {
-    throw new AppError(httpStatus.BAD_REQUEST, "Completion date must be a valid date");
+    throw new AppError(httpStatus.BAD_REQUEST, `${label} must be a valid date`);
   }
 
   return date;
@@ -109,12 +109,18 @@ const parseCompletionDate = (value: string | null | undefined) => {
 const preparePropertyData = (
   payload: TCreatePropertyPayload | TUpdatePropertyPayload,
 ) => {
-  const { amenityIds: _amenityIds, completionDate, ...scalarFields } = payload;
+  const {
+    amenityIds: _amenityIds,
+    launchDate,
+    completionDate,
+    ...scalarFields
+  } = payload;
 
   return {
     ...scalarFields,
+    ...(launchDate !== undefined ? { launchDate: parseDate(launchDate, "Launch date") } : {}),
     ...(completionDate !== undefined
-      ? { completionDate: parseCompletionDate(completionDate) }
+      ? { completionDate: parseDate(completionDate, "Completion date") }
       : {}),
   };
 };

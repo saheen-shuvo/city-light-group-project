@@ -1,5 +1,8 @@
 import type { CreateAdminPropertyPayload } from "@/lib/admin-property-service";
-import { getPropertyAmenities } from "@/lib/property-format";
+import {
+  getPropertyAmenities,
+  getYouTubeVideoId,
+} from "@/lib/property-format";
 import type {
   Property,
   PropertyStatus,
@@ -30,8 +33,10 @@ export interface PropertyFormValues {
   bedrooms: string;
   bathrooms: string;
   address: string;
+  coordinates: string;
 
   designConsultant: string;
+  launchDate: string;
   completionDate: string;
 
   landArea: string;
@@ -49,6 +54,9 @@ export interface PropertyFormValues {
   staircaseCount: string;
 
   imagesText: string;
+  floorPlansText: string;
+  videoUrl: string;
+  brochureUrl: string;
   isFeatured: boolean;
   isPublished: boolean;
   amenityIds: string[];
@@ -66,8 +74,10 @@ export const EMPTY_PROPERTY_FORM_VALUES: PropertyFormValues = {
   bedrooms: "",
   bathrooms: "",
   address: "",
+  coordinates: "",
 
   designConsultant: "",
+  launchDate: "",
   completionDate: "",
 
   landArea: "",
@@ -85,6 +95,9 @@ export const EMPTY_PROPERTY_FORM_VALUES: PropertyFormValues = {
   staircaseCount: "",
 
   imagesText: "",
+  floorPlansText: "",
+  videoUrl: "",
+  brochureUrl: "",
   isFeatured: false,
   isPublished: false,
   amenityIds: [],
@@ -124,6 +137,45 @@ export function parseNullableNumber(
   return parsed;
 }
 
+/**
+ * Reads "23.8359, 90.3766" (what Google Maps copies on right-click) or a full
+ * Google Maps link that contains a pin.
+ */
+export function parseCoordinates(value: string) {
+  const trimmed = value.trim();
+
+  if (!trimmed) {
+    return { latitude: null, longitude: null };
+  }
+
+  const number = "(-?\\d+(?:\\.\\d+)?)";
+  const match =
+    trimmed.match(new RegExp(`^${number}\\s*,\\s*${number}$`)) ??
+    trimmed.match(new RegExp(`!3d${number}!4d${number}`)) ??
+    trimmed.match(new RegExp(`[?&](?:q|query|ll)=${number}(?:,|%2C)${number}`)) ??
+    trimmed.match(new RegExp(`@${number},${number}`));
+  const latitude = Number(match?.[1]);
+  const longitude = Number(match?.[2]);
+
+  if (!match || Math.abs(latitude) > 90 || Math.abs(longitude) > 180) {
+    throw new Error(
+      'Map position must look like "23.835919, 90.376654". In Google Maps, right-click the place and click the numbers to copy them.',
+    );
+  }
+
+  return { latitude, longitude };
+}
+
+function parseVideoUrl(value: string) {
+  const trimmed = value.trim();
+
+  if (trimmed && !getYouTubeVideoId(trimmed)) {
+    throw new Error("Video must be a valid YouTube link.");
+  }
+
+  return trimmed || null;
+}
+
 export function parseImageLines(value: string): string[] {
   return [
     ...new Set(
@@ -158,8 +210,13 @@ export function toPropertyFormValues(property: Property): PropertyFormValues {
     bedrooms: property.bedrooms?.toString() ?? "",
     bathrooms: property.bathrooms?.toString() ?? "",
     address: property.address ?? "",
+    coordinates:
+      property.latitude && property.longitude
+        ? `${property.latitude}, ${property.longitude}`
+        : "",
 
     designConsultant: property.designConsultant ?? "",
+    launchDate: toDateInputValue(property.launchDate),
     completionDate: toDateInputValue(property.completionDate),
 
     landArea: property.landArea ?? "",
@@ -177,6 +234,9 @@ export function toPropertyFormValues(property: Property): PropertyFormValues {
     staircaseCount: property.staircaseCount?.toString() ?? "",
 
     imagesText: (property.images ?? []).join("\n"),
+    floorPlansText: (property.floorPlans ?? []).join("\n"),
+    videoUrl: property.videoUrl ?? "",
+    brochureUrl: property.brochureUrl ?? "",
     isFeatured: property.isFeatured,
     isPublished: property.isPublished,
     amenityIds: getPropertyAmenities(property).map((amenity) => amenity.id),
@@ -198,8 +258,10 @@ export function buildPropertyPayload(
     bedrooms: parseNullableNumber(form.bedrooms, "Bedrooms", true),
     bathrooms: parseNullableNumber(form.bathrooms, "Bathrooms", true),
     address: form.address.trim() || null,
+    ...parseCoordinates(form.coordinates),
 
     designConsultant: form.designConsultant.trim() || null,
+    launchDate: form.launchDate.trim() || null,
     completionDate: form.completionDate.trim() || null,
 
     landArea: parseNullableNumber(form.landArea, "Land area"),
@@ -229,6 +291,9 @@ export function buildPropertyPayload(
     totalUnits: parseNullableNumber(form.totalUnits, "Total units", true),
 
     images: parseImageLines(form.imagesText),
+    floorPlans: parseImageLines(form.floorPlansText),
+    videoUrl: parseVideoUrl(form.videoUrl),
+    brochureUrl: form.brochureUrl.trim() || null,
     isFeatured: form.isFeatured,
     isPublished: form.isPublished,
     amenityIds: [...new Set(form.amenityIds)],

@@ -41,5 +41,7 @@ export default {
   chat_fallback_phone: process.env.CHAT_FALLBACK_PHONE ?? "01778472676",
   land_inquiry_rate_limit: Number(process.env.LAND_INQUIRY_RATE_LIMIT) || 5,
   land_inquiry_rate_window_ms: Number(process.env.LAND_INQUIRY_RATE_WINDOW_MS) || 60_000,
+  property_inquiry_rate_limit: Number(process.env.PROPERTY_INQUIRY_RATE_LIMIT) || 5,
+  property_inquiry_rate_window_ms: Number(process.env.PROPERTY_INQUIRY_RATE_WINDOW_MS) || 60_000,
   app_name: process.env.APP_NAME ?? "City Light Properties",
 };

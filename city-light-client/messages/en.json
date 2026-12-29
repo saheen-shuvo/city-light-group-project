@@ -253,7 +253,8 @@
       "area": "Property Size",
       "location": "Project Location",
       "listed": "Listing Date",
-      "featuredListing": "Featured Project"
+      "featuredListing": "Featured Project",
+      "launchDate": "Launch Date"
     },
     "specifications": {
       "eyebrow": "Development Overview",
@@ -313,27 +314,23 @@
       "yourName": "Enter your full name",
       "email": "Email Address",
       "emailPlaceholder": "you@example.com",
-      "phone": "Phone Number (Optional)",
+      "phone": "Phone Number",
       "message": "Message",
       "messagePlaceholder": "Let us know your questions about {title}, including pricing, availability or site visits.",
       "send": "Send Property Inquiry",
-      "preparing": "Preparing inquiry…",
       "nameError": "Please enter your full name.",
       "emailError": "Please enter a valid email address.",
       "phoneError": "Please enter a valid phone number.",
       "messageError": "Please enter a message of at least 10 characters.",
       "checkFields": "Please review the highlighted fields.",
-      "emailUnavailable": "Email inquiries are currently unavailable. Please contact our sales team directly.",
-      "emailOpening": "Your email application is opening with your property inquiry.",
-      "emailInstructions": "Your email application will open with your inquiry ready to send. Alternatively, email us at",
-      "speakFirst": "Prefer to speak with our sales team directly? Visit our",
-      "contactSection": "Contact Us page",
-      "emailSubject": "Property Sales Inquiry",
-      "propertyLabel": "Property",
-      "locationLabel": "Project Location",
-      "nameLabel": "Full Name",
-      "phoneLabel": "Phone Number",
-      "emailBody": "I am interested in this property and would like to receive further information about pricing, availability and booking options."
+      "sending": "Sending your request…",
+      "successTitle": "Thank You",
+      "successInquiry": "Your inquiry has been received. Our sales team will contact you shortly.",
+      "successVisit": "Your visit request has been received. Our team will contact you to confirm the time.",
+      "sendAnother": "Send Another Inquiry",
+      "errorRateLimited": "Too many requests. Please wait a minute and try again.",
+      "errorNetwork": "Please check your internet connection and try again.",
+      "errorServer": "Your request could not be sent. Please try again or call us."
     },
     "media": {
       "setting": "Location & Connectivity",
@@ -358,7 +355,40 @@
       "opening": "Your email application is opening with your subscription request.",
       "body": "Receive property and project updates. Unsubscribe at any time."
     },
-    "loading": "Loading property details…"
+    "loading": "Loading property details…",
+    "visit": {
+      "button": "Schedule a Visit",
+      "title": "Schedule a Visit",
+      "description": "Choose a time to visit {title}. Our team will contact you to confirm.",
+      "date": "Preferred Date",
+      "time": "Preferred Time (Dhaka)",
+      "message": "Message (Optional)",
+      "messagePlaceholder": "Anything we should know before your visit?",
+      "send": "Request Visit",
+      "dateError": "Please choose a date within the next year.",
+      "timeError": "Please choose a time in the future.",
+      "close": "Close"
+    },
+    "brochure": {
+      "download": "Download Brochure"
+    },
+    "floorPlans": {
+      "eyebrow": "Layout & Design",
+      "title": "Floor Plans",
+      "description": "Explore the unit layouts. Select a plan to view it full screen.",
+      "plan": "{title} – Floor Plan {number}",
+      "view": "View floor plan {number}"
+    },
+    "video": {
+      "eyebrow": "Property Film",
+      "title": "Property Video",
+      "description": "Take a closer look at the project.",
+      "play": "Play video: {title}",
+      "frameTitle": "{title} – Property Video"
+    },
+    "construction": {
+      "eyebrow": "Development Progress"
+    }
   },
   "faq": {
     "eyebrow": "Your Questions, Answered",

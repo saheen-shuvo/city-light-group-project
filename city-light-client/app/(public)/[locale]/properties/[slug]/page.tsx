@@ -6,6 +6,7 @@ import { isLocale, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
 import { redirectWithSearchParams } from "@/lib/redirect";
 import { localizedMetadata } from "@/lib/seo";
+import { getPublicConstructionStatusForPage } from "@/lib/server-construction-status-service";
 import {
   getPublicPropertyForPage,
   PublicPropertyApiError,
@@ -27,6 +28,16 @@ async function loadProperty(slug: string) {
     }
 
     throw error;
+  }
+}
+
+/** Progress is extra detail, so a failure here must not break the page. */
+async function loadConstructionStatus(slug: string) {
+  try {
+    return (await getPublicConstructionStatusForPage(slug)).constructionStatus;
+  } catch (error) {
+    console.error("Could not load construction progress:", error);
+    return null;
   }
 }
 
@@ -66,6 +77,7 @@ export default async function PropertyPage({
     notFound();
   }
 
+  const constructionStatusPromise = loadConstructionStatus(slug);
   const property = await loadProperty(slug);
   if (property.slug !== slug) {
     const query = await searchParams;
@@ -75,5 +87,11 @@ export default async function PropertyPage({
     );
   }
 
-  return <PropertyDetailsClient slug={slug} initialProperty={property} />;
+  return (
+    <PropertyDetailsClient
+      slug={slug}
+      initialProperty={property}
+      constructionStatus={await constructionStatusPromise}
+    />
+  );
 }

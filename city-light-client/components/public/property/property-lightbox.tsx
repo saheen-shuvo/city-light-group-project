@@ -18,6 +18,8 @@ interface PropertyLightboxProps {
   images: string[];
   activeIndex: number;
   onActiveIndexChange: (index: number) => void;
+  /** Image description with {title} and {number}. Defaults to a photo. */
+  altTemplate?: string;
 }
 
 const controlClassName =
@@ -30,6 +32,7 @@ export function PropertyLightbox({
   images,
   activeIndex,
   onActiveIndexChange,
+  altTemplate,
 }: PropertyLightboxProps) {
   const { messages } = useLocale();
   const text = messages.property.gallery;
@@ -52,9 +55,10 @@ export function PropertyLightbox({
       }
     };
 
-    window.addEventListener("keydown", handleKeyDown);
+    // Capture phase: the dialog stops arrow keys from bubbling to the window.
+    window.addEventListener("keydown", handleKeyDown, true);
 
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown, true);
   }, [activeIndex, onActiveIndexChange, open, total]);
 
   if (total === 0) {
@@ -84,7 +88,7 @@ export function PropertyLightbox({
         <div className="relative h-[52vh] w-full bg-muted sm:h-[68vh]">
           <PropertyImage
             src={images[activeIndex]}
-            alt={text.photo
+            alt={(altTemplate ?? text.photo)
               .replace("{title}", title)
               .replace("{number}", String(activeIndex + 1))}
             sizes="96vw"

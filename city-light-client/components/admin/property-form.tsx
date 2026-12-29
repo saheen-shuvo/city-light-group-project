@@ -2,16 +2,10 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import {
-  ArrowDown,
-  ArrowUp,
-  ImagePlus,
-  Loader2,
-  Plus,
-  X,
-} from "lucide-react";
+import { Loader2, Plus } from "lucide-react";
 import { toast } from "sonner";
-import PropertyImage from "@/components/public/shared/PropertyImage";
+import { PropertyBrochureField } from "@/components/admin/property-brochure-field";
+import { PropertyImageField } from "@/components/admin/property-image-field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,7 +13,6 @@ import {
   useAdminPropertyOptions,
   useCreateAdminProperty,
   useUpdateAdminProperty,
-  useUploadAdminPropertyImage,
 } from "@/hooks/use-admin-properties";
 import { ApiError } from "@/lib/api-client";
 import {
@@ -32,7 +25,6 @@ import {
   PROPERTY_TYPES,
   buildPropertyPayload,
   formatPropertyEnumLabel,
-  parseImageLines,
   toPropertyFormValues,
   type PropertyFormValues,
 } from "@/lib/property-form";
@@ -54,12 +46,6 @@ const fieldClassName =
 
 const selectClassName =
   "h-10 w-full rounded-lg border border-border bg-card px-3 text-sm text-foreground outline-none transition-colors focus:border-gold focus:ring-3 focus:ring-gold/15 disabled:cursor-not-allowed disabled:opacity-60";
-
-const textareaClassName =
-  "min-h-24 w-full rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-gold focus:ring-3 focus:ring-gold/15";
-
-const uploadInputAccept =
-  "image/jpeg,image/png,image/webp,image/gif,image/avif";
 
 function createEmptyFormValues(): PropertyFormValues {
   return { ...EMPTY_PROPERTY_FORM_VALUES, amenityIds: [] };
@@ -113,7 +99,6 @@ export function PropertyForm({
   const isEditing = Boolean(property);
   const createMutation = useCreateAdminProperty();
   const updateMutation = useUpdateAdminProperty();
-  const uploadMutation = useUploadAdminPropertyImage();
   const optionsQuery = useAdminPropertyOptions();
   const categories =
     optionsQuery.data?.categories ?? (property ? [property.category] : []);
@@ -124,14 +109,16 @@ export function PropertyForm({
     property ? toPropertyFormValues(property) : createEmptyFormValues(),
   );
   const [formError, setFormError] = useState("");
-  const [uploadError, setUploadError] = useState("");
-  const [isUploadingGallery, setIsUploadingGallery] = useState(false);
+  const [isUploadingImages, setIsUploadingImages] = useState(false);
+  const [isUploadingFloorPlans, setIsUploadingFloorPlans] = useState(false);
+  const [isUploadingBrochure, setIsUploadingBrochure] = useState(false);
   const [createdProperty, setCreatedProperty] = useState<{
     title: string;
     slug: string;
   } | null>(null);
-  const galleryImages = parseImageLines(form.imagesText);
   const isSaving = createMutation.isPending || updateMutation.isPending;
+  const isUploading =
+    isUploadingImages || isUploadingFloorPlans || isUploadingBrochure;
 
   function updateField<Key extends keyof PropertyFormValues>(
     key: Key,
@@ -147,80 +134,6 @@ export function PropertyForm({
         ? current.amenityIds.filter((id) => id !== amenityId)
         : [...current.amenityIds, amenityId],
     }));
-  }
-
-  async function handleGalleryUpload(files: File[]) {
-    if (files.length === 0) {
-      return;
-    }
-
-    setUploadError("");
-    setIsUploadingGallery(true);
-
-    try {
-      const uploadedUrls: string[] = [];
-
-      for (const file of files) {
-        const uploaded = await uploadMutation.mutateAsync(file);
-        uploadedUrls.push(uploaded.url);
-      }
-
-      setForm((current) => ({
-        ...current,
-        imagesText: [
-          ...parseImageLines(current.imagesText),
-          ...uploadedUrls,
-        ].join("\n"),
-      }));
-      toast.success(
-        uploadedUrls.length === 1
-          ? "Image uploaded."
-          : `${uploadedUrls.length} images uploaded.`,
-      );
-    } catch (error) {
-      setUploadError(
-        error instanceof ApiError
-          ? error.message
-          : error instanceof Error
-            ? error.message
-            : "Unable to upload the image. Please try again.",
-      );
-    } finally {
-      setIsUploadingGallery(false);
-    }
-  }
-
-  function removeGalleryImage(source: string) {
-    setForm((current) => ({
-      ...current,
-      imagesText: parseImageLines(current.imagesText)
-        .filter((image) => image !== source)
-        .join("\n"),
-    }));
-  }
-
-  function moveGalleryImage(source: string, direction: -1 | 1) {
-    setForm((current) => {
-      const images = parseImageLines(current.imagesText);
-      const index = images.indexOf(source);
-      const targetIndex = index + direction;
-
-      if (index < 0 || targetIndex < 0 || targetIndex >= images.length) {
-        return current;
-      }
-
-      const currentImage = images[index];
-      const targetImage = images[targetIndex];
-
-      if (currentImage === undefined || targetImage === undefined) {
-        return current;
-      }
-
-      images[index] = targetImage;
-      images[targetIndex] = currentImage;
-
-      return { ...current, imagesText: images.join("\n") };
-    });
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -295,7 +208,6 @@ export function PropertyForm({
   function handleReset() {
     setForm(createEmptyFormValues());
     setFormError("");
-    setUploadError("");
     setCreatedProperty(null);
   }
 
@@ -494,6 +406,29 @@ export function PropertyForm({
               placeholder="Street address / project site address"
             />
           </div>
+
+          <div className="space-y-2 sm:col-span-2">
+            <Label htmlFor="property-coordinates">
+              Google Maps position (optional)
+            </Label>
+            <Input
+              id="property-coordinates"
+              value={form.coordinates}
+              onChange={(event) =>
+                updateField("coordinates", event.target.value)
+              }
+              aria-describedby="property-coordinates-help"
+              className={fieldClassName}
+              placeholder="23.835919, 90.376654"
+            />
+            <p
+              id="property-coordinates-help"
+              className="text-xs leading-5 text-muted-foreground"
+            >
+              In Google Maps, right-click the site and click the numbers to copy
+              them. Without a position, the map searches for the address.
+            </p>
+          </div>
         </div>
 
         {optionsQuery.isError ? (
@@ -513,7 +448,7 @@ export function PropertyForm({
       <section className="space-y-4">
         <SectionHeading
           title="Project information"
-          description="Design team and expected completion details."
+          description="Design team, launch and expected completion details."
         />
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
@@ -526,6 +461,17 @@ export function PropertyForm({
               }
               className={fieldClassName}
               placeholder="Architect or design consultant"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="property-launch-date">Launch date</Label>
+            <Input
+              id="property-launch-date"
+              type="date"
+              value={form.launchDate}
+              onChange={(event) => updateField("launchDate", event.target.value)}
+              className={fieldClassName}
             />
           </div>
 
@@ -769,117 +715,68 @@ export function PropertyForm({
       <section className="space-y-5">
         <SectionHeading
           title="Media"
-          description="Upload or link the property images. The first image is used as the cover photo, and the order is used on the property page."
+          description="The first image is the cover photo, and the order is used on the property page. Floor plans, video and brochure only appear publicly when added."
         />
 
-        <div className="space-y-3">
-          <Label htmlFor="property-images">Property images</Label>
+        <PropertyImageField
+          id="property-images"
+          label="Property images"
+          itemLabel="image"
+          firstItemBadge="Cover"
+          value={form.imagesText}
+          onChange={(update) =>
+            setForm((current) => ({
+              ...current,
+              imagesText: update(current.imagesText),
+            }))
+          }
+          onUploadingChange={setIsUploadingImages}
+        />
 
-          <div className="flex flex-wrap items-center gap-3">
-            <label
-              className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-border bg-background px-4 text-sm font-medium text-primary-text transition-colors hover:bg-muted ${
-                isUploadingGallery ? "pointer-events-none opacity-60" : ""
-              }`}
-            >
-              {isUploadingGallery ? (
-                <Loader2 size={16} aria-hidden="true" className="animate-spin" />
-              ) : (
-                <ImagePlus size={16} aria-hidden="true" />
-              )}
-              {isUploadingGallery
-                ? "Uploading…"
-                : "Choose images from device"}
-              <input
-                type="file"
-                multiple
-                accept={uploadInputAccept}
-                className="sr-only"
-                disabled={isUploadingGallery}
-                onChange={(event) => {
-                  const selected = event.target.files
-                    ? Array.from(event.target.files)
-                    : [];
-                  event.target.value = "";
-                  void handleGalleryUpload(selected);
-                }}
-              />
-            </label>
-            <span className="text-xs text-muted-foreground">
-              JPG, PNG, WebP, GIF or AVIF up to 10MB. Uploads are saved to
-              public/images/property.
-            </span>
-          </div>
+        <PropertyImageField
+          id="property-floor-plans"
+          label="Floor plans (optional)"
+          itemLabel="floor plan"
+          value={form.floorPlansText}
+          onChange={(update) =>
+            setForm((current) => ({
+              ...current,
+              floorPlansText: update(current.floorPlansText),
+            }))
+          }
+          onUploadingChange={setIsUploadingFloorPlans}
+        />
 
-          <textarea
-            id="property-images"
-            value={form.imagesText}
-            onChange={(event) => updateField("imagesText", event.target.value)}
-            className={textareaClassName}
-            placeholder={
-              "Or paste image URLs (one per line):\nhttps://example.com/photo-1.jpg"
-            }
+        <div className="space-y-2">
+          <Label htmlFor="property-video">YouTube video link (optional)</Label>
+          <Input
+            id="property-video"
+            type="url"
+            value={form.videoUrl}
+            onChange={(event) => updateField("videoUrl", event.target.value)}
+            className={fieldClassName}
+            placeholder="https://www.youtube.com/watch?v=…"
           />
-
-          {galleryImages.length > 0 ? (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {galleryImages.map((source, index) => (
-                <div
-                  key={source}
-                  className="relative aspect-[4/3] overflow-hidden rounded-lg border border-border bg-muted"
-                >
-                  <PropertyImage
-                    src={source}
-                    alt={`Gallery preview ${index + 1}`}
-                    sizes="(max-width: 640px) 50vw, 200px"
-                    imageClassName="object-contain"
-                    fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
-                  />
-                  <span className="absolute left-1.5 top-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-background/90 px-1.5 text-[10px] font-semibold text-foreground shadow-sm">
-                    {index === 0 ? "Cover" : index + 1}
-                  </span>
-                  <div className="absolute right-1.5 top-1.5 flex gap-1">
-                    <button
-                      type="button"
-                      aria-label="Move image earlier"
-                      disabled={index === 0}
-                      onClick={() => moveGalleryImage(source, -1)}
-                      className="flex size-6 items-center justify-center rounded-full bg-background/90 text-foreground shadow-sm transition-colors hover:bg-background disabled:cursor-not-allowed disabled:opacity-40"
-                    >
-                      <ArrowUp size={12} aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Move image later"
-                      disabled={index === galleryImages.length - 1}
-                      onClick={() => moveGalleryImage(source, 1)}
-                      className="flex size-6 items-center justify-center rounded-full bg-background/90 text-foreground shadow-sm transition-colors hover:bg-background disabled:cursor-not-allowed disabled:opacity-40"
-                    >
-                      <ArrowDown size={12} aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Remove image"
-                      onClick={() => removeGalleryImage(source)}
-                      className="flex size-6 items-center justify-center rounded-full bg-background/90 text-foreground shadow-sm transition-colors hover:bg-background"
-                    >
-                      <X size={13} aria-hidden="true" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : null}
         </div>
 
-        {uploadError ? (
-          <p
-            role="alert"
-            className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2.5 text-sm text-destructive"
-          >
-            {uploadError}
-          </p>
-        ) : null}
+        <PropertyBrochureField
+          value={form.brochureUrl}
+          onChange={(url) => updateField("brochureUrl", url)}
+          onUploadingChange={setIsUploadingBrochure}
+        />
       </section>
+
+      {isEditing ? (
+        <p className="rounded-lg border border-border bg-background px-4 py-3 text-sm text-muted-foreground">
+          Construction progress has its own screen.{" "}
+          <Link
+            href="/dashboard/admin/construction-status"
+            className="font-semibold text-primary-text underline underline-offset-4"
+          >
+            Manage construction status
+          </Link>
+        </p>
+      ) : null}
 
       <section className="space-y-4">
         <SectionHeading title="Publishing" />
@@ -953,7 +850,7 @@ export function PropertyForm({
         )}
         <Button
           type="submit"
-          disabled={isSaving}
+          disabled={isSaving || isUploading}
           className="bg-primary text-white hover:bg-primary-hover"
         >
           {isSaving ? (

@@ -1,7 +1,16 @@
 "use client";
 
-import { Building2, CalendarDays, MapPin } from "lucide-react";
+import { useState } from "react";
+import {
+  Building2,
+  CalendarDays,
+  CalendarPlus,
+  FileDown,
+  MapPin,
+} from "lucide-react";
+import { PropertyVisitDialog } from "@/components/public/property/property-visit-dialog";
 import { Badge } from "@/components/ui/badge";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   formatPropertyDate,
   getPropertyLocation,
@@ -15,6 +24,8 @@ interface PropertySummaryProps {
 
 export function PropertySummary({ property }: PropertySummaryProps) {
   const { locale, messages } = useLocale();
+  const [isVisitOpen, setIsVisitOpen] = useState(false);
+  const brochureUrl = property.brochureUrl?.trim();
   const location = getPropertyLocation(property);
   const listedOn = formatPropertyDate(property.createdAt, locale);
 
@@ -70,6 +81,38 @@ export function PropertySummary({ property }: PropertySummaryProps) {
       <p className="mt-7 max-w-3xl whitespace-pre-line text-[15px] leading-8 text-muted-foreground">
         {property.description}
       </p>
+
+      <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <Button
+          type="button"
+          onClick={() => setIsVisitOpen(true)}
+          className="h-11 px-5 font-semibold"
+        >
+          <CalendarPlus aria-hidden="true" />
+          {messages.property.visit.button}
+        </Button>
+        {brochureUrl ? (
+          <a
+            href={brochureUrl}
+            download={`${property.slug}-brochure.pdf`}
+            target="_blank"
+            rel="noreferrer"
+            className={buttonVariants({
+              variant: "outline",
+              className: "h-11 px-5 font-semibold",
+            })}
+          >
+            <FileDown aria-hidden="true" />
+            {messages.property.brochure.download}
+          </a>
+        ) : null}
+      </div>
+
+      <PropertyVisitDialog
+        property={property}
+        open={isVisitOpen}
+        onOpenChange={setIsVisitOpen}
+      />
     </header>
   );
 }

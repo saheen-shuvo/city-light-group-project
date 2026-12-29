@@ -1,4 +1,5 @@
 import "server-only";
+import { apiOrigin } from "@/lib/api-origin";
 import type {
   Property,
   PropertyFilterOptions,
@@ -23,10 +24,6 @@ export class PublicPropertyApiError extends Error {
     this.name = "PublicPropertyApiError";
   }
 }
-
-const apiOrigin = (
-  process.env.API_PROXY_TARGET || "https://city-light-server.vercel.app"
-).replace(/\/+$/, "");
 
 async function getApiResponse<T>(path: string): Promise<T> {
   const response = await fetch(`${apiOrigin}/api${path}`, {

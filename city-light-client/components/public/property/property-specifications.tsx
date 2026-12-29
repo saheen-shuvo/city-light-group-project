@@ -104,7 +104,8 @@ export function PropertySpecifications({
     },
     {
       label: fields.completionDate,
-      value: formatPropertyDate(property.completionDate, locale) ?? undefined,
+      value: formatPropertyDate(property.completionDate, locale) ??
+        undefined,
     },
   ].filter((row): row is { label: string; value: string } =>
     Boolean(row.value),
@@ -113,11 +114,7 @@ export function PropertySpecifications({
   const buildingRows: SpecificationRow[] = [
     {
       label: fields.landArea,
-      value: formatAreaWithUnit(
-        property.landArea,
-        property.landAreaUnit,
-        locale,
-      ),
+      value: formatAreaWithUnit(property.landArea, property.landAreaUnit, locale),
     },
     {
       label: fields.buildingCount,
@@ -184,7 +181,7 @@ export function PropertySpecifications({
   return (
     <section
       aria-labelledby="property-specifications-title"
-      className="border-t border-border pt-10"
+      className="reveal border-t border-border pt-10"
     >
       <PropertySectionHeading
         id="property-specifications-title"
@@ -226,7 +223,7 @@ export function PropertyAmenities({ property }: PropertySpecificationsProps) {
   return (
     <section
       aria-labelledby="property-amenities-title"
-      className="border-t border-border pt-10"
+      className="reveal border-t border-border pt-10"
     >
       <PropertySectionHeading
         id="property-amenities-title"

@@ -7,18 +7,25 @@ import Footer from "@/components/public/layout/Footer";
 import Navbar from "@/components/public/layout/Navbar";
 import { NewsletterSection } from "@/components/public/property/newsletter-section";
 import { PropertyAtAGlance } from "@/components/public/property/property-at-a-glance";
+import { PropertyConstructionProgress } from "@/components/public/property/property-construction-progress";
 import { PropertyDetailsSkeleton } from "@/components/public/property/property-details-skeleton";
 import { PropertyGallery } from "@/components/public/property/property-gallery";
 import { PropertyInquiryForm } from "@/components/public/property/property-inquiry-form";
-import { PropertyLocation } from "@/components/public/property/property-media-sections";
+import {
+  PropertyFloorPlans,
+  PropertyLocation,
+  PropertyVideo,
+} from "@/components/public/property/property-media-sections";
 import {
   PropertyAmenities,
   PropertySpecifications,
 } from "@/components/public/property/property-specifications";
 import { PropertySummary } from "@/components/public/property/property-summary";
+import ScrollReveal from "@/components/public/shared/ScrollReveal";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { usePublicProperty } from "@/hooks/use-public-properties";
 import { ApiError } from "@/lib/api-client";
+import type { PublicConstructionStatusDetail } from "@/lib/types/construction-status.types";
 import type { Property } from "@/lib/types/property.types";
 import { useLocale } from "@/lib/providers/locale-provider";
 
@@ -61,9 +68,16 @@ function PropertyPageShell({
   );
 }
 
-function PropertyDetailsContent({ property }: { property: Property }) {
+function PropertyDetailsContent({
+  property,
+  constructionStatus,
+}: {
+  property: Property;
+  constructionStatus: PublicConstructionStatusDetail | null;
+}) {
   return (
     <>
+      <ScrollReveal />
       <div className="mt-5">
         <PropertyGallery key={property.id} property={property} />
       </div>
@@ -74,8 +88,9 @@ function PropertyDetailsContent({ property }: { property: Property }) {
         </div>
 
         <aside className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <div className="min-w-0 space-y-6 lg:sticky lg:top-24">
-            <PropertyAtAGlance property={property} />
+          <PropertyAtAGlance property={property} />
+          {/* Only the form sticks: both cards together are taller than a screen. */}
+          <div className="mt-6 min-w-0 lg:sticky lg:top-24">
             <PropertyInquiryForm property={property} />
           </div>
         </aside>
@@ -83,6 +98,12 @@ function PropertyDetailsContent({ property }: { property: Property }) {
         <div className="min-w-0 space-y-10 lg:col-start-1 lg:row-start-2">
           <PropertySpecifications property={property} />
           <PropertyAmenities property={property} />
+          <PropertyFloorPlans property={property} />
+          <PropertyVideo property={property} />
+          <PropertyConstructionProgress
+            property={property}
+            status={constructionStatus}
+          />
           <PropertyLocation property={property} />
         </div>
       </div>
@@ -150,9 +171,11 @@ function PropertyLoadError({
 export default function PropertyDetailsClient({
   slug,
   initialProperty,
+  constructionStatus,
 }: {
   slug: string;
   initialProperty: Property;
+  constructionStatus: PublicConstructionStatusDetail | null;
 }) {
   const { messages } = useLocale();
   const { data, isPending, isError, error, refetch } = usePublicProperty(
@@ -185,7 +208,12 @@ export default function PropertyDetailsClient({
         />
       ) : null}
 
-      {property ? <PropertyDetailsContent property={property} /> : null}
+      {property ? (
+        <PropertyDetailsContent
+          property={property}
+          constructionStatus={constructionStatus}
+        />
+      ) : null}
     </PropertyPageShell>
   );
 }

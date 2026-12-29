@@ -17,6 +17,10 @@ import {
   LandInquiryRoutes,
 } from "./module/land-inquiry/land-inquiry.route";
 import { PropertyRoutes } from "./module/property/property.route";
+import {
+  AdminPropertyInquiryRoutes,
+  PropertyInquiryRoutes,
+} from "./module/property-inquiry/property-inquiry.route";
 import { ReviewRoutes } from "./module/review/review.route";
 
 const app: Application = express();
@@ -55,8 +59,10 @@ app.use("/api/properties", PropertyRoutes);
 app.use("/api/reviews", ReviewRoutes);
 app.use("/api/construction-status", ConstructionStatusRoutes);
 app.use("/api/land-inquiries", LandInquiryRoutes);
+app.use("/api/property-inquiries", PropertyInquiryRoutes);
 app.use("/api/admin/construction-status", AdminConstructionStatusRoutes);
 app.use("/api/admin/land-inquiries", AdminLandInquiryRoutes);
+app.use("/api/admin/property-inquiries", AdminPropertyInquiryRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/assistant", AssistantRoutes);
 app.use("/api/chat", ChatRoutes);
