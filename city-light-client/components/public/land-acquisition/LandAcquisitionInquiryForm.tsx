@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type ReactNode } from "react";
-import { Loader2 } from "lucide-react";
+import { AlertCircle, CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -26,27 +26,45 @@ type SubmissionFeedback =
   | { type: "success"; message: string }
   | { type: "error"; message: string };
 
-const inputClassName =
-  "h-11 rounded-[6px] border-input bg-background/60 px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/40";
+const controlClassName =
+  "h-11 w-full rounded-md border border-foreground/20 bg-background px-3.5 text-base text-foreground outline-none transition-colors duration-200 placeholder:text-muted-foreground hover:border-foreground/40 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/35 aria-invalid:border-destructive aria-invalid:hover:border-destructive md:text-sm dark:bg-background";
+
+const legendClassName =
+  "mb-4 w-full border-b border-gold/35 pb-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold";
 
 function InquiryField({
   id,
   label,
+  optionalLabel,
   error,
+  className = "",
   children,
 }: {
   id: string;
   label: string;
+  /** Set for optional fields; required fields get an asterisk instead. */
+  optionalLabel?: string;
   error?: string;
+  className?: string;
   children: ReactNode;
 }) {
   return (
-    <div className="space-y-2">
+    <div className={`min-w-0 space-y-1.5 ${className}`}>
       <Label
         htmlFor={id}
-        className="text-xs font-medium text-foreground"
+        className="flex-wrap gap-x-1.5 gap-y-1 text-sm leading-5 text-foreground"
       >
         {label}
+        {optionalLabel ? (
+          <span className="text-xs font-normal text-muted-foreground">
+            ({optionalLabel})
+          </span>
+        ) : (
+          // The control's `required` attribute announces this to screen readers.
+          <span aria-hidden="true" className="text-destructive">
+            *
+          </span>
+        )}
       </Label>
       {children}
       {error ? (
@@ -58,6 +76,19 @@ function InquiryField({
           {error}
         </p>
       ) : null}
+    </div>
+  );
+}
+
+function SelectControl({ children }: { children: ReactNode }) {
+  return (
+    <div className="relative">
+      {children}
+      <ChevronDown
+        size={16}
+        aria-hidden="true"
+        className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"
+      />
     </div>
   );
 }
@@ -145,8 +176,13 @@ export default function LandAcquisitionInquiryForm() {
     setFeedback(null);
 
     if (Object.keys(nextErrors).length > 0) {
+      // Listed in on-screen order. Looked up by name because `aria-invalid`
+      // is not in the DOM until the next render.
+      const firstInvalid = (
+        ["fullName", "phone", "email", "propertyCategory", "landSize"] as const
+      ).find((key) => nextErrors[key]);
       event.currentTarget
-        .querySelector<HTMLElement>('[aria-invalid="true"]')
+        .querySelector<HTMLElement>(`[name="${firstInvalid}"]`)
         ?.focus();
       return;
     }
@@ -192,189 +228,202 @@ export default function LandAcquisitionInquiryForm() {
     }
   }
 
-  const selectClassName =
-    "h-11 w-full rounded-[6px] border border-input bg-background/60 px-3.5 text-sm text-foreground outline-none transition-colors focus:border-ring focus:ring-3 focus:ring-ring/40 aria-invalid:border-destructive";
-
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
       aria-busy={submitInquiry.isPending}
-      className="mt-7"
+      aria-labelledby="joint-venture-title"
     >
-      <div className="grid gap-5 sm:grid-cols-2">
-        <InquiryField
-          id="land-full-name"
-          label={text.fullNameLabel}
-          error={errors.fullName}
-        >
-          <Input
+      <p className="text-xs leading-5 text-muted-foreground">
+        {text.requiredNote}
+      </p>
+
+      <fieldset className="mt-5">
+        <legend className={legendClassName}>{text.contactGroup}</legend>
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-x-5">
+          <InquiryField
             id="land-full-name"
-            name="fullName"
-            autoComplete="name"
-            required
-            value={values.fullName}
-            onChange={(event) => updateField("fullName", event.target.value)}
-            aria-invalid={Boolean(errors.fullName)}
-            aria-describedby={
-              errors.fullName ? "land-full-name-error" : undefined
-            }
-            className={inputClassName}
-            placeholder={text.fullNamePlaceholder}
-          />
-        </InquiryField>
-
-        <InquiryField
-          id="land-property-category"
-          label={text.propertyCategoryLabel}
-          error={errors.propertyCategory}
-        >
-          <select
-            id="land-property-category"
-            name="propertyCategory"
-            required
-            value={values.propertyCategory}
-            onChange={(event) =>
-              updateField("propertyCategory", event.target.value)
-            }
-            aria-invalid={Boolean(errors.propertyCategory)}
-            aria-describedby={
-              errors.propertyCategory
-                ? "land-property-category-error"
-                : undefined
-            }
-            className={selectClassName}
+            label={text.fullNameLabel}
+            className="sm:col-span-2"
+            error={errors.fullName}
           >
-            <option value=""> {text.propertyCategoryPlaceholder}</option>
-            <option value="residential">{text.residentialOption}</option>
-          </select>
-        </InquiryField>
-
-        <InquiryField
-          id="land-address"
-          label={text.landAddressLabel}
-          error={errors.landAddress}
-        >
-          <Input
-            id="land-address"
-            name="landAddress"
-            value={values.landAddress}
-            onChange={(event) =>
-              updateField("landAddress", event.target.value)
-            }
-            aria-invalid={Boolean(errors.landAddress)}
-            aria-describedby={
-              errors.landAddress ? "land-address-error" : undefined
-            }
-            className={inputClassName}
-            placeholder={text.landAddressPlaceholder}
-          />
-        </InquiryField>
-
-        <InquiryField
-          id="land-location"
-          label={text.locationLabel}
-          error={errors.location}
-        >
-          <select
-            id="land-location"
-            name="location"
-            value={values.location}
-            onChange={(event) => updateField("location", event.target.value)}
-            aria-invalid={Boolean(errors.location)}
-            aria-describedby={
-              errors.location ? "land-location-error" : undefined
-            }
-            className={selectClassName}
-          >
-            <option value=""> {text.locationPlaceholder}</option>
-            <option value="mirpur-12">{text.locations.mirpur12}</option>
-            <option value="pallabi">{text.locations.pallabi}</option>
-            <option value="sagufta-housing">
-              {text.locations.saguftaHousing}
-            </option>
-            <option value="uttara-sector-17">
-              {text.locations.uttaraSector17}
-            </option>
-          </select>
-        </InquiryField>
-
-        <InquiryField
-          id="land-phone"
-          label={text.phoneLabel}
-          error={errors.phone}
-        >
-          <Input
+            <Input
+              id="land-full-name"
+              name="fullName"
+              autoComplete="name"
+              required
+              value={values.fullName}
+              onChange={(event) => updateField("fullName", event.target.value)}
+              aria-invalid={Boolean(errors.fullName)}
+              aria-describedby={
+                errors.fullName ? "land-full-name-error" : undefined
+              }
+              className={controlClassName}
+              placeholder={text.fullNamePlaceholder}
+            />
+          </InquiryField>
+          <InquiryField
             id="land-phone"
-            name="phone"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            required
-            value={values.phone}
-            onChange={(event) => updateField("phone", event.target.value)}
-            aria-invalid={Boolean(errors.phone)}
-            aria-describedby={errors.phone ? "land-phone-error" : undefined}
-            className={inputClassName}
-            placeholder={text.phonePlaceholder}
-          />
-        </InquiryField>
-
-        <InquiryField
-          id="land-size"
-          label={text.landSizeLabel}
-          error={errors.landSize}
-        >
-          <Input
-            id="land-size"
-            name="landSize"
-            type="number"
-            inputMode="decimal"
-            min="0.01"
-            step="0.01"
-            value={values.landSize}
-            onChange={(event) => updateField("landSize", event.target.value)}
-            aria-invalid={Boolean(errors.landSize)}
-            aria-describedby={
-              errors.landSize ? "land-size-error" : undefined
-            }
-            className={inputClassName}
-            placeholder={text.landSizePlaceholder}
-          />
-        </InquiryField>
-
-        <InquiryField
-          id="land-email"
-          label={text.emailLabel}
-          error={errors.email}
-        >
-          <Input
+            label={text.phoneLabel}
+            error={errors.phone}
+          >
+            <Input
+              id="land-phone"
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              required
+              value={values.phone}
+              onChange={(event) => updateField("phone", event.target.value)}
+              aria-invalid={Boolean(errors.phone)}
+              aria-describedby={errors.phone ? "land-phone-error" : undefined}
+              className={controlClassName}
+              placeholder={text.phonePlaceholder}
+            />
+          </InquiryField>
+          <InquiryField
             id="land-email"
-            name="email"
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            value={values.email}
-            onChange={(event) => updateField("email", event.target.value)}
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? "land-email-error" : undefined}
-            className={inputClassName}
-            placeholder={text.emailPlaceholder}
-          />
-        </InquiryField>
-      </div>
+            label={text.emailLabel}
+            optionalLabel={text.optional}
+            error={errors.email}
+          >
+            <Input
+              id="land-email"
+              name="email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              value={values.email}
+              onChange={(event) => updateField("email", event.target.value)}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? "land-email-error" : undefined}
+              className={controlClassName}
+              placeholder={text.emailPlaceholder}
+            />
+          </InquiryField>
+        </div>
+      </fieldset>
+
+      <fieldset className="mt-7">
+        <legend className={legendClassName}>{text.propertyGroup}</legend>
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-x-5">
+          <InquiryField
+            id="land-property-category"
+            label={text.propertyCategoryLabel}
+            error={errors.propertyCategory}
+          >
+            <SelectControl>
+              <select
+                id="land-property-category"
+                name="propertyCategory"
+                required
+                value={values.propertyCategory}
+                onChange={(event) =>
+                  updateField("propertyCategory", event.target.value)
+                }
+                aria-invalid={Boolean(errors.propertyCategory)}
+                aria-describedby={
+                  errors.propertyCategory
+                    ? "land-property-category-error"
+                    : undefined
+                }
+                className={`${controlClassName} appearance-none pr-10`}
+              >
+                <option value="">{text.propertyCategoryPlaceholder}</option>
+                <option value="residential">{text.residentialOption}</option>
+              </select>
+            </SelectControl>
+          </InquiryField>
+          <InquiryField
+            id="land-location"
+            label={text.locationLabel}
+            optionalLabel={text.optional}
+            error={errors.location}
+          >
+            <SelectControl>
+              <select
+                id="land-location"
+                name="location"
+                value={values.location}
+                onChange={(event) => updateField("location", event.target.value)}
+                aria-invalid={Boolean(errors.location)}
+                aria-describedby={
+                  errors.location ? "land-location-error" : undefined
+                }
+                className={`${controlClassName} appearance-none pr-10`}
+              >
+                <option value="">{text.locationPlaceholder}</option>
+                <option value="mirpur-12">{text.locations.mirpur12}</option>
+                <option value="pallabi">{text.locations.pallabi}</option>
+                <option value="sagufta-housing">
+                  {text.locations.saguftaHousing}
+                </option>
+                <option value="uttara-sector-17">
+                  {text.locations.uttaraSector17}
+                </option>
+              </select>
+            </SelectControl>
+          </InquiryField>
+          <InquiryField
+            id="land-size"
+            label={text.landSizeLabel}
+            optionalLabel={text.optional}
+            error={errors.landSize}
+          >
+            <Input
+              id="land-size"
+              name="landSize"
+              type="number"
+              inputMode="decimal"
+              min="0.01"
+              step="0.01"
+              value={values.landSize}
+              onChange={(event) => updateField("landSize", event.target.value)}
+              aria-invalid={Boolean(errors.landSize)}
+              aria-describedby={
+                errors.landSize ? "land-size-error" : undefined
+              }
+              className={controlClassName}
+              placeholder={text.landSizePlaceholder}
+            />
+          </InquiryField>
+          <InquiryField
+            id="land-address"
+            label={text.landAddressLabel}
+            optionalLabel={text.optional}
+            error={errors.landAddress}
+          >
+            <Input
+              id="land-address"
+              name="landAddress"
+              value={values.landAddress}
+              onChange={(event) =>
+                updateField("landAddress", event.target.value)
+              }
+              aria-invalid={Boolean(errors.landAddress)}
+              aria-describedby={
+                errors.landAddress ? "land-address-error" : undefined
+              }
+              className={controlClassName}
+              placeholder={text.landAddressPlaceholder}
+            />
+          </InquiryField>
+        </div>
+      </fieldset>
 
       <Button
         type="submit"
         disabled={submitInquiry.isPending}
-        className="mt-7 h-11 px-6 text-sm font-semibold"
+        className="mt-7 h-auto min-h-12 w-full whitespace-normal px-6 py-3 text-sm font-semibold dark:bg-gold dark:text-gold-foreground dark:hover:bg-gold-soft"
       >
         {submitInquiry.isPending ? (
           <>
             <Loader2
               size={16}
               aria-hidden="true"
-              className="animate-spin"
+              className="animate-spin motion-reduce:animate-none"
             />
             {text.feedback.loading}
           </>
@@ -387,12 +436,21 @@ export default function LandAcquisitionInquiryForm() {
         <p
           role={feedback.type === "error" ? "alert" : "status"}
           aria-live={feedback.type === "error" ? "assertive" : "polite"}
-          className={`mt-4 text-sm leading-6 ${
+          className={`mt-4 flex items-start gap-3 rounded-md border px-4 py-3 text-sm leading-6 ${
             feedback.type === "error"
-              ? "text-destructive"
-              : "text-primary-text"
+              ? "border-destructive/40 text-destructive"
+              : "border-success/40 text-foreground"
           }`}
         >
+          {feedback.type === "error" ? (
+            <AlertCircle size={18} aria-hidden="true" className="mt-0.5 shrink-0" />
+          ) : (
+            <CheckCircle2
+              size={18}
+              aria-hidden="true"
+              className="mt-0.5 shrink-0 text-success"
+            />
+          )}
           {feedback.message}
         </p>
       ) : null}

@@ -11,6 +11,8 @@ interface PageHeroProps {
   eyebrow?: string;
   title: string;
   description?: string;
+  /** Extra shade behind the text, for photographs that are bright in the middle. */
+  textScrim?: boolean;
 }
 
 /** Full-width banner for internal pages. Renders the page's only H1. */
@@ -21,6 +23,7 @@ export default function PageHero({
   eyebrow,
   title,
   description,
+  textScrim = false,
 }: PageHeroProps) {
   return (
     <section
@@ -41,6 +44,12 @@ export default function PageHero({
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(15,28,25,0.62)_0%,rgba(15,28,25,0.5)_45%,rgba(15,28,25,0.82)_100%)]"
       />
+      {textScrim ? (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(75%_70%_at_50%_50%,rgba(15,28,25,0.6)_0%,rgba(15,28,25,0.55)_55%,transparent_100%)]"
+        />
+      ) : null}
 
       <div className="page-hero__content min-w-0 max-w-[900px]">
         {eyebrow ? (

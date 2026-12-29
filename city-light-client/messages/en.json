@@ -8,8 +8,8 @@
     "propertiesDescription": "Explore our portfolio of residential properties, including project details, amenities, locations, and availability.",
     "constructionStatusTitle": "Construction Progress",
     "constructionStatusDescription": "Stay informed about the latest construction progress and development milestones of our ongoing projects.",
-    "landAcquisitionTitle": "Land Acquisition & Joint Ventures",
-    "landAcquisitionDescription": "Partner with City Light Properties for real estate development through mutually beneficial land development and joint venture opportunities.",
+    "landAcquisitionTitle": "Land Acquisition & Joint Ventures in Dhaka",
+    "landAcquisitionDescription": "Submit your land development proposal to City Light Properties Ltd. and explore joint venture opportunities for real estate development in Dhaka.",
     "contactTitle": "Contact Us",
     "contactDescription": "Contact City Light Properties for property inquiries, project information, sales assistance, and land development partnerships.",
     "propertyUnavailable": "Property Not Available",
@@ -498,39 +498,43 @@
     }
   },
   "landAcquisitionPage": {
-    "eyebrow": "Land Development & Joint Ventures",
-    "heading": "Your Land. Our Development Expertise.",
-    "subtitle": "Partner with City Light Properties Ltd. for residential real estate development in Dhaka. Established in 2004, we work with landowners to create mutually beneficial development opportunities through joint venture partnerships.",
-    "imageAlt": "Residential real estate development by City Light Properties Ltd. in Dhaka",
+    "eyebrow": "Land Development in Dhaka",
+    "heading": "Land Acquisition",
+    "subtitle": "Building Lasting Value Through Strategic Land Partnerships",
     "benefits": {
+      "eyebrow": "Our Partnership Approach",
       "heading": "Why Partner With City Light Properties Ltd.?",
+      "description": "We approach every land partnership with a commitment to transparency, responsible development and sustainable value creation. Our integrated development expertise supports landowners throughout every stage of the project.",
       "items": [
         {
-          "title": "Long-Term Land Value & Competitive Returns"
+          "title": "Long-Term Value Creation",
+          "description": "Strategic development planning focused on unlocking land potential and creating sustainable long-term value for landowners."
         },
         {
-          "title": "In-House Legal & Architectural Design Team"
+          "title": "Integrated Professional Expertise",
+          "description": "In-house legal and architectural expertise supporting a coordinated development process."
         },
         {
-          "title": "RAJUK Approval & BNBC Compliance"
+          "title": "Regulatory Compliance",
+          "description": "Commitment to RAJUK regulations, the Bangladesh National Building Code (BNBC) and applicable building standards."
         },
         {
-          "title": "Quality Construction & Structural Safety"
+          "title": "Construction Quality & Structural Safety",
+          "description": "A development approach that prioritizes structural integrity, quality construction and safety."
         },
         {
-          "title": "Commitment to Timely Project Handover"
+          "title": "Timely Project Delivery",
+          "description": "Commitment to efficient project execution and agreed handover timelines."
         },
         {
-          "title": "Dedicated After-Handover Support"
+          "title": "Dedicated Post-Handover Support",
+          "description": "Continued assistance beyond project completion to support lasting partnerships."
         }
       ]
     },
-    "quality": {
-      "content": "City Light Properties Ltd. prioritizes compliance with RAJUK regulations, the Bangladesh National Building Code (BNBC) and applicable building standards throughout the development process. Our approach emphasizes structural integrity, earthquake resistance, fire safety, green spaces, community facilities and accessible architectural design to create functional and sustainable residential developments."
-    },
     "form": {
       "heading": "Submit Your Land Development Proposal",
-      "subtitle": "Own land in Mirpur, Pallabi, Sagufta Housing or Uttara? Share your land details with our development team to explore potential real estate joint venture opportunities.",
+      "subtitle": "Partner with City Light Properties Ltd. to unlock the potential of your land. Share your property details with our development team to explore joint venture opportunities and long-term value creation.",
       "fullNameLabel": "Full Name",
       "fullNamePlaceholder": "Enter your full name",
       "propertyCategoryLabel": "Development Category",
@@ -552,7 +556,7 @@
       "landSizePlaceholder": "Enter land size in Katha",
       "emailLabel": "Email Address",
       "emailPlaceholder": "Enter your email address",
-      "submit": "Submit Land Development Inquiry",
+      "submit": "Submit Development Proposal",
       "feedback": {
         "loading": "Submitting your inquiry...",
         "success": "Thank you for your interest in partnering with City Light Properties Ltd. Your land development inquiry has been submitted successfully. Our team will contact you to discuss the next steps.",
@@ -567,8 +571,13 @@
         "phone": "Please enter your contact number.",
         "email": "Please enter a valid email address.",
         "landSize": "Please enter a land size greater than zero."
-      }
-    }
+      },
+      "contactGroup": "Your Contact Details",
+      "propertyGroup": "Property Details",
+      "requiredNote": "Fields marked with * are required.",
+      "optional": "Optional"
+    },
+    "quality": "City Light Properties Ltd. prioritizes responsible development in accordance with RAJUK regulations, the Bangladesh National Building Code (BNBC), and applicable building standards. Our approach emphasizes structural integrity, earthquake resistance, fire safety, green spaces, and accessible architectural design."
   },
   "contactPage": {
     "eyebrow": "Property Sales & Development Inquiries",
