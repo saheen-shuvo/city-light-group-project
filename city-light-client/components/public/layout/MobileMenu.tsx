@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 import { ChevronRight, X } from "lucide-react";
 import { useLocale } from "@/lib/providers/locale-provider";
 import type { ReactNode } from "react";
@@ -112,7 +113,7 @@ export default function MobileMenu({
                 style={delay(index + 1)}
                 className={`flex max-h-[calc(1.5rem+4dvh)] flex-1 ${reveal}`}
               >
-                <a
+                <Link
                   href={item.href}
                   onClick={onClose}
                   aria-current={item.isActive ? "page" : undefined}
@@ -127,7 +128,7 @@ export default function MobileMenu({
                     aria-hidden="true"
                   />
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

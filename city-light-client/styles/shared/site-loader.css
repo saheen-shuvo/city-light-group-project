@@ -1,0 +1,72 @@
+/* The logo with one thin gold line sliding underneath. */
+.logo-loader {
+  width: 140px;
+}
+
+.logo-loader__line {
+  position: relative;
+  height: 2px;
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--border);
+}
+
+.logo-loader__line::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  border-radius: inherit;
+  background: var(--gold);
+  animation: loader-slide 1.2s ease-in-out infinite;
+}
+
+@keyframes loader-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+/* While a page loads. The short wait avoids a flash on quick page changes. */
+.page-loader {
+  animation: loader-fade-in 0.25s ease-out 0.15s both;
+}
+
+@keyframes loader-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Intro on the first page of a visit. CSS alone hides it again, so it can
+   never get stuck over the page. `data-intro` is set in lib/intro.ts. */
+.site-intro {
+  display: none;
+}
+
+html[data-intro="play"] .site-intro {
+  display: flex;
+  animation: site-intro-out 0.3s ease-in 0.9s forwards;
+}
+
+@keyframes site-intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-intro="play"] .site-intro {
+    display: none;
+  }
+
+  .logo-loader__line::before {
+    width: 100%;
+    animation: none;
+  }
+}

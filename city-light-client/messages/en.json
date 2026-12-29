@@ -928,10 +928,6 @@
         "finance": {
           "title": "Finance, Accounts & IT",
           "description": "Financial management, accounting, corporate records and information technology support."
-        },
-        "support": {
-          "title": "Operational Support & Security",
-          "description": "Operational assistance, transportation, site security and supporting services."
         }
       }
     }

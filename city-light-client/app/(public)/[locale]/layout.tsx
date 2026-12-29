@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
 import { notFound } from "next/navigation";
+import { SiteIntro } from "@/components/public/shared/LogoLoader";
 import VisitorTracker from "@/components/public/shared/VisitorTracker";
 import { RootProviders } from "@/lib/providers/root-providers";
 import { dmSans, geistMono, hindSiliguri, tiroBangla } from "@/lib/fonts";
 import { isLocale } from "@/lib/i18n";
+import { introBootstrapScript } from "@/lib/intro";
 import { getMessages } from "@/lib/messages";
 import { localizedMetadata } from "@/lib/seo";
 import { themeBootstrapScript } from "@/lib/theme";
@@ -64,8 +66,14 @@ export default async function LocaleRootLayout({
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: themeBootstrapScript }}
         />
+        <Script
+          id="city-light-intro-bootstrap"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: introBootstrapScript }}
+        />
       </head>
       <body className="min-h-full flex flex-col">
+        <SiteIntro />
         <RootProviders locale={localeParam} messages={messages}>
           <VisitorTracker />
           {children}

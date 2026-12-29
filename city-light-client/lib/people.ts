@@ -65,8 +65,7 @@ export type Employee = {
 export type EmployeeCategoryId =
   | "management"
   | "engineering"
-  | "finance"
-  | "support";
+  | "finance";
 
 export type EmployeeCategory = {
   id: EmployeeCategoryId;
@@ -140,22 +139,12 @@ export const employees: Employee[] = [
   { id: "bishnu", name: "Bishnu Podo Mondol", employeeId: "CLPL0118104", designation: "Accountant", category: "finance", phone: null, image: "/images/about/employees/bishnu.webp" },
   { id: "md-idris-ali", name: "Md. Idris Ali", employeeId: "CLPL0325115", designation: "Asst. Accountant", category: "finance", phone: null, image: "/images/about/employees/md-idris-ali.webp" },
   { id: "md-habib", name: "Md. Habibur Rahman", employeeId: "CLPL0324111", designation: "Asst. IT", category: "finance", phone: null, image: "/images/about/employees/md-habib.webp" },
-
-  { id: "abduk-hasim", name: "Abdul Hasim", employeeId: "CLPL0225", designation: "Driver", category: "support", phone: null, image: "/images/about/employees/abduk-hasim.webp" },
-  { id: "mohammad", name: "MOHAMMAD ALI", employeeId: "CLPL0125", designation: "Driver", category: "support", phone: null, image: "/images/about/employees/mohammad.webp" },
-  { id: "md-mannan", name: "Md Mannan kha", employeeId: "CLPL0118201", designation: "Peon", category: "support", phone: null, image: "/images/about/employees/md-mannan.webp" },
-  { id: "hasan-ali", name: "Hasan Ali", employeeId: "CLPL0326", designation: "Security guard", category: "support", phone: null, image: "/images/about/employees/hasan-ali.webp" },
-  { id: "md-kamal-hossain", name: "Md. Kamal Hossain", employeeId: "CLPL0325", designation: "Security guard", category: "support", phone: null, image: "/images/about/employees/md-kamal-hossain.webp" },
-  { id: "md-khabir", name: "Md. Khabir Shardar", employeeId: "CLPL1222", designation: "Security guard", category: "support", phone: null, image: "/images/about/employees/md-khabir.webp" },
-  { id: "md-mozaffar", name: "MD. Mozaffar Hossain", employeeId: "CLPL1224", designation: "Security guard", category: "support", phone: null, image: "/images/about/employees/md-mozaffar.webp" },
-  { id: "md-nasir-mizhi", name: "Md. Nasir Mizhi", employeeId: "CLPL0824", designation: "Security guard", category: "support", phone: null, image: "/images/about/employees/md-nasir-mizhi.webp" },
 ];
 
 const employeeCategoryIds: EmployeeCategoryId[] = [
   "management",
   "engineering",
   "finance",
-  "support",
 ];
 
 export const employeeCategories: EmployeeCategory[] = employeeCategoryIds.map(
