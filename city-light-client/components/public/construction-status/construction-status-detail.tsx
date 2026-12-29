@@ -111,9 +111,6 @@ export default function ConstructionStatusDetail({
         },
       ]
     : [];
-  const allStagesCompleted =
-    constructionStatus?.stages.every((stage) => stage.status === "completed") ??
-    false;
 
   return (
     <main className="min-h-screen bg-background px-5 pb-24 pt-28 sm:px-8 sm:pt-32 lg:px-12">
@@ -361,71 +358,6 @@ export default function ConstructionStatusDetail({
 
             <aside className="grid gap-4 sm:grid-cols-2 lg:sticky lg:top-24 lg:grid-cols-1 lg:self-start">
               <section
-                aria-labelledby="current-stage-title"
-                className={`p-5 ${cardClassName}`}
-              >
-                <h2 id="current-stage-title" className={labelClassName}>
-                  {detail.currentStage}
-                </h2>
-
-                {constructionStatus.activeStage ? (
-                  <>
-                    <h3 className="mt-3 font-serif text-xl leading-snug text-foreground">
-                      {constructionStatus.activeStage.name[locale]}
-                    </h3>
-                    <div className="mt-4 flex items-center justify-between text-[11px]">
-                      <span className="font-medium text-gold">
-                        {text.stages["in-progress"]}
-                      </span>
-                      <span className="font-semibold tabular-nums text-foreground">
-                        {formatConstructionPercent(
-                          constructionStatus.activeStage.progress,
-                          locale,
-                        )}
-                      </span>
-                    </div>
-                    <div
-                      aria-hidden="true"
-                      className="mt-2 h-1 overflow-hidden rounded-full bg-muted"
-                    >
-                      <div
-                        className="h-full rounded-full bg-gold"
-                        style={{
-                          width: `${constructionStatus.activeStage.progress}%`,
-                        }}
-                      />
-                    </div>
-                    {constructionStatus.nextStage ? (
-                      <div className="mt-5 border-t border-border pt-4">
-                        <p className={labelClassName}>{detail.nextStage}</p>
-                        <p className="mt-1.5 text-sm leading-6 text-foreground">
-                          {constructionStatus.nextStage.name[locale]}
-                        </p>
-                      </div>
-                    ) : null}
-                  </>
-                ) : (
-                  <>
-                    <h3 className="mt-3 font-serif text-xl leading-snug text-foreground">
-                      {allStagesCompleted
-                        ? detail.projectCompleteTitle
-                        : detail.notStartedWorks}
-                    </h3>
-                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      {allStagesCompleted
-                        ? fillConstructionTemplate(detail.projectCompleteNote, {
-                            total: formatConstructionNumber(
-                              constructionStatus.total,
-                              locale,
-                            ),
-                          })
-                        : detail.notStartedNote}
-                    </p>
-                  </>
-                )}
-              </section>
-
-              <section
                 aria-labelledby="progress-guide-title"
                 className={`p-5 ${cardClassName}`}
               >
@@ -452,7 +384,7 @@ export default function ConstructionStatusDetail({
                 </ul>
               </section>
 
-              <section className="rounded-[6px] bg-brand-panel p-5 text-primary-foreground sm:col-span-2 lg:col-span-1">
+              <section className="rounded-[6px] bg-brand-panel p-5 text-primary-foreground">
                 <h2 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-soft">
                   {detail.helpTitle}
                 </h2>
