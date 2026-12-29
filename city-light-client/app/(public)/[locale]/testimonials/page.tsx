@@ -51,7 +51,7 @@ export default async function TestimonialsPage({
       <ScrollReveal />
       <main className="min-h-screen bg-background">
         <PageHero
-          image="/images/banner/building-1.jpg"
+          image="/images/testimonials/testimonial%20paeg%20bg%20%20image.webp"
           eyebrow={messages.aboutPage.established}
           title={text.title}
           description={text.subtitle}
