@@ -5,6 +5,7 @@ import Footer from "@/components/public/layout/Footer";
 import Navbar from "@/components/public/layout/Navbar";
 import PropertyCard from "@/components/public/home/PropertyCard";
 import FloatingContactButtons from "@/components/public/home/FloatingContactButtons";
+import PageHero from "@/components/public/shared/PageHero";
 import {
   usePublicProperties,
   usePublicPropertyFilterOptions,
@@ -114,20 +115,17 @@ export default function PropertiesPage({
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-background px-5 pb-24 pt-32 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-[1320px]">
-          <div className="mb-10">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
-              {messages.listing.eyebrow}
-            </p>
-            <h1 className="mt-3 font-serif text-4xl text-foreground sm:text-5xl">
-              {messages.listing.title}
-            </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">
-              {messages.listing.description}
-            </p>
-          </div>
+      <main className="min-h-screen bg-background">
+        <PageHero
+          textScrim
+          image="/images/land-acquisition/header.webp"
+          imagePosition="center 40%"
+          eyebrow={messages.listing.eyebrow}
+          title={messages.listing.title}
+          description={messages.listing.description}
+        />
 
+        <div className="mx-auto max-w-[1416px] px-5 pb-24 pt-12 sm:px-8 sm:pt-16 lg:px-12">
           <form
             onSubmit={handleSearch}
             className="mb-8 grid gap-4 rounded-[6px] bg-card p-5 shadow-[0_8px_28px_rgba(26,42,33,0.045)] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[minmax(200px,1fr)_repeat(4,minmax(140px,165px))_auto_auto] xl:items-end"
