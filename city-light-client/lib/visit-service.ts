@@ -1,3 +1,6 @@
+import { apiGet } from "@/lib/api-client";
+import { endpoints } from "@/lib/endpoints";
+
 export interface VisitDay {
   date: string;
   label: string;
@@ -10,23 +13,8 @@ export interface VisitStats {
   last7Days: VisitDay[];
 }
 
-interface VisitStatsResponse {
-  success: boolean;
-  statusCode: number;
-  message: string;
-  data: VisitStats;
-}
-
 export async function getVisitStats(): Promise<VisitStats> {
-  const response = await fetch("/stats/visits", {
-    credentials: "same-origin",
-    cache: "no-store",
-  });
+  const response = await apiGet<{ data: VisitStats }>(endpoints.admin.visits);
 
-  if (!response.ok) {
-    throw new Error("Unable to load visit statistics.");
-  }
-
-  const payload = (await response.json()) as VisitStatsResponse;
-  return payload.data;
+  return response.data;
 }

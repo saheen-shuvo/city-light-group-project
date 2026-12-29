@@ -1,113 +1,73 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { NextResponse } from "next/server";
+import { apiOrigin } from "@/lib/api-origin";
+import {
+  isOwnBrowserRequest,
+  takeVisitSlot,
+  VISIT_COOKIE,
+} from "@/lib/server-visit-guard";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-interface VisitStore {
-  total: number;
-  byDate: Record<string, number>;
-}
+/** The total lives in the API's database: this host's disk may be read-only. */
+async function recordVisit() {
+  const key = process.env.VISITS_KEY;
 
-const getStorePath = () => path.join(process.cwd(), ".data", "visits.json");
+  if (!key) {
+    console.error("[visits] VISITS_KEY is not set, so visits are not counted");
+    return false;
+  }
 
-function toDateKey(date: Date) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-
-  return `${year}-${month}-${day}`;
-}
-
-async function readStore(): Promise<VisitStore> {
   try {
-    const content = await readFile(getStorePath(), "utf8");
-    const parsed = JSON.parse(content) as Partial<VisitStore>;
+    const response = await fetch(`${apiOrigin}/api/visits`, {
+      method: "POST",
+      headers: { "x-visits-key": key },
+      cache: "no-store",
+      signal: AbortSignal.timeout(10_000),
+    });
 
-    return {
-      total:
-        typeof parsed.total === "number" && Number.isFinite(parsed.total)
-          ? parsed.total
-          : 0,
-      byDate:
-        parsed.byDate && typeof parsed.byDate === "object"
-          ? parsed.byDate
-          : {},
-    };
+    if (!response.ok) {
+      console.error("[visits] the API refused a visit", response.status);
+    }
+
+    return response.ok;
   } catch {
-    return { total: 0, byDate: {} };
+    console.error("[visits] could not reach the API");
+    return false;
   }
 }
 
-async function writeStore(store: VisitStore) {
-  const storePath = getStorePath();
-  await mkdir(path.dirname(storePath), { recursive: true });
-  await writeFile(storePath, JSON.stringify(store, null, 2), "utf8");
-}
+/** The browser learns nothing from this: the figures are for the dashboard. */
+export async function POST(request: Request) {
+  if (!isOwnBrowserRequest(request.headers)) {
+    return NextResponse.json(
+      { success: false, statusCode: 403, message: "Visit not accepted" },
+      { status: 403 },
+    );
+  }
 
-function buildStats(store: VisitStore) {
-  const today = new Date();
-  const todayKey = toDateKey(today);
-  const last7Days: Array<{ date: string; label: string; visits: number }> = [];
+  const today = new Date().toLocaleDateString("en-CA", {
+    timeZone: "Asia/Dhaka",
+  });
+  const counted = request.headers
+    .get("cookie")
+    ?.includes(`${VISIT_COOKIE}=${today}`);
+  const response = new NextResponse(null, { status: 204 });
 
-  for (let offset = 6; offset >= 0; offset -= 1) {
-    const date = new Date(today);
-    date.setDate(today.getDate() - offset);
-    const key = toDateKey(date);
-
-    last7Days.push({
-      date: key,
-      label: date.toLocaleDateString("en-US", { weekday: "short" }),
-      visits: store.byDate[key] ?? 0,
+  if (
+    !counted &&
+    takeVisitSlot(request.headers, today) &&
+    (await recordVisit())
+  ) {
+    // Holds the date only. No identifier.
+    response.cookies.set(VISIT_COOKIE, today, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: new URL(request.url).protocol === "https:",
+      path: "/stats",
+      maxAge: 24 * 60 * 60,
     });
   }
 
-  return {
-    total: store.total,
-    today: store.byDate[todayKey] ?? 0,
-    last7Days,
-  };
-}
-
-export async function GET() {
-  const store = await readStore();
-
-  return NextResponse.json({
-    success: true,
-    statusCode: 200,
-    message: "Visit stats retrieved successfully",
-    data: buildStats(store),
-  });
-}
-
-export async function POST() {
-  const store = await readStore();
-  const todayKey = toDateKey(new Date());
-
-  store.total += 1;
-  store.byDate[todayKey] = (store.byDate[todayKey] ?? 0) + 1;
-
-  // Keep the store small by only retaining roughly the last year of dates.
-  const sortedDates = Object.keys(store.byDate).sort();
-  const cutoff = new Date();
-  cutoff.setDate(cutoff.getDate() - 365);
-  const cutoffKey = toDateKey(cutoff);
-  for (const key of sortedDates) {
-    if (key < cutoffKey) {
-      delete store.byDate[key];
-    }
-  }
-
-  await writeStore(store);
-
-  return NextResponse.json(
-    {
-      success: true,
-      statusCode: 200,
-      message: "Visit recorded successfully",
-      data: buildStats(store),
-    },
-    { status: 200 },
-  );
+  return response;
 }

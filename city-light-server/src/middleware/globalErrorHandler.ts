@@ -2,6 +2,7 @@ import type { NextFunction, Request, Response } from "express";
 
 import httpStatus from "http-status";
 import { Prisma } from "../../prisma/generated/prisma/client";
+import { AppError } from "../utils/AppError";
 
 export const globalErrorHandler = (err: any, req: Request, res: Response, next: NextFunction) => {
   let statusCode: number = httpStatus.INTERNAL_SERVER_ERROR;
@@ -36,8 +37,10 @@ export const globalErrorHandler = (err: any, req: Request, res: Response, next: 
         break;
 
       default:
-        statusCode = httpStatus.BAD_REQUEST;
-        message = err.message;
+        // A missing table or a lost connection is our fault, not the caller's:
+        // it stays a 500, which is logged. Prisma's own text names queries,
+        // columns and file paths, so the generic message is kept.
+        break;
     }
 
     errorDetails = err.meta;
@@ -52,15 +55,25 @@ export const globalErrorHandler = (err: any, req: Request, res: Response, next: 
     message = "Prisma engine crashed";
   } else if (err.statusCode) {
     statusCode = err.statusCode;
+  }
+
+  // Only messages written for the caller are passed on: our own AppError, and
+  // 4xx errors from Express middleware (e.g. malformed JSON).
+  const isPublicError =
+    err instanceof AppError || (err.statusCode >= 400 && err.statusCode < 500);
+
+  if (isPublicError) {
     message = err.message;
-  } else if (err instanceof Error) {
-    message = err.message;
+  }
+
+  if (statusCode >= 500) {
+    console.error("[error]", req.method, req.path, err);
   }
 
   res.status(statusCode).json({
     success: false,
     statusCode: statusCode,
     message: message,
-    error: err.name,
+    error: isPublicError ? err.name : "Error",
   });
 };

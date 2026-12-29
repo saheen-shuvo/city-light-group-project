@@ -10,6 +10,8 @@ model Admin {
   status     AdminStatus @default(ACTIVE)
   isVerified Boolean     @default(false)
 
+  assignedLeads SalesLead[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

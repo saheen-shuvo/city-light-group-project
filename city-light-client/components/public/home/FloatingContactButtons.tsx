@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   Mail,
@@ -19,10 +20,17 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import ChatWidget from "@/components/public/chat/ChatWidget";
 import { siteConfig } from "@/lib/site.config";
 import { localizedPath } from "@/lib/i18n";
 import { useLocale } from "@/lib/providers/locale-provider";
+
+// The chat panel is only downloaded when a visitor reaches for it. If the
+// download fails, the page keeps working without the panel.
+const loadChatWidget = () => import("@/components/public/chat/ChatWidget");
+const ChatWidget = dynamic(
+  () => loadChatWidget().catch(() => ({ default: () => null })),
+  { ssr: false },
+);
 
 const WHATSAPP_MESSAGE = "Hi, I would like to know about...";
 
@@ -35,9 +43,16 @@ function formatWhatsAppNumber(number: string) {
   return digits.startsWith("0") ? `880${digits.slice(1)}` : digits;
 }
 
-export default function FloatingContactButtons() {
+export default function FloatingContactButtons({
+  projectSlug,
+}: {
+  /** Set on a property page, so the assistant knows which project is open. */
+  projectSlug?: string;
+}) {
   const { locale, messages } = useLocale();
   const [isChatOpen, setIsChatOpen] = useState(false);
+  // Stays true after the first open so the conversation survives closing.
+  const [hasOpenedChat, setHasOpenedChat] = useState(false);
   const [chatMessage, setChatMessage] = useState("");
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -177,7 +192,12 @@ export default function FloatingContactButtons() {
           aria-label={messages.contactActions.chat}
           title={messages.contactActions.chat}
           aria-expanded={isChatOpen}
-          onClick={() => setIsChatOpen(true)}
+          onClick={() => {
+            setHasOpenedChat(true);
+            setIsChatOpen(true);
+          }}
+          onPointerEnter={RAG_ENABLED ? () => void loadChatWidget().catch(() => {}) : undefined}
+          onFocus={RAG_ENABLED ? () => void loadChatWidget().catch(() => {}) : undefined}
           className="group relative flex size-11 items-center justify-center rounded-full border border-white/50 bg-primary text-primary-foreground shadow-[0_8px_25px_rgba(13,31,24,0.2)] transition-all duration-200 hover:scale-105 hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
         >
           <MessageSquareText size={19} strokeWidth={1.8} aria-hidden="true" />
@@ -188,7 +208,13 @@ export default function FloatingContactButtons() {
       </div>
 
       {RAG_ENABLED ? (
-        <ChatWidget open={isChatOpen} onOpenChange={setIsChatOpen} />
+        hasOpenedChat && (
+          <ChatWidget
+            open={isChatOpen}
+            onOpenChange={setIsChatOpen}
+            projectSlug={projectSlug}
+          />
+        )
       ) : (
       <Dialog open={isChatOpen} onOpenChange={setIsChatOpen}>
         <DialogContent

@@ -29,6 +29,24 @@ export const endpoints = {
       byId: (id: string) =>
         `/admin/construction-status/${encodeURIComponent(id)}`,
     },
+    chat: {
+      overview: "/admin/chat/overview",
+      analytics: "/admin/chat/analytics",
+      search: "/admin/chat/visitors/search",
+      byId: (id: string) => `/admin/chat/visitors/${encodeURIComponent(id)}`,
+      cleanup: "/admin/chat/cleanup",
+      knowledge: "/admin/chat/knowledge",
+      knowledgeById: (id: string) =>
+        `/admin/chat/knowledge/${encodeURIComponent(id)}`,
+    },
+    leads: {
+      search: "/admin/leads/search",
+      assignees: "/admin/leads/assignees",
+      byId: (id: string) => `/admin/leads/${encodeURIComponent(id)}`,
+      notes: (id: string) => `/admin/leads/${encodeURIComponent(id)}/notes`,
+      read: (id: string) => `/admin/leads/${encodeURIComponent(id)}/read`,
+    },
+    visits: "/admin/visits",
     landInquiries: {
       root: "/admin/land-inquiries",
       byId: (id: string) =>
@@ -68,5 +86,9 @@ export const endpoints = {
   },
   chat: {
     ask: "/chat",
+    session: "/chat/session",
+    history: "/chat/history",
+    consent: "/chat/session/consent",
+    leads: "/chat/leads",
   },
 } as const;

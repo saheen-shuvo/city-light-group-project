@@ -33,10 +33,32 @@ export type Amenity = Prisma.AmenityModel
  */
 export type PropertyAmenity = Prisma.PropertyAmenityModel
 /**
+ * Model ChatDailyStat
+ * Daily totals only: no visitor, session or message can be recovered from them.
+ */
+export type ChatDailyStat = Prisma.ChatDailyStatModel
+/**
+ * Model UnansweredQuestion
+ * A question the assistant could not answer. Only a hash is kept until enough
+ * separate conversations have asked it for the wording to identify nobody.
+ */
+export type UnansweredQuestion = Prisma.UnansweredQuestionModel
+/**
  * Model Category
  * 
  */
 export type Category = Prisma.CategoryModel
+/**
+ * Model ChatVisitor
+ * A person who filled in the pre-chat form. Contact details are unverified, so
+ * every registration is its own row: records are never merged by phone or email.
+ */
+export type ChatVisitor = Prisma.ChatVisitorModel
+/**
+ * Model ChatSession
+ * A browser session. Only the SHA-256 of the cookie token is stored.
+ */
+export type ChatSession = Prisma.ChatSessionModel
 /**
  * Model CompanyProfile
  * *
@@ -63,10 +85,28 @@ export type ConstructionStatus = Prisma.ConstructionStatusModel
  */
 export type ConstructionStatusStage = Prisma.ConstructionStatusStageModel
 /**
+ * Model KnowledgeEntry
+ * Business answers written by admins for the chatbot. Facts that already live
+ * in other tables (properties, people, company profile) do not belong here.
+ * At least one language has both a title and content.
+ */
+export type KnowledgeEntry = Prisma.KnowledgeEntryModel
+/**
  * Model LandInquiry
  * 
  */
 export type LandInquiry = Prisma.LandInquiryModel
+/**
+ * Model SalesLead
+ * A chat visitor's request to be contacted, made with explicit consent.
+ * Contact details are copied from the registration and are unverified.
+ */
+export type SalesLead = Prisma.SalesLeadModel
+/**
+ * Model LeadNote
+ * 
+ */
+export type LeadNote = Prisma.LeadNoteModel
 /**
  * Model Location
  * 

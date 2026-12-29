@@ -116,6 +116,15 @@ describe("chat.openrouter", () => {
     );
   });
 
+  it("honours a per-request timeout", async () => {
+    mode = "slow";
+
+    await assert.rejects(
+      makeClient().complete([{ role: "user", content: "hi" }], { timeoutMs: 50 }),
+      (error: unknown) => error instanceof ChatProviderError && error.kind === "timeout",
+    );
+  });
+
   it("maps other provider failures to an upstream error", async () => {
     mode = "upstream";
     const client = makeClient();

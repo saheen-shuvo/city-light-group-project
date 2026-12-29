@@ -376,7 +376,7 @@ export function DashboardOverview() {
             </h2>
             <p className="mt-1 text-xs text-muted-foreground">
               {numberFormatter.format(visits?.today ?? 0)} visitors today ·{" "}
-              {numberFormatter.format(visits?.total ?? 0)} total sessions
+              {numberFormatter.format(visits?.total ?? 0)} total visits
             </p>
           </header>
 

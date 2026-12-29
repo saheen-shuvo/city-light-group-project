@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CalendarPlus } from "lucide-react";
 import { PropertyContactForm } from "@/components/public/property/property-contact-form";
 import { Button } from "@/components/ui/button";
@@ -20,6 +20,35 @@ export function PropertyVisit({ property }: { property: Property }) {
   const text = messages.property.visit;
   const [isOpen, setIsOpen] = useState(false);
 
+  // A link ending in #visit (the chat assistant's) opens the form.
+  useEffect(() => {
+    const openFromLink = () => {
+      if (window.location.hash === "#visit") {
+        setIsOpen(true);
+      }
+    };
+    // After the first paint, so hydration is not interrupted.
+    const frame = window.requestAnimationFrame(openFromLink);
+    window.addEventListener("hashchange", openFromLink);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", openFromLink);
+    };
+  }, []);
+
+  const changeOpen = (open: boolean) => {
+    setIsOpen(open);
+    // Otherwise the same link would not open it a second time.
+    if (!open && window.location.hash === "#visit") {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        window.location.pathname + window.location.search,
+      );
+    }
+  };
+
   return (
     <>
       <Button
@@ -32,7 +61,7 @@ export function PropertyVisit({ property }: { property: Property }) {
         <CalendarPlus aria-hidden="true" />
       </Button>
 
-      <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <Dialog open={isOpen} onOpenChange={changeOpen}>
         <DialogContent className="max-h-[92vh] overflow-y-auto p-6 sm:max-w-lg">
           <DialogHeader>
             <DialogTitle className="pr-8 font-serif text-2xl font-normal text-foreground">

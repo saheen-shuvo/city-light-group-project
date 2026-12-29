@@ -525,6 +525,7 @@ export type PropertyWhereInput = {
   amenities?: Prisma.PropertyAmenityListRelationFilter
   constructionStatus?: Prisma.XOR<Prisma.ConstructionStatusNullableScalarRelationFilter, Prisma.ConstructionStatusWhereInput> | null
   inquiries?: Prisma.PropertyInquiryListRelationFilter
+  salesLeads?: Prisma.SalesLeadListRelationFilter
 }
 
 export type PropertyOrderByWithRelationInput = {
@@ -570,6 +571,7 @@ export type PropertyOrderByWithRelationInput = {
   amenities?: Prisma.PropertyAmenityOrderByRelationAggregateInput
   constructionStatus?: Prisma.ConstructionStatusOrderByWithRelationInput
   inquiries?: Prisma.PropertyInquiryOrderByRelationAggregateInput
+  salesLeads?: Prisma.SalesLeadOrderByRelationAggregateInput
 }
 
 export type PropertyWhereUniqueInput = Prisma.AtLeast<{
@@ -618,6 +620,7 @@ export type PropertyWhereUniqueInput = Prisma.AtLeast<{
   amenities?: Prisma.PropertyAmenityListRelationFilter
   constructionStatus?: Prisma.XOR<Prisma.ConstructionStatusNullableScalarRelationFilter, Prisma.ConstructionStatusWhereInput> | null
   inquiries?: Prisma.PropertyInquiryListRelationFilter
+  salesLeads?: Prisma.SalesLeadListRelationFilter
 }, "id" | "slug">
 
 export type PropertyOrderByWithAggregationInput = {
@@ -749,6 +752,7 @@ export type PropertyCreateInput = {
   amenities?: Prisma.PropertyAmenityCreateNestedManyWithoutPropertyInput
   constructionStatus?: Prisma.ConstructionStatusCreateNestedOneWithoutPropertyInput
   inquiries?: Prisma.PropertyInquiryCreateNestedManyWithoutPropertyInput
+  salesLeads?: Prisma.SalesLeadCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertyUncheckedCreateInput = {
@@ -792,6 +796,7 @@ export type PropertyUncheckedCreateInput = {
   amenities?: Prisma.PropertyAmenityUncheckedCreateNestedManyWithoutPropertyInput
   constructionStatus?: Prisma.ConstructionStatusUncheckedCreateNestedOneWithoutPropertyInput
   inquiries?: Prisma.PropertyInquiryUncheckedCreateNestedManyWithoutPropertyInput
+  salesLeads?: Prisma.SalesLeadUncheckedCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertyUpdateInput = {
@@ -835,6 +840,7 @@ export type PropertyUpdateInput = {
   amenities?: Prisma.PropertyAmenityUpdateManyWithoutPropertyNestedInput
   constructionStatus?: Prisma.ConstructionStatusUpdateOneWithoutPropertyNestedInput
   inquiries?: Prisma.PropertyInquiryUpdateManyWithoutPropertyNestedInput
+  salesLeads?: Prisma.SalesLeadUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertyUncheckedUpdateInput = {
@@ -878,6 +884,7 @@ export type PropertyUncheckedUpdateInput = {
   amenities?: Prisma.PropertyAmenityUncheckedUpdateManyWithoutPropertyNestedInput
   constructionStatus?: Prisma.ConstructionStatusUncheckedUpdateOneWithoutPropertyNestedInput
   inquiries?: Prisma.PropertyInquiryUncheckedUpdateManyWithoutPropertyNestedInput
+  salesLeads?: Prisma.SalesLeadUncheckedUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertyCreateManyInput = {
@@ -1011,6 +1018,11 @@ export type PropertyListRelationFilter = {
 
 export type PropertyOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type PropertyNullableScalarRelationFilter = {
+  is?: Prisma.PropertyWhereInput | null
+  isNot?: Prisma.PropertyWhereInput | null
 }
 
 export type PropertyCountOrderByAggregateInput = {
@@ -1165,11 +1177,6 @@ export type PropertySumOrderByAggregateInput = {
   totalUnits?: Prisma.SortOrder
 }
 
-export type PropertyNullableScalarRelationFilter = {
-  is?: Prisma.PropertyWhereInput | null
-  isNot?: Prisma.PropertyWhereInput | null
-}
-
 export type PropertyCreateNestedOneWithoutAmenitiesInput = {
   create?: Prisma.XOR<Prisma.PropertyCreateWithoutAmenitiesInput, Prisma.PropertyUncheckedCreateWithoutAmenitiesInput>
   connectOrCreate?: Prisma.PropertyCreateOrConnectWithoutAmenitiesInput
@@ -1240,6 +1247,22 @@ export type PropertyUpdateOneRequiredWithoutConstructionStatusNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PropertyUpdateToOneWithWhereWithoutConstructionStatusInput, Prisma.PropertyUpdateWithoutConstructionStatusInput>, Prisma.PropertyUncheckedUpdateWithoutConstructionStatusInput>
 }
 
+export type PropertyCreateNestedOneWithoutSalesLeadsInput = {
+  create?: Prisma.XOR<Prisma.PropertyCreateWithoutSalesLeadsInput, Prisma.PropertyUncheckedCreateWithoutSalesLeadsInput>
+  connectOrCreate?: Prisma.PropertyCreateOrConnectWithoutSalesLeadsInput
+  connect?: Prisma.PropertyWhereUniqueInput
+}
+
+export type PropertyUpdateOneWithoutSalesLeadsNestedInput = {
+  create?: Prisma.XOR<Prisma.PropertyCreateWithoutSalesLeadsInput, Prisma.PropertyUncheckedCreateWithoutSalesLeadsInput>
+  connectOrCreate?: Prisma.PropertyCreateOrConnectWithoutSalesLeadsInput
+  upsert?: Prisma.PropertyUpsertWithoutSalesLeadsInput
+  disconnect?: Prisma.PropertyWhereInput | boolean
+  delete?: Prisma.PropertyWhereInput | boolean
+  connect?: Prisma.PropertyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PropertyUpdateToOneWithWhereWithoutSalesLeadsInput, Prisma.PropertyUpdateWithoutSalesLeadsInput>, Prisma.PropertyUncheckedUpdateWithoutSalesLeadsInput>
+}
+
 export type PropertyCreateNestedManyWithoutLocationInput = {
   create?: Prisma.XOR<Prisma.PropertyCreateWithoutLocationInput, Prisma.PropertyUncheckedCreateWithoutLocationInput> | Prisma.PropertyCreateWithoutLocationInput[] | Prisma.PropertyUncheckedCreateWithoutLocationInput[]
   connectOrCreate?: Prisma.PropertyCreateOrConnectWithoutLocationInput | Prisma.PropertyCreateOrConnectWithoutLocationInput[]
@@ -1296,10 +1319,6 @@ export type EnumPropertyTypeFieldUpdateOperationsInput = {
 
 export type EnumPropertyStatusFieldUpdateOperationsInput = {
   set?: $Enums.PropertyStatus
-}
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
 }
 
 export type PropertyUpdateimagesInput = {
@@ -1368,6 +1387,7 @@ export type PropertyCreateWithoutAmenitiesInput = {
   location: Prisma.LocationCreateNestedOneWithoutPropertiesInput
   constructionStatus?: Prisma.ConstructionStatusCreateNestedOneWithoutPropertyInput
   inquiries?: Prisma.PropertyInquiryCreateNestedManyWithoutPropertyInput
+  salesLeads?: Prisma.SalesLeadCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertyUncheckedCreateWithoutAmenitiesInput = {
@@ -1410,6 +1430,7 @@ export type PropertyUncheckedCreateWithoutAmenitiesInput = {
   updatedAt?: Date | string
   constructionStatus?: Prisma.ConstructionStatusUncheckedCreateNestedOneWithoutPropertyInput
   inquiries?: Prisma.PropertyInquiryUncheckedCreateNestedManyWithoutPropertyInput
+  salesLeads?: Prisma.SalesLeadUncheckedCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertyCreateOrConnectWithoutAmenitiesInput = {
@@ -1468,6 +1489,7 @@ export type PropertyUpdateWithoutAmenitiesInput = {
   location?: Prisma.LocationUpdateOneRequiredWithoutPropertiesNestedInput
   constructionStatus?: Prisma.ConstructionStatusUpdateOneWithoutPropertyNestedInput
   inquiries?: Prisma.PropertyInquiryUpdateManyWithoutPropertyNestedInput
+  salesLeads?: Prisma.SalesLeadUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertyUncheckedUpdateWithoutAmenitiesInput = {
@@ -1510,6 +1532,7 @@ export type PropertyUncheckedUpdateWithoutAmenitiesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   constructionStatus?: Prisma.ConstructionStatusUncheckedUpdateOneWithoutPropertyNestedInput
   inquiries?: Prisma.PropertyInquiryUncheckedUpdateManyWithoutPropertyNestedInput
+  salesLeads?: Prisma.SalesLeadUncheckedUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertyCreateWithoutCategoryInput = {
@@ -1552,6 +1575,7 @@ export type PropertyCreateWithoutCategoryInput = {
   amenities?: Prisma.PropertyAmenityCreateNestedManyWithoutPropertyInput
   constructionStatus?: Prisma.ConstructionStatusCreateNestedOneWithoutPropertyInput
   inquiries?: Prisma.PropertyInquiryCreateNestedManyWithoutPropertyInput
+  salesLeads?: Prisma.SalesLeadCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertyUncheckedCreateWithoutCategoryInput = {
@@ -1594,6 +1618,7 @@ export type PropertyUncheckedCreateWithoutCategoryInput = {
   amenities?: Prisma.PropertyAmenityUncheckedCreateNestedManyWithoutPropertyInput
   constructionStatus?: Prisma.ConstructionStatusUncheckedCreateNestedOneWithoutPropertyInput
   inquiries?: Prisma.PropertyInquiryUncheckedCreateNestedManyWithoutPropertyInput
+  salesLeads?: Prisma.SalesLeadUncheckedCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertyCreateOrConnectWithoutCategoryInput = {
@@ -1705,6 +1730,7 @@ export type PropertyCreateWithoutConstructionStatusInput = {
   location: Prisma.LocationCreateNestedOneWithoutPropertiesInput
   amenities?: Prisma.PropertyAmenityCreateNestedManyWithoutPropertyInput
   inquiries?: Prisma.PropertyInquiryCreateNestedManyWithoutPropertyInput
+  salesLeads?: Prisma.SalesLeadCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertyUncheckedCreateWithoutConstructionStatusInput = {
@@ -1747,6 +1773,7 @@ export type PropertyUncheckedCreateWithoutConstructionStatusInput = {
   updatedAt?: Date | string
   amenities?: Prisma.PropertyAmenityUncheckedCreateNestedManyWithoutPropertyInput
   inquiries?: Prisma.PropertyInquiryUncheckedCreateNestedManyWithoutPropertyInput
+  salesLeads?: Prisma.SalesLeadUncheckedCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertyCreateOrConnectWithoutConstructionStatusInput = {
@@ -1805,6 +1832,7 @@ export type PropertyUpdateWithoutConstructionStatusInput = {
   location?: Prisma.LocationUpdateOneRequiredWithoutPropertiesNestedInput
   amenities?: Prisma.PropertyAmenityUpdateManyWithoutPropertyNestedInput
   inquiries?: Prisma.PropertyInquiryUpdateManyWithoutPropertyNestedInput
+  salesLeads?: Prisma.SalesLeadUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertyUncheckedUpdateWithoutConstructionStatusInput = {
@@ -1846,6 +1874,195 @@ export type PropertyUncheckedUpdateWithoutConstructionStatusInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   amenities?: Prisma.PropertyAmenityUncheckedUpdateManyWithoutPropertyNestedInput
+  inquiries?: Prisma.PropertyInquiryUncheckedUpdateManyWithoutPropertyNestedInput
+  salesLeads?: Prisma.SalesLeadUncheckedUpdateManyWithoutPropertyNestedInput
+}
+
+export type PropertyCreateWithoutSalesLeadsInput = {
+  id?: string
+  title: string
+  slug: string
+  description: string
+  type: $Enums.PropertyType
+  status?: $Enums.PropertyStatus
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  area?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bedrooms?: number | null
+  bathrooms?: number | null
+  address?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  designConsultant?: string | null
+  launchDate?: Date | string | null
+  completionDate?: Date | string | null
+  landArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  landAreaUnit?: string | null
+  buildingCount?: number | null
+  totalFloors?: number | null
+  buildingStructure?: string | null
+  basementArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  parkingCount?: number | null
+  liftCount?: number | null
+  staircaseCount?: number | null
+  unitsPerFloor?: number | null
+  totalUnits?: number | null
+  images?: Prisma.PropertyCreateimagesInput | string[]
+  floorPlans?: Prisma.PropertyCreatefloorPlansInput | string[]
+  brochureUrl?: string | null
+  videoUrl?: string | null
+  isFeatured?: boolean
+  isPublished?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  category: Prisma.CategoryCreateNestedOneWithoutPropertiesInput
+  location: Prisma.LocationCreateNestedOneWithoutPropertiesInput
+  amenities?: Prisma.PropertyAmenityCreateNestedManyWithoutPropertyInput
+  constructionStatus?: Prisma.ConstructionStatusCreateNestedOneWithoutPropertyInput
+  inquiries?: Prisma.PropertyInquiryCreateNestedManyWithoutPropertyInput
+}
+
+export type PropertyUncheckedCreateWithoutSalesLeadsInput = {
+  id?: string
+  title: string
+  slug: string
+  description: string
+  type: $Enums.PropertyType
+  status?: $Enums.PropertyStatus
+  price?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  area?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bedrooms?: number | null
+  bathrooms?: number | null
+  address?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  designConsultant?: string | null
+  launchDate?: Date | string | null
+  completionDate?: Date | string | null
+  landArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  landAreaUnit?: string | null
+  buildingCount?: number | null
+  totalFloors?: number | null
+  buildingStructure?: string | null
+  basementArea?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  parkingCount?: number | null
+  liftCount?: number | null
+  staircaseCount?: number | null
+  unitsPerFloor?: number | null
+  totalUnits?: number | null
+  images?: Prisma.PropertyCreateimagesInput | string[]
+  floorPlans?: Prisma.PropertyCreatefloorPlansInput | string[]
+  brochureUrl?: string | null
+  videoUrl?: string | null
+  isFeatured?: boolean
+  isPublished?: boolean
+  categoryId: string
+  locationId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  amenities?: Prisma.PropertyAmenityUncheckedCreateNestedManyWithoutPropertyInput
+  constructionStatus?: Prisma.ConstructionStatusUncheckedCreateNestedOneWithoutPropertyInput
+  inquiries?: Prisma.PropertyInquiryUncheckedCreateNestedManyWithoutPropertyInput
+}
+
+export type PropertyCreateOrConnectWithoutSalesLeadsInput = {
+  where: Prisma.PropertyWhereUniqueInput
+  create: Prisma.XOR<Prisma.PropertyCreateWithoutSalesLeadsInput, Prisma.PropertyUncheckedCreateWithoutSalesLeadsInput>
+}
+
+export type PropertyUpsertWithoutSalesLeadsInput = {
+  update: Prisma.XOR<Prisma.PropertyUpdateWithoutSalesLeadsInput, Prisma.PropertyUncheckedUpdateWithoutSalesLeadsInput>
+  create: Prisma.XOR<Prisma.PropertyCreateWithoutSalesLeadsInput, Prisma.PropertyUncheckedCreateWithoutSalesLeadsInput>
+  where?: Prisma.PropertyWhereInput
+}
+
+export type PropertyUpdateToOneWithWhereWithoutSalesLeadsInput = {
+  where?: Prisma.PropertyWhereInput
+  data: Prisma.XOR<Prisma.PropertyUpdateWithoutSalesLeadsInput, Prisma.PropertyUncheckedUpdateWithoutSalesLeadsInput>
+}
+
+export type PropertyUpdateWithoutSalesLeadsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
+  status?: Prisma.EnumPropertyStatusFieldUpdateOperationsInput | $Enums.PropertyStatus
+  price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  area?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  designConsultant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  launchDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  landArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  landAreaUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buildingCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalFloors?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  buildingStructure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basementArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  parkingCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  liftCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  staircaseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  images?: Prisma.PropertyUpdateimagesInput | string[]
+  floorPlans?: Prisma.PropertyUpdatefloorPlansInput | string[]
+  brochureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  category?: Prisma.CategoryUpdateOneRequiredWithoutPropertiesNestedInput
+  location?: Prisma.LocationUpdateOneRequiredWithoutPropertiesNestedInput
+  amenities?: Prisma.PropertyAmenityUpdateManyWithoutPropertyNestedInput
+  constructionStatus?: Prisma.ConstructionStatusUpdateOneWithoutPropertyNestedInput
+  inquiries?: Prisma.PropertyInquiryUpdateManyWithoutPropertyNestedInput
+}
+
+export type PropertyUncheckedUpdateWithoutSalesLeadsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
+  status?: Prisma.EnumPropertyStatusFieldUpdateOperationsInput | $Enums.PropertyStatus
+  price?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  area?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  designConsultant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  launchDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completionDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  landArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  landAreaUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buildingCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalFloors?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  buildingStructure?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basementArea?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  parkingCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  liftCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  staircaseCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  unitsPerFloor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  totalUnits?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  images?: Prisma.PropertyUpdateimagesInput | string[]
+  floorPlans?: Prisma.PropertyUpdatefloorPlansInput | string[]
+  brochureUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  videoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  amenities?: Prisma.PropertyAmenityUncheckedUpdateManyWithoutPropertyNestedInput
+  constructionStatus?: Prisma.ConstructionStatusUncheckedUpdateOneWithoutPropertyNestedInput
   inquiries?: Prisma.PropertyInquiryUncheckedUpdateManyWithoutPropertyNestedInput
 }
 
@@ -1889,6 +2106,7 @@ export type PropertyCreateWithoutLocationInput = {
   amenities?: Prisma.PropertyAmenityCreateNestedManyWithoutPropertyInput
   constructionStatus?: Prisma.ConstructionStatusCreateNestedOneWithoutPropertyInput
   inquiries?: Prisma.PropertyInquiryCreateNestedManyWithoutPropertyInput
+  salesLeads?: Prisma.SalesLeadCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertyUncheckedCreateWithoutLocationInput = {
@@ -1931,6 +2149,7 @@ export type PropertyUncheckedCreateWithoutLocationInput = {
   amenities?: Prisma.PropertyAmenityUncheckedCreateNestedManyWithoutPropertyInput
   constructionStatus?: Prisma.ConstructionStatusUncheckedCreateNestedOneWithoutPropertyInput
   inquiries?: Prisma.PropertyInquiryUncheckedCreateNestedManyWithoutPropertyInput
+  salesLeads?: Prisma.SalesLeadUncheckedCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertyCreateOrConnectWithoutLocationInput = {
@@ -1999,6 +2218,7 @@ export type PropertyCreateWithoutInquiriesInput = {
   location: Prisma.LocationCreateNestedOneWithoutPropertiesInput
   amenities?: Prisma.PropertyAmenityCreateNestedManyWithoutPropertyInput
   constructionStatus?: Prisma.ConstructionStatusCreateNestedOneWithoutPropertyInput
+  salesLeads?: Prisma.SalesLeadCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertyUncheckedCreateWithoutInquiriesInput = {
@@ -2041,6 +2261,7 @@ export type PropertyUncheckedCreateWithoutInquiriesInput = {
   updatedAt?: Date | string
   amenities?: Prisma.PropertyAmenityUncheckedCreateNestedManyWithoutPropertyInput
   constructionStatus?: Prisma.ConstructionStatusUncheckedCreateNestedOneWithoutPropertyInput
+  salesLeads?: Prisma.SalesLeadUncheckedCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertyCreateOrConnectWithoutInquiriesInput = {
@@ -2099,6 +2320,7 @@ export type PropertyUpdateWithoutInquiriesInput = {
   location?: Prisma.LocationUpdateOneRequiredWithoutPropertiesNestedInput
   amenities?: Prisma.PropertyAmenityUpdateManyWithoutPropertyNestedInput
   constructionStatus?: Prisma.ConstructionStatusUpdateOneWithoutPropertyNestedInput
+  salesLeads?: Prisma.SalesLeadUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertyUncheckedUpdateWithoutInquiriesInput = {
@@ -2141,6 +2363,7 @@ export type PropertyUncheckedUpdateWithoutInquiriesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   amenities?: Prisma.PropertyAmenityUncheckedUpdateManyWithoutPropertyNestedInput
   constructionStatus?: Prisma.ConstructionStatusUncheckedUpdateOneWithoutPropertyNestedInput
+  salesLeads?: Prisma.SalesLeadUncheckedUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertyCreateManyCategoryInput = {
@@ -2222,6 +2445,7 @@ export type PropertyUpdateWithoutCategoryInput = {
   amenities?: Prisma.PropertyAmenityUpdateManyWithoutPropertyNestedInput
   constructionStatus?: Prisma.ConstructionStatusUpdateOneWithoutPropertyNestedInput
   inquiries?: Prisma.PropertyInquiryUpdateManyWithoutPropertyNestedInput
+  salesLeads?: Prisma.SalesLeadUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertyUncheckedUpdateWithoutCategoryInput = {
@@ -2264,6 +2488,7 @@ export type PropertyUncheckedUpdateWithoutCategoryInput = {
   amenities?: Prisma.PropertyAmenityUncheckedUpdateManyWithoutPropertyNestedInput
   constructionStatus?: Prisma.ConstructionStatusUncheckedUpdateOneWithoutPropertyNestedInput
   inquiries?: Prisma.PropertyInquiryUncheckedUpdateManyWithoutPropertyNestedInput
+  salesLeads?: Prisma.SalesLeadUncheckedUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertyUncheckedUpdateManyWithoutCategoryInput = {
@@ -2384,6 +2609,7 @@ export type PropertyUpdateWithoutLocationInput = {
   amenities?: Prisma.PropertyAmenityUpdateManyWithoutPropertyNestedInput
   constructionStatus?: Prisma.ConstructionStatusUpdateOneWithoutPropertyNestedInput
   inquiries?: Prisma.PropertyInquiryUpdateManyWithoutPropertyNestedInput
+  salesLeads?: Prisma.SalesLeadUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertyUncheckedUpdateWithoutLocationInput = {
@@ -2426,6 +2652,7 @@ export type PropertyUncheckedUpdateWithoutLocationInput = {
   amenities?: Prisma.PropertyAmenityUncheckedUpdateManyWithoutPropertyNestedInput
   constructionStatus?: Prisma.ConstructionStatusUncheckedUpdateOneWithoutPropertyNestedInput
   inquiries?: Prisma.PropertyInquiryUncheckedUpdateManyWithoutPropertyNestedInput
+  salesLeads?: Prisma.SalesLeadUncheckedUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertyUncheckedUpdateManyWithoutLocationInput = {
@@ -2475,11 +2702,13 @@ export type PropertyUncheckedUpdateManyWithoutLocationInput = {
 export type PropertyCountOutputType = {
   amenities: number
   inquiries: number
+  salesLeads: number
 }
 
 export type PropertyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   amenities?: boolean | PropertyCountOutputTypeCountAmenitiesArgs
   inquiries?: boolean | PropertyCountOutputTypeCountInquiriesArgs
+  salesLeads?: boolean | PropertyCountOutputTypeCountSalesLeadsArgs
 }
 
 /**
@@ -2504,6 +2733,13 @@ export type PropertyCountOutputTypeCountAmenitiesArgs<ExtArgs extends runtime.Ty
  */
 export type PropertyCountOutputTypeCountInquiriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PropertyInquiryWhereInput
+}
+
+/**
+ * PropertyCountOutputType without action
+ */
+export type PropertyCountOutputTypeCountSalesLeadsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SalesLeadWhereInput
 }
 
 
@@ -2550,6 +2786,7 @@ export type PropertySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   amenities?: boolean | Prisma.Property$amenitiesArgs<ExtArgs>
   constructionStatus?: boolean | Prisma.Property$constructionStatusArgs<ExtArgs>
   inquiries?: boolean | Prisma.Property$inquiriesArgs<ExtArgs>
+  salesLeads?: boolean | Prisma.Property$salesLeadsArgs<ExtArgs>
   _count?: boolean | Prisma.PropertyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["property"]>
 
@@ -2684,6 +2921,7 @@ export type PropertyInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   amenities?: boolean | Prisma.Property$amenitiesArgs<ExtArgs>
   constructionStatus?: boolean | Prisma.Property$constructionStatusArgs<ExtArgs>
   inquiries?: boolean | Prisma.Property$inquiriesArgs<ExtArgs>
+  salesLeads?: boolean | Prisma.Property$salesLeadsArgs<ExtArgs>
   _count?: boolean | Prisma.PropertyCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PropertyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2703,6 +2941,7 @@ export type $PropertyPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     amenities: Prisma.$PropertyAmenityPayload<ExtArgs>[]
     constructionStatus: Prisma.$ConstructionStatusPayload<ExtArgs> | null
     inquiries: Prisma.$PropertyInquiryPayload<ExtArgs>[]
+    salesLeads: Prisma.$SalesLeadPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3144,6 +3383,7 @@ export interface Prisma__PropertyClient<T, Null = never, ExtArgs extends runtime
   amenities<T extends Prisma.Property$amenitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Property$amenitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertyAmenityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   constructionStatus<T extends Prisma.Property$constructionStatusArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Property$constructionStatusArgs<ExtArgs>>): Prisma.Prisma__ConstructionStatusClient<runtime.Types.Result.GetResult<Prisma.$ConstructionStatusPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   inquiries<T extends Prisma.Property$inquiriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Property$inquiriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertyInquiryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  salesLeads<T extends Prisma.Property$salesLeadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Property$salesLeadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalesLeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3675,6 +3915,30 @@ export type Property$inquiriesArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.PropertyInquiryScalarFieldEnum | Prisma.PropertyInquiryScalarFieldEnum[]
+}
+
+/**
+ * Property.salesLeads
+ */
+export type Property$salesLeadsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SalesLead
+   */
+  select?: Prisma.SalesLeadSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SalesLead
+   */
+  omit?: Prisma.SalesLeadOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SalesLeadInclude<ExtArgs> | null
+  where?: Prisma.SalesLeadWhereInput
+  orderBy?: Prisma.SalesLeadOrderByWithRelationInput | Prisma.SalesLeadOrderByWithRelationInput[]
+  cursor?: Prisma.SalesLeadWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SalesLeadScalarFieldEnum | Prisma.SalesLeadScalarFieldEnum[]
 }
 
 /**

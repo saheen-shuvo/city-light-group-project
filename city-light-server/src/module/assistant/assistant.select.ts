@@ -6,7 +6,9 @@ import type { Prisma } from "../../../prisma/generated/prisma/client";
  *
  *  - Property: no `id`, no `isPublished` (it is only ever used in `where`),
  *    and `category`/`location`/`amenities` are flattened to display columns.
- *  - Person: no `id`, no `displayOrder`, no `isPublic`, no timestamps.
+ *  - Person: no `id`, no `displayOrder`, no `isPublic`, no timestamps, and no
+ *    personal data (employee id, email, phone, social links, photo or
+ *    signature). Visitors are directed to the company contact details instead.
  *  - CompanyProfile: no `id`, no `slug`, no `isPublic`, no timestamps.
  *
  * `Admin` and `User` are never queried by the assistant at all.
@@ -69,14 +71,8 @@ export const publicPersonSelect = {
   name: true,
   position: true,
   department: true,
-  employeeId: true,
   bio: true,
   speech: true,
-  image: true,
-  signatureImage: true,
-  email: true,
-  phone: true,
-  linkedin: true,
 } satisfies Prisma.PersonSelect;
 
 export const publicCompanySelect = {

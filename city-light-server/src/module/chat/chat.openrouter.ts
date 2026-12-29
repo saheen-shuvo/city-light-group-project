@@ -75,7 +75,10 @@ export const createOpenRouterClient = (options: OpenRouterClientOptions) => {
   const timeoutMs = options.timeoutMs ?? 20_000;
   const fetchImpl = options.fetchImpl ?? fetch;
 
-  const complete = async (messages: ChatMessage[]): Promise<string> => {
+  const complete = async (
+    messages: ChatMessage[],
+    request: { timeoutMs?: number } = {},
+  ): Promise<string> => {
     if (!options.apiKey) {
       throw new ChatProviderError(
         "not_configured",
@@ -84,7 +87,7 @@ export const createOpenRouterClient = (options: OpenRouterClientOptions) => {
     }
 
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const timer = setTimeout(() => controller.abort(), request.timeoutMs ?? timeoutMs);
 
     try {
       const response = await fetchImpl(`${baseUrl}/chat/completions`, {

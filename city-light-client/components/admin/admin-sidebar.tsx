@@ -5,7 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "cn";
 import {
+  BookOpen,
+  Bot,
   Building2,
+  ChartColumn,
+  ContactRound,
   ExternalLink,
   ImagePlus,
   Images,
@@ -16,6 +20,7 @@ import {
   MessageSquareText,
   PlusCircle,
   type LucideIcon,
+  PhoneCall,
 } from "lucide-react";
 import {
   Sidebar,
@@ -30,6 +35,7 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@/components/ui/sidebar";
+import { useChatOverview } from "@/hooks/use-admin-chat";
 import type { AdminProfile } from "@/lib/admin-auth-service";
 import logo from "../../public/images/logo/logo.png";
 
@@ -39,11 +45,39 @@ interface AdminSidebarProps {
   onSignOut: () => void;
 }
 
-const navigation: {
-  label: string;
-  href: string;
-  icon: LucideIcon;
-}[] = [
+type NavigationItem = { label: string; href: string; icon: LucideIcon };
+
+const LEADS_HREF = "/dashboard/admin/ai-assistant/leads";
+
+const assistantNavigation: NavigationItem[] = [
+  {
+    label: "Overview",
+    href: "/dashboard/admin/ai-assistant",
+    icon: Bot,
+  },
+  {
+    label: "Analytics",
+    href: "/dashboard/admin/ai-assistant/analytics",
+    icon: ChartColumn,
+  },
+  {
+    label: "Visitors",
+    href: "/dashboard/admin/ai-assistant/visitors",
+    icon: ContactRound,
+  },
+  {
+    label: "Sales Leads",
+    href: LEADS_HREF,
+    icon: PhoneCall,
+  },
+  {
+    label: "Knowledge base",
+    href: "/dashboard/admin/ai-assistant/knowledge",
+    icon: BookOpen,
+  },
+];
+
+const navigation: NavigationItem[] = [
   {
     label: "Overview",
     href: "/dashboard/admin",
@@ -96,12 +130,19 @@ const navigation: {
   },
 ];
 
+const navigationGroups = [
+  { label: "Workspace", items: navigation },
+  { label: "AI Assistant", items: assistantNavigation },
+];
+
 export function AdminSidebar({
   admin,
   isSigningOut,
   onSignOut,
 }: AdminSidebarProps) {
   const pathname = usePathname();
+  // The overview query: cached and shared, refreshed on focus, never polled.
+  const unreadLeads = useChatOverview().data?.unreadLeads ?? 0;
 
   return (
     <Sidebar collapsible="icon" variant="inset">
@@ -126,15 +167,18 @@ export function AdminSidebar({
       </SidebarHeader>
 
       <SidebarContent className="px-2 py-4">
-        <SidebarGroup>
-          <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+        {navigationGroups.map((group) => (
+        <SidebarGroup key={group.label}>
+          <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {navigation.map((item) => {
+              {group.items.map((item) => {
                 const Icon = item.icon;
                 const isActive =
                   pathname === item.href ||
+                  // Section roots match only themselves.
                   (item.href !== "/dashboard/admin" &&
+                    item.href !== assistantNavigation[0].href &&
                     item.href !== "/" &&
                     pathname.startsWith(`${item.href}/`));
 
@@ -148,7 +192,11 @@ export function AdminSidebar({
                         />
                       }
                       isActive={isActive}
-                      tooltip={item.label}
+                      tooltip={
+                        group.items === assistantNavigation
+                          ? `AI Assistant: ${item.label}`
+                          : item.label
+                      }
                       className={cn(
                         "h-10 rounded-lg transition-all duration-300",
                         isActive
@@ -158,6 +206,12 @@ export function AdminSidebar({
                     >
                       <Icon aria-hidden="true" />
                       <span>{item.label}</span>
+                      {item.href === LEADS_HREF && unreadLeads > 0 && (
+                        <span className="ml-auto rounded-full bg-gold-soft px-2 text-[11px] font-semibold leading-5 text-foreground group-data-[collapsible=icon]:hidden">
+                          <span className="sr-only">Unread leads: </span>
+                          {unreadLeads > 99 ? "99+" : unreadLeads}
+                        </span>
+                      )}
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 );
@@ -165,6 +219,7 @@ export function AdminSidebar({
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+        ))}
       </SidebarContent>
 
       <SidebarFooter className="border-t border-sidebar-border p-3">

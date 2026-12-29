@@ -2,6 +2,7 @@ import { unlink } from "node:fs/promises";
 import path from "node:path";
 import { NextResponse } from "next/server";
 import { apiOrigin } from "@/lib/api-origin";
+import { refuseCrossSite } from "@/lib/server-csrf";
 import {
   isAuthenticatedAdmin,
   resolveUploadedFile,
@@ -74,6 +75,12 @@ async function getUsedFileUrls(cookie: string) {
 
 /** Removes uploaded property images, floor plans and brochures nobody uses. */
 export async function DELETE(request: Request) {
+  const refused = refuseCrossSite(request);
+
+  if (refused) {
+    return refused;
+  }
+
   const cookie = request.headers.get("cookie");
 
   if (!cookie || !(await isAuthenticatedAdmin(request))) {
@@ -162,6 +169,12 @@ export async function DELETE(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const refused = refuseCrossSite(request);
+
+  if (refused) {
+    return refused;
+  }
+
   const isAdmin = await isAuthenticatedAdmin(request);
 
   if (!isAdmin) {

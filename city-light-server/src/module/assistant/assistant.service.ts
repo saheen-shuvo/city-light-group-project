@@ -12,6 +12,7 @@ import type {
   AssistantAnswer,
   AssistantCompanyItem,
   AssistantFilters,
+  AssistantLocation,
   AssistantPersonItem,
   AssistantPropertyItem,
 } from "./assistant.interface";
@@ -45,6 +46,8 @@ export type AssistantDb = Pick<
 
 const MAX_PROPERTY_ITEMS = 10;
 const MAX_PEOPLE_ITEMS = 40;
+/** Locations change rarely, so they are not re-read for every question. */
+const DEFAULT_LOCATION_TTL_MS = 60_000;
 
 const emptyStatusCounts = (): Record<PropertyStatus, number> => ({
   [PropertyStatus.UPCOMING]: 0,
@@ -111,6 +114,18 @@ export const buildAssistantPropertyWhere = (
     where.location = { slug: { in: filters.locationSlugs } };
   }
 
+  if (filters.minPrice !== undefined || filters.maxPrice !== undefined) {
+    where.price = { gte: filters.minPrice, lte: filters.maxPrice };
+  }
+
+  if (filters.minArea !== undefined || filters.maxArea !== undefined) {
+    where.area = { gte: filters.minArea, lte: filters.maxArea };
+  }
+
+  if (filters.bedrooms !== undefined) {
+    where.bedrooms = filters.bedrooms;
+  }
+
   if (filters.searchTerms.length > 0) {
     where.OR = filters.searchTerms.flatMap((term) => buildPropertySearchWhere(term).OR ?? []);
   }
@@ -118,28 +133,82 @@ export const buildAssistantPropertyWhere = (
   return where;
 };
 
-export const createAssistantService = (db: AssistantDb) => {
-  const ask = async (question: string): Promise<AssistantAnswer> => {
-    // Locations are read first so the matcher can use the database's own names
-    // instead of a hardcoded list.
-    const locations = await db.location.findMany({
+export const createAssistantService = (
+  db: AssistantDb,
+  options: { locationTtlMs?: number; now?: () => number } = {},
+) => {
+  const locationTtlMs = options.locationTtlMs ?? DEFAULT_LOCATION_TTL_MS;
+  const now = options.now ?? (() => Date.now());
+  let cachedLocations: { rows: AssistantLocation[]; expiresAt: number } | null = null;
+
+  const readLocations = async (): Promise<AssistantLocation[]> => {
+    if (cachedLocations && cachedLocations.expiresAt > now()) {
+      return cachedLocations.rows;
+    }
+
+    const rows = await db.location.findMany({
       select: assistantLocationSelect,
       orderBy: { name: "asc" },
     });
+    cachedLocations = { rows, expiresAt: now() + locationTtlMs };
 
-    let filters = buildPropertyFilters(question, locations);
+    return rows;
+  };
+
+  /** One query that yields the total and both breakdowns. */
+  const countProperties = async (where: Prisma.PropertyWhereInput) =>
+    db.property.groupBy({ by: ["status", "type"], where, _count: { _all: true } });
+
+  let cachedCompany: { row: AssistantCompanyItem | null; expiresAt: number } | null = null;
+
+  const readCompany = async (): Promise<AssistantCompanyItem | null> => {
+    if (cachedCompany && cachedCompany.expiresAt > now()) {
+      return cachedCompany.row;
+    }
+
+    const row = (await db.companyProfile.findFirst({
+      where: { isPublic: true },
+      select: publicCompanySelect,
+    })) as AssistantCompanyItem | null;
+    cachedCompany = { row, expiresAt: now() + locationTtlMs };
+
+    return row;
+  };
+
+  /**
+   * `filters` replaces what the question's own words would select (the chat
+   * passes its conversation memory). `properties: false` skips the listings.
+   */
+  const ask = async (
+    question: string,
+    request: { filters?: AssistantFilters; properties?: boolean } = {},
+  ): Promise<AssistantAnswer> => {
+    const withProperties = request.properties !== false;
+    // Locations are read first so the matcher can use the database's own names
+    // instead of a hardcoded list.
+    const locations = await readLocations();
+
+    let filters = request.filters ?? buildPropertyFilters(question, locations);
     let where = buildAssistantPropertyWhere(filters);
 
     // Free-text words are a guess. If they narrow the result to nothing, drop
     // them and keep the structured filters (location / type / status) instead
     // of telling the visitor nothing matches.
-    if (filters.searchTerms.length > 0 && (await db.property.count({ where })) === 0) {
-      const relaxed = { ...filters, searchTerms: [] };
-      const relaxedWhere = buildAssistantPropertyWhere(relaxed);
+    let propertyGroups: Awaited<ReturnType<typeof countProperties>> | null = null;
 
-      if ((await db.property.count({ where: relaxedWhere })) > 0) {
-        filters = relaxed;
-        where = relaxedWhere;
+    if (withProperties && filters.searchTerms.length > 0) {
+      propertyGroups = await countProperties(where);
+
+      if (propertyGroups.length === 0) {
+        const relaxed = { ...filters, searchTerms: [] };
+        const relaxedWhere = buildAssistantPropertyWhere(relaxed);
+        const relaxedGroups = await countProperties(relaxedWhere);
+
+        if (relaxedGroups.length > 0) {
+          filters = relaxed;
+          where = relaxedWhere;
+          propertyGroups = relaxedGroups;
+        }
       }
     }
 
@@ -149,26 +218,16 @@ export const createAssistantService = (db: AssistantDb) => {
       asksForPeople && asksForManager(question),
     );
 
-    const [
-      total,
-      statusRows,
-      typeRows,
-      propertyRows,
-      peopleTotal,
-      peopleKindRows,
-      peopleRows,
-      company,
-    ] = await Promise.all([
-      db.property.count({ where }),
-      db.property.groupBy({ by: ["status"], where, _count: { _all: true } }),
-      db.property.groupBy({ by: ["type"], where, _count: { _all: true } }),
-      db.property.findMany({
-        where,
-        select: publicPropertySelect,
-        orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
-        take: MAX_PROPERTY_ITEMS,
-      }),
-      asksForPeople ? db.person.count({ where: personWhere }) : 0,
+    const [groupRows, propertyRows, peopleKindRows, peopleRows, company] = await Promise.all([
+      withProperties ? (propertyGroups ?? countProperties(where)) : [],
+      withProperties
+        ? db.property.findMany({
+            where,
+            select: publicPropertySelect,
+            orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
+            take: MAX_PROPERTY_ITEMS,
+          })
+        : [],
       asksForPeople
         ? db.person.groupBy({
             by: ["kind"],
@@ -185,28 +244,26 @@ export const createAssistantService = (db: AssistantDb) => {
             take: MAX_PEOPLE_ITEMS,
           })
         : [],
-      db.companyProfile.findFirst({
-        where: { isPublic: true },
-        select: publicCompanySelect,
-      }),
+      readCompany(),
     ]);
 
+    let total = 0;
     const byStatus = emptyStatusCounts();
-    for (const row of statusRows) {
-      byStatus[row.status] = row._count._all;
-    }
-
     const byType = emptyTypeCounts();
-    for (const row of typeRows) {
-      byType[row.type] = row._count._all;
+    for (const row of groupRows) {
+      total += row._count._all;
+      byStatus[row.status] += row._count._all;
+      byType[row.type] += row._count._all;
     }
 
+    let peopleTotal = 0;
     const peopleByKind = emptyPersonCounts();
     for (const row of peopleKindRows) {
+      peopleTotal += row._count._all;
       peopleByKind[row.kind] = row._count._all;
     }
 
-    const topics = ["properties"];
+    const topics = withProperties ? ["properties"] : [];
     if (asksForPeople) {
       topics.push("people");
     }
@@ -231,11 +288,13 @@ export const createAssistantService = (db: AssistantDb) => {
         byKind: peopleByKind,
         items: peopleRows as AssistantPersonItem[],
       },
-      company: company as AssistantCompanyItem | null,
+      company,
     };
   };
 
-  return { ask };
+  return { ask, locations: readLocations, company: readCompany };
 };
+
+export type AssistantService = ReturnType<typeof createAssistantService>;
 
 export const assistantService = createAssistantService(prisma);

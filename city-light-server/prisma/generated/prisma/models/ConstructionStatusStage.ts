@@ -393,14 +393,6 @@ export type ConstructionStatusStageUncheckedUpdateManyWithoutConstructionStatusN
   deleteMany?: Prisma.ConstructionStatusStageScalarWhereInput | Prisma.ConstructionStatusStageScalarWhereInput[]
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type ConstructionStatusStageCreateWithoutConstructionStatusInput = {
   id?: string
   stageId: number

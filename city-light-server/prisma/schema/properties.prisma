@@ -69,4 +69,6 @@ model Property {
   @@index([locationId])
   @@index([isPublished])
   @@map("properties")
+
+  salesLeads SalesLead[]
 }

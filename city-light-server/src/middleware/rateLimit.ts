@@ -79,11 +79,12 @@ export const createRateLimiter = ({
   };
 };
 
-const clientKey = (req: Request) => req.ip ?? req.socket.remoteAddress ?? "unknown";
+export const clientKey = (req: Request) => req.ip ?? req.socket.remoteAddress ?? "unknown";
 
 export const rateLimitMiddleware =
-  (limiter: RateLimiter) => (req: Request, res: Response, next: NextFunction) => {
-    const result = limiter.check(clientKey(req));
+  (limiter: RateLimiter, keyOf: (req: Request) => string = clientKey) =>
+  (req: Request, res: Response, next: NextFunction) => {
+    const result = limiter.check(keyOf(req));
 
     res.setHeader("X-RateLimit-Limit", String(result.limit));
     res.setHeader("X-RateLimit-Remaining", String(result.remaining));

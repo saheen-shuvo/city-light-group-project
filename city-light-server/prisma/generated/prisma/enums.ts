@@ -96,3 +96,37 @@ export const DepartmentName = {
 } as const
 
 export type DepartmentName = (typeof DepartmentName)[keyof typeof DepartmentName]
+
+
+export const KnowledgeCategory = {
+  FAQ: 'FAQ',
+  SERVICE: 'SERVICE',
+  PROCESS: 'PROCESS',
+  POLICY: 'POLICY',
+  CONTACT: 'CONTACT',
+  COMPANY: 'COMPANY',
+  OTHER: 'OTHER'
+} as const
+
+export type KnowledgeCategory = (typeof KnowledgeCategory)[keyof typeof KnowledgeCategory]
+
+
+export const LeadType = {
+  PROPERTY_ENQUIRY: 'PROPERTY_ENQUIRY',
+  SITE_VISIT: 'SITE_VISIT',
+  CONSULTATION: 'CONSULTATION',
+  LANDOWNER: 'LANDOWNER',
+  SUPPORT: 'SUPPORT'
+} as const
+
+export type LeadType = (typeof LeadType)[keyof typeof LeadType]
+
+
+export const LeadStatus = {
+  NEW: 'NEW',
+  CONTACTED: 'CONTACTED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  CLOSED: 'CLOSED'
+} as const
+
+export type LeadStatus = (typeof LeadStatus)[keyof typeof LeadStatus]

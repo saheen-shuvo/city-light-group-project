@@ -17,6 +17,10 @@ export default function HeroSection({
       aria-labelledby="hero-title"
       className="relative flex min-h-[780px] h-[100svh] max-h-[1080px] items-center justify-center overflow-hidden bg-[#283b32] text-white"
     >
+      {/* The design shows no headline; search engines and screen readers need one. */}
+      <h1 id="hero-title" className="sr-only">
+        {messages.titleLine1} {messages.titleLine2}
+      </h1>
       <HeroCarousel />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,28,25,0.43)_0%,rgba(15,28,25,0.20)_42%,rgba(15,28,25,0.55)_100%)]" />
       <div className="absolute inset-0 bg-[#15251f]/15" />

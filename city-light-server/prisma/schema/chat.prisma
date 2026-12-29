@@ -1,0 +1,45 @@
+/// A person who filled in the pre-chat form. Contact details are unverified, so
+/// every registration is its own row: records are never merged by phone or email.
+model ChatVisitor {
+  id String @id @default(uuid())
+
+  fullName String  @db.VarChar(80)
+  phone    String  @db.VarChar(20)
+  email    String? @db.VarChar(254)
+  locale   String  @db.VarChar(2)
+
+  consentVersion String   @db.VarChar(20)
+  consentedAt    DateTime
+
+  createdAt      DateTime @default(now())
+  /// Last registration or question; drives retention.
+  lastActivityAt DateTime @default(now())
+
+  sessions ChatSession[]
+  leads    SalesLead[]
+
+  @@index([phone])
+  @@index([createdAt])
+  @@index([lastActivityAt])
+  @@map("chat_visitors")
+}
+
+/// A browser session. Only the SHA-256 of the cookie token is stored.
+model ChatSession {
+  id String @id @default(uuid())
+
+  tokenHash String      @unique @db.Char(64)
+  visitorId String
+  visitor   ChatVisitor @relation(fields: [visitorId], references: [id], onDelete: Cascade)
+
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  /// Throttles how often activity is written.
+  lastSeenAt DateTime @default(now())
+  /// Bounded conversation history and stated preferences (chat.memory.ts).
+  state      Json?
+
+  @@index([visitorId])
+  @@index([expiresAt])
+  @@map("chat_sessions")
+}

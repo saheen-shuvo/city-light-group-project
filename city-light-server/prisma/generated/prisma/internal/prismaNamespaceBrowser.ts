@@ -54,11 +54,18 @@ export const ModelName = {
   Admin: 'Admin',
   Amenity: 'Amenity',
   PropertyAmenity: 'PropertyAmenity',
+  ChatDailyStat: 'ChatDailyStat',
+  UnansweredQuestion: 'UnansweredQuestion',
   Category: 'Category',
+  ChatVisitor: 'ChatVisitor',
+  ChatSession: 'ChatSession',
   CompanyProfile: 'CompanyProfile',
   ConstructionStatus: 'ConstructionStatus',
   ConstructionStatusStage: 'ConstructionStatusStage',
+  KnowledgeEntry: 'KnowledgeEntry',
   LandInquiry: 'LandInquiry',
+  SalesLead: 'SalesLead',
+  LeadNote: 'LeadNote',
   Location: 'Location',
   Person: 'Person',
   Property: 'Property',
@@ -121,6 +128,27 @@ export const PropertyAmenityScalarFieldEnum = {
 export type PropertyAmenityScalarFieldEnum = (typeof PropertyAmenityScalarFieldEnum)[keyof typeof PropertyAmenityScalarFieldEnum]
 
 
+export const ChatDailyStatScalarFieldEnum = {
+  day: 'day',
+  metric: 'metric',
+  key: 'key',
+  count: 'count',
+  total: 'total'
+} as const
+
+export type ChatDailyStatScalarFieldEnum = (typeof ChatDailyStatScalarFieldEnum)[keyof typeof ChatDailyStatScalarFieldEnum]
+
+
+export const UnansweredQuestionScalarFieldEnum = {
+  hash: 'hash',
+  count: 'count',
+  label: 'label',
+  lastAskedAt: 'lastAskedAt'
+} as const
+
+export type UnansweredQuestionScalarFieldEnum = (typeof UnansweredQuestionScalarFieldEnum)[keyof typeof UnansweredQuestionScalarFieldEnum]
+
+
 export const CategoryScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -132,6 +160,34 @@ export const CategoryScalarFieldEnum = {
 } as const
 
 export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
+
+
+export const ChatVisitorScalarFieldEnum = {
+  id: 'id',
+  fullName: 'fullName',
+  phone: 'phone',
+  email: 'email',
+  locale: 'locale',
+  consentVersion: 'consentVersion',
+  consentedAt: 'consentedAt',
+  createdAt: 'createdAt',
+  lastActivityAt: 'lastActivityAt'
+} as const
+
+export type ChatVisitorScalarFieldEnum = (typeof ChatVisitorScalarFieldEnum)[keyof typeof ChatVisitorScalarFieldEnum]
+
+
+export const ChatSessionScalarFieldEnum = {
+  id: 'id',
+  tokenHash: 'tokenHash',
+  visitorId: 'visitorId',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  lastSeenAt: 'lastSeenAt',
+  state: 'state'
+} as const
+
+export type ChatSessionScalarFieldEnum = (typeof ChatSessionScalarFieldEnum)[keyof typeof ChatSessionScalarFieldEnum]
 
 
 export const CompanyProfileScalarFieldEnum = {
@@ -180,6 +236,22 @@ export const ConstructionStatusStageScalarFieldEnum = {
 export type ConstructionStatusStageScalarFieldEnum = (typeof ConstructionStatusStageScalarFieldEnum)[keyof typeof ConstructionStatusStageScalarFieldEnum]
 
 
+export const KnowledgeEntryScalarFieldEnum = {
+  id: 'id',
+  category: 'category',
+  titleEn: 'titleEn',
+  contentEn: 'contentEn',
+  titleBn: 'titleBn',
+  contentBn: 'contentBn',
+  keywords: 'keywords',
+  isPublished: 'isPublished',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type KnowledgeEntryScalarFieldEnum = (typeof KnowledgeEntryScalarFieldEnum)[keyof typeof KnowledgeEntryScalarFieldEnum]
+
+
 export const LandInquiryScalarFieldEnum = {
   id: 'id',
   fullName: 'fullName',
@@ -195,6 +267,45 @@ export const LandInquiryScalarFieldEnum = {
 } as const
 
 export type LandInquiryScalarFieldEnum = (typeof LandInquiryScalarFieldEnum)[keyof typeof LandInquiryScalarFieldEnum]
+
+
+export const SalesLeadScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  status: 'status',
+  fullName: 'fullName',
+  phone: 'phone',
+  email: 'email',
+  locale: 'locale',
+  message: 'message',
+  requirements: 'requirements',
+  preferredDate: 'preferredDate',
+  propertyId: 'propertyId',
+  propertyTitle: 'propertyTitle',
+  visitorId: 'visitorId',
+  assignedToId: 'assignedToId',
+  followUpAt: 'followUpAt',
+  consentVersion: 'consentVersion',
+  consentedAt: 'consentedAt',
+  readAt: 'readAt',
+  openKey: 'openKey',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SalesLeadScalarFieldEnum = (typeof SalesLeadScalarFieldEnum)[keyof typeof SalesLeadScalarFieldEnum]
+
+
+export const LeadNoteScalarFieldEnum = {
+  id: 'id',
+  leadId: 'leadId',
+  kind: 'kind',
+  authorName: 'authorName',
+  body: 'body',
+  createdAt: 'createdAt'
+} as const
+
+export type LeadNoteScalarFieldEnum = (typeof LeadNoteScalarFieldEnum)[keyof typeof LeadNoteScalarFieldEnum]
 
 
 export const LocationScalarFieldEnum = {
@@ -334,6 +445,14 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -348,4 +467,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

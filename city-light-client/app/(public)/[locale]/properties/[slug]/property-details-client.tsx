@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft, Building2 } from "lucide-react";
+import FloatingContactButtons from "@/components/public/home/FloatingContactButtons";
 import Footer from "@/components/public/layout/Footer";
 import Navbar from "@/components/public/layout/Navbar";
 import { PropertyAmenities } from "@/components/public/property/property-amenities";
@@ -205,6 +206,8 @@ export default function PropertyDetailsClient({
           constructionStatus={constructionStatus}
         />
       ) : null}
+
+      {property ? <FloatingContactButtons projectSlug={property.slug} /> : null}
     </PropertyPageShell>
   );
 }

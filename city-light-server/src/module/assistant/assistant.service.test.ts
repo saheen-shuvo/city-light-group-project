@@ -61,14 +61,8 @@ const PERSON_FIXTURE = {
   name: "MD SHOFIQUL ISLAM",
   position: "Managing Director",
   department: null,
-  employeeId: null,
   bio: null,
   speech: null,
-  image: "/images/about/MD SHOFIQUL ISLAM.webp",
-  signatureImage: null,
-  email: null,
-  phone: null,
-  linkedin: null,
 };
 
 const COMPANY_FIXTURE = {
@@ -90,19 +84,15 @@ const COMPANY_FIXTURE = {
 const createFakeDb = () => {
   const calls: {
     locationFindMany: unknown[];
-    propertyCount: unknown[];
     propertyGroupBy: unknown[];
     propertyFindMany: unknown[];
-    personCount: unknown[];
     personGroupBy: unknown[];
     personFindMany: unknown[];
     companyFindFirst: unknown[];
   } = {
     locationFindMany: [],
-    propertyCount: [],
     propertyGroupBy: [],
     propertyFindMany: [],
-    personCount: [],
     personGroupBy: [],
     personFindMany: [],
     companyFindFirst: [],
@@ -116,22 +106,16 @@ const createFakeDb = () => {
       },
     },
     property: {
-      count: async (args: unknown) => {
-        calls.propertyCount.push(args);
-        // Deliberately different from the number of returned rows so the test
-        // can prove the total comes from the count query, not from the rows.
-        return 42;
-      },
       groupBy: async (args: unknown) => {
         calls.propertyGroupBy.push(args);
-        const by = (args as { by: string[] }).by[0];
+        const type = PropertyType.RESIDENTIAL;
 
-        return by === "status"
-          ? [
-              { status: PropertyStatus.ONGOING, _count: { _all: 30 } },
-              { status: PropertyStatus.COMPLETED, _count: { _all: 12 } },
-            ]
-          : [{ type: PropertyType.RESIDENTIAL, _count: { _all: 42 } }];
+        // Sums to 42, deliberately different from the number of returned rows so
+        // the test can prove the total comes from the database counts.
+        return [
+          { status: PropertyStatus.ONGOING, type, _count: { _all: 30 } },
+          { status: PropertyStatus.COMPLETED, type, _count: { _all: 12 } },
+        ];
       },
       findMany: async (args: unknown) => {
         calls.propertyFindMany.push(args);
@@ -139,10 +123,6 @@ const createFakeDb = () => {
       },
     },
     person: {
-      count: async (args: unknown) => {
-        calls.personCount.push(args);
-        return 26;
-      },
       groupBy: async (args: unknown) => {
         calls.personGroupBy.push(args);
         return [
@@ -306,6 +286,9 @@ describe("public data rules", () => {
     assert.equal("id" in publicPersonSelect, false);
     assert.equal("isPublic" in publicPersonSelect, false);
     assert.equal("displayOrder" in publicPersonSelect, false);
+    for (const field of ["employeeId", "email", "phone", "linkedin", "image", "signatureImage"]) {
+      assert.equal(field in publicPersonSelect, false, `${field} must stay private`);
+    }
     assert.equal("id" in publicCompanySelect, false);
     assert.equal("slug" in publicCompanySelect, false);
     assert.equal("isPublic" in publicCompanySelect, false);
@@ -323,7 +306,7 @@ describe("assistant.service", () => {
       "Show ongoing apartments in Mirpur",
     );
 
-    assert.equal(calls.propertyCount.length, 1);
+    assert.equal(calls.propertyGroupBy.length, 1);
     assert.equal(result.properties.total, 42);
     assert.equal(result.properties.returned, 1);
     assert.deepEqual(result.properties.byStatus, {
@@ -342,14 +325,11 @@ describe("assistant.service", () => {
     const { db, calls } = createFakeDb();
     await createAssistantService(db).ask("Show ongoing apartments in Mirpur");
 
-    const countWhere = (calls.propertyCount[0] as { where: Record<string, unknown> }).where;
+    const countWhere = (calls.propertyGroupBy[0] as { where: Record<string, unknown> }).where;
     assert.equal(countWhere.isPublished, true);
     assert.equal(countWhere.type, PropertyType.RESIDENTIAL);
     assert.equal(countWhere.status, PropertyStatus.ONGOING);
     assert.deepEqual(countWhere.location, { slug: { in: ["mirpur"] } });
-
-    const groupByWhere = (calls.propertyGroupBy[0] as { where: Record<string, unknown> }).where;
-    assert.deepEqual(groupByWhere, countWhere);
 
     const findManyArgs = calls.propertyFindMany[0] as {
       where: Record<string, unknown>;
@@ -367,7 +347,7 @@ describe("assistant.service", () => {
       "Show ongoing apartments in Mirpur",
     );
 
-    assert.equal(calls.personCount.length, 0);
+    assert.equal(calls.personGroupBy.length, 0);
     assert.equal(calls.personFindMany.length, 0);
     assert.deepEqual(result.people, {
       total: 0,
@@ -412,11 +392,18 @@ describe("assistant.service", () => {
     assert.equal(result.topics.includes("company"), true);
   });
 
-  it("reads the location list from the database for every question", async () => {
+  it("reuses the location list until it expires", async () => {
     const { db, calls } = createFakeDb();
-    await createAssistantService(db).ask("Show me flats");
+    let clock = 0;
+    const service = createAssistantService(db, { locationTtlMs: 1_000, now: () => clock });
 
+    await service.ask("Show me flats");
+    await service.ask("Show me offices");
     assert.equal(calls.locationFindMany.length, 1);
+
+    clock = 1_001;
+    await service.ask("Show me flats");
+    assert.equal(calls.locationFindMany.length, 2);
   });
 
   it("drops free-text terms when they would return nothing", async () => {
@@ -425,12 +412,19 @@ describe("assistant.service", () => {
       property: {
         // A query with free-text terms (OR group) matches nothing; the
         // relaxed query without them matches the three published properties.
-        count: async (args: { where?: { OR?: unknown } }) => (args.where?.OR ? 0 : 3),
-        groupBy: async () => [],
+        groupBy: async (args: { where?: { OR?: unknown } }) =>
+          args.where?.OR
+            ? []
+            : [
+                {
+                  status: PropertyStatus.ONGOING,
+                  type: PropertyType.RESIDENTIAL,
+                  _count: { _all: 3 },
+                },
+              ],
         findMany: async () => [PROPERTY_FIXTURE],
       },
       person: {
-        count: async () => 0,
         groupBy: async () => [],
         findMany: async () => [],
       },
@@ -454,7 +448,7 @@ describe("assistant.service", () => {
       searchTerms: [],
     });
     assert.deepEqual(
-      (calls.propertyCount[0] as { where: unknown }).where,
+      (calls.propertyGroupBy[0] as { where: unknown }).where,
       { isPublished: true },
     );
   });

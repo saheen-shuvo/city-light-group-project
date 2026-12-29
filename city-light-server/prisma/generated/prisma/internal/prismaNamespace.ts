@@ -400,11 +400,18 @@ export const ModelName = {
   Admin: 'Admin',
   Amenity: 'Amenity',
   PropertyAmenity: 'PropertyAmenity',
+  ChatDailyStat: 'ChatDailyStat',
+  UnansweredQuestion: 'UnansweredQuestion',
   Category: 'Category',
+  ChatVisitor: 'ChatVisitor',
+  ChatSession: 'ChatSession',
   CompanyProfile: 'CompanyProfile',
   ConstructionStatus: 'ConstructionStatus',
   ConstructionStatusStage: 'ConstructionStatusStage',
+  KnowledgeEntry: 'KnowledgeEntry',
   LandInquiry: 'LandInquiry',
+  SalesLead: 'SalesLead',
+  LeadNote: 'LeadNote',
   Location: 'Location',
   Person: 'Person',
   Property: 'Property',
@@ -427,7 +434,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "admin" | "amenity" | "propertyAmenity" | "category" | "companyProfile" | "constructionStatus" | "constructionStatusStage" | "landInquiry" | "location" | "person" | "property" | "propertyInquiry" | "review" | "subscriber" | "user"
+    modelProps: "admin" | "amenity" | "propertyAmenity" | "chatDailyStat" | "unansweredQuestion" | "category" | "chatVisitor" | "chatSession" | "companyProfile" | "constructionStatus" | "constructionStatusStage" | "knowledgeEntry" | "landInquiry" | "salesLead" | "leadNote" | "location" | "person" | "property" | "propertyInquiry" | "review" | "subscriber" | "user"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -653,6 +660,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ChatDailyStat: {
+      payload: Prisma.$ChatDailyStatPayload<ExtArgs>
+      fields: Prisma.ChatDailyStatFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ChatDailyStatFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDailyStatPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ChatDailyStatFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDailyStatPayload>
+        }
+        findFirst: {
+          args: Prisma.ChatDailyStatFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDailyStatPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ChatDailyStatFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDailyStatPayload>
+        }
+        findMany: {
+          args: Prisma.ChatDailyStatFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDailyStatPayload>[]
+        }
+        create: {
+          args: Prisma.ChatDailyStatCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDailyStatPayload>
+        }
+        createMany: {
+          args: Prisma.ChatDailyStatCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ChatDailyStatCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDailyStatPayload>[]
+        }
+        delete: {
+          args: Prisma.ChatDailyStatDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDailyStatPayload>
+        }
+        update: {
+          args: Prisma.ChatDailyStatUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDailyStatPayload>
+        }
+        deleteMany: {
+          args: Prisma.ChatDailyStatDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ChatDailyStatUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ChatDailyStatUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDailyStatPayload>[]
+        }
+        upsert: {
+          args: Prisma.ChatDailyStatUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatDailyStatPayload>
+        }
+        aggregate: {
+          args: Prisma.ChatDailyStatAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateChatDailyStat>
+        }
+        groupBy: {
+          args: Prisma.ChatDailyStatGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChatDailyStatGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ChatDailyStatCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChatDailyStatCountAggregateOutputType> | number
+        }
+      }
+    }
+    UnansweredQuestion: {
+      payload: Prisma.$UnansweredQuestionPayload<ExtArgs>
+      fields: Prisma.UnansweredQuestionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UnansweredQuestionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UnansweredQuestionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UnansweredQuestionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UnansweredQuestionPayload>
+        }
+        findFirst: {
+          args: Prisma.UnansweredQuestionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UnansweredQuestionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UnansweredQuestionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UnansweredQuestionPayload>
+        }
+        findMany: {
+          args: Prisma.UnansweredQuestionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UnansweredQuestionPayload>[]
+        }
+        create: {
+          args: Prisma.UnansweredQuestionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UnansweredQuestionPayload>
+        }
+        createMany: {
+          args: Prisma.UnansweredQuestionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UnansweredQuestionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UnansweredQuestionPayload>[]
+        }
+        delete: {
+          args: Prisma.UnansweredQuestionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UnansweredQuestionPayload>
+        }
+        update: {
+          args: Prisma.UnansweredQuestionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UnansweredQuestionPayload>
+        }
+        deleteMany: {
+          args: Prisma.UnansweredQuestionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UnansweredQuestionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UnansweredQuestionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UnansweredQuestionPayload>[]
+        }
+        upsert: {
+          args: Prisma.UnansweredQuestionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UnansweredQuestionPayload>
+        }
+        aggregate: {
+          args: Prisma.UnansweredQuestionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUnansweredQuestion>
+        }
+        groupBy: {
+          args: Prisma.UnansweredQuestionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UnansweredQuestionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UnansweredQuestionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UnansweredQuestionCountAggregateOutputType> | number
+        }
+      }
+    }
     Category: {
       payload: Prisma.$CategoryPayload<ExtArgs>
       fields: Prisma.CategoryFieldRefs
@@ -724,6 +879,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.CategoryCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.CategoryCountAggregateOutputType> | number
+        }
+      }
+    }
+    ChatVisitor: {
+      payload: Prisma.$ChatVisitorPayload<ExtArgs>
+      fields: Prisma.ChatVisitorFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ChatVisitorFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatVisitorPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ChatVisitorFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatVisitorPayload>
+        }
+        findFirst: {
+          args: Prisma.ChatVisitorFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatVisitorPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ChatVisitorFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatVisitorPayload>
+        }
+        findMany: {
+          args: Prisma.ChatVisitorFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatVisitorPayload>[]
+        }
+        create: {
+          args: Prisma.ChatVisitorCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatVisitorPayload>
+        }
+        createMany: {
+          args: Prisma.ChatVisitorCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ChatVisitorCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatVisitorPayload>[]
+        }
+        delete: {
+          args: Prisma.ChatVisitorDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatVisitorPayload>
+        }
+        update: {
+          args: Prisma.ChatVisitorUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatVisitorPayload>
+        }
+        deleteMany: {
+          args: Prisma.ChatVisitorDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ChatVisitorUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ChatVisitorUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatVisitorPayload>[]
+        }
+        upsert: {
+          args: Prisma.ChatVisitorUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatVisitorPayload>
+        }
+        aggregate: {
+          args: Prisma.ChatVisitorAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateChatVisitor>
+        }
+        groupBy: {
+          args: Prisma.ChatVisitorGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChatVisitorGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ChatVisitorCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChatVisitorCountAggregateOutputType> | number
+        }
+      }
+    }
+    ChatSession: {
+      payload: Prisma.$ChatSessionPayload<ExtArgs>
+      fields: Prisma.ChatSessionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ChatSessionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatSessionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ChatSessionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatSessionPayload>
+        }
+        findFirst: {
+          args: Prisma.ChatSessionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatSessionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ChatSessionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatSessionPayload>
+        }
+        findMany: {
+          args: Prisma.ChatSessionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatSessionPayload>[]
+        }
+        create: {
+          args: Prisma.ChatSessionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatSessionPayload>
+        }
+        createMany: {
+          args: Prisma.ChatSessionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ChatSessionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatSessionPayload>[]
+        }
+        delete: {
+          args: Prisma.ChatSessionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatSessionPayload>
+        }
+        update: {
+          args: Prisma.ChatSessionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatSessionPayload>
+        }
+        deleteMany: {
+          args: Prisma.ChatSessionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ChatSessionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ChatSessionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatSessionPayload>[]
+        }
+        upsert: {
+          args: Prisma.ChatSessionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ChatSessionPayload>
+        }
+        aggregate: {
+          args: Prisma.ChatSessionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateChatSession>
+        }
+        groupBy: {
+          args: Prisma.ChatSessionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChatSessionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ChatSessionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ChatSessionCountAggregateOutputType> | number
         }
       }
     }
@@ -949,6 +1252,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    KnowledgeEntry: {
+      payload: Prisma.$KnowledgeEntryPayload<ExtArgs>
+      fields: Prisma.KnowledgeEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.KnowledgeEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KnowledgeEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.KnowledgeEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KnowledgeEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.KnowledgeEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KnowledgeEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.KnowledgeEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KnowledgeEntryPayload>
+        }
+        findMany: {
+          args: Prisma.KnowledgeEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KnowledgeEntryPayload>[]
+        }
+        create: {
+          args: Prisma.KnowledgeEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KnowledgeEntryPayload>
+        }
+        createMany: {
+          args: Prisma.KnowledgeEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.KnowledgeEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KnowledgeEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.KnowledgeEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KnowledgeEntryPayload>
+        }
+        update: {
+          args: Prisma.KnowledgeEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KnowledgeEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.KnowledgeEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.KnowledgeEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.KnowledgeEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KnowledgeEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.KnowledgeEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$KnowledgeEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.KnowledgeEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateKnowledgeEntry>
+        }
+        groupBy: {
+          args: Prisma.KnowledgeEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.KnowledgeEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.KnowledgeEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.KnowledgeEntryCountAggregateOutputType> | number
+        }
+      }
+    }
     LandInquiry: {
       payload: Prisma.$LandInquiryPayload<ExtArgs>
       fields: Prisma.LandInquiryFieldRefs
@@ -1020,6 +1397,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.LandInquiryCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.LandInquiryCountAggregateOutputType> | number
+        }
+      }
+    }
+    SalesLead: {
+      payload: Prisma.$SalesLeadPayload<ExtArgs>
+      fields: Prisma.SalesLeadFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SalesLeadFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesLeadPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SalesLeadFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesLeadPayload>
+        }
+        findFirst: {
+          args: Prisma.SalesLeadFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesLeadPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SalesLeadFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesLeadPayload>
+        }
+        findMany: {
+          args: Prisma.SalesLeadFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesLeadPayload>[]
+        }
+        create: {
+          args: Prisma.SalesLeadCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesLeadPayload>
+        }
+        createMany: {
+          args: Prisma.SalesLeadCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SalesLeadCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesLeadPayload>[]
+        }
+        delete: {
+          args: Prisma.SalesLeadDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesLeadPayload>
+        }
+        update: {
+          args: Prisma.SalesLeadUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesLeadPayload>
+        }
+        deleteMany: {
+          args: Prisma.SalesLeadDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SalesLeadUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SalesLeadUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesLeadPayload>[]
+        }
+        upsert: {
+          args: Prisma.SalesLeadUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesLeadPayload>
+        }
+        aggregate: {
+          args: Prisma.SalesLeadAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSalesLead>
+        }
+        groupBy: {
+          args: Prisma.SalesLeadGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SalesLeadGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SalesLeadCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SalesLeadCountAggregateOutputType> | number
+        }
+      }
+    }
+    LeadNote: {
+      payload: Prisma.$LeadNotePayload<ExtArgs>
+      fields: Prisma.LeadNoteFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LeadNoteFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadNotePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LeadNoteFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadNotePayload>
+        }
+        findFirst: {
+          args: Prisma.LeadNoteFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadNotePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LeadNoteFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadNotePayload>
+        }
+        findMany: {
+          args: Prisma.LeadNoteFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadNotePayload>[]
+        }
+        create: {
+          args: Prisma.LeadNoteCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadNotePayload>
+        }
+        createMany: {
+          args: Prisma.LeadNoteCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LeadNoteCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadNotePayload>[]
+        }
+        delete: {
+          args: Prisma.LeadNoteDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadNotePayload>
+        }
+        update: {
+          args: Prisma.LeadNoteUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadNotePayload>
+        }
+        deleteMany: {
+          args: Prisma.LeadNoteDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LeadNoteUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LeadNoteUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadNotePayload>[]
+        }
+        upsert: {
+          args: Prisma.LeadNoteUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LeadNotePayload>
+        }
+        aggregate: {
+          args: Prisma.LeadNoteAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLeadNote>
+        }
+        groupBy: {
+          args: Prisma.LeadNoteGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeadNoteGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LeadNoteCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LeadNoteCountAggregateOutputType> | number
         }
       }
     }
@@ -1617,6 +2142,27 @@ export const PropertyAmenityScalarFieldEnum = {
 export type PropertyAmenityScalarFieldEnum = (typeof PropertyAmenityScalarFieldEnum)[keyof typeof PropertyAmenityScalarFieldEnum]
 
 
+export const ChatDailyStatScalarFieldEnum = {
+  day: 'day',
+  metric: 'metric',
+  key: 'key',
+  count: 'count',
+  total: 'total'
+} as const
+
+export type ChatDailyStatScalarFieldEnum = (typeof ChatDailyStatScalarFieldEnum)[keyof typeof ChatDailyStatScalarFieldEnum]
+
+
+export const UnansweredQuestionScalarFieldEnum = {
+  hash: 'hash',
+  count: 'count',
+  label: 'label',
+  lastAskedAt: 'lastAskedAt'
+} as const
+
+export type UnansweredQuestionScalarFieldEnum = (typeof UnansweredQuestionScalarFieldEnum)[keyof typeof UnansweredQuestionScalarFieldEnum]
+
+
 export const CategoryScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -1628,6 +2174,34 @@ export const CategoryScalarFieldEnum = {
 } as const
 
 export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
+
+
+export const ChatVisitorScalarFieldEnum = {
+  id: 'id',
+  fullName: 'fullName',
+  phone: 'phone',
+  email: 'email',
+  locale: 'locale',
+  consentVersion: 'consentVersion',
+  consentedAt: 'consentedAt',
+  createdAt: 'createdAt',
+  lastActivityAt: 'lastActivityAt'
+} as const
+
+export type ChatVisitorScalarFieldEnum = (typeof ChatVisitorScalarFieldEnum)[keyof typeof ChatVisitorScalarFieldEnum]
+
+
+export const ChatSessionScalarFieldEnum = {
+  id: 'id',
+  tokenHash: 'tokenHash',
+  visitorId: 'visitorId',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  lastSeenAt: 'lastSeenAt',
+  state: 'state'
+} as const
+
+export type ChatSessionScalarFieldEnum = (typeof ChatSessionScalarFieldEnum)[keyof typeof ChatSessionScalarFieldEnum]
 
 
 export const CompanyProfileScalarFieldEnum = {
@@ -1676,6 +2250,22 @@ export const ConstructionStatusStageScalarFieldEnum = {
 export type ConstructionStatusStageScalarFieldEnum = (typeof ConstructionStatusStageScalarFieldEnum)[keyof typeof ConstructionStatusStageScalarFieldEnum]
 
 
+export const KnowledgeEntryScalarFieldEnum = {
+  id: 'id',
+  category: 'category',
+  titleEn: 'titleEn',
+  contentEn: 'contentEn',
+  titleBn: 'titleBn',
+  contentBn: 'contentBn',
+  keywords: 'keywords',
+  isPublished: 'isPublished',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type KnowledgeEntryScalarFieldEnum = (typeof KnowledgeEntryScalarFieldEnum)[keyof typeof KnowledgeEntryScalarFieldEnum]
+
+
 export const LandInquiryScalarFieldEnum = {
   id: 'id',
   fullName: 'fullName',
@@ -1691,6 +2281,45 @@ export const LandInquiryScalarFieldEnum = {
 } as const
 
 export type LandInquiryScalarFieldEnum = (typeof LandInquiryScalarFieldEnum)[keyof typeof LandInquiryScalarFieldEnum]
+
+
+export const SalesLeadScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  status: 'status',
+  fullName: 'fullName',
+  phone: 'phone',
+  email: 'email',
+  locale: 'locale',
+  message: 'message',
+  requirements: 'requirements',
+  preferredDate: 'preferredDate',
+  propertyId: 'propertyId',
+  propertyTitle: 'propertyTitle',
+  visitorId: 'visitorId',
+  assignedToId: 'assignedToId',
+  followUpAt: 'followUpAt',
+  consentVersion: 'consentVersion',
+  consentedAt: 'consentedAt',
+  readAt: 'readAt',
+  openKey: 'openKey',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SalesLeadScalarFieldEnum = (typeof SalesLeadScalarFieldEnum)[keyof typeof SalesLeadScalarFieldEnum]
+
+
+export const LeadNoteScalarFieldEnum = {
+  id: 'id',
+  leadId: 'leadId',
+  kind: 'kind',
+  authorName: 'authorName',
+  body: 'body',
+  createdAt: 'createdAt'
+} as const
+
+export type LeadNoteScalarFieldEnum = (typeof LeadNoteScalarFieldEnum)[keyof typeof LeadNoteScalarFieldEnum]
 
 
 export const LocationScalarFieldEnum = {
@@ -1830,6 +2459,14 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -1844,6 +2481,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -1930,6 +2576,20 @@ export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
  * Reference to a field of type 'ConstructionPhase'
  */
 export type EnumConstructionPhaseFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConstructionPhase'>
@@ -1940,6 +2600,20 @@ export type EnumConstructionPhaseFieldRefInput<$PrismaModel> = FieldRefInputType
  * Reference to a field of type 'ConstructionPhase[]'
  */
 export type ListEnumConstructionPhaseFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConstructionPhase[]'>
+    
+
+
+/**
+ * Reference to a field of type 'KnowledgeCategory'
+ */
+export type EnumKnowledgeCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KnowledgeCategory'>
+    
+
+
+/**
+ * Reference to a field of type 'KnowledgeCategory[]'
+ */
+export type ListEnumKnowledgeCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'KnowledgeCategory[]'>
     
 
 
@@ -1968,6 +2642,34 @@ export type EnumLandInquiryStatusFieldRefInput<$PrismaModel> = FieldRefInputType
  * Reference to a field of type 'LandInquiryStatus[]'
  */
 export type ListEnumLandInquiryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LandInquiryStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'LeadType'
+ */
+export type EnumLeadTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadType'>
+    
+
+
+/**
+ * Reference to a field of type 'LeadType[]'
+ */
+export type ListEnumLeadTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'LeadStatus'
+ */
+export type EnumLeadStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'LeadStatus[]'
+ */
+export type ListEnumLeadStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LeadStatus[]'>
     
 
 
@@ -2222,11 +2924,18 @@ export type GlobalOmitConfig = {
   admin?: Prisma.AdminOmit
   amenity?: Prisma.AmenityOmit
   propertyAmenity?: Prisma.PropertyAmenityOmit
+  chatDailyStat?: Prisma.ChatDailyStatOmit
+  unansweredQuestion?: Prisma.UnansweredQuestionOmit
   category?: Prisma.CategoryOmit
+  chatVisitor?: Prisma.ChatVisitorOmit
+  chatSession?: Prisma.ChatSessionOmit
   companyProfile?: Prisma.CompanyProfileOmit
   constructionStatus?: Prisma.ConstructionStatusOmit
   constructionStatusStage?: Prisma.ConstructionStatusStageOmit
+  knowledgeEntry?: Prisma.KnowledgeEntryOmit
   landInquiry?: Prisma.LandInquiryOmit
+  salesLead?: Prisma.SalesLeadOmit
+  leadNote?: Prisma.LeadNoteOmit
   location?: Prisma.LocationOmit
   person?: Prisma.PersonOmit
   property?: Prisma.PropertyOmit

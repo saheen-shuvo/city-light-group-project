@@ -1,3 +1,4 @@
+import type { KnowledgeMatch } from "../knowledge/knowledge.search";
 import type { PersonKind, PropertyStatus, PropertyType } from "../../../prisma/generated/prisma/enums";
 
 /** A location row as the filter matcher sees it (public columns only). */
@@ -14,6 +15,11 @@ export type AssistantFilters = {
   locationSlugs: string[];
   type?: PropertyType;
   status?: PropertyStatus;
+  minPrice?: number;
+  maxPrice?: number;
+  minArea?: number;
+  maxArea?: number;
+  bedrooms?: number;
   /** Free-text terms that survived keyword/stop-word removal. */
   searchTerms: string[];
 };
@@ -57,14 +63,8 @@ export type AssistantPersonItem = {
   name: string;
   position: string | null;
   department: string | null;
-  employeeId: string | null;
   bio: string | null;
   speech: string | null;
-  image: string | null;
-  signatureImage: string | null;
-  email: string | null;
-  phone: string | null;
-  linkedin: string | null;
 };
 
 /** The single public company profile row. */
@@ -81,6 +81,17 @@ export type AssistantCompanyItem = {
   mapUrl: string | null;
   instagramUrl: string | null;
   linkedinUrl: string | null;
+};
+
+/** The project page a chat visitor is currently on. */
+export type AssistantCurrentProject = {
+  property: AssistantPropertyItem;
+  construction: {
+    phase: string;
+    summary: string | null;
+    progressPercent: number;
+    currentStage: { en: string; bn: string } | null;
+  } | null;
 };
 
 /** The whole retrieval result: facts only, no generated prose. */
@@ -105,4 +116,7 @@ export type AssistantAnswer = {
     items: AssistantPersonItem[];
   };
   company: AssistantCompanyItem | null;
+  /** Added by the chat layer: matching knowledge base entries, best first. */
+  knowledge?: KnowledgeMatch[];
+  currentProject?: AssistantCurrentProject | null;
 };

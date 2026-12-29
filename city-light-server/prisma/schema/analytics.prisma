@@ -1,0 +1,25 @@
+/// Daily totals only: no visitor, session or message can be recovered from them.
+model ChatDailyStat {
+  /// Dhaka calendar day.
+  day    DateTime @db.Date
+  metric String   @db.VarChar(24)
+  /// A public slug or bucket name; empty when the metric has no breakdown.
+  key    String   @default("") @db.VarChar(200)
+  count  Int      @default(0)
+  total  Int      @default(0)
+
+  @@id([day, metric, key])
+  @@map("chat_daily_stats")
+}
+
+/// A question the assistant could not answer. Only a hash is kept until enough
+/// separate conversations have asked it for the wording to identify nobody.
+model UnansweredQuestion {
+  hash        String   @id @db.Char(64)
+  count       Int      @default(1)
+  label       String?  @db.VarChar(200)
+  lastAskedAt DateTime @default(now())
+
+  @@index([lastAskedAt])
+  @@map("unanswered_questions")
+}

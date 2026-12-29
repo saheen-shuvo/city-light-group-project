@@ -1,3 +1,4 @@
+import { refuseCrossSite } from "@/lib/server-csrf";
 import {
   isAuthenticatedAdmin,
   savePropertyUpload,
@@ -11,6 +12,12 @@ const MAX_BROCHURE_SIZE_BYTES = 20 * 1024 * 1024;
 const PDF_SIGNATURE = "%PDF-";
 
 export async function POST(request: Request) {
+  const refused = refuseCrossSite(request);
+
+  if (refused) {
+    return refused;
+  }
+
   if (!(await isAuthenticatedAdmin(request))) {
     return unauthorizedUpload();
   }

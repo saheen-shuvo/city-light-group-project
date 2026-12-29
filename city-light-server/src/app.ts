@@ -2,11 +2,14 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 import express, { type Application, type Request, type Response } from "express";
 import config from "./config";
+import { csrfGuard } from "./middleware/csrfGuard";
 import { globalErrorHandler } from "./middleware/globalErrorHandler";
 import { notFound } from "./middleware/notFound";
 import { adminRoutes } from "./module/admin/admin.route";
+import { createAdminVisitRouter, createVisitRouter } from "./module/analytics/visit.route";
 import { AssistantRoutes } from "./module/assistant/assistant.route";
 import { AuthRoutes } from "./module/auth/auth.route";
+import { AdminChatRoutes } from "./module/chat/chat.admin.route";
 import { ChatRoutes } from "./module/chat/chat.route";
 import {
   AdminConstructionStatusRoutes,
@@ -16,6 +19,8 @@ import {
   AdminLandInquiryRoutes,
   LandInquiryRoutes,
 } from "./module/land-inquiry/land-inquiry.route";
+import { AdminLeadRoutes } from "./module/lead/lead.route";
+import { AdminKnowledgeRoutes } from "./module/knowledge/knowledge.route";
 import { PropertyRoutes } from "./module/property/property.route";
 import {
   AdminPropertyInquiryRoutes,
@@ -54,6 +59,9 @@ app.use(
   }),
 );
 
+// Cookie-authenticated routes refuse writes started by other sites.
+app.use(["/api/admin", "/api/auth"], csrfGuard(allowedOrigins));
+
 app.use("/api/auth", AuthRoutes);
 app.use("/api/properties", PropertyRoutes);
 app.use("/api/reviews", ReviewRoutes);
@@ -63,9 +71,14 @@ app.use("/api/property-inquiries", PropertyInquiryRoutes);
 app.use("/api/admin/construction-status", AdminConstructionStatusRoutes);
 app.use("/api/admin/land-inquiries", AdminLandInquiryRoutes);
 app.use("/api/admin/property-inquiries", AdminPropertyInquiryRoutes);
+app.use("/api/admin/chat/knowledge", AdminKnowledgeRoutes);
+app.use("/api/admin/chat", AdminChatRoutes);
+app.use("/api/admin/leads", AdminLeadRoutes);
+app.use("/api/admin/visits", createAdminVisitRouter());
 app.use("/api/admin", adminRoutes);
 app.use("/api/assistant", AssistantRoutes);
 app.use("/api/chat", ChatRoutes);
+app.use("/api/visits", createVisitRouter());
 
 app.get("/", async (req: Request, res: Response) => {
   res.send("city group project server is running");

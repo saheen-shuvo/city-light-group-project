@@ -1,0 +1,82 @@
+enum LeadType {
+  PROPERTY_ENQUIRY
+  SITE_VISIT
+  CONSULTATION
+  LANDOWNER
+  SUPPORT
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  IN_PROGRESS
+  CLOSED
+}
+
+/// A chat visitor's request to be contacted, made with explicit consent.
+/// Contact details are copied from the registration and are unverified.
+model SalesLead {
+  id     String     @id @default(uuid())
+  type   LeadType
+  status LeadStatus @default(NEW)
+
+  fullName String  @db.VarChar(80)
+  phone    String  @db.VarChar(20)
+  email    String? @db.VarChar(254)
+  locale   String  @db.VarChar(2)
+
+  message       String?   @db.VarChar(1000)
+  /// What the visitor told the assistant, in words.
+  requirements  String?   @db.VarChar(500)
+  /// A wish, never a booking.
+  preferredDate DateTime? @db.Date
+
+  propertyId    String?
+  property      Property? @relation(fields: [propertyId], references: [id], onDelete: SetNull)
+  /// Kept readable if the property is later deleted.
+  propertyTitle String?
+
+  visitorId    String?
+  visitor      ChatVisitor? @relation(fields: [visitorId], references: [id], onDelete: SetNull)
+  assignedToId String?
+  assignedTo   Admin?       @relation(fields: [assignedToId], references: [id], onDelete: SetNull)
+  followUpAt   DateTime?    @db.Date
+
+  consentVersion String   @db.VarChar(20)
+  consentedAt    DateTime
+
+  /// When a member of staff first opened it; null is shown as unread.
+  readAt DateTime?
+
+  /// Set while the lead is open, so one request cannot be filed twice.
+  openKey String? @unique @db.Char(64)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  notes LeadNote[]
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+  @@index([assignedToId])
+  @@index([followUpAt])
+  @@index([updatedAt])
+  @@index([visitorId])
+  @@index([readAt])
+  @@map("sales_leads")
+}
+
+model LeadNote {
+  id     String    @id @default(uuid())
+  leadId String
+  lead   SalesLead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  /// NOTE (written by staff), CHANGE (status or assignment) or REPEAT.
+  kind       String   @default("NOTE") @db.VarChar(8)
+  authorName String   @db.VarChar(255)
+  body       String   @db.VarChar(2000)
+  createdAt  DateTime @default(now())
+
+  @@index([leadId, createdAt])
+  @@map("lead_notes")
+}

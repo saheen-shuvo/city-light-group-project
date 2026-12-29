@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { Send, X } from "lucide-react";
 import {
   Dialog,
@@ -12,22 +12,30 @@ import {
 } from "@/components/ui/dialog";
 import { ApiError } from "@/lib/api-client";
 import { askChat } from "@/lib/chat-service";
-import type { ChatHistoryMessage, ChatRole } from "@/lib/types/chat.types";
+import {
+  allowChatHistory,
+  endChatSession,
+  forgetVisitor,
+  hasChatSession,
+  loadChatHistory,
+  readVisitor,
+} from "@/lib/chat-session";
+import ChatLeadForm, { type LeadRequest } from "./ChatLeadForm";
+import ChatListings from "./ChatListings";
+import ChatRegistrationForm from "./ChatRegistrationForm";
+import type { ChatHistoryMessage } from "@/lib/types/chat.types";
 import { useLocale } from "@/lib/providers/locale-provider";
 
 /** Mirrors the backend limits (chat.validation.ts). */
 const MAX_MESSAGE_LENGTH = 500;
 const MAX_HISTORY_MESSAGES = 6;
 
-type UiMessage = {
-  id: string;
-  role: ChatRole;
-  content: string;
-};
+type UiMessage = ChatHistoryMessage & { id: string };
 
 type ChatWidgetProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  projectSlug?: string;
 };
 
 const newId = () =>
@@ -35,7 +43,11 @@ const newId = () =>
     ? crypto.randomUUID()
     : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 
-export default function ChatWidget({ open, onOpenChange }: ChatWidgetProps) {
+export default function ChatWidget({
+  open,
+  onOpenChange,
+  projectSlug,
+}: ChatWidgetProps) {
   const { locale, messages: siteMessages } = useLocale();
   const copy = siteMessages.chatWidget;
 
@@ -45,16 +57,94 @@ export default function ChatWidget({ open, onOpenChange }: ChatWidgetProps) {
   const [errorText, setErrorText] = useState<string | null>(null);
   const [lastFailed, setLastFailed] = useState<string | null>(null);
 
+  // This component only renders in the browser, after the first open, so storage
+  // can be read straight away. A known visitor needs no request at all.
+  const [visitorName, setVisitorName] = useState(
+    () => readVisitor()?.name ?? "",
+  );
+  const [access, setAccess] = useState<"checking" | "form" | "ready">(() =>
+    visitorName ? "ready" : "checking",
+  );
+
+  // Set for visitors who registered before chats were saved.
+  const [consentRequired, setConsentRequired] = useState(false);
+
+  // The follow-up request form, when a visitor has asked for one.
+  const [lead, setLead] = useState<LeadRequest | null>(null);
+
+  // No stored name does not mean no session: ask before showing the form.
+  useEffect(() => {
+    if (access !== "checking") {
+      return;
+    }
+
+    let cancelled = false;
+    hasChatSession()
+      .catch(() => false)
+      .then((active) => {
+        if (!cancelled) {
+          setAccess(active ? "ready" : "form");
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [access]);
+
+  // Restore the saved conversation once per session.
+  useEffect(() => {
+    if (access !== "ready") {
+      return;
+    }
+
+    let cancelled = false;
+    loadChatHistory()
+      .then(({ messages: history, consentRequired: required }) => {
+        if (!cancelled) {
+          setConsentRequired(required);
+          // Anything typed while this was loading wins.
+          setMessages((previous) =>
+            previous.length > 0
+              ? previous
+              : history.map((message) => ({ ...message, id: newId() })),
+          );
+        }
+      })
+      .catch((error) => {
+        if (!cancelled && error instanceof ApiError && error.status === 401) {
+          forgetVisitor();
+          setVisitorName("");
+          setAccess("form");
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [access]);
+
   const listRef = useRef<HTMLDivElement>(null);
+  const lastMessageRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Keep the newest message in view.
+  // Keep the newest message in view. An answer with cards is read from its
+  // first line, so that is scrolled to rather than the last card.
   useEffect(() => {
     const list = listRef.current;
-    if (list) {
-      list.scrollTop = list.scrollHeight;
+    if (!list) {
+      return;
     }
-  }, [messages, isSending, errorText]);
+
+    const last = lastMessageRef.current;
+    list.scrollTop =
+      last && !isSending && !errorText && messages.at(-1)?.cards?.length
+        ? list.scrollTop +
+          last.getBoundingClientRect().top -
+          list.getBoundingClientRect().top -
+          8
+        : list.scrollHeight;
+  }, [messages, isSending, errorText, consentRequired]);
 
   // Focus the field when the panel opens.
   useEffect(() => {
@@ -64,7 +154,7 @@ export default function ChatWidget({ open, onOpenChange }: ChatWidgetProps) {
 
     const timer = window.setTimeout(() => inputRef.current?.focus(), 120);
     return () => window.clearTimeout(timer);
-  }, [open]);
+  }, [open, access]);
 
   const describeError = useCallback(
     (error: unknown) => {
@@ -72,7 +162,7 @@ export default function ChatWidget({ open, onOpenChange }: ChatWidgetProps) {
         if (error.status === 429) {
           return copy.errorRateLimited;
         }
-        if (error.status === 504) {
+        if (error.status === 504 || error.isTimeout) {
           return copy.errorSlow;
         }
       }
@@ -81,6 +171,37 @@ export default function ChatWidget({ open, onOpenChange }: ChatWidgetProps) {
     },
     [copy],
   );
+
+  const endSession = async () => {
+    setErrorText(null);
+    setLastFailed(null);
+
+    try {
+      await endChatSession();
+    } catch (error) {
+      // The cookie may still be valid, so do not pretend it is gone.
+      setErrorText(describeError(error));
+      return;
+    }
+
+    setMessages([]);
+    setLead(null);
+    setInput("");
+    setVisitorName("");
+    setAccess("form");
+  };
+
+  const allowHistory = async () => {
+    setErrorText(null);
+    setLastFailed(null);
+
+    try {
+      await allowChatHistory();
+      setConsentRequired(false);
+    } catch (error) {
+      setErrorText(describeError(error));
+    }
+  };
 
   const send = useCallback(
     async (raw: string) => {
@@ -94,8 +215,12 @@ export default function ChatWidget({ open, onOpenChange }: ChatWidgetProps) {
         .slice(-MAX_HISTORY_MESSAGES)
         .map((message) => ({
           role: message.role,
-          // The API forwards at most 500 characters per earlier turn.
-          content: message.content.slice(0, MAX_MESSAGE_LENGTH),
+          // A signed answer must go back unchanged; the API trims it after
+          // checking the signature.
+          content: message.signature
+            ? message.content
+            : message.content.slice(0, MAX_MESSAGE_LENGTH),
+          signature: message.signature,
         }));
 
       setMessages((previous) => [
@@ -103,25 +228,50 @@ export default function ChatWidget({ open, onOpenChange }: ChatWidgetProps) {
         { id: newId(), role: "user", content: text },
       ]);
       setInput("");
+      setLead(null);
       setErrorText(null);
       setLastFailed(null);
       setIsSending(true);
 
       try {
-        const answer = await askChat({ message: text, locale, history });
+        const answer = await askChat({
+          message: text,
+          locale,
+          history,
+          projectSlug,
+        });
 
         setMessages((previous) => [
           ...previous,
-          { id: newId(), role: "assistant", content: answer.answer },
+          {
+            id: newId(),
+            role: "assistant",
+            content: answer.answer,
+            signature: answer.signature,
+            cards: answer.cards,
+            actions: answer.actions,
+          },
         ]);
       } catch (error) {
+        if (error instanceof ApiError && error.status === 401) {
+          // The session expired. Keep the question for after registering.
+          forgetVisitor();
+          setVisitorName("");
+          // Never carry one session's conversation into the next.
+          setMessages([]);
+          setLead(null);
+          setInput(text);
+          setAccess("form");
+          return;
+        }
+
         setErrorText(describeError(error));
         setLastFailed(text);
       } finally {
         setIsSending(false);
       }
     },
-    [describeError, isSending, locale, messages],
+    [describeError, isSending, locale, messages, projectSlug],
   );
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -133,7 +283,7 @@ export default function ChatWidget({ open, onOpenChange }: ChatWidgetProps) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton={false}
-        className="top-auto bottom-20 left-auto right-4 flex max-h-[min(560px,calc(100dvh-7rem))] w-[calc(100%-2rem)] max-w-sm translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-2xl p-0 sm:right-5 sm:bottom-24"
+        className="top-auto bottom-20 left-auto right-4 flex h-[min(560px,calc(100dvh-7rem))] w-[calc(100%-2rem)] max-w-sm translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-2xl p-0 sm:right-5 sm:bottom-24"
       >
         <DialogHeader className="relative shrink-0 bg-primary px-5 py-4 pr-12 text-primary-foreground">
           <DialogTitle className="text-base text-primary-foreground">
@@ -162,22 +312,77 @@ export default function ChatWidget({ open, onOpenChange }: ChatWidgetProps) {
           aria-atomic="false"
           className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-5 py-4"
         >
-          <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-muted px-4 py-3 text-sm leading-6">
-            {copy.greeting}
-          </div>
-
-          {messages.map((message) => (
-            <div
-              key={message.id}
-              className={
-                message.role === "user"
-                  ? "ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-primary px-4 py-3 text-sm leading-6 text-primary-foreground"
-                  : "max-w-[85%] rounded-2xl rounded-tl-sm bg-muted px-4 py-3 text-sm leading-6"
-              }
-            >
-              {message.content}
+          {access === "ready" && (
+            <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-muted px-4 py-3 text-sm leading-6">
+              {visitorName
+                ? copy.greetingNamed.replace("{name}", () => visitorName)
+                : copy.greeting}
             </div>
+          )}
+
+          {access === "checking" && (
+            <p role="status" className="text-sm text-muted-foreground">
+              {copy.checking}
+            </p>
+          )}
+
+          {access === "form" && (
+            <ChatRegistrationForm
+              onRegistered={(name) => {
+                setVisitorName(name);
+                setAccess("ready");
+              }}
+            />
+          )}
+
+          {access === "ready" && (
+            <button
+              type="button"
+              onClick={() => void endSession()}
+              disabled={isSending}
+              className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {copy.endSession}
+            </button>
+          )}
+
+          {access === "ready" && messages.map((message, index) => (
+            <Fragment key={message.id}>
+              <div
+                ref={index === messages.length - 1 ? lastMessageRef : undefined}
+                className={
+                  message.role === "user"
+                    ? "ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-primary px-4 py-3 text-sm leading-6 text-primary-foreground"
+                    : "max-w-[85%] whitespace-pre-line rounded-2xl rounded-tl-sm bg-muted px-4 py-3 text-sm leading-6"
+                }
+              >
+                {message.content}
+              </div>
+              <ChatListings
+                locale={locale}
+                cards={message.cards}
+                actions={message.actions}
+                onNavigate={() => onOpenChange(false)}
+                onRequest={setLead}
+              />
+            </Fragment>
           ))}
+
+          {access === "ready" && lead && (
+            <ChatLeadForm
+              key={`${lead.kind}:${lead.slug ?? ""}`}
+              request={lead}
+              onClose={() => setLead(null)}
+              onNavigate={() => onOpenChange(false)}
+              onExpired={() => {
+                forgetVisitor();
+                setVisitorName("");
+                setMessages([]);
+                setLead(null);
+                setAccess("form");
+              }}
+            />
+          )}
 
           {isSending && (
             <div
@@ -212,7 +417,7 @@ export default function ChatWidget({ open, onOpenChange }: ChatWidgetProps) {
             </div>
           )}
 
-          {messages.length === 0 && !isSending && (
+          {access === "ready" && messages.length === 0 && !isSending && (
             <div className="flex flex-wrap gap-2 pt-1">
               {copy.suggestions.map((suggestion) => (
                 <button
@@ -226,9 +431,24 @@ export default function ChatWidget({ open, onOpenChange }: ChatWidgetProps) {
               ))}
             </div>
           )}
+
+          {/* Last, so that appearing late moves nothing above it. */}
+          {access === "ready" && consentRequired && (
+            <div className="rounded-2xl border border-border px-4 py-3 text-xs leading-5 text-muted-foreground">
+              <p>{copy.savePrompt}</p>
+              <button
+                type="button"
+                onClick={() => void allowHistory()}
+                className="mt-2 rounded-full border border-border px-3 py-2 text-foreground transition-colors hover:border-primary hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                {copy.saveAllow}
+              </button>
+            </div>
+          )}
         </div>
 
         <form
+          hidden={access !== "ready"}
           onSubmit={handleSubmit}
           className="shrink-0 border-t border-border px-4 pb-3 pt-3"
         >
@@ -245,8 +465,9 @@ export default function ChatWidget({ open, onOpenChange }: ChatWidgetProps) {
               maxLength={MAX_MESSAGE_LENGTH}
               autoComplete="off"
               enterKeyHint="send"
-              disabled={isSending}
-              className="min-w-0 flex-1 rounded-full border border-border bg-background px-4 py-2.5 text-sm outline-none transition-colors focus:border-primary disabled:opacity-60"
+              // Not disabled while waiting: that would throw keyboard focus away.
+              readOnly={isSending}
+              className="min-w-0 flex-1 rounded-full border border-border bg-background px-4 py-2.5 text-base outline-none transition-colors focus:border-primary read-only:opacity-60 sm:text-sm"
             />
             <button
               type="submit"

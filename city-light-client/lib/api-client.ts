@@ -12,9 +12,17 @@ export interface ApiErrorPayload {
 export class ApiError extends Error {
   status?: number;
   payload?: ApiErrorPayload;
+  /** True when the browser gave up waiting; there is no status in that case. */
+  isTimeout: boolean;
 
-  constructor(message: string, status?: number, payload?: ApiErrorPayload) {
+  constructor(
+    message: string,
+    status?: number,
+    payload?: ApiErrorPayload,
+    isTimeout = false,
+  ) {
     super(message);
+    this.isTimeout = isTimeout;
     this.name = "ApiError";
     this.status = status;
     this.payload = payload;
@@ -41,7 +49,9 @@ apiClient.interceptors.response.use(
       error.message ??
       "An unexpected error occurred. Please try again.";
 
-    return Promise.reject(new ApiError(message, status, payload));
+    const isTimeout = error.code === "ECONNABORTED" || error.code === "ETIMEDOUT";
+
+    return Promise.reject(new ApiError(message, status, payload, isTimeout));
   },
 );
 

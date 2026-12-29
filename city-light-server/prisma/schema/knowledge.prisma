@@ -1,0 +1,33 @@
+enum KnowledgeCategory {
+  FAQ
+  SERVICE
+  PROCESS
+  POLICY
+  CONTACT
+  COMPANY
+  OTHER
+}
+
+/// Business answers written by admins for the chatbot. Facts that already live
+/// in other tables (properties, people, company profile) do not belong here.
+/// At least one language has both a title and content.
+model KnowledgeEntry {
+  id       String            @id @default(uuid())
+  category KnowledgeCategory @default(FAQ)
+
+  titleEn   String? @db.VarChar(200)
+  contentEn String? @db.VarChar(2000)
+  titleBn   String? @db.VarChar(200)
+  contentBn String? @db.VarChar(2000)
+  /// Extra words visitors might use, in either language.
+  keywords  String? @db.VarChar(500)
+
+  isPublished Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isPublished, category])
+  @@index([updatedAt])
+  @@map("knowledge_entries")
+}

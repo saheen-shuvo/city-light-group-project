@@ -838,6 +838,23 @@
     }
   },
   "chatWidget": {
+    "lead": {
+      "message": "Anything we should know? (optional)",
+      "date": "Preferred visit date (optional)",
+      "consent": "I agree that City Light Properties may contact me about this request, using the name and phone number I registered with and what I told the assistant.",
+      "consentRequired": "Please tick the box so we may contact you.",
+      "submit": "Send request",
+      "sending": "Sending…",
+      "cancel": "Cancel",
+      "close": "Close",
+      "error": "We could not send your request. Please try again or call us.",
+      "call": "Call {phone}",
+      "propertyForm": "Use the form on the project page instead",
+      "landForm": "Use the detailed land form instead",
+      "contactPage": "Other ways to contact us"
+    },
+    "savePrompt": "Save this chat so you can continue later? City Light Properties will keep your messages with your details. A third-party AI service processes chat messages, so don't type personal details.",
+    "saveAllow": "Save my chat",
     "buttonLabel": "Chat with City Light AI",
     "title": "City Light AI",
     "subtitle": "Your Real Estate Assistant",
@@ -855,6 +872,25 @@
       "How can I find property prices and availability?",
       "How can I schedule a site visit?"
     ],
+    "greetingNamed": "Hello {name}! Welcome to City Light Properties Ltd. Ask me about our projects, property information, construction updates or contact details. How may I assist you today?",
+    "checking": "Opening chat...",
+    "endSession": "Not you? End this session",
+    "register": {
+      "intro": "Introduce yourself to start chatting.",
+      "name": "Name",
+      "phone": "Phone number",
+      "email": "Email (optional)",
+      "consent": "I agree that City Light Properties may save these details and this chat to answer my enquiry and remember my name on this device. A third-party AI service processes chat messages, so don't type personal details there.",
+      "submit": "Start chat",
+      "submitting": "Starting...",
+      "errors": {
+        "name": "Please enter your name.",
+        "phone": "Please enter a valid phone number.",
+        "email": "Please enter a valid email address.",
+        "consent": "Please accept to continue.",
+        "invalid": "Please check your details and try again."
+      }
+    },
     "disclaimer": "AI-generated responses are based on available company information and may not reflect the latest updates. Please contact our team to confirm property prices, availability and other important details."
   }
 }
