@@ -23,17 +23,14 @@ export function PropertyDetailsSkeleton() {
         ))}
       </div>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-4">
           <Skeleton className="h-5 w-32" />
           <Skeleton className="h-14 w-4/5" />
           <Skeleton className="h-4 w-2/3" />
           <Skeleton className="h-28 w-full" />
         </div>
-        <div className="space-y-6">
-          <Skeleton className="h-96 w-full rounded-[6px]" />
-          <Skeleton className="h-80 w-full rounded-[6px]" />
-        </div>
+        <Skeleton className="h-96 w-full rounded-[6px]" />
       </div>
     </div>
   );

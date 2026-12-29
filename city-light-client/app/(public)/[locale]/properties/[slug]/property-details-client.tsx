@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, Building2 } from "lucide-react";
 import Footer from "@/components/public/layout/Footer";
 import Navbar from "@/components/public/layout/Navbar";
-import { NewsletterSection } from "@/components/public/property/newsletter-section";
+import { PropertyAmenities } from "@/components/public/property/property-amenities";
 import { PropertyAtAGlance } from "@/components/public/property/property-at-a-glance";
 import { PropertyConstructionProgress } from "@/components/public/property/property-construction-progress";
 import { PropertyDetailsSkeleton } from "@/components/public/property/property-details-skeleton";
@@ -16,10 +16,6 @@ import {
   PropertyLocation,
   PropertyVideo,
 } from "@/components/public/property/property-media-sections";
-import {
-  PropertyAmenities,
-  PropertySpecifications,
-} from "@/components/public/property/property-specifications";
 import { PropertySummary } from "@/components/public/property/property-summary";
 import ScrollReveal from "@/components/public/shared/ScrollReveal";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -43,13 +39,7 @@ function PropertyBreadcrumb() {
   );
 }
 
-function PropertyPageShell({
-  children,
-  showNewsletter,
-}: {
-  children: ReactNode;
-  showNewsletter: boolean;
-}) {
+function PropertyPageShell({ children }: { children: ReactNode }) {
   const { locale, messages } = useLocale();
 
   return (
@@ -58,7 +48,6 @@ function PropertyPageShell({
       <main className="px-5 pb-20 pt-28 sm:px-8 sm:pt-32 lg:px-12">
         <div className="mx-auto max-w-[1320px]">{children}</div>
       </main>
-      {showNewsletter ? <NewsletterSection /> : null}
       <Footer
         locale={locale}
         messages={messages.footer}
@@ -82,21 +71,19 @@ function PropertyDetailsContent({
         <PropertyGallery key={property.id} property={property} />
       </div>
 
-      <div className="mt-10 grid min-w-0 gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-[auto_1fr] xl:grid-cols-[minmax(0,1fr)_420px]">
-        <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+      <div className="mt-10 grid min-w-0 gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[auto_1fr] xl:gap-x-16">
+        <div className="min-w-0 space-y-10 lg:col-start-1 lg:row-start-1">
           <PropertySummary property={property} />
+          <PropertyAtAGlance property={property} />
         </div>
 
         <aside className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <PropertyAtAGlance property={property} />
-          {/* Only the form sticks: both cards together are taller than a screen. */}
-          <div className="mt-6 min-w-0 lg:sticky lg:top-24">
+          <div className="min-w-0 lg:sticky lg:top-24">
             <PropertyInquiryForm property={property} />
           </div>
         </aside>
 
         <div className="min-w-0 space-y-10 lg:col-start-1 lg:row-start-2">
-          <PropertySpecifications property={property} />
           <PropertyAmenities property={property} />
           <PropertyFloorPlans property={property} />
           <PropertyVideo property={property} />
@@ -190,7 +177,7 @@ export default function PropertyDetailsClient({
     error instanceof Error ? error.message : messages.property.pleaseTryAgain;
 
   return (
-    <PropertyPageShell showNewsletter={Boolean(property)}>
+    <PropertyPageShell>
       <PropertyBreadcrumb />
 
       {isPending ? (

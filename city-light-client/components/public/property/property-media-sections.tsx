@@ -1,13 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Expand, MapPin, Play } from "lucide-react";
+import { ArrowUpRight, Expand, Play } from "lucide-react";
 import PropertyImage from "@/components/public/shared/PropertyImage";
 import { PropertyLightbox } from "@/components/public/property/property-lightbox";
-import { PropertySectionHeading } from "@/components/public/property/property-section-heading";
+import {
+  PropertySectionHeading,
+  sectionActionClassName,
+} from "@/components/public/property/property-section-heading";
 import {
   getPropertyFloorPlans,
-  getPropertyLocation,
   getPropertyMapQuery,
   getYouTubeVideoId,
 } from "@/lib/property-format";
@@ -21,7 +23,6 @@ interface PropertyMediaProps {
 export function PropertyLocation({ property }: PropertyMediaProps) {
   const { messages } = useLocale();
   const text = messages.property.media;
-  const location = getPropertyLocation(property);
   const mapQuery = getPropertyMapQuery(property);
 
   if (!mapQuery) {
@@ -35,48 +36,29 @@ export function PropertyLocation({ property }: PropertyMediaProps) {
     <section aria-labelledby="location-title" className="reveal border-t border-border pt-10">
       <PropertySectionHeading
         id="location-title"
-        eyebrow={text.setting}
         title={text.location}
-        description={text.locationDescription}
-      />
-
-      <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-        <div className="rounded-[6px] border border-border bg-card p-6">
-          <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary-text">
-            <MapPin size={20} aria-hidden="true" />
-          </span>
-          {location ? (
-            <>
-              <p className="mt-5 text-[10px] font-semibold uppercase tracking-[0.24em] text-primary-text">
-                {text.address}
-              </p>
-              <p className="mt-2 text-lg leading-7 text-foreground">
-                {location}
-              </p>
-            </>
-          ) : null}
-
+        action={
           <a
             href={mapLinkUrl}
             target="_blank"
             rel="noreferrer"
-            className="mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary-text underline-offset-4 hover:underline"
+            className={sectionActionClassName}
           >
             {text.openMaps}
-            <ArrowUpRight size={14} aria-hidden="true" />
+            <ArrowUpRight size={15} aria-hidden="true" />
           </a>
-        </div>
+        }
+      />
 
-        <div className="relative min-h-[320px] overflow-hidden rounded-[6px] border border-border bg-muted">
-          <iframe
-            title={`${text.location}: ${property.title}`}
-            src={mapEmbedUrl}
-            loading="lazy"
-            allowFullScreen
-            referrerPolicy="no-referrer-when-downgrade"
-            className="absolute inset-0 h-full w-full border-0"
-          />
-        </div>
+      <div className="relative mt-6 aspect-[4/3] overflow-hidden rounded-[6px] bg-muted sm:aspect-[16/8]">
+        <iframe
+          title={`${text.location}: ${property.title}`}
+          src={mapEmbedUrl}
+          loading="lazy"
+          allowFullScreen
+          referrerPolicy="no-referrer-when-downgrade"
+          className="absolute inset-0 h-full w-full border-0"
+        />
       </div>
     </section>
   );
@@ -100,9 +82,7 @@ export function PropertyFloorPlans({ property }: PropertyMediaProps) {
     >
       <PropertySectionHeading
         id="floor-plans-title"
-        eyebrow={text.eyebrow}
         title={text.title}
-        description={text.description}
       />
 
       <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
@@ -163,12 +143,10 @@ export function PropertyVideo({ property }: PropertyMediaProps) {
     >
       <PropertySectionHeading
         id="property-video-title"
-        eyebrow={text.eyebrow}
         title={text.title}
-        description={text.description}
       />
 
-      <div className="relative mt-6 aspect-video overflow-hidden rounded-[6px] border border-border bg-muted">
+      <div className="relative mt-6 aspect-video overflow-hidden rounded-[6px] bg-muted">
         {isPlaying ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`}

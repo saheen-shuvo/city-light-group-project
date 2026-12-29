@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, Expand, ImageOff, Images } from "lucide-react";
+import { ChevronLeft, ChevronRight, ImageOff, Images } from "lucide-react";
 import PropertyImage from "@/components/public/shared/PropertyImage";
 import { PropertyLightbox } from "@/components/public/property/property-lightbox";
 import {
@@ -49,7 +49,7 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
 
   return (
     <section aria-label={text.photoGallery.replace("{title}", property.title)}>
-      <div className="group relative overflow-hidden rounded-[6px] border border-border bg-muted">
+      <div className="group relative overflow-hidden rounded-[6px] bg-muted">
         <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/9]">
           <PropertyImage
             src={images[activeIndex]}
@@ -69,21 +69,10 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
             className="absolute inset-0 z-10 cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-ring"
           />
 
-          <div className="absolute left-4 top-4 z-20 flex flex-wrap gap-2">
-            <span className="rounded-full border border-primary/30 bg-primary/15 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-text backdrop-blur">
-              {messages.property.statuses[property.status]}
-            </span>
-            {property.isFeatured ? (
-              <span className="rounded-full bg-primary px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary-foreground">
-                {messages.propertyCard.featured}
-              </span>
-            ) : null}
-          </div>
-
           <button
             type="button"
             onClick={() => setIsLightboxOpen(true)}
-            className="absolute right-4 top-4 z-20 inline-flex items-center gap-2 rounded-full border border-border bg-background/85 px-3 py-2 text-[11px] font-semibold text-foreground backdrop-blur transition-colors hover:bg-muted"
+            className="absolute bottom-4 right-4 z-20 inline-flex items-center gap-2 rounded-full border border-border bg-background/85 px-3 py-2 text-[11px] font-semibold text-foreground backdrop-blur transition-colors hover:bg-muted"
           >
             <Images size={15} aria-hidden="true" />
             <span className="hidden sm:inline">{text.viewAllPhotos}</span>
@@ -111,12 +100,6 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
             </>
           ) : null}
 
-          <div className="absolute bottom-4 left-4 z-20 inline-flex items-center gap-2 rounded-full border border-border bg-background/85 px-3 py-1.5 text-[11px] font-medium text-foreground backdrop-blur">
-            <Expand size={13} aria-hidden="true" />
-            <span className="tabular-nums" aria-live="polite">
-              {activeIndex + 1} / {total}
-            </span>
-          </div>
         </div>
       </div>
 

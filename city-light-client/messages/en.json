@@ -241,41 +241,19 @@
     "tryAgain": "Try Again",
     "pleaseTryAgain": "Please try again in a moment.",
     "locationNotSpecified": "Location not specified",
-    "listed": "Listing Date",
     "labels": {
       "price": "Property Price",
       "onRequest": "Price on Request",
-      "atAGlance": "Property Overview",
+      "atAGlance": "At a Glance",
       "type": "Property Type",
-      "category": "Property Category",
       "bedrooms": "Bedrooms",
       "bathrooms": "Bathrooms",
       "area": "Property Size",
-      "location": "Project Location",
-      "listed": "Listing Date",
-      "featuredListing": "Featured Project",
       "launchDate": "Launch Date"
     },
     "specifications": {
-      "eyebrow": "Development Overview",
-      "title": "Project Specifications",
-      "description": "Explore detailed project specifications, architectural design, building features, unit configurations and completion schedule.",
-      "project": {
-        "title": "Project Information",
-        "description": "Architectural design consultant and project completion details."
-      },
-      "building": {
-        "title": "Land & Building Specifications",
-        "description": "Detailed information on land area, building structure, floor levels, parking facilities and vertical circulation."
-      },
-      "units": {
-        "title": "Property Unit Specifications",
-        "description": "Explore unit configurations, floor distribution, bedrooms and bathrooms."
-      },
       "amenities": {
-        "eyebrow": "Lifestyle & Convenience",
-        "title": "Property Amenities & Facilities",
-        "description": "Discover the amenities, building facilities and services available within the development."
+        "title": "Amenities & Facilities"
       },
       "fields": {
         "designConsultant": "Design Consultant",
@@ -289,9 +267,7 @@
         "liftCount": "Number of Lifts",
         "staircaseCount": "Number of Staircases",
         "unitsPerFloor": "Units per Floor",
-        "totalUnits": "Total Property Units",
-        "bedrooms": "Bedrooms",
-        "bathrooms": "Bathrooms"
+        "totalUnits": "Total Property Units"
       }
     },
     "gallery": {
@@ -300,16 +276,14 @@
       "photoGallery": "{title} – Property Image Gallery",
       "photo": "{title} – Property Image {number}",
       "openFullScreen": "Open full-screen property gallery",
-      "viewAllPhotos": "View All Images",
+      "viewAllPhotos": "View All Photos",
       "previousPhoto": "Previous image",
       "nextPhoto": "Next image",
       "viewPhoto": "View property image {number}",
       "galleryDescription": "Full-screen property image gallery. Use the arrow keys to navigate between images."
     },
     "inquiry": {
-      "eyebrow": "Property Inquiry",
       "title": "Request Property Information",
-      "description": "Interested in this property? Contact our sales team for pricing, availability, booking information or to schedule a site visit.",
       "fullName": "Full Name",
       "yourName": "Enter your full name",
       "email": "Email Address",
@@ -333,12 +307,8 @@
       "errorServer": "Your request could not be sent. Please try again or call us."
     },
     "media": {
-      "setting": "Location & Connectivity",
-      "location": "Project Location",
-      "locationDescription": "Explore the project location, surrounding neighbourhood and accessibility to nearby destinations.",
-      "address": "Project Address",
-      "openMaps": "View on Google Maps",
-      "mapUnavailable": "Project location map is currently unavailable."
+      "location": "Location",
+      "openMaps": "View on Google Maps"
     },
     "newsletter": {
       "eyebrow": "Stay Updated",
@@ -373,21 +343,14 @@
       "download": "Download Brochure"
     },
     "floorPlans": {
-      "eyebrow": "Layout & Design",
       "title": "Floor Plans",
-      "description": "Explore the unit layouts. Select a plan to view it full screen.",
       "plan": "{title} – Floor Plan {number}",
       "view": "View floor plan {number}"
     },
     "video": {
-      "eyebrow": "Property Film",
       "title": "Property Video",
-      "description": "Take a closer look at the project.",
       "play": "Play video: {title}",
       "frameTitle": "{title} – Property Video"
-    },
-    "construction": {
-      "eyebrow": "Development Progress"
     }
   },
   "faq": {
