@@ -10,6 +10,8 @@
     "constructionStatusDescription": "Stay informed about the latest construction progress and development milestones of our ongoing projects.",
     "landAcquisitionTitle": "Land Acquisition & Joint Ventures in Dhaka",
     "landAcquisitionDescription": "Submit your land development proposal to City Light Properties Ltd. and explore joint venture opportunities for real estate development in Dhaka.",
+    "nrbTitle": "Apartments in Dhaka for NRB Buyers",
+    "nrbDescription": "Non-Resident Bangladeshis can explore City Light Properties Ltd. projects in Dhaka, contact our team and follow construction progress from abroad.",
     "careersTitle": "Careers & Job Vacancies",
     "careersDescription": "View current job vacancies at City Light Properties Ltd. in Dhaka and apply by email.",
     "contactTitle": "Contact Us",
@@ -25,6 +27,7 @@
     "constructionStatus": "Construction Progress",
     "landAcquisition": "Land Acquisition",
     "testimonials": "Testimonials",
+    "nrb": "NRB Buyers",
     "careers": "Careers",
     "contact": "Contact Us",
     "menu": "Menu",
@@ -422,6 +425,7 @@
     "properties": "Our Projects",
     "about": "About Us",
     "services": "Our Services",
+    "nrb": "NRB Buyers",
     "careers": "Careers",
     "contact": "Contact Us",
     "getInTouch": "Contact Information",
@@ -583,6 +587,99 @@
       "optional": "Optional"
     },
     "quality": "City Light Properties Ltd. prioritizes responsible development in accordance with RAJUK regulations, the Bangladesh National Building Code (BNBC), and applicable building standards. Our approach emphasizes structural integrity, earthquake resistance, fire safety, green spaces, and accessible architectural design."
+  },
+  "nrbPage": {
+    "eyebrow": "For Non-Resident Bangladeshis",
+    "title": "A Home in Dhaka, Wherever You Live",
+    "description": "Explore our projects, ask questions and follow construction from abroad.",
+    "whatsapp": "Chat on WhatsApp",
+    "whatsappMessage": "Hello, I live abroad and would like to know about buying an apartment in Dhaka.",
+    "browse": "Explore Our Projects",
+    "highlights": [
+      {
+        "title": "Established in 2004",
+        "description": "City Light Properties Ltd. develops homes and commercial spaces in Dhaka."
+      },
+      {
+        "title": "Talk to us from anywhere",
+        "description": "Reach our team by WhatsApp, phone or email."
+      },
+      {
+        "title": "Progress you can check online",
+        "description": "See construction updates for our projects on this website."
+      }
+    ],
+    "projects": {
+      "eyebrow": "Our Projects",
+      "title": "Start With a Closer Look",
+      "description": "Open a project to see its photos, details and location.",
+      "viewAll": "View all projects",
+      "empty": "Our projects could not be shown right now. Please see the projects page or contact our team."
+    },
+    "steps": {
+      "eyebrow": "How It Works",
+      "title": "Four Steps From Abroad",
+      "description": "You can do the first steps online. Our team helps you with the rest.",
+      "items": [
+        {
+          "title": "Choose online",
+          "description": "Compare projects, apartment sizes and amenities on our website."
+        },
+        {
+          "title": "Talk to our team",
+          "description": "Ask about current prices, available units and payment options."
+        },
+        {
+          "title": "Send someone you trust",
+          "description": "Can't travel? A family member can visit the project for you. Send a visit request from the project page."
+        },
+        {
+          "title": "Follow the progress",
+          "description": "Check construction updates online whenever you like."
+        }
+      ]
+    },
+    "checklist": {
+      "eyebrow": "Buy With Confidence",
+      "title": "Check These Before You Buy",
+      "description": "Distance makes paperwork even more important. Ask our team for the documents of the project you like.",
+      "items": [
+        "Property ownership documents",
+        "Approved building plan and development approvals",
+        "Sale agreement, including the payment schedule",
+        "Registration requirements and costs"
+      ],
+      "note": "Please ask a qualified lawyer to review everything before you buy. This is general information, not legal advice."
+    },
+    "faq": {
+      "eyebrow": "Common Questions",
+      "title": "Questions From Buyers Abroad",
+      "description": "Need an answer that isn't here? Our team is happy to help.",
+      "cta": "Have more questions? Contact our team",
+      "listLabel": "Questions from buyers abroad",
+      "items": [
+        {
+          "question": "Can I start the process while living abroad?",
+          "answer": "Yes. You can explore our projects online and contact our team by WhatsApp, phone or email. They will explain the next steps for the project you choose."
+        },
+        {
+          "question": "Can someone visit a project for me?",
+          "answer": "Yes. A family member or someone you trust can visit. Send a visit request from the project page with their name and phone number, and our team will confirm the time."
+        },
+        {
+          "question": "How do I get the price and payment details?",
+          "answer": "Published prices are shown on the project page. For other prices, available units and payment options, please contact our team, as these depend on the project."
+        },
+        {
+          "question": "Can I book or pay on this website?",
+          "answer": "No. Online booking and payment are not available on our website. Please confirm all payment details directly with our office before sending money."
+        },
+        {
+          "question": "Can someone sign the documents for me?",
+          "answer": "This usually needs a power of attorney. The rules depend on your situation, so please ask a qualified lawyer in Bangladesh before you decide."
+        }
+      ]
+    }
   },
   "careersPage": {
     "title": "Build Your Career With City Light Properties Ltd.",

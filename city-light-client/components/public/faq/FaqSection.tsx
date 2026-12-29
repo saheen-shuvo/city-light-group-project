@@ -3,12 +3,17 @@
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { localizedPath } from "@/lib/i18n";
+import { localizedPath, type Messages } from "@/lib/i18n";
 import { useLocale } from "@/lib/providers/locale-provider";
 
-export default function FaqSection() {
+type FaqSectionProps = {
+  /** Questions to show. Defaults to the general FAQ used on the home page. */
+  content?: Messages["faq"];
+};
+
+export default function FaqSection({ content }: FaqSectionProps) {
   const { locale, messages } = useLocale();
-  const faq = messages.faq;
+  const faq = content ?? messages.faq;
   const baseId = useId();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const triggerRefs = useRef<Array<HTMLButtonElement | null>>([]);

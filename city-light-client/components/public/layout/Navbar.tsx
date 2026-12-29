@@ -47,6 +47,10 @@ export default function Navbar() {
       href: localizedPath(locale, "/testimonials"),
     },
     {
+      label: messages.navigation.nrb,
+      href: localizedPath(locale, "/nrb"),
+    },
+    {
       label: messages.navigation.careers,
       href: localizedPath(locale, "/careers"),
     },

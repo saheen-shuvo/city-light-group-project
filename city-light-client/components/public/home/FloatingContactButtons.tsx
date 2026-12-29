@@ -23,6 +23,7 @@ import {
 import { siteConfig } from "@/lib/site.config";
 import { localizedPath } from "@/lib/i18n";
 import { useLocale } from "@/lib/providers/locale-provider";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 // The chat panel is only downloaded when a visitor reaches for it. If the
 // download fails, the page keeps working without the panel.
@@ -37,11 +38,6 @@ const WHATSAPP_MESSAGE = "Hi, I would like to know about...";
 // The AI assistant calls our own /api/chat endpoint. Keep the explicit
 // NEXT_PUBLIC_RAG_ENABLED=false opt-out for deployments that cannot use it.
 const RAG_ENABLED = process.env.NEXT_PUBLIC_RAG_ENABLED !== "false";
-
-function formatWhatsAppNumber(number: string) {
-  const digits = number.replace(/\D/g, "");
-  return digits.startsWith("0") ? `880${digits.slice(1)}` : digits;
-}
 
 export default function FloatingContactButtons({
   projectSlug,
@@ -68,7 +64,7 @@ export default function FloatingContactButtons({
       label: messages.contactActions.whatsapp,
       icon: MessageCircle,
       href: siteConfig.contact.whatsapp
-        ? `https://wa.me/${formatWhatsAppNumber(siteConfig.contact.whatsapp)}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
+        ? getWhatsAppUrl(WHATSAPP_MESSAGE)
         : localizedPath(locale, "/contact"),
       target: "_blank",
       rel: "noopener noreferrer",
@@ -90,7 +86,7 @@ export default function FloatingContactButtons({
       return;
     }
 
-    const whatsappUrl = `https://wa.me/${formatWhatsAppNumber(siteConfig.contact.whatsapp)}?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = getWhatsAppUrl(message);
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
 

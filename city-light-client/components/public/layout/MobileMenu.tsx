@@ -77,18 +77,18 @@ export default function MobileMenu({
           backgroundImage:
             "repeating-linear-gradient(60deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 18px), repeating-linear-gradient(-60deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 18px)",
         }}
-        className={`fixed right-0 top-0 z-[70] flex h-full w-[min(420px,100vw)] flex-col overflow-y-auto overflow-x-hidden text-white shadow-2xl transition-transform motion-reduce:transition-none ${EASE} ${
+        className={`fixed right-0 top-0 z-[70] flex h-full w-[min(420px,100vw)] flex-col overflow-y-auto overflow-x-hidden [scrollbar-width:none] text-white shadow-2xl transition-transform motion-reduce:transition-none ${EASE} ${
           isOpen
             ? "translate-x-0 duration-[900ms]"
             : "translate-x-full duration-500"
         }`}
       >
-        {/* Close button */}
+        {/* Close button: z-10 keeps it above the menu heading beside it */}
         <button
           type="button"
           aria-label={messages.navigation.closeMenu}
           onClick={onClose}
-          className={`absolute right-6 top-6 flex size-12 items-center justify-center rounded-full border-2 border-white text-white transition-all hover:bg-card hover:text-foreground motion-reduce:transition-none ${EASE} ${
+          className={`absolute right-6 top-6 z-10 flex size-12 items-center justify-center rounded-full border-2 border-white text-white transition-all hover:bg-card hover:text-foreground motion-reduce:transition-none ${EASE} ${
             isOpen
               ? "rotate-0 scale-100 delay-300 duration-700"
               : "-rotate-180 scale-50 duration-300"
@@ -97,22 +97,26 @@ export default function MobileMenu({
           <X size={22} strokeWidth={2.4} />
         </button>
 
-        {/* Menu content */}
+        {/* Fills the drawer, with the links as one evenly spaced, centred group. */}
         <nav
           aria-label={messages.navigation.mobileNavigation}
-          className="my-auto px-8 pb-16 pt-28 sm:px-10"
+          className="flex flex-1 flex-col px-8 py-6 sm:px-10"
         >
-          <h2 style={delay(0)} className={`mb-8 text-[28px] font-semibold ${reveal}`}>
+          <h2 style={delay(0)} className={`mb-2 text-[28px] font-semibold leading-[3rem] ${reveal}`}>
             {messages.navigation.menu}
           </h2>
-          <ul>
+          <ul className="flex flex-1 flex-col justify-center">
             {navigation.map((item, index) => (
-              <li key={item.label} style={delay(index + 1)} className={reveal}>
+              <li
+                key={item.label}
+                style={delay(index + 1)}
+                className={`flex max-h-[calc(1.5rem+4dvh)] flex-1 ${reveal}`}
+              >
                 <a
                   href={item.href}
                   onClick={onClose}
                   aria-current={item.isActive ? "page" : undefined}
-                  className={`group flex items-center gap-3 py-3.5 text-[17px] transition-colors hover:text-gold-soft ${
+                  className={`group flex flex-1 items-center gap-3 py-1 text-[17px] transition-colors hover:text-gold-soft ${
                     item.isActive ? "text-gold-soft" : "text-white/85"
                   }`}
                 >
@@ -127,7 +131,7 @@ export default function MobileMenu({
               </li>
             ))}
           </ul>
-          <div style={delay(navigation.length + 1)} className={`mt-8 ${reveal}`}>
+          <div style={delay(navigation.length + 1)} className={`mt-2 ${reveal}`}>
             {languageSwitcher}
           </div>
         </nav>

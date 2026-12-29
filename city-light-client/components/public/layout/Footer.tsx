@@ -25,6 +25,7 @@ export default function Footer({
     { label: messages.properties, href: localizedPath(locale, "/properties") },
     { label: messages.about, href: localizedPath(locale, "/about") },
     { label: messages.services, href: localizedPath(locale, "/about") },
+    { label: messages.nrb, href: localizedPath(locale, "/nrb") },
     { label: messages.careers, href: localizedPath(locale, "/careers") },
     { label: messages.contact, href: localizedPath(locale, "/contact") },
   ];
