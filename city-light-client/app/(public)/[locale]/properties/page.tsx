@@ -5,6 +5,7 @@ import PropertiesClient, {
 import { isLocale, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
 import { localizedMetadata } from "@/lib/seo";
+import { siteUrl } from "@/lib/site-url";
 import {
   getPublicPropertiesForPage,
   getPublicPropertyFilterOptionsForPage,
@@ -68,8 +69,11 @@ export async function generateMetadata({
 }
 
 export default async function PropertiesPage({
+  params,
   searchParams,
 }: PropertiesPageProps) {
+  const { locale: localeParam } = await params;
+  const locale: Locale = isLocale(localeParam) ? localeParam : "en";
   const query = await searchParams;
   const initialFilters = parseInitialFilters(query);
 
@@ -96,12 +100,40 @@ export default async function PropertiesPage({
       ? filterOptionsResult.value
       : undefined;
 
+  const isFiltered = Object.values(initialFilters).some(Boolean);
+  const itemList =
+    !isFiltered && initialData?.properties.length
+      ? {
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          itemListElement: initialData.properties.map((property, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: property.title,
+            url: new URL(
+              `/${locale}/properties/${encodeURIComponent(property.slug)}`,
+              siteUrl,
+            ).toString(),
+          })),
+        }
+      : null;
+
   return (
-    <PropertiesClient
-      key={JSON.stringify(initialFilters)}
-      initialData={initialData}
-      filterOptions={filterOptions}
-      initialFilters={initialFilters}
-    />
+    <>
+      {itemList ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(itemList).replace(/</g, "\\u003c"),
+          }}
+        />
+      ) : null}
+      <PropertiesClient
+        key={JSON.stringify(initialFilters)}
+        initialData={initialData}
+        filterOptions={filterOptions}
+        initialFilters={initialFilters}
+      />
+    </>
   );
 }

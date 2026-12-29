@@ -4,8 +4,8 @@
     "siteDescription": "Explore residential properties, ongoing real estate projects, and land development opportunities with City Light Properties in Bangladesh.",
     "homeTitle": "Real Estate & Property Development",
     "homeDescription": "Discover quality residential developments, explore our property portfolio, and find your next home with City Light Properties.",
-    "propertiesTitle": "Our Properties",
-    "propertiesDescription": "Explore our portfolio of residential properties, including project details, amenities, locations, and availability.",
+    "propertiesTitle": "Residential Projects & Apartments in Dhaka",
+    "propertiesDescription": "Explore City Light Properties' residential projects and apartments in Dhaka, with locations, unit sizes and the current status of each real estate development.",
     "constructionStatusTitle": "Construction Progress",
     "constructionStatusDescription": "Stay informed about the latest construction progress and development milestones of our ongoing projects.",
     "landAcquisitionTitle": "Land Acquisition & Joint Ventures in Dhaka",
@@ -177,7 +177,7 @@
   "listing": {
     "eyebrow": "Our Portfolio",
     "title": "Explore Our Projects",
-    "description": "Discover our portfolio of residential, commercial and land development projects. Find the right property based on your preferred location, property type and project status.",
+    "description": "Discover thoughtfully designed developments that bring together architectural excellence, modern living and lasting value.",
     "searchLabel": "Search Properties",
     "searchPlaceholder": "Project name, location or keyword",
     "category": "Category",
@@ -205,7 +205,12 @@
     "previous": "Previous",
     "next": "Next",
     "page": "Page",
-    "of": "of"
+    "of": "of",
+    "resultsHeading": "Residential & Property Projects",
+    "viewProject": "View Project Details",
+    "imageAlt": "{title}, {category} project in {location}",
+    "sqft": "sq ft",
+    "katha": "Katha"
   },
   "propertyCard": {
     "featured": "Featured",

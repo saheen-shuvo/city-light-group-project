@@ -11,6 +11,8 @@ interface PropertyImageProps {
   imageClassName: string;
   fallbackClassName: string;
   priority?: boolean;
+  /** Resize local images with next/image. Remote URLs are always served as is. */
+  optimize?: boolean;
 }
 
 export default function PropertyImage({
@@ -20,6 +22,7 @@ export default function PropertyImage({
   imageClassName,
   fallbackClassName,
   priority = false,
+  optimize = false,
 }: PropertyImageProps) {
   const [failedSource, setFailedSource] = useState<string | null>(null);
   const source = src?.trim();
@@ -42,7 +45,7 @@ export default function PropertyImage({
       alt={alt}
       fill
       sizes={sizes}
-      unoptimized
+      unoptimized={!(optimize && source.startsWith("/"))}
       priority={priority}
       className={imageClassName}
       onError={() => setFailedSource(source)}
