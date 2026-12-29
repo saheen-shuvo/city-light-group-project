@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import PropertyCard from "@/components/public/home/PropertyCard";
+import PortfolioCard from "@/components/public/property/portfolio-card";
 import SectionHeading from "@/components/public/shared/SectionHeading";
 import { useFeaturedProperties } from "@/hooks/use-public-properties";
 import { useLocale } from "@/lib/providers/locale-provider";
@@ -49,9 +49,9 @@ export default function FeaturedProperties({
               <div
                 key={index}
                 aria-hidden="true"
-                className="animate-pulse overflow-hidden rounded-[6px] bg-card"
+                className="animate-pulse overflow-hidden rounded-lg bg-card"
               >
-                <div className="aspect-[1.42] bg-muted" />
+                <div className="aspect-[4/3] bg-muted" />
                 <div className="space-y-3 p-5 sm:p-6">
                   <div className="h-3 w-1/3 rounded bg-muted" />
                   <div className="h-6 w-2/3 rounded bg-muted" />
@@ -87,7 +87,7 @@ export default function FeaturedProperties({
           {!isPending &&
             !isError &&
             data?.properties.map((property) => (
-              <PropertyCard key={property.id} property={property} />
+              <PortfolioCard key={property.id} property={property} />
             ))}
         </div>
       </div>

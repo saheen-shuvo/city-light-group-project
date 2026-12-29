@@ -10,18 +10,14 @@ import {
   getPropertyLocation,
 } from "@/lib/property-format";
 import { useLocale } from "@/lib/providers/locale-provider";
-import type { Property, PropertyStatus } from "@/lib/types/property.types";
+import type { Property } from "@/lib/types/property.types";
 
-const statusDot: Record<PropertyStatus, string> = {
-  UPCOMING: "bg-gold",
-  ONGOING: "bg-amber-600",
-  COMPLETED: "bg-success",
-};
-
+// Clear glass: a faint tint over the blurred photo. The text shadow keeps the
+// words readable on bright skies.
 const badgeClassName =
-  "inline-flex items-center gap-1.5 rounded-[3px] px-2.5 py-1 text-[11px] font-semibold uppercase leading-4 tracking-[0.12em]";
+  "rounded-sm border border-(--on-image-glass-border) bg-(--on-image-glass) px-2 py-0.5 text-[10px] font-semibold uppercase leading-3.5 tracking-[0.08em] text-(--on-image) backdrop-blur-md backdrop-saturate-150 [text-shadow:0_0_1px_var(--on-image-shadow),0_1px_3px_var(--on-image-text-shadow)]";
 
-/** Card for the Our Projects grid. The home page keeps its own `PropertyCard`. */
+/** The project card used on the home, Our Projects and NRB pages. */
 export default function PortfolioCard({ property }: { property: Property }) {
   const { locale, messages } = useLocale();
   const text = messages.listing;
@@ -74,16 +70,12 @@ export default function PortfolioCard({ property }: { property: Property }) {
           imageClassName="object-cover transition-[scale] duration-300 ease-out motion-safe:group-hover:scale-[1.03] motion-safe:group-has-[a:focus-visible]:scale-[1.03]"
           fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
         />
-        <div className="absolute inset-x-3 top-3 flex flex-wrap items-start justify-between gap-2">
-          <p className={`${badgeClassName} bg-card/95 text-foreground`}>
-            <span
-              aria-hidden="true"
-              className={`size-1.5 rounded-full ${statusDot[property.status]}`}
-            />
+        <div className="absolute inset-x-3 top-3 flex flex-wrap items-start gap-1.5">
+          <p className={badgeClassName}>
             {messages.property.statuses[property.status]}
           </p>
           {property.isFeatured ? (
-            <p className={`${badgeClassName} bg-gold-soft text-gold-foreground`}>
+            <p className={badgeClassName}>
               {messages.propertyCard.featured}
             </p>
           ) : null}

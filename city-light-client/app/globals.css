@@ -111,6 +111,10 @@ html[lang="bn"] [class*="tracking-"] {
   --on-image: #ffffff;
   --on-image-border: rgba(255, 255, 255, 0.9);
   --on-image-shadow: rgba(0, 0, 0, 0.45);
+  /* Glass labels on photos: the same in light and dark mode. */
+  --on-image-glass: rgba(18, 26, 23, 0.2);
+  --on-image-glass-border: rgba(255, 255, 255, 0.45);
+  --on-image-text-shadow: rgba(0, 0, 0, 0.7);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
