@@ -86,6 +86,17 @@ const getLocations = catchAsync(async (_req: Request, res: Response) => {
   });
 });
 
+const createLocation = catchAsync(async (req: Request, res: Response) => {
+  const result = await adminService.createLocationIntoDB(req.body);
+
+  sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.CREATED,
+    message: "Location created successfully",
+    data: result,
+  });
+});
+
 const getAmenities = catchAsync(async (_req: Request, res: Response) => {
   const result = await adminService.getAllAmenitiesFromDB();
 
@@ -147,6 +158,7 @@ export const adminController = {
   deleteProperty,
   getCategories,
   getLocations,
+  createLocation,
   getAmenities,
   getAllReviews,
   createReview,

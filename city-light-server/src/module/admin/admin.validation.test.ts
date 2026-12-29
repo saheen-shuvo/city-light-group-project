@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { CreatePropertyZodSchema, UpdatePropertyZodSchema } from "./admin.validation";
+import {
+  CreateLocationZodSchema,
+  CreatePropertyZodSchema,
+  UpdatePropertyZodSchema,
+} from "./admin.validation";
 
 const base = {
   title: "Beverly Heights",
@@ -11,6 +15,20 @@ const base = {
 };
 
 const update = (data: unknown) => UpdatePropertyZodSchema.safeParse(data).success;
+
+describe("location validation", () => {
+  it("trims values and stores blank optional ones as null", () => {
+    assert.deepEqual(
+      CreateLocationZodSchema.parse({ name: " Bashundhara R/A ", area: " ", city: "Dhaka" }),
+      { name: "Bashundhara R/A", area: null, city: "Dhaka" },
+    );
+  });
+
+  it("requires a name", () => {
+    assert.equal(CreateLocationZodSchema.safeParse({ city: "Dhaka" }).success, false);
+    assert.equal(CreateLocationZodSchema.safeParse({ name: "  " }).success, false);
+  });
+});
 
 describe("property media and detail validation", () => {
   it("keeps the detail fields on create", () => {

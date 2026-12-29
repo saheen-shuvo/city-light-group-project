@@ -3,7 +3,11 @@ import { Role } from "../../../prisma/generated/prisma/client";
 import { auth } from "../../middleware/checkAuth";
 import { validateRequest } from "../../middleware/validateRequest";
 import { adminController } from "./admin.controller";
-import { AdminPropertyValidation, AdminReviewValidation } from "./admin.validation";
+import {
+  AdminLocationValidation,
+  AdminPropertyValidation,
+  AdminReviewValidation,
+} from "./admin.validation";
 
 const router = express.Router();
 
@@ -16,6 +20,12 @@ router.get(
 
 router.get("/categories", auth(Role.ADMIN, Role.SUPER_ADMIN), adminController.getCategories);
 router.get("/locations", auth(Role.ADMIN, Role.SUPER_ADMIN), adminController.getLocations);
+router.post(
+  "/locations",
+  auth(Role.ADMIN, Role.SUPER_ADMIN),
+  validateRequest(AdminLocationValidation.CreateLocationZodSchema),
+  adminController.createLocation,
+);
 router.get("/amenities", auth(Role.ADMIN, Role.SUPER_ADMIN), adminController.getAmenities);
 
 router.post(

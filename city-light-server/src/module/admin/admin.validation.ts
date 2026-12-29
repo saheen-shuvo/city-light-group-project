@@ -171,6 +171,22 @@ export const AdminPropertyValidation = {
   UpdatePropertyZodSchema,
 };
 
+export const CreateLocationZodSchema = z.object({
+  name: z
+    .string({ message: "Location name is required" })
+    .trim()
+    .min(2, "Location name must be at least 2 characters")
+    .max(120, "Location name must be at most 120 characters"),
+  area: nullableText("Area", 120),
+  city: nullableText("City", 120),
+});
+
+export type TCreateLocationPayload = z.infer<typeof CreateLocationZodSchema>;
+
+export const AdminLocationValidation = {
+  CreateLocationZodSchema,
+};
+
 const REVIEW_IMAGE_URL_PATTERN =
   /^\/images\/reviews\/[A-Za-z0-9][A-Za-z0-9._-]*\.(?:jpg|jpeg|png|webp|gif|avif)$/;
 

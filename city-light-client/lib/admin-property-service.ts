@@ -81,6 +81,12 @@ export interface AdminPropertyOptions {
   amenities: Amenity[];
 }
 
+export interface CreateAdminLocationPayload {
+  name: string;
+  area: string | null;
+  city: string | null;
+}
+
 export type UpdateAdminPropertyPayload = Partial<CreateAdminPropertyPayload>;
 
 interface ApiEnvelope<T> {
@@ -179,6 +185,17 @@ export async function getAdminPropertyOptions(): Promise<AdminPropertyOptions> {
       a.name.localeCompare(b.name),
     ),
   };
+}
+
+export async function createAdminLocation(
+  payload: CreateAdminLocationPayload,
+): Promise<PropertyLocation> {
+  const response = await apiClient.post<ApiEnvelope<PropertyLocation>>(
+    endpoints.admin.locations.root,
+    payload,
+  );
+
+  return response.data.data;
 }
 
 export async function getAdminProperties(

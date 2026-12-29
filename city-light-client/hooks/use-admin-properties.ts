@@ -2,6 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  createAdminLocation,
   createAdminProperty,
   deleteAdminProperty,
   getAllAdminProperties,
@@ -11,10 +12,12 @@ import {
   uploadAdminPropertyBrochure,
   uploadAdminPropertyImage,
   type AdminPropertyFilters,
+  type AdminPropertyOptions,
+  type CreateAdminLocationPayload,
   type CreateAdminPropertyPayload,
   type UpdateAdminPropertyPayload,
 } from "@/lib/admin-property-service";
-import type { Property } from "@/lib/types/property.types";
+import type { Property, PropertyLocation } from "@/lib/types/property.types";
 
 interface UpdateAdminPropertyVariables {
   slug: string;
@@ -47,6 +50,27 @@ export function useAdminPropertyOptions() {
     queryKey: ["admin-property-options"],
     queryFn: getAdminPropertyOptions,
     staleTime: 60 * 1000,
+  });
+}
+
+export function useCreateAdminLocation() {
+  const queryClient = useQueryClient();
+
+  return useMutation<PropertyLocation, Error, CreateAdminLocationPayload>({
+    mutationFn: createAdminLocation,
+    onSuccess: (location) => {
+      // Add it right away so the form can select it without a refetch.
+      queryClient.setQueryData<AdminPropertyOptions>(
+        ["admin-property-options"],
+        (current) =>
+          current && {
+            ...current,
+            locations: [...current.locations, location].sort((a, b) =>
+              a.name.localeCompare(b.name),
+            ),
+          },
+      );
+    },
   });
 }
 

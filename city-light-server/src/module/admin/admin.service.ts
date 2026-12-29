@@ -4,13 +4,14 @@ import { PropertyStatus, PropertyType } from "../../../prisma/generated/prisma/e
 import { prisma } from "../../lib/prisma";
 import { AppError } from "../../utils/AppError";
 import { parsePagination } from "../../utils/pagination";
-import { buildPropertySlug } from "../../utils/slug";
+import { buildLocationSlug, buildPropertySlug } from "../../utils/slug";
 import {
   buildPropertySearchWhere,
   propertyInclude,
 } from "../property/property.include";
 import type { TAdminPropertyQuery, TAdminReviewQuery } from "./admin.interface";
 import type {
+  TCreateLocationPayload,
   TCreatePropertyPayload,
   TCreateReviewPayload,
   TUpdatePropertyPayload,
@@ -369,6 +370,45 @@ const getAllLocationsFromDB = async () => {
   });
 };
 
+/** A blank value matches anything, so "Pallabi" and "Pallabi, Dhaka" are the same place. */
+const isSamePlacePart = (a?: string | null, b?: string | null) =>
+  !a || !b || a.trim().toLowerCase() === b.trim().toLowerCase();
+
+const createLocationIntoDB = async (payload: TCreateLocationPayload) => {
+  const { name, area = null, city = null } = payload;
+  const baseSlug = buildLocationSlug(name);
+
+  const [sameName, sameSlug] = await Promise.all([
+    prisma.location.findMany({
+      where: { name: { equals: name, mode: "insensitive" } },
+      select: { area: true, city: true },
+    }),
+    prisma.location.findMany({
+      where: { slug: { startsWith: baseSlug } },
+      select: { slug: true },
+    }),
+  ]);
+
+  if (
+    sameName.some(
+      (location) =>
+        isSamePlacePart(location.area, area) && isSamePlacePart(location.city, city),
+    )
+  ) {
+    throw new AppError(httpStatus.CONFLICT, "This location is already in the list");
+  }
+
+  return prisma.location.create({
+    data: {
+      name,
+      area,
+      city,
+      slug: getNextSlug(baseSlug, new Set(sameSlug.map((location) => location.slug))),
+    },
+    select: { id: true, name: true, slug: true, city: true, area: true },
+  });
+};
+
 const getAllAmenitiesFromDB = async () => {
   return prisma.amenity.findMany({
     orderBy: { name: "asc" },
@@ -430,6 +470,7 @@ export const adminService = {
   deletePropertyFromDB,
   getAllCategoriesFromDB,
   getAllLocationsFromDB,
+  createLocationIntoDB,
   getAllAmenitiesFromDB,
   getAllReviewsFromDB,
   createReviewIntoDB,

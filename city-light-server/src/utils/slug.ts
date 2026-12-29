@@ -41,3 +41,6 @@ export const buildPropertySlug = ({
 
   return slugify(parts.join(" "), slugifyOptions) || "property";
 };
+
+export const buildLocationSlug = (name: string) =>
+  slugify(name, slugifyOptions) || "location";
