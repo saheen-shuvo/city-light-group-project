@@ -5,13 +5,17 @@ import Link from "next/link";
 import { CheckCircle2, ImagePlus, Loader2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import PropertyImage from "@/components/public/shared/PropertyImage";
+import {
+  IMAGE_UPLOAD_HELP,
+  UPLOADS_DISABLED_MESSAGE,
+  uploadsDisabled,
+} from "@/lib/media-uploads";
 import { Button } from "@/components/ui/button";
 import {
   useCreateAdminReview,
   useUploadAdminReviewImage,
 } from "@/hooks/use-admin-reviews";
 import { ApiError } from "@/lib/api-client";
-import { cleanupReviewImages } from "@/lib/admin-review-service";
 
 const uploadInputAccept =
   "image/jpeg,image/png,image/webp,image/gif,image/avif";
@@ -72,22 +76,11 @@ export function AdminReviewForm() {
     }
   }
 
-  async function handleRemoveImage() {
-    const url = imageUrl;
-
+  /** Only clears the form. The file is left for media cleanup. */
+  function handleRemoveImage() {
     setImageUrl("");
     setFormError("");
     setCreatedReview(null);
-
-    if (!url.startsWith("/images/reviews/")) {
-      return;
-    }
-
-    try {
-      await cleanupReviewImages([url]);
-    } catch (error) {
-      console.error("Failed to clean up the unused review image:", error);
-    }
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -127,7 +120,7 @@ export function AdminReviewForm() {
         <div className="flex flex-wrap items-center gap-3">
           <label
             className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-border bg-background px-4 text-sm font-medium text-primary-text transition-colors hover:bg-muted ${
-              isUploading || isSaving
+              isUploading || isSaving || uploadsDisabled
                 ? "pointer-events-none opacity-60"
                 : ""
             }`}
@@ -146,7 +139,7 @@ export function AdminReviewForm() {
               type="file"
               accept={uploadInputAccept}
               className="sr-only"
-              disabled={isUploading || isSaving}
+              disabled={isUploading || isSaving || uploadsDisabled}
               onChange={(event) => {
                 const file = event.target.files?.[0];
                 event.target.value = "";
@@ -155,8 +148,9 @@ export function AdminReviewForm() {
             />
           </label>
           <span className="text-xs text-muted-foreground">
-            JPG, PNG, WebP, GIF or AVIF up to 10MB. Saved to
-            public/images/reviews.
+            {uploadsDisabled
+              ? UPLOADS_DISABLED_MESSAGE
+              : IMAGE_UPLOAD_HELP.review}
           </span>
         </div>
 
@@ -173,7 +167,7 @@ export function AdminReviewForm() {
               type="button"
               aria-label="Remove selected review image"
               disabled={isSaving}
-              onClick={() => void handleRemoveImage()}
+              onClick={handleRemoveImage}
               className="absolute right-2 top-2 flex size-8 items-center justify-center rounded-full bg-background/90 text-foreground shadow-sm transition-colors hover:bg-background disabled:cursor-not-allowed disabled:opacity-50"
             >
               <X size={15} aria-hidden="true" />

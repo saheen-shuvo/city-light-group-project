@@ -207,7 +207,9 @@ export default function ConstructionStatusDetail({
               <PropertyImage
                 src={coverImage}
                 alt={property.title}
-                sizes="(max-width: 1024px) 100vw, 46vw"
+                // Cover fit in a box taller than the photo, so wider than the column.
+                sizes="(min-width: 1024px) 560px, 100vw"
+                quality={82}
                 priority
                 imageClassName="object-cover"
                 fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"

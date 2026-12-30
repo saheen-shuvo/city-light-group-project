@@ -55,10 +55,10 @@ function ReviewCardImage({
     <Image
       src={source}
       alt={alt}
-      width={0}
-      height={0}
+      width={800}
+      height={800}
       sizes={sizes}
-      unoptimized
+      unoptimized={!source.startsWith("/")}
       onError={() => setFailed(true)}
       className="block h-auto w-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
     />
@@ -150,7 +150,6 @@ export function AdminReviewCard({ review, index }: AdminReviewCardProps) {
               sizes="94vw"
               imageClassName="object-contain"
               fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
-              priority
             />
           </div>
 

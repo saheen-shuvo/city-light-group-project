@@ -7,6 +7,13 @@ const localeCodes: Record<Locale, string> = {
   bn: "bn_BD",
 };
 
+/** The picture shown when a page is shared. JPEG, as some scrapers skip WebP. */
+const socialImage = {
+  url: "/images/hero-residence.jpg",
+  width: 1600,
+  height: 1342,
+};
+
 export function localizedMetadata({
   locale,
   pathname,
@@ -42,13 +49,13 @@ export function localizedMetadata({
       url: localizedPath,
       locale: localeCodes[locale],
       alternateLocale: localesOtherThan(locale).map((other) => localeCodes[other]),
-      images: ["/images/hero-residence.jpg"],
+      images: [{ ...socialImage, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/images/hero-residence.jpg"],
+      images: [{ ...socialImage, alt: title }],
     },
   };
 }

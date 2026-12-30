@@ -1,15 +1,19 @@
+import {
+  BROCHURE_ERROR_MESSAGES,
+  MAX_BROCHURE_UPLOAD_BYTES,
+} from "@/lib/media-uploads";
 import { refuseCrossSite } from "@/lib/server-csrf";
+import { findPdfProblem } from "@/lib/server-pdf-check";
 import {
   isAuthenticatedAdmin,
+  refuseWithoutStorage,
   savePropertyUpload,
   unauthorizedUpload,
   uploadError,
+  withUploadAdmission,
 } from "@/lib/server-property-uploads";
 
 export const runtime = "nodejs";
-
-const MAX_BROCHURE_SIZE_BYTES = 20 * 1024 * 1024;
-const PDF_SIGNATURE = "%PDF-";
 
 export async function POST(request: Request) {
   const refused = refuseCrossSite(request);
@@ -22,23 +26,43 @@ export async function POST(request: Request) {
     return unauthorizedUpload();
   }
 
-  const formData = await request.formData().catch(() => null);
-  const file = formData?.get("brochure");
+  const unavailable = refuseWithoutStorage();
 
-  if (!file || typeof file === "string") {
-    return uploadError(400, "Brochure file is required.");
+  if (unavailable) {
+    return unavailable;
   }
 
-  if (file.size > MAX_BROCHURE_SIZE_BYTES) {
-    return uploadError(413, "Brochure must be 20MB or smaller.");
-  }
+  return withUploadAdmission(
+    request,
+    async () => {
+      const formData = await request.formData().catch(() => null);
+      const file = formData?.get("brochure");
 
-  // Check the content too: the type sent by the browser follows the file name.
-  const signature = await file.slice(0, PDF_SIGNATURE.length).text();
+      if (!file || typeof file === "string") {
+        return uploadError(400, "Brochure file is required.");
+      }
 
-  if (file.type !== "application/pdf" || signature !== PDF_SIGNATURE) {
-    return uploadError(400, "Only PDF brochures are allowed.");
-  }
+      if (file.size > MAX_BROCHURE_UPLOAD_BYTES) {
+        return uploadError(413, BROCHURE_ERROR_MESSAGES["too-large"]);
+      }
 
-  return savePropertyUpload("brochure", file, ".pdf");
+      if (file.type !== "application/pdf") {
+        return uploadError(400, "Only PDF brochures are allowed.");
+      }
+
+      // The browser's type follows the file name, so the content is checked too.
+      // The uploaded name is ignored: the stored one is generated.
+      const data = Buffer.from(await file.arrayBuffer());
+      const problem = findPdfProblem(data);
+
+      return problem
+        ? uploadError(
+            problem === "too-large" ? 413 : 400,
+            BROCHURE_ERROR_MESSAGES[problem],
+          )
+        : savePropertyUpload("brochure", data, ".pdf");
+    },
+    MAX_BROCHURE_UPLOAD_BYTES,
+    BROCHURE_ERROR_MESSAGES["too-large"],
+  );
 }

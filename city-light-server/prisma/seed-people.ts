@@ -88,7 +88,7 @@ const chairman = {
 	employeeId: null,
 	bio: placeholder("Chairman short profile") as string | null,
 	speech: null as string | null,
-	image: "/images/about/chairman.jpg",
+	image: null as string | null,
 	signatureImage: null as string | null,
 	email: null as string | null,
 	phone: null as string | null,

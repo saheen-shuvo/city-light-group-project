@@ -7,6 +7,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useUploadAdminPropertyBrochure } from "@/hooks/use-admin-properties";
+import {
+  BROCHURE_ERROR_MESSAGES,
+  BROCHURE_UPLOAD_HELP,
+  MAX_BROCHURE_UPLOAD_BYTES,
+  UPLOADS_DISABLED_MESSAGE,
+  uploadsDisabled,
+} from "@/lib/media-uploads";
 
 interface PropertyBrochureFieldProps {
   value: string;
@@ -29,6 +36,13 @@ export function PropertyBrochureField({
     }
 
     setUploadError("");
+
+    // Saves sending a file that the server would only refuse.
+    if (file.size > MAX_BROCHURE_UPLOAD_BYTES) {
+      setUploadError(BROCHURE_ERROR_MESSAGES["too-large"]);
+      return;
+    }
+
     onUploadingChange(true);
 
     try {
@@ -53,7 +67,9 @@ export function PropertyBrochureField({
       <div className="flex flex-wrap items-center gap-3">
         <label
           className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-border bg-background px-4 text-sm font-medium text-primary-text transition-colors focus-within:ring-3 focus-within:ring-gold/15 hover:bg-muted ${
-            isUploading ? "pointer-events-none opacity-60" : ""
+            isUploading || uploadsDisabled
+              ? "pointer-events-none opacity-60"
+              : ""
           }`}
         >
           {isUploading ? (
@@ -70,7 +86,7 @@ export function PropertyBrochureField({
             type="file"
             accept="application/pdf"
             className="sr-only"
-            disabled={isUploading}
+            disabled={isUploading || uploadsDisabled}
             onChange={(event) => {
               const file = event.target.files?.[0];
               event.target.value = "";
@@ -79,7 +95,9 @@ export function PropertyBrochureField({
           />
         </label>
         <span className="text-xs text-muted-foreground">
-          PDF up to 20MB. Uploads are saved to public/brochures/property.
+          {uploadsDisabled
+            ? `${UPLOADS_DISABLED_MESSAGE} Paste a PDF link below.`
+            : BROCHURE_UPLOAD_HELP}
         </span>
       </div>
 

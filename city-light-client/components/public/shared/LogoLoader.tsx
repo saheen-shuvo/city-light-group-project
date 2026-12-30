@@ -10,6 +10,10 @@ export default function LogoLoader() {
         src={logo}
         alt=""
         loading="eager"
+        // Usually the largest paint of a first visit, so it must not queue
+        // behind other images. The file is already small enough to skip resizing.
+        fetchPriority="high"
+        unoptimized
         className="theme-logo h-auto w-full"
       />
       <div className="logo-loader__line" />

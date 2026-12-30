@@ -18,7 +18,14 @@ const badgeClassName =
   "rounded-sm border border-(--on-image-glass-border) bg-(--on-image-glass) px-2 py-0.5 text-[10px] font-semibold uppercase leading-3.5 tracking-[0.08em] text-(--on-image) backdrop-blur-md backdrop-saturate-150 [text-shadow:0_0_1px_var(--on-image-shadow),0_1px_3px_var(--on-image-text-shadow)]";
 
 /** The project card used on the home, Our Projects and NRB pages. */
-export default function PortfolioCard({ property }: { property: Property }) {
+export default function PortfolioCard({
+  property,
+  // Fits three columns in a 1180px container. Wider grids pass their own.
+  imageSizes = "(min-width: 1276px) 378px, (min-width: 1024px) 31vw, (min-width: 768px) 46vw, 100vw",
+}: {
+  property: Property;
+  imageSizes?: string;
+}) {
   const { locale, messages } = useLocale();
   const text = messages.listing;
   const location = getPropertyLocation(property);
@@ -65,8 +72,7 @@ export default function PortfolioCard({ property }: { property: Property }) {
         <PropertyImage
           src={getPropertyCoverImage(property)}
           alt={imageAlt}
-          sizes="(min-width: 1276px) 378px, (min-width: 1024px) 31vw, (min-width: 768px) 46vw, 100vw"
-          optimize
+          sizes={imageSizes}
           imageClassName="object-cover transition-[scale] duration-300 ease-out motion-safe:group-hover:scale-[1.03] motion-safe:group-has-[a:focus-visible]:scale-[1.03]"
           fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
         />

@@ -63,7 +63,7 @@ export default function ConstructionStatusCard({
         <PropertyImage
           src={coverImage}
           alt={property.title}
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          sizes="(min-width: 1280px) 368px, (min-width: 768px) 46vw, 100vw"
           priority={priority}
           imageClassName="object-contain transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transform-none"
           fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"

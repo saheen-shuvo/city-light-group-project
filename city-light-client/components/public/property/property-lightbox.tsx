@@ -20,6 +20,8 @@ interface PropertyLightboxProps {
   onActiveIndexChange: (index: number) => void;
   /** Image description with {title} and {number}. Defaults to a photo. */
   altTemplate?: string;
+  /** Show the stored file, so that zooming keeps small print readable. */
+  originalSize?: boolean;
 }
 
 const controlClassName =
@@ -33,6 +35,7 @@ export function PropertyLightbox({
   activeIndex,
   onActiveIndexChange,
   altTemplate,
+  originalSize = false,
 }: PropertyLightboxProps) {
   const { messages } = useLocale();
   const text = messages.property.gallery;
@@ -91,10 +94,11 @@ export function PropertyLightbox({
             alt={(altTemplate ?? text.photo)
               .replace("{title}", title)
               .replace("{number}", String(activeIndex + 1))}
-            sizes="96vw"
+            sizes="(min-width: 1200px) 1150px, 96vw"
+            quality={82}
+            original={originalSize}
             imageClassName="object-contain"
             fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
-            priority
           />
 
           {total > 1 ? (

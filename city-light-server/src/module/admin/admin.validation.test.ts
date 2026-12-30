@@ -94,3 +94,32 @@ describe("property media and detail validation", () => {
     assert.equal(update({}), false);
   });
 });
+
+describe("media URL validation", () => {
+  it("accepts uploads, site images and web links", () => {
+    const urls = [
+      "/images/property/1798523735214-2ef0c351788cd53f.webp",
+      "/images/banner/building-1.webp",
+      "/images/about/MD SHOFIQUL ISLAM.webp",
+      "https://example.com/photo.jpg?size=large",
+    ];
+
+    assert.ok(update({ images: urls, floorPlans: urls }));
+  });
+
+  it("refuses other schemes and paths that climb out", () => {
+    for (const url of [
+      "javascript:alert(1)",
+      "data:text/html,x",
+      "//example.com/a.jpg",
+      "/images/property/../../secret",
+      "/images/property/%2e%2e/secret",
+      "/images\\property\\a.jpg",
+      "images/property/a.jpg",
+      `/images/${"a".repeat(2050)}`,
+    ]) {
+      assert.equal(update({ images: [url] }), false, url);
+      assert.equal(update({ floorPlans: [url] }), false, url);
+    }
+  });
+});

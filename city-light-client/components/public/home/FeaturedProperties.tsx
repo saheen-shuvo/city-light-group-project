@@ -87,7 +87,11 @@ export default function FeaturedProperties({
           {!isPending &&
             !isError &&
             data?.properties.map((property) => (
-              <PortfolioCard key={property.id} property={property} />
+              <PortfolioCard
+                key={property.id}
+                property={property}
+                imageSizes="(min-width: 1416px) 424px, (min-width: 1280px) 31vw, (min-width: 768px) 46vw, 100vw"
+              />
             ))}
         </div>
       </div>

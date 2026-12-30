@@ -43,7 +43,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
       <ScrollReveal />
       <main className="min-h-screen bg-background">
         <PageHero
-          image="/images/banner/building-4.jpg"
+          image="/images/banner/building-4.webp"
           eyebrow={messages.aboutPage.established}
           title={messages.aboutPage.title}
           description={messages.aboutPage.hero.description}

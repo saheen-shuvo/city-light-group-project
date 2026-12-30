@@ -11,6 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useDeleteAdminReview } from "@/hooks/use-admin-reviews";
+import { FILES_KEPT_MESSAGE } from "@/lib/media-uploads";
 import { ApiError } from "@/lib/api-client";
 import type { Review } from "@/lib/types/review.types";
 
@@ -32,17 +33,10 @@ export function AdminReviewDeleteDialog({
     setDeleteError("");
 
     try {
-      const { imageRemoved } = await deleteMutation.mutateAsync({
-        id: review.id,
-        imageUrl: review.imageUrl,
+      await deleteMutation.mutateAsync({ id: review.id });
+      toast.success("Review deleted successfully.", {
+        description: FILES_KEPT_MESSAGE,
       });
-      if (imageRemoved) {
-        toast.success("Review deleted successfully.");
-      } else {
-        toast.warning(
-          "Review deleted, but its image file could not be removed.",
-        );
-      }
       onOpenChange(false);
     } catch (error) {
       setDeleteError(

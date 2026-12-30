@@ -1,3 +1,7 @@
+import {
+  UPLOADS_DISABLED_MESSAGE,
+  uploadsDisabled,
+} from "@/lib/media-uploads";
 import { ApiError, apiClient, apiGet } from "@/lib/api-client";
 import { endpoints } from "@/lib/endpoints";
 import type {
@@ -106,9 +110,18 @@ async function uploadPropertyFile(
   endpoint: string,
   field: string,
   file: File,
+  purpose?: PropertyImagePurpose,
 ): Promise<UploadedPropertyFile> {
+  if (uploadsDisabled) {
+    throw new ApiError(UPLOADS_DISABLED_MESSAGE, 501);
+  }
+
   const formData = new FormData();
   formData.append(field, file);
+
+  if (purpose) {
+    formData.append("purpose", purpose);
+  }
 
   const response = await fetch(endpoint, {
     method: "POST",
@@ -135,11 +148,20 @@ async function uploadPropertyFile(
   return payload.data;
 }
 
-export function uploadAdminPropertyImage(file: File) {
+export type PropertyImagePurpose = "property" | "floor-plan";
+
+export function uploadAdminPropertyImage({
+  file,
+  purpose,
+}: {
+  file: File;
+  purpose: PropertyImagePurpose;
+}) {
   return uploadPropertyFile(
     endpoints.admin.uploads.propertyImage,
     "image",
     file,
+    purpose,
   );
 }
 
@@ -265,46 +287,7 @@ export async function updateAdminProperty(
   return response.data.data;
 }
 
-async function cleanupPropertyFiles(fileUrls: string[]): Promise<void> {
-  const localUrls = fileUrls.filter(
-    (url) =>
-      url.startsWith("/images/property/") ||
-      url.startsWith("/brochures/property/"),
-  );
-
-  if (localUrls.length === 0) {
-    return;
-  }
-
-  const response = await fetch(endpoints.admin.uploads.propertyImage, {
-    method: "DELETE",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ urls: localUrls }),
-    credentials: "include",
-  });
-
-  if (!response.ok) {
-    const payload = (await response.json().catch(() => null)) as {
-      message?: string;
-    } | null;
-    throw new ApiError(
-      payload?.message ?? "Unable to delete property files.",
-      response.status,
-    );
-  }
-}
-
-export async function deleteAdminProperty(
-  slug: string,
-  fileUrls: string[] = [],
-): Promise<void> {
+/** Uploaded files are not deleted here: see `media:orphans` on the server. */
+export async function deleteAdminProperty(slug: string): Promise<void> {
   await apiClient.delete(endpoints.admin.properties.bySlug(slug));
-
-  try {
-    await cleanupPropertyFiles(fileUrls);
-  } catch (error) {
-    // The property itself is already deleted; report cleanup issues without
-    // blocking the delete flow.
-    console.error("Failed to clean up property files:", error);
-  }
 }

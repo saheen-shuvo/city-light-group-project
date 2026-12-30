@@ -66,7 +66,10 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
             alt={text.photo
               .replace("{title}", property.title)
               .replace("{number}", String(activeIndex + 1))}
-            sizes="(max-width: 1024px) 100vw, 1320px"
+            // The photo is contained in a wide box: from lg up even a 16:9
+            // one is drawn at about three quarters of the box width.
+            sizes="(min-width: 1416px) 980px, (min-width: 1024px) 72vw, 100vw"
+            quality={82}
             imageClassName="object-contain"
             fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
             priority
@@ -111,10 +114,9 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
                 <PropertyImage
                   src={source}
                   alt=""
-                  sizes="(max-width: 640px) 50vw, 320px"
+                  sizes="(min-width: 1416px) 312px, (min-width: 640px) 22vw, 50vw"
                   imageClassName="object-cover"
                   fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
-                  optimize
                 />
               </button>
             ))}

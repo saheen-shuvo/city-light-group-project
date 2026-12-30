@@ -73,10 +73,10 @@ export function PropertyLocation({ property }: PropertyMediaProps) {
                 <PropertyImage
                   src={coverImage}
                   alt=""
-                  sizes="64px"
+                  // Cover fit in a square: a 4:3 photo is drawn wider than the box.
+                  sizes="86px"
                   imageClassName="object-cover"
                   fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
-                  optimize
                 />
               </div>
             ) : null}
@@ -132,10 +132,10 @@ export function PropertyFloorPlans({ property }: PropertyMediaProps) {
               <PropertyImage
                 src={source}
                 alt=""
-                sizes="(max-width: 1024px) 50vw, 280px"
+                sizes="(min-width: 1280px) 180px, (min-width: 1024px) 260px, 50vw"
+                quality={82}
                 imageClassName="object-contain p-2 transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
                 fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
-                optimize
               />
               <span className="absolute bottom-2 right-2 flex size-8 items-center justify-center rounded-full border border-border bg-background/85 text-foreground backdrop-blur">
                 <Expand size={14} aria-hidden="true" />
@@ -153,6 +153,7 @@ export function PropertyFloorPlans({ property }: PropertyMediaProps) {
         activeIndex={activeIndex}
         onActiveIndexChange={setActiveIndex}
         altTemplate={text.plan.replace("{title}", property.title)}
+        originalSize
       />
     </section>
   );

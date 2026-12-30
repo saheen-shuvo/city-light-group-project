@@ -26,7 +26,6 @@ interface UpdateAdminPropertyVariables {
 
 interface DeleteAdminPropertyVariables {
   slug: string;
-  fileUrls?: string[];
 }
 
 export function useAdminProperties(filters: AdminPropertyFilters = {}) {
@@ -121,7 +120,7 @@ export function useDeleteAdminProperty() {
   const queryClient = useQueryClient();
 
   return useMutation<void, Error, DeleteAdminPropertyVariables>({
-    mutationFn: ({ slug, fileUrls }) => deleteAdminProperty(slug, fileUrls),
+    mutationFn: ({ slug }) => deleteAdminProperty(slug),
     onSuccess: async () => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["admin-properties"] }),

@@ -1,3 +1,7 @@
+import {
+  UPLOADS_DISABLED_MESSAGE,
+  uploadsDisabled,
+} from "@/lib/media-uploads";
 import { ApiError, apiClient, apiGet } from "@/lib/api-client";
 import { endpoints } from "@/lib/endpoints";
 import type { Review, ReviewPagination } from "@/lib/types/review.types";
@@ -60,6 +64,10 @@ export async function createAdminReview(
 export async function uploadAdminReviewImage(
   file: File,
 ): Promise<UploadedReviewImage> {
+  if (uploadsDisabled) {
+    throw new ApiError(UPLOADS_DISABLED_MESSAGE, 501);
+  }
+
   const formData = new FormData();
   formData.append("image", file);
 
@@ -88,50 +96,7 @@ export async function uploadAdminReviewImage(
   return payload.data;
 }
 
-export async function cleanupReviewImages(imageUrls: string[]): Promise<void> {
-  const localUrls = imageUrls.filter((url) =>
-    url.startsWith("/images/reviews/"),
-  );
-
-  if (localUrls.length === 0) {
-    return;
-  }
-
-  const response = await fetch(endpoints.admin.uploads.reviewImage, {
-    method: "DELETE",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ urls: localUrls }),
-    credentials: "include",
-  });
-
-  if (!response.ok) {
-    const payload = (await response.json().catch(() => null)) as {
-      message?: string;
-    } | null;
-    throw new ApiError(
-      payload?.message ?? "Unable to delete review images.",
-      response.status,
-    );
-  }
-}
-
-export async function deleteAdminReview(
-  id: string,
-  imageUrl?: string | null,
-): Promise<{ imageRemoved: boolean }> {
+/** The image file is not deleted here: see `media:orphans` on the server. */
+export async function deleteAdminReview(id: string): Promise<void> {
   await apiClient.delete(endpoints.admin.reviews.byId(id));
-
-  if (!imageUrl) {
-    return { imageRemoved: true };
-  }
-
-  try {
-    await cleanupReviewImages([imageUrl]);
-    return { imageRemoved: true };
-  } catch (error) {
-    // The review record is already deleted, so report this without failing
-    // the delete.
-    console.error("Failed to clean up the review image:", error);
-    return { imageRemoved: false };
-  }
 }

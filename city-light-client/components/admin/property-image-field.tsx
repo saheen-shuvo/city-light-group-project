@@ -6,6 +6,12 @@ import { toast } from "sonner";
 import PropertyImage from "@/components/public/shared/PropertyImage";
 import { Label } from "@/components/ui/label";
 import { useUploadAdminPropertyImage } from "@/hooks/use-admin-properties";
+import type { PropertyImagePurpose } from "@/lib/admin-property-service";
+import {
+  IMAGE_UPLOAD_HELP,
+  UPLOADS_DISABLED_MESSAGE,
+  uploadsDisabled,
+} from "@/lib/media-uploads";
 import { parseImageLines } from "@/lib/property-form";
 
 interface PropertyImageFieldProps {
@@ -13,6 +19,8 @@ interface PropertyImageFieldProps {
   label: string;
   /** Singular name used in button labels, such as "floor plan". */
   itemLabel: string;
+  /** Decides how the server resizes and compresses uploads. */
+  purpose: PropertyImagePurpose;
   /** Badge for the first item instead of its number. */
   firstItemBadge?: string;
   /** One image URL per line, in display order. */
@@ -32,6 +40,7 @@ export function PropertyImageField({
   id,
   label,
   itemLabel,
+  purpose,
   firstItemBadge,
   value,
   onChange,
@@ -53,7 +62,7 @@ export function PropertyImageField({
 
     try {
       for (const file of files) {
-        const { url } = await uploadMutation.mutateAsync(file);
+        const { url } = await uploadMutation.mutateAsync({ file, purpose });
         // Added one by one, so files saved before a failure are kept.
         onChange((current) => [...parseImageLines(current), url].join("\n"));
       }
@@ -106,7 +115,9 @@ export function PropertyImageField({
       <div className="flex flex-wrap items-center gap-3">
         <label
           className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-border bg-background px-4 text-sm font-medium text-primary-text transition-colors hover:bg-muted ${
-            isUploading ? "pointer-events-none opacity-60" : ""
+            isUploading || uploadsDisabled
+              ? "pointer-events-none opacity-60"
+              : ""
           }`}
         >
           {isUploading ? (
@@ -120,7 +131,7 @@ export function PropertyImageField({
             multiple
             accept={uploadInputAccept}
             className="sr-only"
-            disabled={isUploading}
+            disabled={isUploading || uploadsDisabled}
             onChange={(event) => {
               const selected = event.target.files
                 ? Array.from(event.target.files)
@@ -131,8 +142,9 @@ export function PropertyImageField({
           />
         </label>
         <span className="text-xs text-muted-foreground">
-          JPG, PNG, WebP, GIF or AVIF up to 10MB. Uploads are saved to
-          public/images/property.
+          {uploadsDisabled
+            ? `${UPLOADS_DISABLED_MESSAGE} Paste image links below.`
+            : IMAGE_UPLOAD_HELP[purpose]}
         </span>
       </div>
 

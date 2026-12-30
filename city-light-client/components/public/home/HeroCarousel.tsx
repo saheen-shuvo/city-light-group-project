@@ -4,11 +4,11 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const images = [
-  "/images/banner/building-1.jpg",
-  "/images/banner/building-2.jpg",
-  "/images/banner/building-3.jpg",
-  "/images/banner/building-4.jpg",
-  "/images/banner/building-5.jpg",
+  "/images/banner/building-1.webp",
+  "/images/banner/building-2.webp",
+  "/images/banner/building-3.webp",
+  "/images/banner/building-4.webp",
+  "/images/banner/building-5.webp",
 ];
 
 const SLIDE_INTERVAL_MS = 2000;
@@ -19,6 +19,11 @@ export default function HeroCarousel() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [transitionEnabled, setTransitionEnabled] = useState(true);
   const slides = [...images, images[0]];
+  // Each slide is downloaded one step before it is shown, and then kept.
+  const [loadedUpTo, setLoadedUpTo] = useState(1);
+  if (activeSlide + 1 > loadedUpTo) {
+    setLoadedUpTo(activeSlide + 1);
+  }
 
   useEffect(() => {
     const motionPreference = window.matchMedia(
@@ -88,15 +93,18 @@ export default function HeroCarousel() {
             key={`${src}-${index}`}
             className="relative h-full w-full shrink-0"
           >
-            <Image
-              src={src}
-              alt=""
-              fill
-              sizes="100vw"
-              priority={index === 0}
-              loading={index < 2 ? "eager" : "lazy"}
-              className="object-cover object-center"
-            />
+            {index <= loadedUpTo ? (
+              <Image
+                src={src}
+                alt=""
+                fill
+                sizes="100vw"
+                preload={index === 0}
+                fetchPriority={index === 0 ? "auto" : "low"}
+                loading={index === 0 ? undefined : "eager"}
+                className="object-cover object-center"
+              />
+            ) : null}
           </div>
         ))}
       </div>

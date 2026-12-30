@@ -11,6 +11,8 @@ import Navbar from "@/components/public/layout/Navbar";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
 import { localizedMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/site.config";
+import { siteUrl } from "@/lib/site-url";
 import {
   getPublicPropertiesForPage,
   getPublicPropertyFilterOptionsForPage,
@@ -81,8 +83,25 @@ export default async function HomePage({ params }: HomePageProps) {
     }
   }
 
+  const organization = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "City Light Group",
+    url: new URL(`/${locale}`, siteUrl).toString(),
+    logo: new URL("/images/logo/logo.png", siteUrl).toString(),
+    telephone: siteConfig.contact.phone,
+    email: siteConfig.contact.email,
+    sameAs: Object.values(siteConfig.social).filter(Boolean),
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(organization).replace(/</g, "\\u003c"),
+        }}
+      />
       <Navbar />
       <main>
         <HeroSection

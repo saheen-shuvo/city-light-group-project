@@ -12,6 +12,7 @@
     "lint:check": "npx biome lint ./src",
     "lint:fix": "npx biome lint --write ./src",
     "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "media:orphans": "tsx src/scripts/media-orphans.ts",
     "seed": "tsx prisma/seed.ts",
     "seed:people": "tsx prisma/seed-people.ts",
     "seed:properties": "tsx prisma/seed-demo-properties.ts"

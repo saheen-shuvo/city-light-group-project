@@ -66,6 +66,23 @@ const YOUTUBE_URL_PATTERN =
 const BROCHURE_URL_PATTERN =
   /^(?:\/brochures\/property\/[A-Za-z0-9][A-Za-z0-9._-]*\.pdf|https?:\/\/\S+)$/i;
 
+/**
+ * A path on this site, or a web address. Refuses other schemes (javascript:,
+ * data:), protocol-relative links, backslashes and `..` segments.
+ */
+const MEDIA_URL_PATTERN =
+  /^(?:https?:\/\/\S+|\/(?![/\\])(?!(?:[^?#]*\/)?(?:\.|%2e){2}(?:[/?#]|$))[^\\\p{Cc}]*)$/iu;
+
+const MEDIA_URL_MESSAGE =
+  "Use an uploaded file or a link starting with http:// or https://. / আপলোড করা ফাইল অথবা http:// বা https:// দিয়ে শুরু হওয়া লিংক ব্যবহার করুন।";
+
+const mediaUrl = z
+  .string()
+  .trim()
+  .min(1)
+  .max(2048, MEDIA_URL_MESSAGE)
+  .regex(MEDIA_URL_PATTERN, MEDIA_URL_MESSAGE);
+
 const nullableUrl = (pattern: RegExp, message: string) =>
   z.preprocess(
     emptyStringToNull,
@@ -117,9 +134,9 @@ const PropertyFieldsZodSchema = z.object({
   totalUnits: nullableInt("Total units"),
 
   // Media: the first image is used as the cover photo.
-  images: z.array(z.string().trim().min(1)).optional(),
+  images: z.array(mediaUrl).max(100, "At most 100 images can be added").optional(),
   floorPlans: z
-    .array(z.string().trim().min(1).max(2048))
+    .array(mediaUrl)
     .max(50, "At most 50 floor plans can be added")
     .optional(),
   videoUrl: nullableUrl(YOUTUBE_URL_PATTERN, "Video must be a valid YouTube link"),

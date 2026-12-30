@@ -48,11 +48,11 @@ export function useDeleteAdminReview() {
   const queryClient = useQueryClient();
 
   return useMutation<
-    { imageRemoved: boolean },
+    void,
     Error,
     DeleteAdminReviewVariables
   >({
-    mutationFn: ({ id, imageUrl }) => deleteAdminReview(id, imageUrl),
+    mutationFn: ({ id }) => deleteAdminReview(id),
     onSuccess: async () => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["admin-reviews"] }),

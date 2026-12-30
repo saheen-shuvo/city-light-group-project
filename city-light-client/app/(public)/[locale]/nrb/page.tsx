@@ -61,7 +61,7 @@ export default async function NrbPage({ params }: NrbPageProps) {
         <PageHero
           textScrim
           singleLineTitle
-          image="/images/property-skyline-apartment.jpg"
+          image="/images/property-skyline-apartment.webp"
           eyebrow={text.eyebrow}
           title={text.title}
           description={text.description}

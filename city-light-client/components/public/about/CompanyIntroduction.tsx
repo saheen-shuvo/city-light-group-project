@@ -30,7 +30,7 @@ export default function CompanyIntroduction({
           </div>
           <div className="image-reveal absolute bottom-0 right-0 aspect-square w-[46%] overflow-hidden rounded-[3px] border-[6px] border-background bg-muted sm:border-8">
             <Image
-              src="/images/construction-status/pallabi.jpg"
+              src="/images/construction-status/pallabi.webp"
               alt={messages.intro.secondaryImageAlt}
               fill
               sizes="200px"

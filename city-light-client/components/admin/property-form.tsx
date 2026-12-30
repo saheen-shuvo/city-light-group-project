@@ -736,6 +736,7 @@ export function PropertyForm({
             id="property-images"
             label="Property images"
             itemLabel="image"
+            purpose="property"
             firstItemBadge="Cover"
             value={form.imagesText}
             onChange={(update) =>
@@ -751,6 +752,7 @@ export function PropertyForm({
             id="property-floor-plans"
             label="Floor plans (optional)"
             itemLabel="floor plan"
+            purpose="floor-plan"
             value={form.floorPlansText}
             onChange={(update) =>
               setForm((current) => ({

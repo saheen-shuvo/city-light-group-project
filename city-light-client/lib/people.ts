@@ -75,7 +75,7 @@ export type EmployeeCategory = {
 export const chairmanProfile: ChairmanProfile = {
   name: "Full Name",
   role: "chairman",
-  image: "/images/about/chairman.jpg",
+  image: null,
   signatureImage: null,
 };
 

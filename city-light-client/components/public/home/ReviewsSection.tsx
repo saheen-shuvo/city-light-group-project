@@ -50,10 +50,11 @@ function ReviewCardImage({
     <Image
       src={source}
       alt={alt}
-      width={0}
-      height={0}
+      // Reserves a square until the picture loads and gives its own shape.
+      width={800}
+      height={800}
       sizes={sizes}
-      unoptimized
+      unoptimized={!source.startsWith("/")}
       onError={() => setFailed(true)}
       className="review-card__image block h-auto w-full object-contain"
     />
@@ -296,7 +297,7 @@ export default function ReviewsSection({
                         "{number}",
                         String(index + 1),
                       )}
-                      sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 25vw"
+                      sizes="(min-width: 1416px) 315px, (min-width: 768px) 23vw, (min-width: 640px) 46vw, 100vw"
                     />
                     <span
                       aria-hidden="true"
@@ -383,10 +384,10 @@ export default function ReviewsSection({
                         "{number}",
                         String(activeImageIndex + 1),
                       )}
-                      sizes="92vw"
+                      sizes="(min-width: 1044px) 960px, 92vw"
+                      quality={82}
                       imageClassName="review-lightbox__image object-contain"
                       fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
-                      priority
                     />
                   </div>
                   <span
