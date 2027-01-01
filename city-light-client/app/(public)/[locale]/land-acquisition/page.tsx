@@ -45,7 +45,7 @@ export async function generateMetadata({
   return localizedMetadata({
     locale,
     pathname: "/land-acquisition",
-    title: `${messages.metadata.landAcquisitionTitle} | City Light Group`,
+    title: `${messages.metadata.landAcquisitionTitle} | ${messages.metadata.companyName}`,
     description: messages.metadata.landAcquisitionDescription,
   });
 }

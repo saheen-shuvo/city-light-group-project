@@ -149,7 +149,7 @@ export function AdminSidebar({
       <SidebarHeader className="flex h-16 flex-row items-center border-b border-sidebar-border px-4 py-0 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
         <Link
           href="/dashboard/admin"
-          aria-label="City Light Group admin dashboard"
+          aria-label="City Light Properties Ltd. admin dashboard"
           className="flex items-center gap-2.5"
         >
           <Image

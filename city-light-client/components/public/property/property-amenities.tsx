@@ -2,12 +2,15 @@
 
 import { Check } from "lucide-react";
 import { PropertySectionHeading } from "@/components/public/property/property-section-heading";
-import { getPropertyAmenities } from "@/lib/property-format";
+import {
+  getPropertyAmenities,
+  localizedTermName,
+} from "@/lib/property-format";
 import { useLocale } from "@/lib/providers/locale-provider";
 import type { Property } from "@/lib/types/property.types";
 
 export function PropertyAmenities({ property }: { property: Property }) {
-  const { messages } = useLocale();
+  const { locale, messages } = useLocale();
   const amenities = getPropertyAmenities(property);
 
   if (amenities.length === 0) {
@@ -35,7 +38,9 @@ export function PropertyAmenities({ property }: { property: Property }) {
               className="shrink-0 text-gold"
               aria-hidden="true"
             />
-            <span className="min-w-0 break-words">{amenity.name}</span>
+            <span className="min-w-0 break-words">
+              {localizedTermName(amenity, messages.property.amenityNames, locale)}
+            </span>
           </li>
         ))}
       </ul>

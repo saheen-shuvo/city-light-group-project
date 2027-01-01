@@ -13,7 +13,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "City Light Group",
+  title: "City Light Properties Ltd.",
   robots: { index: false, follow: false },
 };
 

@@ -24,7 +24,7 @@ export async function generateMetadata({
   return localizedMetadata({
     locale,
     pathname: "/construction-status",
-    title: `${messages.metadata.constructionStatusTitle} | City Light Group`,
+    title: `${messages.metadata.constructionStatusTitle} | ${messages.metadata.companyName}`,
     description: messages.metadata.constructionStatusDescription,
   });
 }

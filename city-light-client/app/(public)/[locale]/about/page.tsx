@@ -27,7 +27,7 @@ export async function generateMetadata({
   return localizedMetadata({
     locale,
     pathname: "/about",
-    title: `${messages.aboutPage.title} | City Light Group`,
+    title: messages.aboutPage.title,
     description: messages.aboutPage.overview[0],
   });
 }

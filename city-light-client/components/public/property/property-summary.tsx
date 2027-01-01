@@ -1,7 +1,10 @@
 "use client";
 
 import { MapPin } from "lucide-react";
-import { getPropertyLocation } from "@/lib/property-format";
+import {
+  getPropertyLocation,
+  localizedTermName,
+} from "@/lib/property-format";
 import type { Property } from "@/lib/types/property.types";
 import { useLocale } from "@/lib/providers/locale-provider";
 
@@ -10,7 +13,7 @@ interface PropertySummaryProps {
 }
 
 export function PropertySummary({ property }: PropertySummaryProps) {
-  const { messages } = useLocale();
+  const { locale, messages } = useLocale();
   const location = getPropertyLocation(property);
 
   return (
@@ -20,7 +23,11 @@ export function PropertySummary({ property }: PropertySummaryProps) {
         <span aria-hidden="true" className="mx-2">
           ·
         </span>
-        {property.category.name}
+        {localizedTermName(
+          property.category,
+          messages.property.categoryNames,
+          locale,
+        )}
       </p>
 
       <h1 className="mt-3 font-serif text-[clamp(2rem,3.6vw,3rem)] leading-[1.12] tracking-[-0.02em] text-foreground">

@@ -99,7 +99,7 @@ export default function AdminLoginPage() {
               Sign in to your account
             </h1>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Use your City Light Group administrator credentials.
+              Use your City Light Properties Ltd. administrator credentials.
             </p>
           </div>
 

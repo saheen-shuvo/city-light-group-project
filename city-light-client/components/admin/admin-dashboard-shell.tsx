@@ -131,7 +131,7 @@ export function AdminDashboardShell({ children }: { children: ReactNode }) {
             <SidebarTrigger aria-label="Toggle admin navigation" />
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold">
-                City Light Group
+                City Light Properties Ltd.
               </p>
               <p className="truncate text-sm font-medium text-foreground">
                 Admin dashboard

@@ -1,6 +1,7 @@
 {
   "metadata": {
-    "siteTitle": "City Light Properties | Real Estate & Property Development",
+    "companyName": "City Light Properties Ltd.",
+    "siteTitle": "City Light Properties Ltd. | Real Estate & Property Development",
     "siteDescription": "Explore residential properties, ongoing real estate projects, and land development opportunities with City Light Properties in Bangladesh.",
     "homeTitle": "Real Estate & Property Development",
     "homeDescription": "Discover quality residential developments, explore our property portfolio, and find your next home with City Light Properties.",
@@ -212,7 +213,7 @@
     "next": "Next",
     "page": "Page",
     "of": "of",
-    "resultsHeading": "Residential & Property Projects",
+    "resultsHeading": "Residential & Commercial Projects",
     "viewProject": "View Project Details",
     "imageAlt": "{title}, {category} project in {location}",
     "sqft": "sq ft",
@@ -227,6 +228,27 @@
     "viewDetailsFor": "Explore property details for {title}"
   },
   "property": {
+    "categoryNames": {
+      "apartments": "Apartments",
+      "duplex-villa": "Duplex & Villa",
+      "office-space": "Office Space",
+      "retail-showroom": "Retail Showroom",
+      "residential-plot": "Residential Plot"
+    },
+    "amenityNames": {
+      "parking": "Parking",
+      "lift": "Lift",
+      "generator-backup": "Generator Backup",
+      "24-7-security": "24/7 Security",
+      "cctv-surveillance": "CCTV Surveillance",
+      "intercom": "Intercom",
+      "reserve-water-supply": "Reserve Water Supply",
+      "rooftop-terrace": "Rooftop Terrace",
+      "community-hall": "Community Hall",
+      "landscaped-garden": "Landscaped Garden",
+      "gymnasium": "Gymnasium",
+      "fire-safety-system": "Fire Safety System"
+    },
     "types": {
       "RESIDENTIAL": "Residential",
       "COMMERCIAL": "Commercial",
@@ -845,7 +867,7 @@
     },
     "leadership": {
       "eyebrow": "Corporate Leadership",
-      "title": "Our Leadership Team",
+      "title": "Our Directorial Committee",
       "description": "Meet the leadership team guiding the strategic direction, corporate operations and real estate development activities of City Light Properties Ltd.",
       "stackHint": "Swipe or use the arrows to explore our leadership team",
       "carouselLabel": "Corporate leadership team",

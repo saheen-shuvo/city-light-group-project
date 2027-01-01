@@ -4,10 +4,12 @@ import type { Messages } from "@/lib/i18n";
 import type { PropertyLocation } from "@/lib/types/property.types";
 
 export default function HeroSection({
+  companyName,
   messages,
   searchMessages,
   locations,
 }: {
+  companyName: string;
   messages: Messages["home"]["hero"];
   searchMessages: Messages["home"]["search"];
   locations: PropertyLocation[];
@@ -19,7 +21,7 @@ export default function HeroSection({
     >
       {/* The design shows no headline; search engines and screen readers need one. */}
       <h1 id="hero-title" className="sr-only">
-        {messages.titleLine1} {messages.titleLine2}
+        {companyName}: {messages.titleLine1} {messages.titleLine2}
       </h1>
       <HeroCarousel />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,28,25,0.43)_0%,rgba(15,28,25,0.20)_42%,rgba(15,28,25,0.55)_100%)]" />

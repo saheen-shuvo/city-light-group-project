@@ -86,7 +86,7 @@ export default async function HomePage({ params }: HomePageProps) {
   const organization = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "City Light Group",
+    name: messages.metadata.companyName,
     url: new URL(`/${locale}`, siteUrl).toString(),
     logo: new URL("/images/logo/logo.png", siteUrl).toString(),
     telephone: siteConfig.contact.phone,
@@ -105,6 +105,7 @@ export default async function HomePage({ params }: HomePageProps) {
       <Navbar />
       <main>
         <HeroSection
+          companyName={messages.metadata.companyName}
           messages={messages.home.hero}
           searchMessages={messages.home.search}
           locations={locations}

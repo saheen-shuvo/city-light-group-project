@@ -63,7 +63,7 @@ export async function generateMetadata({
   return localizedMetadata({
     locale,
     pathname: "/properties",
-    title: `${messages.metadata.propertiesTitle} | City Light Group`,
+    title: `${messages.metadata.propertiesTitle} | ${messages.metadata.companyName}`,
     description: messages.metadata.propertiesDescription,
   });
 }

@@ -8,6 +8,7 @@ import {
   formatPropertyLabel,
   getPropertyCoverImage,
   getPropertyLocation,
+  localizedTermName,
 } from "@/lib/property-format";
 import { useLocale } from "@/lib/providers/locale-provider";
 import type { Property } from "@/lib/types/property.types";
@@ -29,7 +30,13 @@ export default function PortfolioCard({
   const { locale, messages } = useLocale();
   const text = messages.listing;
   const location = getPropertyLocation(property);
-  const category = property.category?.name;
+  const category =
+    property.category &&
+    localizedTermName(
+      property.category,
+      messages.property.categoryNames,
+      locale,
+    );
   // Bangla joins a number and its counter word without a space: ৩টি.
   const gap = locale === "bn" ? "" : " ";
 

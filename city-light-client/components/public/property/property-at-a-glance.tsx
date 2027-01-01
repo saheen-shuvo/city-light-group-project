@@ -34,6 +34,7 @@ import {
   formatPropertyDate,
   formatPropertyLabel,
   getPropertyStructuredLocation,
+  localizedTermName,
 } from "@/lib/property-format";
 import { useLocale } from "@/lib/providers/locale-provider";
 import type { Property } from "@/lib/types/property.types";
@@ -53,7 +54,9 @@ export function PropertyAtAGlance({
   const amount = (value: string | number | null) =>
     formatPropertyAmount(value, locale);
   const landArea = amount(property.landArea);
-  const landAreaUnit = formatPropertyLabel(property.landAreaUnit ?? "");
+  const landAreaUnit = property.landAreaUnit === "KATHA"
+    ? messages.listing.katha
+    : formatPropertyLabel(property.landAreaUnit ?? "");
   const brochureUrl = property.brochureUrl?.trim();
 
   const facts = [
@@ -69,7 +72,7 @@ export function PropertyAtAGlance({
       value: getPropertyStructuredLocation(property),
     },
     { icon: Home, label: labels.type, value: types[property.type] },
-    { icon: Tag, label: labels.category, value: property.category.name },
+    { icon: Tag, label: labels.category, value: localizedTermName(property.category, messages.property.categoryNames, locale) },
     { icon: CircleDot, label: labels.status, value: statuses[property.status] },
     {
       icon: LandPlot,

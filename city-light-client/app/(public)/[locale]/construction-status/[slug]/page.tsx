@@ -47,7 +47,7 @@ export async function generateMetadata({
   return localizedMetadata({
     locale,
     pathname: `/construction-status/${encodeURIComponent(property?.slug ?? slug)}`,
-    title: `${property?.title ?? text.heading} | City Light Group`,
+    title: `${property?.title ?? text.heading} | ${messages.metadata.companyName}`,
     description: property
       ? `${property.title} — ${text.subtitle}`
       : text.subtitle,

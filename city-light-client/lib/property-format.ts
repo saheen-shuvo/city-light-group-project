@@ -30,6 +30,20 @@ export function formatPropertyLabel(value: string): string {
     .join(" ");
 }
 
+/**
+ * Bangla label for a generic category or amenity, looked up by its stable slug.
+ * English, and any slug without a translation, shows the stored name.
+ */
+export function localizedTermName(
+  item: { slug: string; name: string },
+  names: Record<string, string>,
+  locale: Locale,
+): string {
+  return locale === "bn" && Object.hasOwn(names, item.slug)
+    ? names[item.slug]
+    : item.name;
+}
+
 export function formatPropertyDate(
   value: string | null | undefined,
   locale: Locale = "en",

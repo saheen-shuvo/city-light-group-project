@@ -40,7 +40,7 @@ export async function generateMetadata({
   return localizedMetadata({
     locale,
     pathname: "/nrb",
-    title: `${messages.metadata.nrbTitle} | City Light Group`,
+    title: `${messages.metadata.nrbTitle} | ${messages.metadata.companyName}`,
     description: messages.metadata.nrbDescription,
   });
 }

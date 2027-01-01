@@ -31,7 +31,7 @@ export async function generateMetadata({
   return localizedMetadata({
     locale,
     pathname: "/contact",
-    title: `${messages.metadata.contactTitle} | City Light Group`,
+    title: `${messages.metadata.contactTitle} | ${messages.metadata.companyName}`,
     description: messages.metadata.contactDescription,
   });
 }
@@ -98,7 +98,10 @@ export default async function ContactPage({ params }: ContactPageProps) {
           </div>
         </section>
 
-        <ContactMap messages={text.map} />
+        <ContactMap
+          messages={text.map}
+          companyName={messages.metadata.companyName}
+        />
       </main>
       <Footer
         locale={locale}

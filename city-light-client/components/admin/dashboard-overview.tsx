@@ -69,7 +69,7 @@ const quickLinks = [
   },
   {
     title: "Open public website",
-    description: "Visit the City Light Group public website.",
+    description: "Visit the City Light Properties Ltd. public website.",
     href: "/",
     icon: Globe2,
   },
@@ -578,7 +578,7 @@ export function DashboardOverview() {
           </h2>
           <p className="mt-1 text-sm leading-6 text-muted-foreground">
             This dashboard verifies your administrator session with the
-            City Light Group API before showing its contents.
+            City Light Properties Ltd. API before showing its contents.
           </p>
         </div>
       </section>

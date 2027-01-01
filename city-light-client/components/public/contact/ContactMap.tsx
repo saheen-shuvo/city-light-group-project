@@ -9,8 +9,10 @@ const mapEmbedUrl =
 
 export default function ContactMap({
   messages,
+  companyName,
 }: {
   messages: ContactMapMessages;
+  companyName: string;
 }) {
   return (
     <section
@@ -53,7 +55,7 @@ export default function ContactMap({
             />
             <div className="pointer-events-none absolute left-4 top-4 hidden items-center gap-2 rounded-[6px] border border-white/50 bg-card/95 px-3 py-2 text-xs font-semibold text-foreground shadow-lg backdrop-blur sm:inline-flex">
               <Navigation size={14} className="text-gold" aria-hidden="true" />
-              City Light Properties Limited
+              {companyName}
             </div>
           </div>
         </div>
