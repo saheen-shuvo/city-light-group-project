@@ -115,6 +115,7 @@ export function PropertyGallery({ property }: PropertyGalleryProps) {
                   src={source}
                   alt=""
                   sizes="(min-width: 1416px) 312px, (min-width: 640px) 22vw, 50vw"
+                  eager={index < 4}
                   imageClassName="object-cover"
                   fallbackClassName="absolute inset-0 bg-muted text-muted-foreground"
                 />

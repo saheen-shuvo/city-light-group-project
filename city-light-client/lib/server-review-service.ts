@@ -1,4 +1,5 @@
 import "server-only";
+import { apiOrigin } from "@/lib/api-origin";
 import type {
   PublicReviewsResult,
   Review,
@@ -23,10 +24,6 @@ export class PublicReviewApiError extends Error {
     this.name = "PublicReviewApiError";
   }
 }
-
-const apiOrigin = (
-  process.env.API_PROXY_TARGET || "https://city-light-server.vercel.app"
-).replace(/\/+$/, "");
 
 export async function getPublicReviewsForPage(
   filters: PublicReviewFilters = {},

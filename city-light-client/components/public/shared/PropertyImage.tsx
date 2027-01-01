@@ -13,6 +13,7 @@ interface PropertyImageProps {
   fallbackClassName: string;
   /** Only for the image likely to be the page's largest contentful paint. */
   priority?: boolean;
+  eager?: boolean;
   /** Must be listed in `images.qualities` in `next.config.ts`. */
   quality?: 75 | 82;
   /** Serve the stored file untouched, for images that are zoomed into. */
@@ -32,6 +33,7 @@ export default function PropertyImage({
   imageClassName,
   fallbackClassName,
   priority = false,
+  eager = false,
   quality = 75,
   original = false,
 }: PropertyImageProps) {
@@ -59,6 +61,7 @@ export default function PropertyImage({
       quality={quality}
       unoptimized={original || !RESIZABLE_SOURCE.test(source)}
       preload={priority}
+      loading={eager && !priority ? "eager" : undefined}
       className={imageClassName}
       onError={() => setFailedSource(source)}
     />

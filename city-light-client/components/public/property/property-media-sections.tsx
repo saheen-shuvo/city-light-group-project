@@ -33,7 +33,10 @@ export function PropertyLocation({ property }: PropertyMediaProps) {
     return null;
   }
 
-  const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`;
+  const hasPosition = Boolean(property.latitude && property.longitude);
+  const mapEmbedUrl = hasPosition
+    ? `https://www.google.com/maps?ll=${encodeURIComponent(mapQuery)}&z=16&output=embed`
+    : `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`;
   const mapLinkUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
 
   return (
@@ -64,6 +67,35 @@ export function PropertyLocation({ property }: PropertyMediaProps) {
             referrerPolicy="no-referrer-when-downgrade"
             className="absolute inset-0 h-full w-full border-0"
           />
+          {hasPosition ? (
+            <a
+              href={mapLinkUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${text.openMaps}: ${property.title}`}
+              className="absolute inset-0 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-ring"
+            >
+              <span className="absolute left-2 top-2 block w-64 max-w-[calc(100%-1rem)] rounded-md bg-white px-3 py-2 text-neutral-900 shadow-md">
+                <span className="block truncate text-sm font-semibold">
+                  {property.title}
+                </span>
+                {address ? (
+                  <span className="block truncate text-xs text-neutral-600 sm:whitespace-normal">
+                    {address}
+                  </span>
+                ) : null}
+                <span className="mt-1 flex items-center gap-1 text-xs font-semibold text-blue-700">
+                  {text.openMaps}
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </span>
+              </span>
+              <MapPin
+                size={40}
+                className="absolute bottom-1/2 left-1/2 -mb-[3px] -translate-x-1/2 fill-red-600 text-white drop-shadow"
+                aria-hidden="true"
+              />
+            </a>
+          ) : null}
         </div>
 
         {address ? (
