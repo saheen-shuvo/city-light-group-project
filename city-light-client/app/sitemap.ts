@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { connection } from "next/server";
 import { getPublicPropertiesForPage } from "@/lib/server-property-service";
 import { siteUrl } from "@/lib/site-url";
 import { locales } from "@/lib/i18n";
@@ -7,6 +8,8 @@ import type { Property } from "@/lib/types/property.types";
 const pageSize = 100;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await connection();
+
   const propertiesBySlug = new Map<string, Property>();
   let page = 1;
   let totalPages = 1;
